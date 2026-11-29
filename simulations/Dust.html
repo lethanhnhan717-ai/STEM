@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô Phỏng SPDE Phát Tán Bụi Mịn PM2.5 Tại TP.HCM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Leaflet CSS & JS for Real Ho Chi Minh City Map Underlay -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <script src="../assets/js/simulations/dust-tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="../assets/css/simulations/dust.css">
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white">
+
+    <!-- HEADER & SPDE FORMULA BAR + MAIN TABS -->
+    <header class="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3">
+            <!-- Title & Badge -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+                    <i class="fa-solid fa-smog text-white text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
+                            Mô Phỏng SPDE Phát Tán Bụi Mịn PM2.5 Tại TP. Hồ Chí Minh
+                        </h1>
+                        <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            GIS TP.HCM • QCVN 05:2023
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Phương trình Đạo hàm riêng Ngẫu nhiên Đối lưu – Khuếch tán – Phản ứng trên Bản đồ Đô thị TP.HCM
+                    </p>
+                </div>
+            </div>
+
+            <!-- Center: Interactive Mathematical Equation Display -->
+            <div class="w-full xl:w-auto overflow-x-auto bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center gap-1.5 text-xs font-mono shadow-inner">
+                <span class="math-term px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-200" title="Tốc độ biến thiên nồng độ bụi mịn theo thời gian">
+                    ∂C/∂t
+                </span>
+                <span class="text-slate-500">+</span>
+                <span class="math-term px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30" title="Số hạng đối lưu: Gió mùa TP.HCM cuốn bụi đi theo vận tốc u">
+                    <b>u</b>·∇C
+                </span>
+                <span class="text-slate-400">=</span>
+                <span class="math-term px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" title="Số hạng khuếch tán: Bụi lan rộng do xoáy rối lớp biên đô thị K">
+                    K∇²C
+                </span>
+                <span class="text-slate-500">−</span>
+                <span class="math-term px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30" title="Số hạng lắng đọng khô & mưa rào rửa trôi λ">
+                    λC
+                </span>
+                <span class="text-slate-500">+</span>
+                <span class="math-term px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Nguồn phát thải S(x,y,t): Giao thông, Cảng Cát Lái, KCN, đốt sinh khối">
+                    S(x,y,t)
+                </span>
+                <span class="text-slate-500">+</span>
+                <span class="math-term px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30" title="Nhiễu ngẫu nhiên nhân tính SPDE: Xoáy rối khí quyển giữa các tòa nhà">
+                    σ(C)dW
+                </span>
+            </div>
+
+            <!-- Right: Main Switcher Tabs (Simulation vs 5-Question Pre-Quiz) -->
+            <nav class="flex items-center gap-2 shrink-0 w-full xl:w-auto justify-end">
+                <button id="tabBtnSim" type="button" onclick="window.switchDustTab('sim')"
+                    class="main-tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                    <span>🔬</span>
+                    <span>Thí Nghiệm Mô Phỏng</span>
+                </button>
+                <button id="tabBtnQuiz" type="button" onclick="window.switchDustTab('quiz')"
+                    class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                    <span>📝</span>
+                    <span>Dự Đoán Bài Học</span>
+                    <span id="quizBadgeCounter" class="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/25 text-amber-300 border border-amber-400/40 font-mono">0/5</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 1: MAIN SIMULATION VIEW (TP.HCM MAP + SPDE CONTROLS)               -->
+    <!-- ======================================================================= -->
+    <div id="simViewContainer" class="flex-1 flex flex-col">
+
+        <!-- Pre-Quiz Invitation Banner -->
+        <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-4 pt-3">
+            <div class="bg-gradient-to-r from-sky-950/60 via-indigo-950/50 to-slate-900/90 border border-sky-500/30 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl">💡</span>
+                    <div class="text-xs sm:text-sm text-slate-200">
+                        <b class="text-sky-400">Thử thách dự đoán trước khi mô phỏng:</b> Hãy trả lời <b>5 câu hỏi dự đoán sự lan truyền bụi mịn PM2.5 tại TP.HCM</b> trước khi kiểm chứng trên bản đồ!
+                    </div>
+                </div>
+                <button type="button" onclick="window.switchDustTab('quiz')"
+                    class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition shadow-md shadow-sky-500/20 flex items-center gap-1.5 shrink-0">
+                    <span>Làm bài dự đoán (5 câu)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT GRID -->
+        <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+            <!-- LEFT COLUMN: SOURCE CONTROLS, PRESETS & SPDE PARAMETERS (4 COLS) -->
+            <section class="lg:col-span-4 flex flex-col gap-3.5">
+
+                <!-- CARD 1: EMISSION SOURCE PLACEMENT MODE (TOGGLE ON/OFF + CLICK MAP) -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                            <i class="fa-solid fa-industry"></i>
+                            1. Tạo & Quản Lý Nguồn Ô Nhiễm TP.HCM
+                        </h2>
+                        <span id="sourceCountBadge" class="px-2 py-0.5 text-xs font-mono font-semibold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            4 nguồn đang phát
+                        </span>
+                    </div>
+
+                    <!-- Dedicated Toggle Button for Placing Emission Sources -->
+                    <button id="toggleSourceModeBtn" type="button"
+                        class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-between transition-all duration-200 border-2 bg-slate-800/90 border-slate-700 text-slate-200 hover:border-slate-600 shadow-md">
+                        <span class="flex items-center gap-2.5">
+                            <span id="sourceModeDot" class="w-3 h-3 rounded-full bg-slate-500 transition-colors"></span>
+                            <span id="sourceModeLabel">Nút Tạo Nguồn Ô Nhiễm: ĐANG TẮT</span>
+                        </span>
+                        <span id="sourceModeActionBadge" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-700 text-slate-300">
+                            Bấm để BẬT
+                        </span>
+                    </button>
+
+                    <p id="interactionHintText" class="mt-2 text-xs text-slate-400 leading-relaxed bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/80">
+                        <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+                        Khi <b>ĐANG TẮT</b>: Click lên bản đồ TP.HCM để dời <b>Trạm quan trắc AQI</b> (hoặc kéo chuột xoay 3D). Bật nút trên để click tạo nguồn ô nhiễm mới trên bản đồ.
+                    </p>
+
+                    <!-- Active Sources Pill List (Can delete individual source) -->
+                    <div class="mt-2.5">
+                        <div class="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                            <span>Danh sách nguồn phát thải trên bản đồ:</span>
+                            <span class="text-[10px] text-slate-500">(Bấm × để xóa riêng từng nguồn)</span>
+                        </div>
+                        <div id="activeSourcesList" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto p-1.5 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Clear Sources & Reset Air Buttons -->
+                    <div class="grid grid-cols-2 gap-2 mt-2.5">
+                        <button id="clearSourcesBtn" type="button"
+                            class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i>
+                            Xóa tất cả nguồn
+                        </button>
+                        <button id="clearAirBtn" type="button"
+                            class="py-2 px-3 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-wind"></i>
+                            Làm sạch bầu khí quyển
+                        </button>
+                    </div>
+
+                    <!-- Preset Scenarios tailored to Ho Chi Minh City -->
+                    <div class="mt-3 pt-3 border-t border-slate-800">
+                        <div class="text-xs font-semibold text-slate-300 mb-2 flex items-center justify-between">
+                            <span>Kịch bản thực tế tại TP.HCM:</span>
+                            <span id="activePresetName" class="text-[11px] text-amber-400 font-semibold">Cảng Cát Lái & KCN</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-preset="industrial"
+                                class="preset-btn py-2 px-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition text-left flex items-center gap-2">
+                                <i class="fa-solid fa-ship text-amber-400"></i>
+                                <span class="truncate">Cảng Cát Lái & KCN</span>
+                            </button>
+                            <button type="button" data-preset="traffic"
+                                class="preset-btn py-2 px-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition text-left flex items-center gap-2">
+                                <i class="fa-solid fa-motorcycle text-orange-400"></i>
+                                <span class="truncate">Cao điểm & Nghịch nhiệt</span>
+                            </button>
+                            <button type="button" data-preset="straw"
+                                class="preset-btn py-2 px-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition text-left flex items-center gap-2">
+                                <i class="fa-solid fa-fire-flame-curved text-rose-400"></i>
+                                <span class="truncate">Đốt sinh khối vùng ven</span>
+                            </button>
+                            <button type="button" data-preset="rain"
+                                class="preset-btn py-2 px-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition text-left flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-showers-heavy text-sky-400"></i>
+                                <span class="truncate">Mưa rào chiều TP.HCM</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: REALISTIC SPDE PHYSICAL & STOCHASTIC PARAMETERS FOR HCMC -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders"></i>
+                            2. Hệ Số Khí Quyển Thực Tế TP.HCM
+                        </h2>
+                        <button id="pauseResumeBtn" type="button"
+                            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition flex items-center gap-1.5">
+                            <i id="pauseResumeIcon" class="fa-solid fa-pause"></i>
+                            <span id="pauseResumeText">Đang chạy</span>
+                        </button>
+                    </div>
+
+                    <!-- Sliders List -->
+                    <div class="space-y-3">
+
+                        <!-- Slider 1: Turbulent Eddy Diffusivity K_H -->
+                        <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <label for="sliderK" class="font-semibold text-emerald-300 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    Khuếch tán xoáy rối đô thị (K_H)
+                                </label>
+                                <span id="valK" class="font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">28 m²/s (K=0.28)</span>
+                            </div>
+                            <input id="sliderK" type="range" min="0.05" max="1.50" step="0.01" value="0.28" class="w-full">
+                            <p class="text-[11px] text-slate-400 mt-1">
+                                Thực tế lớp biên TP.HCM: <b>10–20 m²/s</b> khi nghịch nhiệt lặng gió; <b>30–80 m²/s</b> khi đối lưu nhiệt ban ngày mạnh.
+                            </p>
+                        </div>
+
+                        <!-- Slider 2 & Compass: Wind Speed |u| and Wind Direction θ -->
+                        <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                            <div class="flex items-center gap-3">
+                                <!-- Interactive Visual Compass -->
+                                <div class="shrink-0 flex flex-col items-center">
+                                    <canvas id="compassCanvas" width="68" height="68" class="rounded-full bg-slate-900 border border-slate-700 cursor-pointer shadow-inner" title="Click hoặc kéo trên la bàn để đổi hướng gió thổi tại TP.HCM"></canvas>
+                                    <span class="text-[10px] text-sky-300 mt-1 font-mono font-semibold" id="valWindDirText">Tây-Bắc (135°)</span>
+                                </div>
+
+                                <div class="flex-1 space-y-2">
+                                    <!-- Wind Speed -->
+                                    <div>
+                                        <div class="flex justify-between items-center text-xs mb-1">
+                                            <label for="sliderU" class="font-semibold text-sky-300">Vận tốc gió thực tế |u|</label>
+                                            <span id="valU" class="font-mono font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded">2.2 m/s</span>
+                                        </div>
+                                        <input id="sliderU" type="range" min="0.0" max="6.0" step="0.1" value="2.2" class="w-full">
+                                    </div>
+
+                                    <!-- Wind Direction Angle -->
+                                    <div>
+                                        <div class="flex justify-between items-center text-xs mb-1">
+                                            <label for="sliderTheta" class="font-semibold text-sky-300">Góc hướng gió thổi tới (θ)</label>
+                                            <span id="valTheta" class="font-mono font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded">135°</span>
+                                        </div>
+                                        <input id="sliderTheta" type="range" min="0" max="360" step="1" value="135" class="w-full">
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1.5">
+                                Gió mùa TP.HCM: Mùa khô gió <b>Đông-Nam thổi lên Tây-Bắc (135°)</b> vận tốc <b>1.8–3.0 m/s</b>; mùa mưa gió <b>Tây-Nam thổi lên Đông-Bắc (45°)</b>.
+                            </p>
+                        </div>
+
+                        <!-- Slider 3: Deposition / Washout Lambda -->
+                        <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <label for="sliderLambda" class="font-semibold text-indigo-300 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                                    Lắng đọng khô & Mưa rửa trôi (λ)
+                                </label>
+                                <span id="valLambda" class="font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">0.025 (Khô ráo)</span>
+                            </div>
+                            <input id="sliderLambda" type="range" min="0.005" max="0.450" step="0.005" value="0.025" class="w-full">
+                            <p class="text-[11px] text-slate-400 mt-1">
+                                Hạt PM2.5 lắng đọng khô rất chậm (<b>λ ≈ 0.015–0.030</b>). Khi có mưa rào nhiệt đới TP.HCM, <b>λ tăng lên 0.20–0.40</b> rửa sạch bụi.
+                            </p>
+                        </div>
+
+                        <!-- Slider 4: Stochastic Noise Sigma -->
+                        <div class="bg-slate-950/60 p-2.5 rounded-xl border border-rose-500/30">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <label for="sliderSigma" class="font-semibold text-rose-300 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                                    Nhiễu xoáy khí quyển đô thị (σ)
+                                </label>
+                                <span id="valSigma" class="font-mono font-bold text-rose-400 bg-rose-500/15 px-2 py-0.5 rounded">0.24</span>
+                            </div>
+                            <input id="sliderSigma" type="range" min="0.00" max="0.80" step="0.02" value="0.24" class="w-full">
+                            <p class="text-[11px] text-slate-400 mt-1">
+                                Phản ánh biến động xoáy rối ngẫu nhiên <b>σ(C)dW</b> do ma sát địa hình nhà cao tầng tại Quận 1, Bình Thạnh, Thủ Đức.
+                            </p>
+                        </div>
+
+                        <!-- Slider 5: Source Emission Power S0 -->
+                        <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <label for="sliderS0" class="font-semibold text-amber-300 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    Cường độ phát thải nguồn (S₀)
+                                </label>
+                                <span id="valS0" class="font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">165 µg/m³·s</span>
+                            </div>
+                            <input id="sliderS0" type="range" min="20" max="400" step="5" value="165" class="w-full">
+                            <p class="text-[11px] text-slate-400 mt-1">
+                                Công suất phát thải PM2.5 tại mỗi điểm nguồn (Giao thông trung bình: <b>110–150</b>; Cụm Cảng/KCN lớn: <b>170–260</b>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Numerical Stability Badge -->
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                            Miền TP.HCM: 28km × 24.5km (Δx ≈ 300m)
+                        </span>
+                        <span id="cflStatusBadge" class="text-emerald-400 font-semibold">
+                            CFL Ổn định (N_sub = 2)
+                        </span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT COLUMN: TP.HCM INTERACTIVE MAP CANVAS & REAL-TIME AQI ANALYTICS (8 COLS) -->
+            <section class="lg:col-span-8 flex flex-col gap-3.5">
+
+                <!-- MAIN SIMULATION VIEWPORT CARD -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 shadow-xl flex flex-col">
+
+                    <!-- Top Toolbar: 2D / 3D Switcher + Quick Source Creation Button + Map Overlays -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <!-- View Mode Tabs -->
+                        <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800">
+                            <button id="view2DBtn" type="button"
+                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span>Bản đồ TP.HCM 2D</span>
+                            </button>
+                            <button id="view3DBtn" type="button"
+                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+                                <i class="fa-solid fa-cube"></i>
+                                <span>Bề mặt Plume 3D</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Toolbar Button for Toggle Source Creation right above the Map -->
+                        <button id="toolbarToggleSourceBtn" type="button"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-2 bg-slate-800 border-slate-700 text-slate-200 hover:border-amber-400/60">
+                            <i class="fa-solid fa-circle-plus text-amber-400"></i>
+                            <span id="toolbarSourceBtnText">Tạo nguồn ô nhiễm: TẮT</span>
+                        </button>
+
+                        <!-- Helper Toggles -->
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <label class="flex items-center gap-1.5 text-xs text-slate-300 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 cursor-pointer select-none" title="Hiển thị các địa danh, quận huyện và sông Sài Gòn của TP.HCM">
+                                <input id="toggleHcmLabels" type="checkbox" checked class="accent-amber-400 rounded">
+                                <span>Địa danh TP.HCM</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 text-xs text-slate-300 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 cursor-pointer select-none">
+                                <input id="toggleParticles" type="checkbox" checked class="accent-sky-400 rounded">
+                                <span>Hạt gió</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 text-xs text-slate-300 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 cursor-pointer select-none">
+                                <input id="toggleContours" type="checkbox" checked class="accent-sky-400 rounded">
+                                <span>Đường AQI</span>
+                            </label>
+                            <button id="resetCamera3DBtn" type="button"
+                                class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                                <i class="fa-solid fa-rotate"></i> Góc nhìn chuẩn
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Simulation Canvas + Real TP.HCM Map Container -->
+                    <div class="relative w-full h-[420px] sm:h-[470px] rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner select-none">
+                        <!-- Real Leaflet Map of Ho Chi Minh City (Underlay in 2D mode) -->
+                        <div id="hcmLeafletMap" class="absolute inset-0 z-0 pointer-events-none"></div>
+
+                        <!-- SPDE Heatmap + GIS Vector Map + 3D Plume Canvas -->
+                        <canvas id="simCanvas" class="relative z-10 w-full h-full block cursor-crosshair"></canvas>
+
+                        <!-- Floating Mode Banner inside Canvas Top-Left -->
+                        <div id="canvasModeBanner" class="pointer-events-none absolute top-3 left-3 z-20 px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md border border-slate-700/80 text-xs flex items-center gap-2 shadow-lg">
+                            <span id="bannerIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                            <span id="bannerModeText" class="font-medium text-slate-200">
+                                Chế độ Trạm quan trắc: Click lên bản đồ TP.HCM để đo PM2.5 tại Quận/Huyện bất kỳ
+                            </span>
+                        </div>
+
+                        <!-- Floating Domain Max/Mean readout Top-Right -->
+                        <div class="pointer-events-none absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md border border-slate-700/80 text-xs font-mono flex items-center gap-3 shadow-lg">
+                            <div>
+                                <span class="text-slate-400">Đỉnh PM2.5:</span>
+                                <span id="domainMaxVal" class="font-bold text-amber-400">0.0</span>
+                            </div>
+                            <div class="h-3 w-[1px] bg-slate-700"></div>
+                            <div>
+                                <span class="text-slate-400">TB toàn TP.HCM:</span>
+                                <span id="domainMeanVal" class="font-bold text-sky-400">0.0</span>
+                            </div>
+                        </div>
+
+                        <!-- AQI Color Scale Legend Bottom Overlay -->
+                        <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md border border-slate-800 text-[11px]">
+                            <span class="font-semibold text-slate-300">Chuẩn PM2.5 (µg/m³ - QCVN 05:2023):</span>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium">0–25 Tốt</span>
+                                <span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 font-medium">26–50 TB (Chuẩn QCVN)</span>
+                                <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/40 font-medium">51–100 Kém</span>
+                                <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40 font-medium">101–150 Xấu</span>
+                                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-medium">151–250 Rất xấu</span>
+                                <span class="px-2 py-0.5 rounded bg-rose-900/60 text-rose-200 border border-rose-500/40 font-medium">&gt;250 Nguy hại</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ROW: STATION READOUT + REAL-TIME STOCHASTIC LINE CHART -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 flex-1">
+
+                    <!-- Station AQI Card (5 Cols) -->
+                    <div class="md:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-tower-broadcast"></i>
+                                    Trạm Quan Trắc AQI TP.HCM
+                                </h3>
+                                <span id="stationCoordsBadge" class="text-[11px] font-mono text-amber-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+                                    Quận 1 (10.78°N, 106.70°E)
+                                </span>
+                            </div>
+
+                            <!-- Live Concentration & AQI Status -->
+                            <div class="my-2 p-3 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs text-slate-400">Nồng độ PM2.5 tại trạm</div>
+                                    <div class="flex items-baseline gap-1.5 mt-0.5">
+                                        <span id="stationPmValue" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">42.5</span>
+                                        <span class="text-xs text-slate-400 font-mono">µg/m³</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span id="stationAqiBadge" class="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">
+                                        TRUNG BÌNH
+                                    </span>
+                                    <div id="stationNoiseDelta" class="text-[11px] font-mono text-rose-400 mt-1">
+                                        Dao động σdW: ±3.2
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="stationHealthAdvice" class="text-xs text-slate-300 leading-relaxed">
+                                Chất lượng không khí ở mức chấp nhận được theo QCVN 05:2023/BTNMT. Nhóm nhạy cảm nên hạn chế thời gian hoạt động ngoài trời nếu có triệu chứng hô hấp.
+                            </p>
+                        </div>
+
+                        <!-- Pedagogical Note -->
+                        <div class="mt-3 pt-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i>
+                            <span>
+                                <b>Thực nghiệm TP.HCM:</b> Bật nút <b>Tạo nguồn ô nhiễm</b> rồi click đặt thêm nguồn tại <b>Cảng Cát Lái</b> hoặc <b>Ngã tư Hàng Xanh</b>, sau đó tắt nút và click đặt Trạm đo tại <b>Quận 1 / Bình Thạnh</b> để khảo sát!
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Real-Time Stochastic Time-Series Chart (7 Cols) -->
+                    <div class="md:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    Biến Thiên Nồng Độ PM2.5 Theo Thời Gian Tại Trạm Quan Trắc
+                                </h3>
+                            </div>
+                            <div class="flex items-center gap-3 text-[11px]">
+                                <span class="flex items-center gap-1.5 text-sky-300">
+                                    <span class="w-3 h-0.5 bg-sky-400 inline-block"></span>
+                                    Thực tế SPDE C(t)
+                                </span>
+                                <span class="flex items-center gap-1.5 text-amber-300/80">
+                                    <span class="w-3 h-0.5 bg-amber-400 inline-block border-b border-dashed"></span>
+                                    Trung bình trượt (Tất định)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full h-36 sm:h-40 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                            <canvas id="chartCanvas" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 2: PRE-SIMULATION 5-QUESTION PREDICTION QUIZ                       -->
+    <!-- ======================================================================= -->
+    <div id="quizViewContainer" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 flex flex-col gap-5">
+
+        <!-- Quiz Header Card -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold mb-2">
+                    <span>📝</span>
+                    <span>Phiếu Dự Đoán Khoa Học Trước Khi Mô Phỏng</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">
+                    Khảo Sát Sự Lan Truyền Bụi Mịn PM2.5 Tại TP.HCM (Phương Trình SPDE)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Hãy vận dụng kiến thức Vật lý Khí quyển & Toán học trả lời 5 câu hỏi dưới đây, sau đó chạy mô phỏng trên bản đồ TP.HCM để kiểm chứng!
+                </p>
+            </div>
+
+            <div class="min-w-[170px] bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-right">
+                <div class="text-xs font-semibold text-slate-300 mb-1.5">
+                    Tiến độ hoàn thành: <span id="quizAnsweredCount" class="text-sky-400 font-bold font-mono">0</span>/5 câu
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Result Banner (Hidden until submitted) -->
+        <div id="quizScoreBanner" class="hidden rounded-2xl p-5 bg-emerald-950/50 border border-emerald-500/40 items-center gap-4 shadow-xl">
+            <div id="quizScoreIcon" class="text-3xl sm:text-4xl">🌟</div>
+            <div class="flex-1">
+                <h3 id="quizScoreTitle" class="text-base sm:text-lg font-bold text-white">Kết quả dự đoán của bạn</h3>
+                <p id="quizScoreDesc" class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed"></p>
+            </div>
+            <button type="button" onclick="window.switchDustTab('sim')"
+                class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shrink-0 shadow-lg">
+                Mở Bản Đồ Kiểm Chứng →
+            </button>
+        </div>
+
+        <!-- 5 Question Cards Container -->
+        <div id="quizCardsList" class="flex flex-col gap-4">
+            <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Quiz Action Buttons Footer -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-3 sticky bottom-3 z-30 shadow-2xl">
+            <button type="button" id="btnSubmitDustQuiz" onclick="window.submitDustQuiz()"
+                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+                <span>✅</span>
+                <span>Nộp Dự Đoán & Xem Giải Thích Khoa Học</span>
+            </button>
+            <button type="button" onclick="window.resetDustQuiz()"
+                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                <span>🔄</span>
+                <span>Làm Lại</span>
+            </button>
+            <button type="button" onclick="window.switchDustTab('sim')"
+                class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                <span>🚀</span>
+                <span>Bắt Đầu Mô Phỏng Bản Đồ TP.HCM →</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div id="dustToast" class="app-toast"></div>
+
+    <!-- APPLICATION JAVASCRIPT: 5-QUESTION QUIZ + HCMC GIS MAP + SPDE ENGINE -->
+    <script src="../assets/js/simulations/dust.js"></script>
+</body>
+</html>
