@@ -13,74 +13,74 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
             el.classList.remove('show');
-        }, 2800);
+        }, 3000);
     }
 
     const dustQuizQuestions = [
         {
             id: 1,
-            topic: "Đối lưu gió mùa (u · ∇C) tại TP.HCM",
-            question: "Vào mùa khô tại TP.HCM, gió mùa Đông - Đông Nam thổi từ cụm Cảng Cát Lái (TP. Thủ Đức) và KCN Hiệp Phước về phía trung tâm Quận 1, Bình Thạnh. Khi vận tốc gió |u| tăng mạnh lên, hình dạng vệt bụi mịn PM2.5 và nồng độ ngay tại tâm nguồn sẽ thay đổi như thế nào?",
+            topic: "Đối lưu gió mùa (∇·(uC)) & Tách dòng quanh tòa nhà tại TP.HCM",
+            question: "Vào mùa khô tại TP.HCM, gió mùa Đông - Đông Nam thổi từ cụm Cảng Cát Lái (TP. Thủ Đức) và KCN Hiệp Phước về phía trung tâm Quận 1, Bình Thạnh. Khi vận tốc gió |u| tăng mạnh hoặc chui qua khe hẹp giữa hai dãy cao ốc (hiệu ứng Venturi), vệt bụi mịn PM2.5 thay đổi như thế nào?",
             options: [
-                "Đám mây bụi bị kéo dài thành vệt hẹp trôi nhanh về phía các quận cuối gió (Quận 1, Bình Thạnh, Tân Bình), đồng thời nồng độ cực đại ngay tại tâm nguồn giảm xuống do được gió thổi thông thoáng nhanh hơn.",
+                "Đám mây bụi bị kéo dài thành vệt hẹp, tách dòng vòng quanh mặt đón gió cao ốc, tăng tốc nhanh qua khe hẹp Venturi về phía hạ lưu, đồng thời nồng độ ngay tại miệng nguồn thoáng gió giảm xuống.",
                 "Bụi mịn đứng yên tại chỗ quanh Cảng Cát Lái và chỉ tăng chiều cao thẳng đứng chứ không trôi sang các quận lân cận.",
                 "Bụi mịn lập tức đi ngược lại chiều gió về phía biển Cần Giờ.",
-                "Vận tốc gió không có bất kỳ ảnh hưởng nào đến phương hướng hay tốc độ lan truyền của bụi mịn PM2.5."
+                "Vận tốc gió và các tòa nhà không có bất kỳ ảnh hưởng nào đến phương hướng hay tốc độ lan truyền của bụi mịn PM2.5."
             ],
             correct: 0,
-            explanation: "Số hạng đối lưu u · ∇C đặc trưng cho sự vận chuyển chất ô nhiễm theo dòng gió. Khi vận tốc gió |u| lớn, thông lượng bụi bị cuốn theo chiều gió tăng mạnh tạo thành vệt khói (plume) vươn xa về phía hạ lưu, đồng thời giúp giải tỏa sự tích tụ cục bộ ngay tại miệng nguồn phát thải."
+            explanation: "Số hạng đối lưu bảo toàn ∇·(u(x)C) vận chuyển chất ô nhiễm theo trường dòng chảy không nén (∇·u = 0). Khi gió tăng hoặc bị ép qua khe hẹp giữa các cao ốc, vận tốc cục bộ tăng vọt (hiệu ứng Venturi) cuốn bụi thành dải hẹp vươn xa, trong khi vùng khuất gió phía sau cao ốc lại tạo xoáy giữ bụi lâu hơn."
         },
         {
             id: 2,
-            topic: "Khuếch tán xoáy rối (K∇²C) & Hiện tượng nghịch nhiệt sáng sớm ở TP.HCM",
-            question: "Vào sáng sớm mùa khô (tháng 11 – tháng 2), TP.HCM thường xuất hiện lớp 'nghịch nhiệt bức xạ' kèm sương mù quang hóa khiến không khí tù đọng và hệ số khuếch tán rối K giảm xuống rất thấp. Hiện tượng gì sẽ xảy ra tại các nút giao thông lớn như Hàng Xanh, Phú Lâm, An Sương?",
+            topic: "Khuếch tán xoáy rối (∇·(K∇C)) & Nghịch nhiệt sáng sớm ở TP.HCM",
+            question: "Vào sáng sớm mùa khô (tháng 11 – tháng 2), TP.HCM thường xuất hiện lớp 'nghịch nhiệt bức xạ' khiến không khí tù đọng và hệ số khuếch tán rối nền K_bg giảm rất thấp, kết hợp với nguồn xe cộ di chuyển dày đặc trong các hẻm phố cao ốc. Hiện tượng gì xảy ra?",
             options: [
-                "Do hệ số khuếch tán K rất nhỏ và gió yếu, bụi mịn PM2.5 từ xe cộ không thể phát tán rộng mà bị giam giữ đặc quánh sát mặt đất, làm chỉ số AQI tại các nút giao thông vọt lên ngưỡng Xấu – Rất xấu (Đỏ/Tím).",
+                "Do K_bg nhỏ, gió yếu và tòa nhà chắn ngang, bụi PM2.5 từ dòng xe di động và bụi cuốn mặt đường bị bẫy đặc quánh trong các hẻm phố (Street Canyon), làm chỉ số AQI vọt lên ngưỡng Xấu – Rất xấu (Đỏ/Tím).",
                 "Bụi mịn tự động biến mất hoàn toàn ngay khi vừa thoát ra khỏi ống xả xe máy.",
                 "Hệ số khuếch tán K càng nhỏ thì bụi mịn càng loang ra toàn thành phố nhanh gấp 10 lần.",
                 "Nghịch nhiệt làm bụi mịn tự động chuyển hóa thành khí oxy tinh khiết."
             ],
             correct: 0,
-            explanation: "Toán tử Laplace K∇²C đóng vai trò san phẳng và làm loãng nồng độ từ nơi cao sang nơi thấp. Khi nghịch nhiệt xảy ra (K nhỏ, |u| nhỏ), tốc độ pha loãng khí quyển giảm mạnh khiến bụi PM2.5 tích tụ cục bộ ở tầng thở của con người."
+            explanation: "Toán tử khuếch tán ∇·(K(x,t)∇C) làm loãng nồng độ từ nơi cao sang nơi thấp. Khi nghịch nhiệt (K_bg nhỏ, |u| nhỏ) cộng thêm hiệu ứng chắn gió của hẻm phố đô thị (Street Canyon), tốc độ trao đổi khí giảm mạnh khiến phát thải từ dòng xe di động bị tích tụ ngay ở tầng thở."
         },
         {
             id: 3,
-            topic: "Lắng đọng khô & Mưa rào nhiệt đới rửa trôi (−λC)",
-            question: "Thực tế quan trắc tại TP.HCM cho thấy chất lượng không khí trong mùa mưa (tháng 5 – tháng 10) luôn tốt hơn hẳn mùa khô. Trong phương trình SPDE, khi xuất hiện cơn mưa rào chiều làm hệ số rửa trôi λ tăng vọt từ 0.02 lên 0.30, trường nồng độ bụi C(x,y,t) biến đổi ra sao?",
+            topic: "Lắng đọng khô, Mưa rào (−λC) & Tường cây xanh hấp thụ (Robin BC)",
+            question: "Bên cạnh mưa rào nhiệt đới làm tăng mạnh hệ số rửa trôi λ, các giải pháp kiến trúc xanh tại TP.HCM (phủ cây xanh mặt dựng tòa nhà theo điều kiện biên hấp thụ Robin −K∇C·n = v_d·C) tác động thế nào đến trường nồng độ bụi C(x,y,t)?",
             options: [
-                "Các hạt nước mưa va chạm, hấp thụ và kéo hạt bụi PM2.5 rơi xuống mặt đất (Wet scavenging), làm nồng độ bụi trên toàn bản đồ TP.HCM suy giảm nhanh theo quy luật hàm mũ e^(−λt) về mức Xanh (Tốt).",
-                "Cơn mưa làm các hạt bụi mịn nhân đôi khối lượng và lơ lửng vĩnh viễn trên bầu trời.",
-                "Hệ số λ chỉ làm đổi màu sắc hiển thị của bản đồ chứ không làm giảm lượng bụi trong không khí.",
-                "Mưa rào làm nồng độ bụi PM2.5 tại tất cả các quận tăng lên gấp 5 lần."
+                "Mưa rào cuốn trôi bụi toàn miền theo hàm mũ e^(−λt), còn bề mặt tường cây xanh (v_d > 0) đóng vai trò bể hấp thụ cục bộ thu giữ các hạt PM2.5 va chạm vào mặt tường so với tường bê tông không thấm (Neumann ∂C/∂n = 0).",
+                "Cơn mưa và tường cây xanh làm các hạt bụi mịn nhân đôi khối lượng và lơ lửng vĩnh viễn.",
+                "Hệ số λ và v_d chỉ làm đổi màu bản đồ chứ không làm giảm lượng bụi trong không khí.",
+                "Tường không thấm Neumann tự động hút sạch 100% bụi mịn từ khoảng cách 10 km."
             ],
             correct: 0,
-            explanation: "Số hạng tiêu hao −λC đại diện cho quá trình lắng đọng trọng lực (Dry deposition) và rửa trôi ướt do mưa (Wet scavenging). Vì hạt PM2.5 rất nhẹ nên lắng đọng khô rất chậm (λ ≈ 0.02); nhưng khi mưa rào, hạt mưa cuốn trôi bụi cực kỳ hiệu quả (λ ≈ 0.25–0.40), giúp bầu khí quyển TP.HCM sạch nhanh chóng."
+            explanation: "Trong phương trình bảo toàn thông lượng, −λC mô tả rửa trôi thể tích trên toàn miền, còn điều kiện biên Robin (−K∇C·n = v_d^wall·C > 0 trên ∂B_b) mô tả thông lượng bụi lắng đọng khô trực tiếp lên tán lá/vật liệu lọc trên bề mặt công trình."
         },
         {
             id: 4,
-            topic: "Nhiễu ngẫu nhiên Khí quyển (σ(C)dW) trong Đô thị",
-            question: "Tại các khu vực nhiều nhà cao tầng đan xen như Quận 1 và Bình Thạnh, dòng gió bị cắt xé tạo ra các xoáy rối ngẫu nhiên bất định. Khi bạn tăng hệ số nhiễu ngẫu nhiên từ σ = 0 lên σ = 0.30, đồ thị nồng độ PM2.5 theo thời gian tại Trạm quan trắc sẽ thay đổi thế nào?",
+            topic: "Nhiễu ngẫu nhiên Khí quyển (σ(C)dW) & Xoáy đuôi xe (VIT)",
+            question: "Tại các trục đường nhiều nhà cao tầng như Quận 1 và Bình Thạnh, dòng gió bị cắt xé tạo ra các xoáy rối ngẫu nhiên. Khi bạn tăng hệ số nhiễu σ > 0, đồ thị nồng độ PM2.5 theo thời gian tại Trạm quan trắc sẽ thay đổi thế nào?",
             options: [
-                "Khi σ = 0, đồ thị nồng độ là đường cong trơn nhẵn tất định (PDE); khi σ > 0, đường nồng độ xuất hiện các dao động thăng giáng ngẫu nhiên liên tục quanh đường trung bình trượt, phản ánh đúng dữ liệu cảm biến AQI thực tế ngoài đời.",
+                "Khi σ = 0, đồ thị nồng độ trơn nhẵn tất định (PDE); khi σ > 0, đường nồng độ xuất hiện các dao động thăng giáng ngẫu nhiên liên tục quanh đường trung bình trượt, phản ánh đúng tín hiệu cảm biến AQI ngoài thực tế.",
                 "Đồ thị biến thành một đường thẳng nằm ngang cố định ở mức 0 µg/m³.",
-                "Khi tăng σ, toàn bộ các nguồn phát thải tự động bị xóa khỏi bản đồ.",
+                "Khi tăng σ, toàn bộ các nguồn phát thải và tòa nhà tự động bị xóa khỏi bản đồ.",
                 "Nhiễu ngẫu nhiên σ chỉ có tác dụng khi tắt hoàn toàn nguồn phát thải."
             ],
             correct: 0,
-            explanation: "Trong phương trình vi phân đạo hàm riêng ngẫu nhiên (SPDE), số hạng nhân tính σ(C)dW(x,y,t) mô hình hóa sự hỗn loạn ngẫu nhiên ở quy mô dưới lưới (sub-grid turbulence) của khí quyển đô thị, giải thích vì sao số đo PM2.5 thực tế luôn dao động từng phút."
+            explanation: "Số hạng ngẫu nhiên nhân tính σ(C)dW(x,t) trong SPDE mô hình hóa sự thăng giáng xoáy rối quy mô dưới lưới (sub-grid urban turbulence) do ma sát địa hình nhà cao tầng và dòng giao thông, giải thích vì sao số đo cảm biến PM2.5 thực tế luôn dao động từng giây."
         },
         {
             id: 5,
-            topic: "Chồng chất Đa nguồn Ô nhiễm & Quy hoạch Đô thị TP.HCM",
-            question: "Khi bạn bật nút 'Tạo nguồn ô nhiễm' và click đặt thêm nhiều nguồn phát thải nằm dọc theo cùng một trục hướng gió (ví dụ từ Cát Lái → Thủ Thiêm → Quận 1 → Tân Bình), nồng độ bụi PM2.5 tại khu vực dân cư cuối gió sẽ như thế nào?",
+            topic: "Nguồn Di động Giao thông, Cuốn bụi mặt đường & Chồng chất Đa nguồn",
+            question: "Khi các đoàn xe tải/tàu hàng di chuyển liên tục dọc hành lang gió (Xa lộ Hà Nội, Võ Văn Kiệt, Sông Sài Gòn) kèm hiện tượng cuốn bụi mặt đường Q_m(t) = Q_0(1 + β|v_m|), trường bụi PM2.5 biểu hiện như thế nào?",
             options: [
-                "Các luồng khói bụi từ nhiều nguồn giao thoa và cộng hưởng (chồng chất) vào nhau khi trôi theo chiều gió, tạo nên vùng điểm nóng ô nhiễm (Hotspot AQI Đỏ/Tím) có nồng độ cao gấp nhiều lần so với một nguồn đơn lẻ.",
-                "Hai nguồn ô nhiễm đặt gần nhau sẽ tự động triệt tiêu nhau làm không khí sạch hoàn toàn.",
-                "Nồng độ bụi chỉ tính theo nguồn nhỏ nhất, các nguồn khác không có tác dụng.",
-                "Bụi mịn chỉ tập trung ở các quận ngược chiều gió."
+                "Mỗi nguồn di động để lại một dải vệt khói liên tục trôi dạt theo chiều gió (tựa khói tàu/xe), cường độ phát thải tăng khi xe chạy nhanh cuốn bụi mặt đường và chồng chất với nguồn tĩnh tạo điểm nóng ô nhiễm cuối gió.",
+                "Nguồn di động không bao giờ phát thải bụi khi đang di chuyển.",
+                "Hai nguồn ô nhiễm gặp nhau sẽ tự động triệt tiêu nhau làm không khí sạch hoàn toàn.",
+                "Bụi mịn từ xe cộ chỉ đứng yên cố định bên trong động cơ xe."
             ],
             correct: 0,
-            explanation: "Do tính chất tuyến tính của toán tử đối lưu - khuếch tán đối với nguồn phát thải ∑ S_k(x,y,t), khi nhiều nguồn ô nhiễm phân bố dọc theo hành lang gió, vệt khói của nguồn phía trước sẽ chồng lên nguồn phía sau, gây ra hiện tượng tích lũy ô nhiễm nghiêm trọng ở các quận nội đô cuối gió."
+            explanation: "Nguồn di động S_m(x,t) = Q_m(t)δ_ε(x − x_m(t)) dịch chuyển tâm phát thải theo quỹ đạo x_m(t). Khi xe chạy nhanh, ma sát lốp và luồng xoáy gầm xe làm tái lơ lửng bụi mặt đường (β|v_m|) đồng thời tăng khuếch tán xoáy đuôi xe (K_VIT), tạo thành hành lang bụi giao thông đặc trưng của đô thị lớn."
         }
     ];
 
@@ -146,7 +146,7 @@
                         placeholder="✏️ Ghi chú / Giải thích nhanh suy nghĩ dự đoán của bạn (tùy chọn)..."
                         class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 outline-none focus:border-sky-500 transition">
                     <div class="quiz-explanation-box" style="${expStyle}">
-                        <b class="text-sky-300">💡 Giải thích khoa học & Cách kiểm chứng trên bản đồ TP.HCM:</b><br>
+                        <b class="text-sky-300">💡 Giải thích khoa học &amp; Cách kiểm chứng trên bản đồ TP.HCM:</b><br>
                         ${q.explanation}
                     </div>
                 </div>
@@ -200,11 +200,11 @@
             if (score >= 4) {
                 icon.textContent = '🌟';
                 title.textContent = `Xuất sắc! Bạn đã dự đoán đúng ${score}/5 câu hỏi!`;
-                desc.textContent = 'Bạn nắm rất vững bản chất phương trình SPDE Đối lưu – Khuếch tán – Phản ứng. Hãy bấm sang Bản đồ TP.HCM để tự tạo nguồn ô nhiễm và kiểm chứng thực tế!';
+                desc.textContent = 'Bạn nắm rất vững bản chất phương trình SPDE & CFD đô thị. Hãy chuyển sang Bản đồ TP.HCM để vẽ tòa nhà, thả đoàn xe di động và kiểm chứng thực tế!';
             } else if (score >= 2) {
                 icon.textContent = '👍';
                 title.textContent = `Tốt lắm! Bạn đã dự đoán đúng ${score}/5 câu hỏi.`;
-                desc.textContent = 'Hãy xem phần giải thích khoa học bên dưới mỗi câu, sau đó mở Bản đồ TP.HCM để trực tiếp quan sát vệt khói bụi mịn!';
+                desc.textContent = 'Hãy xem phần giải thích khoa học bên dưới mỗi câu, sau đó mở Bản đồ TP.HCM để trực tiếp quan sát dòng gió u(x,y) và vệt khói bụi mịn!';
             } else {
                 icon.textContent = '💡';
                 title.textContent = `Đã ghi nhận dự đoán (${score}/5 câu đúng).`;
@@ -228,6 +228,7 @@
         showToast('🔄 Đã làm mới phiếu câu hỏi dự đoán.');
     };
 
+    let hcmMap = null;
     window.switchDustTab = function (tab) {
         const simView = document.getElementById('simViewContainer');
         const quizView = document.getElementById('quizViewContainer');
@@ -257,6 +258,7 @@
     // ============================================================================
     const NX = 88;
     const NY = 88;
+    const N_CELLS = NX * NY;
     const DX = 1.0;
     const DY = 1.0;
     const MAX_CONCENTRATION = 500.0;
@@ -276,7 +278,6 @@
         return { lat, lon };
     }
 
-    // Key Districts & Landmarks of Ho Chi Minh City (Real GPS Coordinates)
     const HCM_LANDMARKS = [
         { name: "Quận 1", sub: "Bến Thành", lat: 10.773, lon: 106.698, major: true },
         { name: "Quận 3", sub: "Hồ Con Rùa", lat: 10.783, lon: 106.688, major: false },
@@ -304,24 +305,21 @@
         return { ...lm, gx: g.fx, gy: g.fy };
     });
 
-    // Saigon River (Sông Sài Gòn -> Sông Nhà Bè) accurate path in (lat, lon)
     const SAIGON_RIVER_LATLON = [
         [10.880, 106.692], [10.860, 106.706], [10.842, 106.712],
-        [10.828, 106.710], [10.818, 106.726], [10.824, 106.738], // Bán đảo Thanh Đa
+        [10.828, 106.710], [10.818, 106.726], [10.824, 106.738],
         [10.808, 106.746], [10.798, 106.730], [10.788, 106.714],
-        [10.775, 106.707], // Bến Bạch Đằng Quận 1
-        [10.762, 106.709], [10.752, 106.728], [10.744, 106.744], // Cầu Phú Mỹ
-        [10.752, 106.768], [10.742, 106.788], // Ngã ba Cát Lái - Đồng Nai
-        [10.715, 106.765], [10.685, 106.758], [10.660, 106.762]  // Sông Nhà Bè
+        [10.775, 106.707],
+        [10.762, 106.709], [10.752, 106.728], [10.744, 106.744],
+        [10.752, 106.768], [10.742, 106.788],
+        [10.715, 106.765], [10.685, 106.758], [10.660, 106.762]
     ].map(pt => latLonToGrid(pt[0], pt[1]));
 
-    // Kênh Tàu Hủ - Bến Nghé - Đôi (East-West Waterway across Q1, Q4, Q5, Q6, Q8)
     const TAU_HU_CANAL = [
         [10.768, 106.707], [10.762, 106.690], [10.752, 106.670],
         [10.746, 106.650], [10.732, 106.625], [10.718, 106.595]
     ].map(pt => latLonToGrid(pt[0], pt[1]));
 
-    // Major Arterial Highways of HCMC
     const HCM_HIGHWAYS = [
         {
             name: "QL1A (Vành đai Tây - Bắc)",
@@ -360,8 +358,6 @@
         return best;
     }
 
-    // Initialize Leaflet Real Map of Ho Chi Minh City underneath the 2D canvas
-    let hcmMap = null;
     function initLeafletMap() {
         try {
             const bounds = L.latLngBounds(
@@ -390,32 +386,104 @@
     }
 
     // ============================================================================
-    // 2. SPDE STATE ARRAYS & REALISTIC HCMC PARAMETERS
+    // 2. PRE-ALLOCATED TYPED ARRAYS FOR 60 FPS ZERO-ALLOCATION SIMULATION
     // ============================================================================
-    let C = new Float32Array(NX * NY);
-    let C_next = new Float32Array(NX * NY);
-    const AMBIENT_BG_HCMC = 15.0; // Realistic urban background PM2.5 in TP.HCM (µg/m³)
+    let C = new Float32Array(N_CELLS);
+    let C_next = new Float32Array(N_CELLS);
 
-    // Realistic calibrated parameters for Ho Chi Minh City
+    // Urban Buildings Mask & Extruded 3D Height Field
+    const obstacleMask = new Uint8Array(N_CELLS);    // 0 = air (Ω_air), 1 = solid building (B_b)
+    const obstacleHeight = new Float32Array(N_CELLS); // Visual height (100..230) for 3D skyscraper prisms
+
+    // 2D Incompressible CFD Flow Arrays: u(x,y), Pressure p, Divergence, Vorticity, Face Fluxes
+    let uX = new Float32Array(N_CELLS);
+    let uY = new Float32Array(N_CELLS);
+    let uX_star = new Float32Array(N_CELLS);
+    let uY_star = new Float32Array(N_CELLS);
+    const pressure = new Float32Array(N_CELLS);
+    const divergence = new Float32Array(N_CELLS);
+    const vorticity = new Float32Array(N_CELLS);
+    const uFaceX = new Float32Array((NX + 1) * NY); // Staggered East/West face normal velocity
+    const uFaceY = new Float32Array(NX * (NY + 1)); // Staggered North/South face normal velocity
+
+    // Spatially & Temporally Varying Eddy Diffusivity Field K(x,y,t)
+    const KField = new Float32Array(N_CELLS);
+
+    // Reusable scratch small typed buffers (Zero allocation inside rAF)
+    const sampleVelScratch = new Float32Array(2);
+    const kernelWeightsScratch = new Float32Array(25);
+    const kernelIndicesScratch = new Int32Array(25);
+
+    // Pre-allocated 3D Painter's Algorithm Render Pool (Zero heap allocations per frame)
+    const STRIDE_3D = 2;
+    const GX_3D = Math.floor((NX - 1) / STRIDE_3D); // 43
+    const GY_3D = Math.floor((NY - 1) / STRIDE_3D); // 43
+    const MAX_3D_ITEMS = GX_3D * GY_3D * 2;         // Surface quad + optional building prism per cell
+    const item3DType = new Uint8Array(MAX_3D_ITEMS); // 0 = plume quad, 1 = 3D building prism
+    const item3DI = new Uint8Array(MAX_3D_ITEMS);
+    const item3DJ = new Uint8Array(MAX_3D_ITEMS);
+    const item3DDepth = new Float32Array(MAX_3D_ITEMS);
+    const item3DVal = new Float32Array(MAX_3D_ITEMS);
+    const sortOrder3D = new Array(MAX_3D_ITEMS);
+    for (let k = 0; k < MAX_3D_ITEMS; k++) sortOrder3D[k] = k;
+
+    const AMBIENT_BG_HCMC = 15.0;
+
+    // Physical & Boundary Parameters
     const params = {
-        K: 0.28,          // Eddy diffusivity (0.28 ~ 28 m²/s in urban boundary layer)
-        windSpeed: 2.2,   // Realistic HCMC SE wind speed (2.2 m/s)
-        windAngle: 135,   // 135° = SE wind blowing toward NW (Cát Lái -> Quận 1 -> Tân Bình)
-        lambda: 0.025,    // Dry deposition rate (0.025 s^-1; rain = 0.28 s^-1)
-        sigma: 0.24,      // Urban street-canyon stochastic turbulence intensity
-        S0: 165           // Realistic source emission strength (µg/m³·s)
+        K: 0.28,          // Background urban eddy diffusivity K_bg
+        windSpeed: 2.2,   // Ambient far-field wind speed |u_∞| (m/s)
+        windAngle: 135,   // Wind blowing direction θ (degrees, 0=East, 90=North, 135=NW)
+        lambda: 0.025,    // Volume dry deposition / rain washout rate λ
+        sigma: 0.24,      // Multiplicative stochastic noise intensity σ
+        S0: 165,          // Base source emission strength Q_0 (µg/m³·s)
+        wallBC: 'neumann', // 'neumann' (∂C/∂n = 0) or 'robin' (−K∇C·n = v_d·C)
+        vWall: 0.25       // Robin wall deposition velocity v_d^wall
     };
 
+    // Mobile Source Default Configuration
+    const mobileConfig = {
+        trajType: 'waypoints',     // 'waypoints' | 'loop' | 'random'
+        speed: 2.6,                // Grid cells / sec
+        routeBehavior: 'pingpong', // 'pingpong' | 'loop'
+        vitEnabled: true,          // Vehicle-Induced Turbulence K_VIT
+        resuspEnabled: true,       // Road dust resuspension Q_m = Q_0(1 + β|v_m|)
+        betaResusp: 0.24           // Resuspension coefficient β
+    };
+
+    // Interactive Tool Modes
+    let interactionMode = 'station'; // 'station' | 'static_source' | 'mobile_source' | 'building'
+    let buildingTool = 'rect';       // 'rect' | 'brush' | 'erase'
     let isRunning = true;
-    let isSourcePlaceMode = false; // OFF by default; user toggles button to place sources
     let viewMode = '2D';
+    let showWindVectors = false;
     let showHcmLabels = true;
     let showParticles = true;
     let showContours = true;
     let simTime = 0;
+    let currentUMax = 2.2;
+    let sourceIdCounter = 1;
 
+    // Active Sources (Both Stationary & Mobile) + Draft Polyline State
     let sources = [];
-    const station = { x: 47, y: 45 }; // Default at Quận 1 (Bến Thành)
+    let draftWaypoints = [];
+    const pointerState = {
+        isDown: false,
+        startX: 0,
+        startY: 0,
+        currX: 0,
+        currY: 0,
+        startGridX: 0,
+        startGridY: 0,
+        currGridX: 44,
+        currGridY: 44,
+        hasHover: false,
+        dragDistance: 0,
+        rectActive: false,
+        brushModified: false
+    };
+
+    const station = { x: 47, y: 45 }; // Default near Quận 1 (Bến Thành)
 
     const MAX_HISTORY = 160;
     const historyInstant = [];
@@ -424,19 +492,15 @@
 
     const camera3D = {
         yaw: -0.62,
-        pitch: 0.64,
-        isDragging: false,
-        lastX: 0,
-        lastY: 0,
-        dragDistance: 0
+        pitch: 0.64
     };
 
-    const NUM_PARTICLES = 150;
+    const NUM_PARTICLES = 180;
     const particles = [];
     for (let i = 0; i < NUM_PARTICLES; i++) {
         particles.push({
-            x: Math.random() * (NX - 1),
-            y: Math.random() * (NY - 1),
+            x: Math.random() * (NX - 2) + 1,
+            y: Math.random() * (NY - 2) + 1,
             age: Math.random() * 100
         });
     }
@@ -455,20 +519,20 @@
     const compassCtx = compassCanvas.getContext('2d');
 
     // ============================================================================
-    // 3. AQI COLOR LUT (WITH TRANSPARENCY SO HCMC MAP IS VISIBLE UNDERNEATH)
+    // 3. AQI COLOR LUT (QCVN 05:2023) & NORMAL RANDOM GENERATOR
     // ============================================================================
     const COLOR_LUT_SIZE = 1024;
     const colorLUT = new Uint8ClampedArray(COLOR_LUT_SIZE * 4);
 
     function buildColorLUT() {
         const stops = [
-            { c: 0,   r: 15,  g: 23,  b: 42,  a: 0   }, // Transparent over clean map
-            { c: 16,  r: 16,  g: 185, b: 129, a: 45  }, // Soft Emerald Green (Tốt)
-            { c: 35,  r: 250, g: 204, b: 21,  a: 115 }, // Yellow (Trung bình)
-            { c: 75,  r: 249, g: 115, b: 22,  a: 165 }, // Orange (Kém)
-            { c: 130, r: 239, g: 68,  b: 68,  a: 195 }, // Red (Xấu)
-            { c: 200, r: 168, g: 85,  b: 247, a: 215 }, // Purple (Rất xấu)
-            { c: 300, r: 153, g: 27,  b: 27,  a: 235 }  // Deep Maroon (Nguy hại)
+            { c: 0,   r: 15,  g: 23,  b: 42,  a: 0   },
+            { c: 16,  r: 16,  g: 185, b: 129, a: 45  },
+            { c: 35,  r: 250, g: 204, b: 21,  a: 118 },
+            { c: 75,  r: 249, g: 115, b: 22,  a: 168 },
+            { c: 130, r: 239, g: 68,  b: 68,  a: 198 },
+            { c: 200, r: 168, g: 85,  b: 247, a: 218 },
+            { c: 300, r: 153, g: 27,  b: 27,  a: 238 }
         ];
 
         for (let i = 0; i < COLOR_LUT_SIZE; i++) {
@@ -491,10 +555,14 @@
     }
     buildColorLUT();
 
+    const rgbScratch = [0, 0, 0];
     function getColorRGB(concentration) {
         const norm = Math.min(1, Math.max(0, concentration / 300.0));
         const idx = Math.floor(norm * (COLOR_LUT_SIZE - 1)) * 4;
-        return [colorLUT[idx], colorLUT[idx + 1], colorLUT[idx + 2]];
+        rgbScratch[0] = colorLUT[idx];
+        rgbScratch[1] = colorLUT[idx + 1];
+        rgbScratch[2] = colorLUT[idx + 2];
+        return rgbScratch;
     }
 
     function getAqiInfo(pm25) {
@@ -514,13 +582,13 @@
             return {
                 label: 'KÉM (Vượt chuẩn QCVN)',
                 badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
-                advice: 'Vượt ngưỡng QCVN 05:2023! Người dân tại TP.HCM khi lưu thông qua khu vực này cần đeo khẩu trang chống bụi mịn PM2.5.'
+                advice: 'Vượt ngưỡng QCVN 05:2023! Người dân tại TP.HCM khi lưu thông qua hẻm phố/trục đường này cần đeo khẩu trang chống bụi mịn PM2.5.'
             };
         } else if (pm25 <= 150) {
             return {
                 label: 'XẤU (Có hại sức khỏe)',
                 badgeClass: 'bg-red-500/20 text-red-300 border-red-500/40',
-                advice: 'Cảnh báo ô nhiễm bụi mịn cao! Hạn chế tập thể dục ngoài trời dọc các trục giao thông, đóng cửa sổ hướng đón gió và bật máy lọc khí.'
+                advice: 'Cảnh báo ô nhiễm bụi mịn cao (thường gặp ở vùng xoáy bẫy bụi sau cao ốc hoặc giờ cao điểm)! Hạn chế vận động ngoài trời và đóng cửa sổ đón gió.'
             };
         } else if (pm25 <= 250) {
             return {
@@ -532,7 +600,7 @@
             return {
                 label: 'NGUY HẠI (Khẩn cấp)',
                 badgeClass: 'bg-rose-900/70 text-rose-200 border-rose-500/50',
-                advice: 'Báo động khẩn cấp về bụi mịn PM2.5! Toàn bộ học sinh và người dân trong vùng vệt khói cần ở trong nhà kín.'
+                advice: 'Báo động khẩn cấp về bụi mịn PM2.5! Toàn bộ học sinh và người dân trong vùng vệt khói cần ở trong nhà kín có lọc không khí.'
             };
         }
     }
@@ -556,174 +624,1201 @@
     }
 
     // ============================================================================
-    // 4. ADAPTIVE CFL SUB-STEPPING SPDE SOLVER
+    // 4. OBSTACLE / BUILDING GEOMETRY HELPERS
     // ============================================================================
-    function stepSPDE(macroDt) {
+    function isInsideDomain(ix, iy) {
+        return ix >= 1 && ix < NX - 1 && iy >= 1 && iy < NY - 1;
+    }
+
+    function isObstacleCell(ix, iy) {
+        if (ix < 0 || ix >= NX || iy < 0 || iy >= NY) return false;
+        return obstacleMask[iy * NX + ix] === 1;
+    }
+
+    function findNearestAirCell(gx, gy, maxRadius) {
+        const ix0 = Math.min(NX - 3, Math.max(2, Math.round(gx)));
+        const iy0 = Math.min(NY - 3, Math.max(2, Math.round(gy)));
+        if (obstacleMask[iy0 * NX + ix0] === 0) return { x: ix0, y: iy0 };
+
+        const rMax = maxRadius || 16;
+        for (let r = 1; r <= rMax; r++) {
+            for (let dy = -r; dy <= r; dy++) {
+                for (let dx = -r; dx <= r; dx++) {
+                    if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+                    const nx = ix0 + dx;
+                    const ny = iy0 + dy;
+                    if (nx >= 2 && nx < NX - 2 && ny >= 2 && ny < NY - 2) {
+                        if (obstacleMask[ny * NX + nx] === 0) {
+                            return { x: nx, y: ny };
+                        }
+                    }
+                }
+            }
+        }
+        return { x: 2, y: 2 };
+    }
+
+    function countBuildingCells() {
+        let count = 0;
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 1) count++;
+        }
+        return count;
+    }
+
+    function sanitizeEntitiesAfterBuildingEdit() {
+        // Ensure AQI station is never trapped inside a newly drawn building
+        if (obstacleMask[station.y * NX + station.x] === 1) {
+            const safe = findNearestAirCell(station.x, station.y, 20);
+            station.x = safe.x;
+            station.y = safe.y;
+            updateStationBadgeUI();
+        }
+        // Relocate any stationary source covered by concrete to nearest facade air cell
+        for (let s = 0; s < sources.length; s++) {
+            const src = sources[s];
+            const ix = Math.round(src.x);
+            const iy = Math.round(src.y);
+            if (ix >= 0 && ix < NX && iy >= 0 && iy < NY && obstacleMask[iy * NX + ix] === 1) {
+                const safe = findNearestAirCell(src.x, src.y, 14);
+                src.x = safe.x;
+                src.y = safe.y;
+                if (src.type === 'mobile') {
+                    src.prevX = safe.x;
+                    src.prevY = safe.y;
+                }
+            }
+        }
+        // Zero concentration & velocity strictly inside solid buildings
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 1) {
+                C[k] = 0.0;
+                C_next[k] = 0.0;
+                uX[k] = 0.0;
+                uY[k] = 0.0;
+            }
+        }
+        updateBuildingBadgeUI();
+    }
+
+    function fillBuildingRect(x0, y0, x1, y1, heightVal) {
+        const minX = Math.max(2, Math.min(x0, x1));
+        const maxX = Math.min(NX - 3, Math.max(x0, x1));
+        const minY = Math.max(2, Math.min(y0, y1));
+        const maxY = Math.min(NY - 3, Math.max(y0, y1));
+        const hBase = heightVal || 165;
+
+        for (let j = minY; j <= maxY; j++) {
+            const row = j * NX;
+            for (let i = minX; i <= maxX; i++) {
+                obstacleMask[row + i] = 1;
+                obstacleHeight[row + i] = hBase + ((i * 13 + j * 7) % 35);
+            }
+        }
+    }
+
+    function applyBuildingBrush(gx, gy, radius, isErase) {
+        const minX = Math.max(2, gx - radius);
+        const maxX = Math.min(NX - 3, gx + radius);
+        const minY = Math.max(2, gy - radius);
+        const maxY = Math.min(NY - 3, gy + radius);
+        let changed = false;
+
+        for (let j = minY; j <= maxY; j++) {
+            const row = j * NX;
+            for (let i = minX; i <= maxX; i++) {
+                const idx = row + i;
+                if (isErase) {
+                    if (obstacleMask[idx] === 1) {
+                        obstacleMask[idx] = 0;
+                        obstacleHeight[idx] = 0;
+                        C[idx] = AMBIENT_BG_HCMC;
+                        C_next[idx] = AMBIENT_BG_HCMC;
+                        changed = true;
+                    }
+                } else {
+                    if (obstacleMask[idx] === 0) {
+                        obstacleMask[idx] = 1;
+                        obstacleHeight[idx] = 155 + ((i * 11 + j * 17) % 45);
+                        C[idx] = 0;
+                        C_next[idx] = 0;
+                        changed = true;
+                    }
+                }
+            }
+        }
+        return changed;
+    }
+
+    function clearAllBuildings(silent) {
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 1) {
+                obstacleMask[k] = 0;
+                obstacleHeight[k] = 0;
+                C[k] = AMBIENT_BG_HCMC;
+                C_next[k] = AMBIENT_BG_HCMC;
+            }
+        }
+        resetFlowToAmbient();
+        updateBuildingBadgeUI();
+        if (!silent) {
+            showToast('🧹 Đã xóa toàn bộ khối tòa nhà vật cản trên bản đồ TP.HCM.');
+        }
+    }
+
+    function loadBuildingPreset(presetId, silent) {
+        clearAllBuildings(true);
+
+        if (presetId === 'q1_canyon') {
+            // Hẻm phố cao ốc Quận 1 (Nguyễn Huệ - Đồng Khởi - Lê Lợi - Hàm Nghi):
+            // Two parallel high-rise rows with a narrow central Venturi throat & leeward wake pocket
+            const q1 = latLonToGrid(10.774, 106.700);
+            const cx = q1.x;
+            const cy = q1.y;
+
+            // Windward SE Skyscraper Row (broken by narrow 2-cell Venturi gap in the middle!)
+            fillBuildingRect(cx + 3, cy - 9, cx + 6, cy - 2, 195);
+            fillBuildingRect(cx + 3, cy + 1, cx + 6, cy + 8, 205);
+
+            // Parallel Leeward NW Skyscraper Row (creates classic Street Canyon between the 2 rows)
+            fillBuildingRect(cx - 5, cy - 8, cx - 2, cy - 1, 185);
+            fillBuildingRect(cx - 5, cy + 2, cx - 2, cy + 9, 190);
+
+            // Flanking Financial Tower (Bitexco-style block)
+            fillBuildingRect(cx - 1, cy - 12, cx + 2, cy - 9, 225);
+
+        } else if (presetId === 'riverside_towers') {
+            // Cụm cao ốc Bình Thạnh (Vinhomes / Landmark 81) & Khu đô thị Thủ Thiêm ven sông Sài Gòn
+            const vinhomes = latLonToGrid(10.795, 106.721);
+            const thuThiem = latLonToGrid(10.778, 106.718);
+            const thaoDien = latLonToGrid(10.804, 106.736);
+
+            // Landmark 81 & Vinhomes Central Park cluster
+            fillBuildingRect(vinhomes.x - 3, vinhomes.y - 2, vinhomes.x, vinhomes.y + 4, 230);
+            fillBuildingRect(vinhomes.x - 7, vinhomes.y + 1, vinhomes.x - 5, vinhomes.y + 6, 175);
+
+            // Thu Thiem Empire / Riverfront high-rise blocks (creates Venturi channel across Saigon River)
+            fillBuildingRect(thuThiem.x + 1, thuThiem.y - 4, thuThiem.x + 4, thuThiem.y + 2, 195);
+            fillBuildingRect(thuThiem.x + 6, thuThiem.y - 2, thuThiem.x + 9, thuThiem.y + 4, 170);
+
+            // Thao Dien Masteri towers
+            fillBuildingRect(thaoDien.x - 2, thaoDien.y - 2, thaoDien.x + 2, thaoDien.y + 1, 180);
+        }
+
+        sanitizeEntitiesAfterBuildingEdit();
+        warmupCFD(18);
+        if (!silent) {
+            showToast('🏙️ Đã dựng cụm tòa nhà đô thị và cập nhật trường dòng chảy CFD u(x,y)!');
+        }
+    }
+
+    // ============================================================================
+    // 5. LIGHTWEIGHT 2D INCOMPRESSIBLE CFD SOLVER (NAVIER-STOKES / STABLE FLUIDS)
+    //    Solves ∂u/∂t + (u·∇)u = −∇p + ν∇²u + f_vort + f_canopy,  ∇·u = 0
+    //    with u = 0 inside/on buildings (∂B_b) & SOR Gauss-Seidel Poisson projection
+    // ============================================================================
+    function resetFlowToAmbient() {
         const rad = (params.windAngle * Math.PI) / 180;
-        const ux = params.windSpeed * Math.cos(rad);
-        const uy = params.windSpeed * Math.sin(rad);
-        const K = params.K;
-        const lambda = params.lambda;
-        const sigma = params.sigma;
+        const uInfX = params.windSpeed * Math.cos(rad);
+        const uInfY = params.windSpeed * Math.sin(rad);
 
-        // Ambient background depends on rain washout
-        const bgTarget = lambda >= 0.15 ? 8.0 : AMBIENT_BG_HCMC;
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 1) {
+                uX[k] = 0.0;
+                uY[k] = 0.0;
+            } else {
+                uX[k] = uInfX;
+                uY[k] = uInfY;
+            }
+            pressure[k] = 0.0;
+        }
+        updateStaggeredFaceVelocities();
+    }
 
-        const diffRate = K * (1.0 / (DX * DX) + 1.0 / (DY * DY));
-        const advRate = Math.abs(ux) / DX + Math.abs(uy) / DY;
-        const totalRate = diffRate + advRate + lambda;
+    function applyCFDBoundaryConditions(velX, velY, uInfX, uInfY) {
+        // Outer domain boundaries: inflow Dirichlet = u_∞, outflow relaxed zero-gradient
+        for (let i = 0; i < NX; i++) {
+            const bot = i;
+            const top = (NY - 1) * NX + i;
+            velX[bot] = uInfY >= 0 ? uInfX : (0.75 * velX[NX + i] + 0.25 * uInfX);
+            velY[bot] = uInfY >= 0 ? uInfY : (0.75 * velY[NX + i] + 0.25 * uInfY);
+
+            velX[top] = uInfY <= 0 ? uInfX : (0.75 * velX[(NY - 2) * NX + i] + 0.25 * uInfX);
+            velY[top] = uInfY <= 0 ? uInfY : (0.75 * velY[(NY - 2) * NX + i] + 0.25 * uInfY);
+        }
+        for (let j = 0; j < NY; j++) {
+            const left = j * NX;
+            const right = j * NX + (NX - 1);
+            velX[left] = uInfX >= 0 ? uInfX : (0.75 * velX[left + 1] + 0.25 * uInfX);
+            velY[left] = uInfX >= 0 ? uInfY : (0.75 * velY[left + 1] + 0.25 * uInfY);
+
+            velX[right] = uInfX <= 0 ? uInfX : (0.75 * velX[right - 1] + 0.25 * uInfX);
+            velY[right] = uInfX <= 0 ? uInfY : (0.75 * velY[right - 1] + 0.25 * uInfY);
+        }
+
+        // Solid building interior & wall no-slip / no-penetration: u = 0
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 1) {
+                velX[k] = 0.0;
+                velY[k] = 0.0;
+            }
+        }
+    }
+
+    function sampleVelocityBilinear(fx, fy, outVec) {
+        const cx = Math.min(NX - 1.001, Math.max(0.0, fx));
+        const cy = Math.min(NY - 1.001, Math.max(0.0, fy));
+        const i0 = Math.floor(cx);
+        const j0 = Math.floor(cy);
+        const tx = cx - i0;
+        const ty = cy - j0;
+
+        const idx00 = j0 * NX + i0;
+        const idx10 = idx00 + 1;
+        const idx01 = idx00 + NX;
+        const idx11 = idx01 + 1;
+
+        const w00 = (1 - tx) * (1 - ty);
+        const w10 = tx * (1 - ty);
+        const w01 = (1 - tx) * ty;
+        const w11 = tx * ty;
+
+        outVec[0] = w00 * uX[idx00] + w10 * uX[idx10] + w01 * uX[idx01] + w11 * uX[idx11];
+        outVec[1] = w00 * uY[idx00] + w10 * uY[idx10] + w01 * uY[idx01] + w11 * uY[idx11];
+    }
+
+    function advectAndDiffuseVelocity(dtCFD, uInfX, uInfY) {
+        // 1. Compute scalar curl ω = ∂u_y/∂x − ∂u_x/∂y for wake vorticity confinement
+        for (let j = 1; j < NY - 1; j++) {
+            const row = j * NX;
+            for (let i = 1; i < NX - 1; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) {
+                    vorticity[idx] = 0.0;
+                } else {
+                    const dvdx = 0.5 * (uY[idx + 1] - uY[idx - 1]);
+                    const dudy = 0.5 * (uX[idx + NX] - uX[idx - NX]);
+                    vorticity[idx] = dvdx - dudy;
+                }
+            }
+        }
+
+        const visc = 0.14;         // Eddy viscosity stabilizing shear layers
+        const canopyRelax = 0.11;  // Gentle upper-canopy momentum transfer toward u_∞
+        const vortEps = 0.36;      // Preserves leeward wake recirculation eddies behind towers
+
+        for (let j = 1; j < NY - 1; j++) {
+            const row = j * NX;
+            for (let i = 1; i < NX - 1; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) {
+                    uX_star[idx] = 0.0;
+                    uY_star[idx] = 0.0;
+                    continue;
+                }
+
+                // Semi-Lagrangian backtrace along streamlines
+                let bx = i - dtCFD * uX[idx];
+                let by = j - dtCFD * uY[idx];
+                const bi = Math.min(NX - 1, Math.max(0, Math.round(bx)));
+                const bj = Math.min(NY - 1, Math.max(0, Math.round(by)));
+                if (obstacleMask[bj * NX + bi] === 1) {
+                    bx = i;
+                    by = j;
+                }
+                sampleVelocityBilinear(bx, by, sampleVelScratch);
+                let vx = sampleVelScratch[0];
+                let vy = sampleVelScratch[1];
+
+                // Viscous Laplacian (adjacent obstacle cells have u=0 -> wall shear stress!)
+                const lapX = (uX[idx + 1] + uX[idx - 1] + uX[idx + NX] + uX[idx - NX] - 4.0 * uX[idx]);
+                const lapY = (uY[idx + 1] + uY[idx - 1] + uY[idx + NX] + uY[idx - NX] - 4.0 * uY[idx]);
+
+                // Vorticity confinement force f_vc = ε (N × ω)
+                const gradW_x = 0.5 * (Math.abs(vorticity[idx + 1]) - Math.abs(vorticity[idx - 1]));
+                const gradW_y = 0.5 * (Math.abs(vorticity[idx + NX]) - Math.abs(vorticity[idx - NX]));
+                const magGrad = Math.hypot(gradW_x, gradW_y) + 1e-5;
+                const nx = gradW_x / magGrad;
+                const ny = gradW_y / magGrad;
+                const wVal = vorticity[idx];
+                const fvcX = vortEps * (ny * wVal);
+                const fvcY = vortEps * (-nx * wVal);
+
+                vx += dtCFD * (visc * lapX + canopyRelax * (uInfX - vx) + fvcX);
+                vy += dtCFD * (visc * lapY + canopyRelax * (uInfY - vy) + fvcY);
+
+                // Clamp extreme numerical spikes
+                const spd = Math.hypot(vx, vy);
+                const maxAllowed = Math.max(3.5, params.windSpeed * 2.8);
+                if (spd > maxAllowed) {
+                    const scale = maxAllowed / spd;
+                    vx *= scale;
+                    vy *= scale;
+                }
+
+                uX_star[idx] = vx;
+                uY_star[idx] = vy;
+            }
+        }
+
+        applyCFDBoundaryConditions(uX_star, uY_star, uInfX, uInfY);
+    }
+
+    function updateStaggeredFaceVelocities() {
+        // Zero all boundary/wall faces first, compute Rhie-Chow consistent face fluxes on air-air faces
+        for (let j = 0; j < NY; j++) {
+            const row = j * NX;
+            const fRow = j * (NX + 1);
+            uFaceX[fRow] = uX[row];
+            uFaceX[fRow + NX] = uX[row + NX - 1];
+            for (let i = 1; i < NX; i++) {
+                const left = row + (i - 1);
+                const right = row + i;
+                if (obstacleMask[left] === 1 || obstacleMask[right] === 1) {
+                    uFaceX[fRow + i] = 0.0;
+                } else {
+                    uFaceX[fRow + i] = 0.5 * (uX_star[left] + uX_star[right]) - (pressure[right] - pressure[left]);
+                }
+            }
+        }
+
+        for (let i = 0; i < NX; i++) {
+            uFaceY[i] = uY[i];
+            uFaceY[NY * NX + i] = uY[(NY - 1) * NX + i];
+            for (let j = 1; j < NY; j++) {
+                const south = (j - 1) * NX + i;
+                const north = j * NX + i;
+                if (obstacleMask[south] === 1 || obstacleMask[north] === 1) {
+                    uFaceY[j * NX + i] = 0.0;
+                } else {
+                    uFaceY[j * NX + i] = 0.5 * (uY_star[south] + uY_star[north]) - (pressure[north] - pressure[south]);
+                }
+            }
+        }
+    }
+
+    function projectIncompressibleFlow(iterations, uInfX, uInfY) {
+        // 1. Compute discrete face-flux divergence on air cells (wall face normal flux = 0)
+        for (let j = 1; j < NY - 1; j++) {
+            const row = j * NX;
+            for (let i = 1; i < NX - 1; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) {
+                    divergence[idx] = 0.0;
+                    pressure[idx] = 0.0;
+                    continue;
+                }
+                const ue = obstacleMask[idx + 1] === 1 ? 0.0 : 0.5 * (uX_star[idx] + uX_star[idx + 1]);
+                const uw = obstacleMask[idx - 1] === 1 ? 0.0 : 0.5 * (uX_star[idx - 1] + uX_star[idx]);
+                const vn = obstacleMask[idx + NX] === 1 ? 0.0 : 0.5 * (uY_star[idx] + uY_star[idx + NX]);
+                const vs = obstacleMask[idx - NX] === 1 ? 0.0 : 0.5 * (uY_star[idx - NX] + uY_star[idx]);
+
+                divergence[idx] = (ue - uw) + (vn - vs);
+            }
+        }
+
+        // 2. Gauss-Seidel SOR Pressure-Poisson Solver: ∑_{nb ∈ air} (p_nb − p_ij) = div_ij
+        //    Automatically satisfies ∂p/∂n = 0 on all solid building boundaries ∂B_b
+        const omegaSOR = 1.68;
+        for (let iter = 0; iter < iterations; iter++) {
+            for (let j = 1; j < NY - 1; j++) {
+                const row = j * NX;
+                for (let i = 1; i < NX - 1; i++) {
+                    const idx = row + i;
+                    if (obstacleMask[idx] === 1) continue;
+
+                    let sumP = 0.0;
+                    let airNeighbors = 0;
+
+                    if (obstacleMask[idx + 1] === 0) { sumP += pressure[idx + 1]; airNeighbors++; }
+                    if (obstacleMask[idx - 1] === 0) { sumP += pressure[idx - 1]; airNeighbors++; }
+                    if (obstacleMask[idx + NX] === 0) { sumP += pressure[idx + NX]; airNeighbors++; }
+                    if (obstacleMask[idx - NX] === 0) { sumP += pressure[idx - NX]; airNeighbors++; }
+
+                    if (airNeighbors > 0) {
+                        const pTarget = (sumP - divergence[idx]) / airNeighbors;
+                        pressure[idx] += omegaSOR * (pTarget - pressure[idx]);
+                    }
+                }
+            }
+            // Far-field outer boundary pressure anchor (p = 0 on outer frame)
+            for (let i = 0; i < NX; i++) {
+                pressure[i] = 0.0;
+                pressure[(NY - 1) * NX + i] = 0.0;
+            }
+            for (let j = 0; j < NY; j++) {
+                pressure[j * NX] = 0.0;
+                pressure[j * NX + (NX - 1)] = 0.0;
+            }
+        }
+
+        // 3. Project cell-centered velocities u = u* − ∇p and exact divergence-free staggered face fluxes
+        let maxSpd = params.windSpeed;
+        for (let j = 1; j < NY - 1; j++) {
+            const row = j * NX;
+            for (let i = 1; i < NX - 1; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) {
+                    uX[idx] = 0.0;
+                    uY[idx] = 0.0;
+                    continue;
+                }
+                const pC = pressure[idx];
+                const pE = obstacleMask[idx + 1] === 1 ? pC : pressure[idx + 1];
+                const pW = obstacleMask[idx - 1] === 1 ? pC : pressure[idx - 1];
+                const pN = obstacleMask[idx + NX] === 1 ? pC : pressure[idx + NX];
+                const pS = obstacleMask[idx - NX] === 1 ? pC : pressure[idx - NX];
+
+                const vx = uX_star[idx] - 0.5 * (pE - pW);
+                const vy = uY_star[idx] - 0.5 * (pN - pS);
+                uX[idx] = vx;
+                uY[idx] = vy;
+
+                const s = Math.hypot(vx, vy);
+                if (s > maxSpd) maxSpd = s;
+            }
+        }
+
+        applyCFDBoundaryConditions(uX, uY, uInfX, uInfY);
+        updateStaggeredFaceVelocities();
+        currentUMax = maxSpd;
+    }
+
+    function stepCFD(dtCFD, iterations) {
+        const rad = (params.windAngle * Math.PI) / 180;
+        const uInfX = params.windSpeed * Math.cos(rad);
+        const uInfY = params.windSpeed * Math.sin(rad);
+
+        if (params.windSpeed < 0.02) {
+            uX.fill(0.0);
+            uY.fill(0.0);
+            uFaceX.fill(0.0);
+            uFaceY.fill(0.0);
+            currentUMax = 0.0;
+            return;
+        }
+
+        advectAndDiffuseVelocity(dtCFD, uInfX, uInfY);
+        projectIncompressibleFlow(iterations || 24, uInfX, uInfY);
+    }
+
+    function warmupCFD(steps) {
+        resetFlowToAmbient();
+        const n = steps || 14;
+        for (let k = 0; k < n; k++) {
+            stepCFD(0.22, 26);
+        }
+    }
+
+    // ============================================================================
+    // 6. HETEROGENEOUS DIFFUSIVITY FIELD K(x,y,t) (CORNER SHEAR + VEHICLE VIT)
+    // ============================================================================
+    function buildDiffusivityField() {
+        const kBg = params.K;
+        let kMax = kBg;
+
+        // 1. Base eddy diffusivity + mechanical corner/wall shear enhancement around buildings
+        for (let j = 0; j < NY; j++) {
+            const row = j * NX;
+            for (let i = 0; i < NX; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) {
+                    KField[idx] = 0.0;
+                    continue;
+                }
+                let kCell = kBg;
+                if (i >= 1 && i < NX - 1 && j >= 1 && j < NY - 1) {
+                    const orthoWalls =
+                        obstacleMask[idx + 1] + obstacleMask[idx - 1] +
+                        obstacleMask[idx + NX] + obstacleMask[idx - NX];
+                    const diagWalls =
+                        obstacleMask[idx + NX + 1] + obstacleMask[idx + NX - 1] +
+                        obstacleMask[idx - NX + 1] + obstacleMask[idx - NX - 1];
+
+                    if (orthoWalls > 0 || diagWalls > 0) {
+                        // Mechanical turbulence intensified at building corners and shear layers
+                        const shearBoost = 0.09 * Math.abs(vorticity[idx]);
+                        const cornerBoost = (orthoWalls === 0 && diagWalls > 0) ? 0.32 * kBg : 0.16 * kBg;
+                        kCell += cornerBoost + shearBoost;
+                    }
+                }
+                KField[idx] = kCell;
+                if (kCell > kMax) kMax = kCell;
+            }
+        }
+
+        // 2. Vehicle-Induced Turbulence (VIT): K_VIT(x,t) around and behind moving vehicles
+        for (let s = 0; s < sources.length; s++) {
+            const src = sources[s];
+            if (src.type !== 'mobile' || src.paused || !src.vitEnabled) continue;
+
+            const vMag = Math.hypot(src.vx, src.vy);
+            if (vMag < 0.02) continue;
+
+            // Wake center shifted 0.85 cells behind vehicle motion vector
+            const dirX = src.vx / vMag;
+            const dirY = src.vy / vMag;
+            const wakeX = src.x - dirX * 0.85;
+            const wakeY = src.y - dirY * 0.85;
+            const cx = Math.round(wakeX);
+            const cy = Math.round(wakeY);
+            const rad = 3;
+            const vitAmp = 0.22 * vMag;
+
+            for (let dy = -rad; dy <= rad; dy++) {
+                const ny = cy + dy;
+                if (ny < 1 || ny >= NY - 1) continue;
+                for (let dx = -rad; dx <= rad; dx++) {
+                    const nx = cx + dx;
+                    if (nx < 1 || nx >= NX - 1) continue;
+                    const idx = ny * NX + nx;
+                    if (obstacleMask[idx] === 1) continue;
+
+                    const d2 = (nx - wakeX) * (nx - wakeX) + (ny - wakeY) * (ny - wakeY);
+                    const kVit = vitAmp * Math.exp(-d2 / 3.2);
+                    const newK = KField[idx] + kVit;
+                    KField[idx] = newK;
+                    if (newK > kMax) kMax = newK;
+                }
+            }
+        }
+
+        return kMax;
+    }
+
+    // ============================================================================
+    // 7. MOBILE SOURCE KINEMATICS, ROAD RESUSPENSION & ANTI-ALIASING INJECTION
+    // ============================================================================
+    function computeEffectiveMobileEmission(src) {
+        if (src.type !== 'mobile') return src.power;
+        const vMag = src.paused ? 0.0 : Math.hypot(src.vx, src.vy);
+        if (src.resuspEnabled) {
+            return src.power * (1.0 + mobileConfig.betaResusp * vMag);
+        }
+        return src.power;
+    }
+
+    function advanceMobileSourceSubstep(src, dtSub) {
+        src.prevX = src.x;
+        src.prevY = src.y;
+
+        if (src.paused || src.speed <= 0.01) {
+            src.vx = 0.0;
+            src.vy = 0.0;
+            return;
+        }
+
+        if (src.motionMode === 'random') {
+            // Stochastic SDE Random Walk with automatic building & border reflection
+            src.heading += 1.65 * Math.sqrt(dtSub) * randNormal();
+            let candX = src.x + Math.cos(src.heading) * src.speed * dtSub;
+            let candY = src.y + Math.sin(src.heading) * src.speed * dtSub;
+
+            if (
+                candX < 2.5 || candX > NX - 3.5 ||
+                candY < 2.5 || candY > NY - 3.5 ||
+                isObstacleCell(Math.round(candX), Math.round(candY))
+            ) {
+                // Probe 8 candidate directions to steer smoothly around buildings
+                let foundAir = false;
+                for (let k = 1; k <= 8; k++) {
+                    const testHeading = src.heading + (k * Math.PI) / 4;
+                    const tx = src.x + Math.cos(testHeading) * src.speed * dtSub;
+                    const ty = src.y + Math.sin(testHeading) * src.speed * dtSub;
+                    if (
+                        tx >= 2.5 && tx <= NX - 3.5 &&
+                        ty >= 2.5 && ty <= NY - 3.5 &&
+                        !isObstacleCell(Math.round(tx), Math.round(ty))
+                    ) {
+                        src.heading = testHeading;
+                        candX = tx;
+                        candY = ty;
+                        foundAir = true;
+                        break;
+                    }
+                }
+                if (!foundAir) {
+                    src.vx = 0.0;
+                    src.vy = 0.0;
+                    return;
+                }
+            }
+
+            src.vx = (candX - src.x) / dtSub;
+            src.vy = (candY - src.y) / dtSub;
+            src.x = candX;
+            src.y = candY;
+            return;
+        }
+
+        // Polyline Waypoints / Closed Loop Navigation
+        const wps = src.waypoints;
+        if (!wps || wps.length < 2) {
+            src.vx = 0.0;
+            src.vy = 0.0;
+            return;
+        }
+
+        const isLoop = src.routeBehavior === 'loop' || src.motionMode === 'loop';
+        const totalWps = wps.length;
+        const maxSeg = isLoop ? totalWps : totalWps - 1;
+
+        let targetIdx;
+        if (isLoop) {
+            targetIdx = (src.segIndex + 1) % totalWps;
+        } else {
+            targetIdx = src.dir > 0 ? src.segIndex + 1 : src.segIndex;
+        }
+
+        const targetPt = wps[targetIdx];
+        const dx = targetPt.x - src.x;
+        const dy = targetPt.y - src.y;
+        const distToTarget = Math.hypot(dx, dy);
+        const stepDist = src.speed * dtSub;
+
+        let nextX, nextY;
+        if (distToTarget <= stepDist + 1e-4) {
+            nextX = targetPt.x;
+            nextY = targetPt.y;
+            if (isLoop) {
+                src.segIndex = (src.segIndex + 1) % maxSeg;
+            } else {
+                if (src.dir > 0) {
+                    if (src.segIndex + 1 >= totalWps - 1) {
+                        src.dir = -1;
+                        src.segIndex = totalWps - 2;
+                    } else {
+                        src.segIndex++;
+                    }
+                } else {
+                    if (src.segIndex <= 0) {
+                        src.dir = 1;
+                        src.segIndex = 0;
+                    } else {
+                        src.segIndex--;
+                    }
+                }
+            }
+        } else {
+            nextX = src.x + (dx / distToTarget) * stepDist;
+            nextY = src.y + (dy / distToTarget) * stepDist;
+        }
+
+        // Collision guard if a building was drawn directly across an active vehicle route
+        if (isObstacleCell(Math.round(nextX), Math.round(nextY))) {
+            // Try perpendicular 1-cell sidestep around obstacle; otherwise reverse direction
+            const perpX = -dy / (distToTarget + 1e-5);
+            const perpY = dx / (distToTarget + 1e-5);
+            const side1X = nextX + perpX * 1.4;
+            const side1Y = nextY + perpY * 1.4;
+            const side2X = nextX - perpX * 1.4;
+            const side2Y = nextY - perpY * 1.4;
+
+            if (isInsideDomain(Math.round(side1X), Math.round(side1Y)) && !isObstacleCell(Math.round(side1X), Math.round(side1Y))) {
+                nextX = side1X;
+                nextY = side1Y;
+            } else if (isInsideDomain(Math.round(side2X), Math.round(side2Y)) && !isObstacleCell(Math.round(side2X), Math.round(side2Y))) {
+                nextX = side2X;
+                nextY = side2Y;
+            } else {
+                src.dir *= -1;
+                src.vx = 0.0;
+                src.vy = 0.0;
+                return;
+            }
+        }
+
+        src.vx = (nextX - src.x) / dtSub;
+        src.vy = (nextY - src.y) / dtSub;
+        if (Math.hypot(src.vx, src.vy) > 0.01) {
+            src.heading = Math.atan2(src.vy, src.vx);
+        }
+        src.x = nextX;
+        src.y = nextY;
+    }
+
+    function injectGaussianKernelAtPoint(px, py, massAmount) {
+        const sx = Math.round(px);
+        const sy = Math.round(py);
+        let count = 0;
+        let weightSum = 0.0;
+
+        for (let dy = -2; dy <= 2; dy++) {
+            const ny = sy + dy;
+            if (ny < 1 || ny >= NY - 1) continue;
+            for (let dx = -2; dx <= 2; dx++) {
+                const nx = sx + dx;
+                if (nx < 1 || nx >= NX - 1) continue;
+                const idx = ny * NX + nx;
+                if (obstacleMask[idx] === 1) continue; // Never inject inside solid building walls
+
+                const dist2 = (nx - px) * (nx - px) + (ny - py) * (ny - py);
+                const w = Math.exp(-dist2 / 1.55);
+                kernelIndicesScratch[count] = idx;
+                kernelWeightsScratch[count] = w;
+                weightSum += w;
+                count++;
+            }
+        }
+
+        if (weightSum > 1e-6) {
+            // Normalize against reference free-space Gaussian integral (~4.92) so mass is conserved near walls
+            const normScale = Math.min(1.8, 4.92 / weightSum);
+            for (let k = 0; k < count; k++) {
+                const cIdx = kernelIndicesScratch[k];
+                const nextVal = C[cIdx] + massAmount * kernelWeightsScratch[k] * normScale;
+                C[cIdx] = nextVal > MAX_CONCENTRATION ? MAX_CONCENTRATION : nextVal;
+            }
+        }
+    }
+
+    function injectSourceSegmentAntiAliased(x0, y0, x1, y1, effectiveQ, dtSub) {
+        const segDist = Math.hypot(x1 - x0, y1 - y0);
+        // Sub-sample every 0.35 * DX so fast vehicles never leave dotted spatial aliasing gaps
+        const nSamples = Math.max(1, Math.ceil(segDist / (0.35 * DX)));
+        const subMass = (effectiveQ * dtSub) / nSamples;
+
+        for (let m = 1; m <= nSamples; m++) {
+            const alpha = m / nSamples;
+            const ix = x0 + alpha * (x1 - x0);
+            const iy = y0 + alpha * (y1 - y0);
+            injectGaussianKernelAtPoint(ix, iy, subMass);
+        }
+    }
+
+    // ============================================================================
+    // 8. ADAPTIVE CFL & FINITE-VOLUME CONSERVATIVE SPDE SOLVER (NEUMANN / ROBIN)
+    // ============================================================================
+    function computeAdaptiveCFL(macroDt, kMax) {
+        let maxAbsUV = 0.0;
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 0) {
+                const s = Math.abs(uX[k]) + Math.abs(uY[k]);
+                if (s > maxAbsUV) maxAbsUV = s;
+            }
+        }
+
+        let maxMobileV = 0.0;
+        for (let s = 0; s < sources.length; s++) {
+            const src = sources[s];
+            if (src.type === 'mobile' && !src.paused && src.speed > maxMobileV) {
+                maxMobileV = src.speed;
+            }
+        }
+
+        const wallTerm = params.wallBC === 'robin' ? (4.0 * params.vWall) / DX : 0.0;
+        const totalRate =
+            (4.0 * kMax) / (DX * DX) +
+            maxAbsUV / DX +
+            params.lambda +
+            wallTerm +
+            maxMobileV / DX;
 
         const SAFE_CFL = 0.18;
-        const nSub = Math.max(1, Math.ceil((macroDt * totalRate) / SAFE_CFL));
-        const dtSub = macroDt / nSub;
+        const nSub = Math.min(80, Math.max(1, Math.ceil((macroDt * totalRate) / SAFE_CFL)));
+        return { nSub, dtSub: macroDt / nSub };
+    }
+
+    function stepFiniteVolumeSPDESubstep(dtSub, sqrtDtSub, bgTarget) {
+        const lambda = params.lambda;
+        const sigma = params.sigma;
+        const isRobin = params.wallBC === 'robin';
+        const vWall = params.vWall;
+        const invDx = 1.0 / DX;
+
+        for (let j = 1; j < NY - 1; j++) {
+            const row = j * NX;
+            const fRowX = j * (NX + 1);
+
+            for (let i = 1; i < NX - 1; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) {
+                    C_next[idx] = 0.0;
+                    continue;
+                }
+
+                const cP = C[idx];
+                const kP = KField[idx];
+                let netOutFlux = 0.0;
+
+                // 1. EAST FACE (P -> E)
+                const idxE = idx + 1;
+                if (obstacleMask[idxE] === 1) {
+                    if (isRobin) netOutFlux += vWall * cP;
+                } else {
+                    const uEast = uFaceX[fRowX + i + 1];
+                    const advE = uEast >= 0.0 ? uEast * cP : uEast * C[idxE];
+                    const kE = 0.5 * (kP + KField[idxE]);
+                    const diffE = -kE * (C[idxE] - cP) * invDx;
+                    netOutFlux += advE + diffE;
+                }
+
+                // 2. WEST FACE (P -> W, outward normal = −x)
+                const idxW = idx - 1;
+                if (obstacleMask[idxW] === 1) {
+                    if (isRobin) netOutFlux += vWall * cP;
+                } else {
+                    const uWestOut = -uFaceX[fRowX + i];
+                    const advW = uWestOut >= 0.0 ? uWestOut * cP : uWestOut * C[idxW];
+                    const kW = 0.5 * (kP + KField[idxW]);
+                    const diffW = -kW * (C[idxW] - cP) * invDx;
+                    netOutFlux += advW + diffW;
+                }
+
+                // 3. NORTH FACE (P -> N)
+                const idxN = idx + NX;
+                if (obstacleMask[idxN] === 1) {
+                    if (isRobin) netOutFlux += vWall * cP;
+                } else {
+                    const vNorth = uFaceY[(j + 1) * NX + i];
+                    const advN = vNorth >= 0.0 ? vNorth * cP : vNorth * C[idxN];
+                    const kN = 0.5 * (kP + KField[idxN]);
+                    const diffN = -kN * (C[idxN] - cP) * invDx;
+                    netOutFlux += advN + diffN;
+                }
+
+                // 4. SOUTH FACE (P -> S, outward normal = −y)
+                const idxS = idx - NX;
+                if (obstacleMask[idxS] === 1) {
+                    if (isRobin) netOutFlux += vWall * cP;
+                } else {
+                    const vSouthOut = -uFaceY[j * NX + i];
+                    const advS = vSouthOut >= 0.0 ? vSouthOut * cP : vSouthOut * C[idxS];
+                    const kS = 0.5 * (kP + KField[idxS]);
+                    const diffS = -kS * (C[idxS] - cP) * invDx;
+                    netOutFlux += advS + diffS;
+                }
+
+                // Conservative Finite-Volume update + atmospheric washout
+                let cNew = cP + dtSub * (-netOutFlux * invDx - lambda * (cP - bgTarget));
+
+                // Multiplicative stochastic urban turbulence σ(C)dW
+                if (sigma > 0.0001 && cNew > 1.0) {
+                    const dW = sqrtDtSub * randNormal();
+                    const excess = Math.max(0.0, cNew - bgTarget * 0.6);
+                    const noiseAmp = sigma * (0.28 * excess + 1.5 * Math.sqrt(cNew));
+                    cNew += noiseAmp * dW;
+                }
+
+                if (!Number.isFinite(cNew) || cNew < 0.0) cNew = 0.0;
+                else if (cNew > MAX_CONCENTRATION) cNew = MAX_CONCENTRATION;
+
+                C_next[idx] = cNew;
+            }
+        }
+
+        // Open outer domain boundaries (relaxed outflow toward urban background)
+        for (let i = 0; i < NX; i++) {
+            const bot = i;
+            const top = (NY - 1) * NX + i;
+            C_next[bot] = obstacleMask[bot] ? 0.0 : bgTarget + (C_next[NX + i] - bgTarget) * 0.9;
+            C_next[top] = obstacleMask[top] ? 0.0 : bgTarget + (C_next[(NY - 2) * NX + i] - bgTarget) * 0.9;
+        }
+        for (let j = 0; j < NY; j++) {
+            const left = j * NX;
+            const right = j * NX + (NX - 1);
+            C_next[left] = obstacleMask[left] ? 0.0 : bgTarget + (C_next[left + 1] - bgTarget) * 0.9;
+            C_next[right] = obstacleMask[right] ? 0.0 : bgTarget + (C_next[right - 1] - bgTarget) * 0.9;
+        }
+
+        const swap = C;
+        C = C_next;
+        C_next = swap;
+    }
+
+    function stepSPDE(macroDt) {
+        // 1. Update 2D incompressible CFD velocity field u(x,y) around buildings
+        stepCFD(0.16, 22);
+
+        // 2. Build heterogeneous diffusivity K(x,y,t) = K_bg + K_corner + K_VIT
+        const kMax = buildDiffusivityField();
+
+        // 3. Adaptive CFL sub-stepping bound
+        const cfl = computeAdaptiveCFL(macroDt, kMax);
+        const nSub = cfl.nSub;
+        const dtSub = cfl.dtSub;
         const sqrtDtSub = Math.sqrt(dtSub);
+        const bgTarget = params.lambda >= 0.15 ? 8.0 : AMBIENT_BG_HCMC;
 
         const cflBadge = document.getElementById('cflStatusBadge');
         if (cflBadge) {
             cflBadge.textContent = `CFL Ổn định (N_sub = ${nSub}, Δt = ${dtSub.toFixed(3)}s)`;
         }
+        const uMaxEl = document.getElementById('valUMaxReadout');
+        if (uMaxEl) {
+            uMaxEl.textContent = `|u_max| = ${currentUMax.toFixed(1)} m/s`;
+        }
 
+        // 4. Execute sub-steps: advance mobile sources + anti-aliased line emission + FV flux balance
         for (let step = 0; step < nSub; step++) {
-            // 1. Inject Gaussian emission plumes around each active pollution source in TP.HCM
             for (let s = 0; s < sources.length; s++) {
                 const src = sources[s];
-                const sx = Math.round(src.x);
-                const sy = Math.round(src.y);
-                const radius = 2;
-                for (let dy = -radius; dy <= radius; dy++) {
-                    const ny = sy + dy;
-                    if (ny < 1 || ny >= NY - 1) continue;
-                    for (let dx = -radius; dx <= radius; dx++) {
-                        const nx = sx + dx;
-                        if (nx < 1 || nx >= NX - 1) continue;
-                        const dist2 = dx * dx + dy * dy;
-                        const weight = Math.exp(-dist2 / 1.6);
-                        C[ny * NX + nx] += src.power * weight * dtSub;
-                    }
+                if (src.type === 'mobile') {
+                    advanceMobileSourceSubstep(src, dtSub);
+                    const qEff = computeEffectiveMobileEmission(src);
+                    injectSourceSegmentAntiAliased(src.prevX, src.prevY, src.x, src.y, qEff, dtSub);
+                } else {
+                    injectGaussianKernelAtPoint(src.x, src.y, src.power * dtSub);
                 }
             }
 
-            // 2. Interior Grid Update: Upwind Advection + Diffusion + Washout + Stochastic Noise
-            for (let j = 1; j < NY - 1; j++) {
-                const rowOffset = j * NX;
-                const rowUp = (j + 1) * NX;
-                const rowDown = (j - 1) * NX;
-
-                for (let i = 1; i < NX - 1; i++) {
-                    const idx = rowOffset + i;
-                    const cCenter = C[idx];
-
-                    const laplacian = (C[idx + 1] + C[idx - 1] + C[rowUp + i] + C[rowDown + i] - 4.0 * cCenter);
-
-                    const dCdx = ux >= 0 ? (cCenter - C[idx - 1]) : (C[idx + 1] - cCenter);
-                    const dCdy = uy >= 0 ? (cCenter - C[rowDown + i]) : (C[rowUp + i] - cCenter);
-                    const advection = ux * dCdx + uy * dCdy;
-
-                    // Decay toward urban background concentration bgTarget
-                    let cNew = cCenter + dtSub * (K * laplacian - advection - lambda * (cCenter - bgTarget));
-
-                    if (sigma > 0.0001 && cNew > 1.0) {
-                        const dW = sqrtDtSub * randNormal();
-                        const excess = Math.max(0, cNew - bgTarget * 0.6);
-                        const noiseAmp = sigma * (0.28 * excess + 1.5 * Math.sqrt(cNew));
-                        cNew += noiseAmp * dW;
-                    }
-
-                    if (cNew < 0.0) cNew = 0.0;
-                    else if (cNew > MAX_CONCENTRATION) cNew = MAX_CONCENTRATION;
-
-                    C_next[idx] = cNew;
-                }
-            }
-
-            // 3. Outflow Neumann Boundary Conditions
-            for (let i = 0; i < NX; i++) {
-                C_next[i] = bgTarget + (C_next[NX + i] - bgTarget) * 0.9;
-                C_next[(NY - 1) * NX + i] = bgTarget + (C_next[(NY - 2) * NX + i] - bgTarget) * 0.9;
-            }
-            for (let j = 0; j < NY; j++) {
-                C_next[j * NX] = bgTarget + (C_next[j * NX + 1] - bgTarget) * 0.9;
-                C_next[j * NX + (NX - 1)] = bgTarget + (C_next[j * NX + (NX - 2)] - bgTarget) * 0.9;
-            }
-
-            const temp = C;
-            C = C_next;
-            C_next = temp;
+            stepFiniteVolumeSPDESubstep(dtSub, sqrtDtSub, bgTarget);
         }
 
         simTime += macroDt;
     }
 
     // ============================================================================
-    // 5. HCMC REALISTIC PRESETS
+    // 9. SOURCE FACTORY, HCMC TRAFFIC ROUTES & 5 REALISTIC SCENARIOS
     // ============================================================================
+    function createStaticSource(gx, gy, power, label) {
+        const safe = findNearestAirCell(gx, gy, 12);
+        return {
+            id: sourceIdCounter++,
+            type: 'static',
+            x: safe.x,
+            y: safe.y,
+            power: power || params.S0,
+            label: label || `Ống khói #${sourceIdCounter - 1}`
+        };
+    }
+
+    function createMobileSource(opts) {
+        const wps = (opts.waypoints || []).map(pt => findNearestAirCell(pt.x, pt.y, 10));
+        const startPt = wps.length > 0 ? wps[0] : findNearestAirCell(opts.x || 44, opts.y || 44, 10);
+        let initHeading = opts.heading !== undefined ? opts.heading : Math.random() * Math.PI * 2;
+        if (wps.length >= 2) {
+            initHeading = Math.atan2(wps[1].y - wps[0].y, wps[1].x - wps[0].x);
+        }
+
+        return {
+            id: sourceIdCounter++,
+            type: 'mobile',
+            vehicleKind: opts.vehicleKind || 'truck', // 'truck' | 'motorbike' | 'ship'
+            motionMode: opts.motionMode || 'waypoints',
+            routeBehavior: opts.routeBehavior || mobileConfig.routeBehavior,
+            waypoints: wps,
+            segIndex: 0,
+            dir: 1,
+            x: startPt.x,
+            y: startPt.y,
+            prevX: startPt.x,
+            prevY: startPt.y,
+            vx: 0,
+            vy: 0,
+            heading: initHeading,
+            speed: opts.speed !== undefined ? opts.speed : mobileConfig.speed,
+            power: opts.power !== undefined ? opts.power : params.S0 * 0.85,
+            vitEnabled: opts.vitEnabled !== undefined ? opts.vitEnabled : mobileConfig.vitEnabled,
+            resuspEnabled: opts.resuspEnabled !== undefined ? opts.resuspEnabled : mobileConfig.resuspEnabled,
+            paused: false,
+            label: opts.label || `Xe di động #${sourceIdCounter - 1}`
+        };
+    }
+
+    function spawnPresetMobileRoute(routeKey, silent) {
+        let newSrc = null;
+        if (routeKey === 'hanoi_hw') {
+            const pts = [
+                [10.865, 106.795], [10.842, 106.772], [10.812, 106.752],
+                [10.799, 106.723], [10.801, 106.711]
+            ].map(ll => latLonToGrid(ll[0], ll[1]));
+            newSrc = createMobileSource({
+                vehicleKind: 'truck',
+                motionMode: 'waypoints',
+                routeBehavior: 'pingpong',
+                waypoints: pts,
+                speed: 3.0,
+                power: params.S0 * 0.92,
+                label: 'Đoàn xe tải XL Hà Nội – Hàng Xanh'
+            });
+        } else if (routeKey === 'vovankiet') {
+            const pts = [
+                [10.738, 106.612], [10.750, 106.658], [10.765, 106.695],
+                [10.772, 106.708], [10.778, 106.726]
+            ].map(ll => latLonToGrid(ll[0], ll[1]));
+            newSrc = createMobileSource({
+                vehicleKind: 'motorbike',
+                motionMode: 'waypoints',
+                routeBehavior: 'pingpong',
+                waypoints: pts,
+                speed: 2.8,
+                power: params.S0 * 0.85,
+                label: 'Dòng xe Đại lộ Võ Văn Kiệt'
+            });
+        } else if (routeKey === 'saigon_ship') {
+            const pts = [
+                [10.675, 106.760], [10.715, 106.765], [10.745, 106.784],
+                [10.752, 106.766], [10.746, 106.742], [10.762, 106.710]
+            ].map(ll => latLonToGrid(ll[0], ll[1]));
+            newSrc = createMobileSource({
+                vehicleKind: 'ship',
+                motionMode: 'waypoints',
+                routeBehavior: 'pingpong',
+                waypoints: pts,
+                speed: 2.0,
+                power: params.S0 * 1.1,
+                resuspEnabled: false,
+                label: 'Tàu hàng Sông Sài Gòn – Cát Lái'
+            });
+        }
+
+        if (newSrc) {
+            sources.push(newSrc);
+            updateSourceCountUI();
+            if (!silent) {
+                showToast(`🚀 Đã thả nguồn di động: ${newSrc.label}`);
+            }
+        }
+    }
+
+    function resetAirConcentrationField(val) {
+        const bg = val !== undefined ? val : AMBIENT_BG_HCMC;
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 1) {
+                C[k] = 0.0;
+                C_next[k] = 0.0;
+            } else {
+                C[k] = bg;
+                C_next[k] = bg;
+            }
+        }
+    }
+
     function loadPreset(presetKey) {
-        C.fill(AMBIENT_BG_HCMC);
-        C_next.fill(AMBIENT_BG_HCMC);
         sources = [];
+        draftWaypoints = [];
+        clearAllBuildings(true);
 
         const presetNameEl = document.getElementById('activePresetName');
 
         if (presetKey === 'industrial') {
-            // Kịch bản 1: Cụm Cảng Cát Lái - KCN Hiệp Phước - KCN Tân Bình (Gió Đông-Nam mùa khô)
             params.K = 0.28;
-            params.windSpeed = 2.2;
-            params.windAngle = 135; // SE wind blowing toward NW (into Quận 7, Quận 1, Bình Thạnh)
+            params.windSpeed = 2.3;
+            params.windAngle = 135;
             params.lambda = 0.025;
             params.sigma = 0.24;
             params.S0 = 175;
+            params.wallBC = 'neumann';
+
+            loadBuildingPreset('riverside_towers', true);
+            resetAirConcentrationField(AMBIENT_BG_HCMC);
 
             const catLai = latLonToGrid(10.758, 106.786);
             const hiepPhuoc = latLonToGrid(10.688, 106.742);
             const kcnTanBinh = latLonToGrid(10.818, 106.625);
-            const kcnLinhTrung = latLonToGrid(10.850, 106.768);
 
             sources.push(
-                { x: catLai.x, y: catLai.y, power: 195, label: 'Cảng Cát Lái (Thủ Đức)' },
-                { x: hiepPhuoc.x, y: hiepPhuoc.y, power: 175, label: 'KCN Hiệp Phước (Nhà Bè)' },
-                { x: kcnTanBinh.x, y: kcnTanBinh.y, power: 160, label: 'KCN Tân Bình' },
-                { x: kcnLinhTrung.x, y: kcnLinhTrung.y, power: 165, label: 'KCN Linh Trung - CNC' }
+                createStaticSource(catLai.x, catLai.y, 190, 'Ống khói Cảng Cát Lái'),
+                createStaticSource(hiepPhuoc.x, hiepPhuoc.y, 175, 'KCN Hiệp Phước (Nhà Bè)'),
+                createStaticSource(kcnTanBinh.x, kcnTanBinh.y, 155, 'KCN Tân Bình')
             );
-            const stQ1 = latLonToGrid(10.775, 106.700);
+            spawnPresetMobileRoute('saigon_ship', true);
+
+            const stQ1 = findNearestAirCell(latLonToGrid(10.782, 106.706).x, latLonToGrid(10.782, 106.706).y, 12);
             station.x = stQ1.x;
             station.y = stQ1.y;
-            if (presetNameEl) presetNameEl.textContent = 'Cảng Cát Lái & Cụm KCN';
+            if (presetNameEl) presetNameEl.textContent = 'Cảng Cát Lái & Tàu sông';
 
         } else if (presetKey === 'traffic') {
-            // Kịch bản 2: Giao thông giờ cao điểm sáng sớm & Nghịch nhiệt tại các nút giao TP.HCM
-            params.K = 0.16;        // Low turbulent mixing due to morning thermal inversion
-            params.windSpeed = 0.9; // Calm morning wind
-            params.windAngle = 120;
-            params.lambda = 0.015;  // Dry morning, minimal washout
-            params.sigma = 0.32;
-            params.S0 = 145;
+            params.K = 0.16;
+            params.windSpeed = 1.0;
+            params.windAngle = 125;
+            params.lambda = 0.015;
+            params.sigma = 0.30;
+            params.S0 = 155;
+            params.wallBC = 'neumann';
 
-            const trafficNodes = [
-                { lat: 10.801, lon: 106.711, name: 'Ngã tư Hàng Xanh' },
-                { lat: 10.800, lon: 106.653, name: 'Vòng xoay Lăng Cha Cả' },
-                { lat: 10.772, lon: 106.668, name: 'Ngã 6 Dân Chủ (Q.3 - Q.10)' },
-                { lat: 10.748, lon: 106.632, name: 'Vòng xoay Phú Lâm (Q.6)' },
-                { lat: 10.752, lon: 106.702, name: 'Cầu Kênh Tẻ (Q.4 - Q.7)' },
-                { lat: 10.844, lon: 106.615, name: 'Ngã tư An Sương (QL1A)' }
+            loadBuildingPreset('q1_canyon', true);
+            resetAirConcentrationField(AMBIENT_BG_HCMC);
+
+            spawnPresetMobileRoute('hanoi_hw', true);
+            spawnPresetMobileRoute('vovankiet', true);
+
+            const tsnPts = [
+                [10.814, 106.654], [10.800, 106.662], [10.784, 106.682], [10.774, 106.695]
+            ].map(ll => latLonToGrid(ll[0], ll[1]));
+            sources.push(
+                createMobileSource({
+                    vehicleKind: 'motorbike',
+                    motionMode: 'waypoints',
+                    routeBehavior: 'pingpong',
+                    waypoints: tsnPts,
+                    speed: 2.4,
+                    power: 145,
+                    label: 'Trục Nguyễn Văn Trỗi – Nam Kỳ Khởi Nghĩa'
+                }),
+                createStaticSource(latLonToGrid(10.844, 106.615).x, latLonToGrid(10.844, 106.615).y, 140, 'Bến xe An Sương')
+            );
+
+            const stCanyon = findNearestAirCell(latLonToGrid(10.774, 106.699).x, latLonToGrid(10.774, 106.699).y, 10);
+            station.x = stCanyon.x;
+            station.y = stCanyon.y;
+            if (presetNameEl) presetNameEl.textContent = 'Cao điểm & Nghịch nhiệt';
+
+        } else if (presetKey === 'canyon_q1') {
+            // Dedicated Scenario 5: District 1 High-Rise Street Canyon (Venturi & Leeward Vortex Trap)
+            params.K = 0.18;
+            params.windSpeed = 3.2;
+            params.windAngle = 175; // East-to-West wind hitting perpendicular Q1 skyscraper rows & squeezing through gap!
+            params.lambda = 0.018;
+            params.sigma = 0.22;
+            params.S0 = 180;
+            params.wallBC = 'neumann';
+
+            loadBuildingPreset('q1_canyon', true);
+            resetAirConcentrationField(AMBIENT_BG_HCMC);
+            showWindVectors = true;
+            const vecChk = document.getElementById('toggleWindVectors');
+            if (vecChk) vecChk.checked = true;
+
+            const q1 = latLonToGrid(10.774, 106.700);
+            // Corridor vehicles cruising north-south right inside the street canyon between the two tower rows!
+            const canyonRoute = [
+                { x: q1.x - 1, y: q1.y - 8 },
+                { x: q1.x - 1, y: q1.y },
+                { x: q1.x - 1, y: q1.y + 8 }
             ];
-            trafficNodes.forEach(node => {
-                const g = latLonToGrid(node.lat, node.lon);
-                sources.push({ x: g.x, y: g.y, power: 145, label: node.name });
-            });
-            const stBT = latLonToGrid(10.790, 106.688);
-            station.x = stBT.x;
-            station.y = stBT.y;
-            if (presetNameEl) presetNameEl.textContent = 'Cao điểm & Nghịch nhiệt sáng';
+            const upwindBusRoute = [
+                { x: q1.x + 8, y: q1.y - 6 },
+                { x: q1.x + 8, y: q1.y + 6 }
+            ];
+            sources.push(
+                createMobileSource({
+                    vehicleKind: 'motorbike',
+                    motionMode: 'waypoints',
+                    routeBehavior: 'pingpong',
+                    waypoints: canyonRoute,
+                    speed: 2.5,
+                    power: 175,
+                    label: 'Xe cộ trong Hẻm phố Quận 1'
+                }),
+                createMobileSource({
+                    vehicleKind: 'truck',
+                    motionMode: 'waypoints',
+                    routeBehavior: 'pingpong',
+                    waypoints: upwindBusRoute,
+                    speed: 2.2,
+                    power: 165,
+                    label: 'Tuyến xe buýt Tôn Đức Thắng (Đón gió)'
+                })
+            );
+
+            const stWake = findNearestAirCell(q1.x, q1.y + 3, 8);
+            station.x = stWake.x;
+            station.y = stWake.y;
+            if (presetNameEl) presetNameEl.textContent = 'Hẻm phố cao ốc Quận 1';
 
         } else if (presetKey === 'straw') {
-            // Kịch bản 3: Đốt sinh khối / rơm rạ ngoại thành Đông Nam - Tây Nam tràn vào nội đô
             params.K = 0.42;
             params.windSpeed = 2.8;
             params.windAngle = 140;
             params.lambda = 0.020;
             params.sigma = 0.30;
             params.S0 = 180;
+            params.wallBC = 'neumann';
 
+            resetAirConcentrationField(AMBIENT_BG_HCMC);
             const biomassNodes = [
                 { lat: 10.695, lon: 106.775, name: 'Đốt sinh khối Nhơn Trạch/Đông Nam' },
                 { lat: 10.720, lon: 106.795, name: 'Đồng cỏ vùng ven phía Đông' },
@@ -732,7 +1827,7 @@
             ];
             biomassNodes.forEach(node => {
                 const g = latLonToGrid(node.lat, node.lon);
-                sources.push({ x: g.x, y: g.y, power: 180, label: node.name });
+                sources.push(createStaticSource(g.x, g.y, 180, node.name));
             });
             const stQ7 = latLonToGrid(10.745, 106.715);
             station.x = stQ7.x;
@@ -740,49 +1835,55 @@
             if (presetNameEl) presetNameEl.textContent = 'Đốt sinh khối vùng ven';
 
         } else if (presetKey === 'rain') {
-            // Kịch bản 4: Mưa rào chiều mùa mưa TP.HCM (Gió mùa Tây-Nam 45°, rửa trôi mạnh λ = 0.28)
-            C.fill(10.0);
-            C_next.fill(10.0);
             params.K = 0.38;
             params.windSpeed = 3.0;
-            params.windAngle = 45;  // SW Monsoon blowing toward NE
-            params.lambda = 0.280;  // Heavy tropical rain washout!
+            params.windAngle = 45;
+            params.lambda = 0.280;
             params.sigma = 0.18;
             params.S0 = 165;
+            params.wallBC = 'robin';
+            params.vWall = 0.35;
+
+            loadBuildingPreset('riverside_towers', true);
+            resetAirConcentrationField(10.0);
 
             const rainNodes = [
                 { lat: 10.758, lon: 106.786, name: 'Cảng Cát Lái' },
-                { lat: 10.768, lon: 106.598, name: 'KCN Bình Tân' },
-                { lat: 10.801, lon: 106.711, name: 'Trục Hàng Xanh' }
+                { lat: 10.768, lon: 106.598, name: 'KCN Bình Tân' }
             ];
             rainNodes.forEach(node => {
                 const g = latLonToGrid(node.lat, node.lon);
-                sources.push({ x: g.x, y: g.y, power: 165, label: node.name });
+                sources.push(createStaticSource(g.x, g.y, 165, node.name));
             });
-            const stCenter = latLonToGrid(10.782, 106.700);
+            spawnPresetMobileRoute('vovankiet', true);
+
+            const stCenter = findNearestAirCell(latLonToGrid(10.782, 106.700).x, latLonToGrid(10.782, 106.700).y, 10);
             station.x = stCenter.x;
             station.y = stCenter.y;
             if (presetNameEl) presetNameEl.textContent = 'Mưa rào chiều TP.HCM';
         }
 
+        warmupCFD(18);
         syncSlidersFromParams();
+        updateWallBCUI();
         updateSourceCountUI();
         updateStationBadgeUI();
+        updateWaypointDraftUI();
 
-        for (let w = 0; w < 28; w++) {
+        for (let w = 0; w < 24; w++) {
             stepSPDE(0.08);
         }
     }
 
     // ============================================================================
-    // 6. 2D RENDERER (HCMC GIS VECTOR OVERLAY + TRANSPARENT HEATMAP + SOURCES)
+    // 10. 2D RENDERER (GIS + HEATMAP + 2.5D BUILDINGS + CFD VECTORS + VEHICLES)
     // ============================================================================
     function drawHcmGisOverlay2D(width, height) {
         simCtx.save();
 
-        // 1. Draw Major Highways of HCMC
-        simCtx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
-        simCtx.lineWidth = 2.0;
+        // 1. Major Highways
+        simCtx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+        simCtx.lineWidth = 1.8;
         simCtx.setLineDash([6, 4]);
         for (let h = 0; h < HCM_HIGHWAYS.length; h++) {
             const pts = HCM_HIGHWAYS[h].gridPts;
@@ -797,10 +1898,9 @@
         }
         simCtx.setLineDash([]);
 
-        // 2. Draw Saigon River (Sông Sài Gòn - Sông Nhà Bè)
+        // 2. Saigon River
         simCtx.lineCap = 'round';
         simCtx.lineJoin = 'round';
-        // Outer river glow
         simCtx.beginPath();
         for (let k = 0; k < SAIGON_RIVER_LATLON.length; k++) {
             const pt = SAIGON_RIVER_LATLON[k];
@@ -809,15 +1909,14 @@
             if (k === 0) simCtx.moveTo(px, py);
             else simCtx.lineTo(px, py);
         }
-        simCtx.strokeStyle = 'rgba(14, 165, 233, 0.48)';
-        simCtx.lineWidth = 7.5;
+        simCtx.strokeStyle = 'rgba(14, 165, 233, 0.44)';
+        simCtx.lineWidth = 7.0;
+        simCtx.stroke();
+        simCtx.strokeStyle = 'rgba(56, 189, 248, 0.82)';
+        simCtx.lineWidth = 2.8;
         simCtx.stroke();
 
-        simCtx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        simCtx.lineWidth = 3.0;
-        simCtx.stroke();
-
-        // 3. Draw Tàu Hủ - Bến Nghé Canal
+        // 3. Tàu Hủ - Bến Nghé Canal
         simCtx.beginPath();
         for (let k = 0; k < TAU_HU_CANAL.length; k++) {
             const pt = TAU_HU_CANAL[k];
@@ -826,21 +1925,20 @@
             if (k === 0) simCtx.moveTo(px, py);
             else simCtx.lineTo(px, py);
         }
-        simCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-        simCtx.lineWidth = 2.2;
+        simCtx.strokeStyle = 'rgba(56, 189, 248, 0.52)';
+        simCtx.lineWidth = 2.0;
         simCtx.stroke();
 
-        // 4. Draw District & Landmark Labels of TP.HCM
+        // 4. District Labels
         if (showHcmLabels) {
             for (let i = 0; i < HCM_LANDMARKS.length; i++) {
                 const lm = HCM_LANDMARKS[i];
                 const lx = (lm.gx / (NX - 1)) * width;
                 const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height;
 
-                // Subtle district marker dot
                 simCtx.beginPath();
-                simCtx.arc(lx, ly, lm.major ? 3.2 : 2.2, 0, Math.PI * 2);
-                simCtx.fillStyle = lm.major ? 'rgba(226, 232, 240, 0.9)' : 'rgba(148, 163, 184, 0.65)';
+                simCtx.arc(lx, ly, lm.major ? 3.0 : 2.0, 0, Math.PI * 2);
+                simCtx.fillStyle = lm.major ? 'rgba(226, 232, 240, 0.88)' : 'rgba(148, 163, 184, 0.6)';
                 simCtx.fill();
 
                 simCtx.font = lm.major ? '700 10.5px Inter, sans-serif' : '500 9.5px Inter, sans-serif';
@@ -856,21 +1954,348 @@
         simCtx.restore();
     }
 
+    function drawBuildings2D(width, height) {
+        const cellW = width / NX;
+        const cellH = height / NY;
+        const isRobin = params.wallBC === 'robin';
+
+        simCtx.save();
+
+        // 1. 2.5D Drop Shadow & Extruded Roof Body
+        for (let j = 0; j < NY; j++) {
+            const row = j * NX;
+            const py = (NY - 1 - j) * cellH;
+            for (let i = 0; i < NX; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 0) continue;
+                const px = i * cellW;
+
+                // 2.5D South-East shadow
+                simCtx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+                simCtx.fillRect(px + 2.5, py + 2.5, Math.ceil(cellW), Math.ceil(cellH));
+
+                // Architectural roof fill (emerald-slate tint when Robin green wall is active)
+                simCtx.fillStyle = isRobin ? '#133836' : '#1e293b';
+                simCtx.fillRect(px, py, Math.ceil(cellW), Math.ceil(cellH));
+
+                // Subtle diagonal roof hatch
+                if ((i + j) % 2 === 0) {
+                    simCtx.fillStyle = isRobin ? 'rgba(52, 211, 153, 0.18)' : 'rgba(148, 163, 184, 0.18)';
+                    simCtx.fillRect(px + 1, py + 1, Math.max(1.5, cellW * 0.45), Math.max(1.5, cellH * 0.45));
+                }
+            }
+        }
+
+        // 2. Crisp Perimeter Facade Edges (Highlights ∂B_b wall boundary condition)
+        simCtx.strokeStyle = isRobin ? '#34d399' : '#94a3b8';
+        simCtx.lineWidth = isRobin ? 2.0 : 1.6;
+        simCtx.beginPath();
+        for (let j = 1; j < NY - 1; j++) {
+            const row = j * NX;
+            const py = (NY - 1 - j) * cellH;
+            for (let i = 1; i < NX - 1; i++) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 0) continue;
+                const px = i * cellW;
+
+                // Top edge on canvas corresponds to North neighbor (j + 1)
+                if (obstacleMask[idx + NX] === 0) {
+                    simCtx.moveTo(px, py);
+                    simCtx.lineTo(px + cellW, py);
+                }
+                // Bottom edge corresponds to South neighbor (j - 1)
+                if (obstacleMask[idx - NX] === 0) {
+                    simCtx.moveTo(px, py + cellH);
+                    simCtx.lineTo(px + cellW, py + cellH);
+                }
+                // Left edge corresponds to West neighbor (i - 1)
+                if (obstacleMask[idx - 1] === 0) {
+                    simCtx.moveTo(px, py);
+                    simCtx.lineTo(px, py + cellH);
+                }
+                // Right edge corresponds to East neighbor (i + 1)
+                if (obstacleMask[idx + 1] === 0) {
+                    simCtx.moveTo(px + cellW, py);
+                    simCtx.lineTo(px + cellW, py + cellH);
+                }
+            }
+        }
+        simCtx.stroke();
+
+        simCtx.restore();
+    }
+
+    function drawWindVectorField2D(width, height) {
+        simCtx.save();
+        const stepGrid = 3;
+        const baseRef = Math.max(1.2, params.windSpeed);
+
+        for (let j = 2; j < NY - 2; j += stepGrid) {
+            const row = j * NX;
+            const py = ((NY - 1 - j) / (NY - 1)) * height;
+            for (let i = 2; i < NX - 2; i += stepGrid) {
+                const idx = row + i;
+                if (obstacleMask[idx] === 1) continue;
+
+                const vx = uX[idx];
+                const vy = uY[idx];
+                const spd = Math.hypot(vx, vy);
+                if (spd < 0.04) continue;
+
+                const px = (i / (NX - 1)) * width;
+                const ratio = spd / baseRef;
+                const arrowLen = Math.min(18, Math.max(4.5, 8.5 * ratio));
+                const dirX = vx / spd;
+                const dirY = -vy / spd; // Canvas Y inverted
+
+                const ex = px + dirX * arrowLen;
+                const ey = py + dirY * arrowLen;
+
+                // Color highlights Venturi acceleration (amber/cyan) vs low-speed wake (indigo/slate)
+                if (ratio > 1.22) {
+                    simCtx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
+                    simCtx.fillStyle = 'rgba(251, 191, 36, 0.9)';
+                } else if (ratio < 0.55) {
+                    simCtx.strokeStyle = 'rgba(129, 140, 248, 0.78)';
+                    simCtx.fillStyle = 'rgba(129, 140, 248, 0.78)';
+                } else {
+                    simCtx.strokeStyle = 'rgba(45, 212, 191, 0.78)';
+                    simCtx.fillStyle = 'rgba(45, 212, 191, 0.78)';
+                }
+
+                simCtx.lineWidth = 1.3;
+                simCtx.beginPath();
+                simCtx.moveTo(px - dirX * 2, py - dirY * 2);
+                simCtx.lineTo(ex, ey);
+                simCtx.stroke();
+
+                // Arrowhead
+                const angle = Math.atan2(dirY, dirX);
+                const head = 3.8;
+                simCtx.beginPath();
+                simCtx.moveTo(ex, ey);
+                simCtx.lineTo(ex - head * Math.cos(angle - 0.5), ey - head * Math.sin(angle - 0.5));
+                simCtx.lineTo(ex - head * Math.cos(angle + 0.5), ey - head * Math.sin(angle + 0.5));
+                simCtx.closePath();
+                simCtx.fill();
+            }
+        }
+        simCtx.restore();
+    }
+
+    function drawTrajectoriesAndSources2D(width, height) {
+        const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.006);
+
+        // 1. Draw Mobile Trajectories (Dashed Paths + Direction Chevrons)
+        for (let s = 0; s < sources.length; s++) {
+            const src = sources[s];
+            if (src.type !== 'mobile' || !src.waypoints || src.waypoints.length < 2) continue;
+
+            const wps = src.waypoints;
+            const isLoop = src.routeBehavior === 'loop' || src.motionMode === 'loop';
+
+            simCtx.save();
+            simCtx.strokeStyle = src.paused ? 'rgba(148, 163, 184, 0.45)' : 'rgba(34, 211, 238, 0.65)';
+            simCtx.lineWidth = 1.8;
+            simCtx.setLineDash([5, 4]);
+            simCtx.beginPath();
+            for (let k = 0; k < wps.length; k++) {
+                const wx = (wps[k].x / (NX - 1)) * width;
+                const wy = ((NY - 1 - wps[k].y) / (NY - 1)) * height;
+                if (k === 0) simCtx.moveTo(wx, wy);
+                else simCtx.lineTo(wx, wy);
+            }
+            if (isLoop && wps.length >= 2) {
+                simCtx.lineTo((wps[0].x / (NX - 1)) * width, ((NY - 1 - wps[0].y) / (NY - 1)) * height);
+            }
+            simCtx.stroke();
+            simCtx.setLineDash([]);
+
+            // Draw midpoint directional arrow on each route segment
+            const segCount = isLoop ? wps.length : wps.length - 1;
+            simCtx.fillStyle = 'rgba(34, 211, 238, 0.85)';
+            for (let k = 0; k < segCount; k++) {
+                const a = wps[k];
+                const b = wps[(k + 1) % wps.length];
+                const mx = ((a.x + b.x) * 0.5 / (NX - 1)) * width;
+                const my = ((NY - 1 - (a.y + b.y) * 0.5) / (NY - 1)) * height;
+                const ang = Math.atan2(-(b.y - a.y) * height, (b.x - a.x) * width);
+                simCtx.beginPath();
+                simCtx.moveTo(mx + Math.cos(ang) * 5, my + Math.sin(ang) * 5);
+                simCtx.lineTo(mx - Math.cos(ang - 0.6) * 4.5, my - Math.sin(ang - 0.6) * 4.5);
+                simCtx.lineTo(mx - Math.cos(ang + 0.6) * 4.5, my - Math.sin(ang + 0.6) * 4.5);
+                simCtx.closePath();
+                simCtx.fill();
+            }
+            simCtx.restore();
+        }
+
+        // 2. Draw Active Draft Polyline (when user is clicking waypoints in mobile_source mode)
+        if (interactionMode === 'mobile_source' && draftWaypoints.length > 0) {
+            simCtx.save();
+            simCtx.strokeStyle = '#22d3ee';
+            simCtx.lineWidth = 2.2;
+            simCtx.setLineDash([6, 4]);
+            simCtx.beginPath();
+            for (let k = 0; k < draftWaypoints.length; k++) {
+                const wx = (draftWaypoints[k].x / (NX - 1)) * width;
+                const wy = ((NY - 1 - draftWaypoints[k].y) / (NY - 1)) * height;
+                if (k === 0) simCtx.moveTo(wx, wy);
+                else simCtx.lineTo(wx, wy);
+            }
+            if (pointerState.hasHover) {
+                const hx = (pointerState.currGridX / (NX - 1)) * width;
+                const hy = ((NY - 1 - pointerState.currGridY) / (NY - 1)) * height;
+                simCtx.lineTo(hx, hy);
+            }
+            if (mobileConfig.trajType === 'loop' && draftWaypoints.length >= 2) {
+                simCtx.lineTo((draftWaypoints[0].x / (NX - 1)) * width, ((NY - 1 - draftWaypoints[0].y) / (NY - 1)) * height);
+            }
+            simCtx.stroke();
+            simCtx.setLineDash([]);
+
+            for (let k = 0; k < draftWaypoints.length; k++) {
+                const wx = (draftWaypoints[k].x / (NX - 1)) * width;
+                const wy = ((NY - 1 - draftWaypoints[k].y) / (NY - 1)) * height;
+                simCtx.beginPath();
+                simCtx.arc(wx, wy, 5, 0, Math.PI * 2);
+                simCtx.fillStyle = k === 0 ? '#facc15' : '#22d3ee';
+                simCtx.fill();
+                simCtx.strokeStyle = '#0f172a';
+                simCtx.lineWidth = 1.5;
+                simCtx.stroke();
+            }
+            simCtx.restore();
+        }
+
+        // 3. Draw Source Icons (Chimney Amber vs Rotated Vehicle Cyan/Violet)
+        for (let s = 0; s < sources.length; s++) {
+            const src = sources[s];
+            const sx = (src.x / (NX - 1)) * width;
+            const sy = ((NY - 1 - src.y) / (NY - 1)) * height;
+
+            if (src.type === 'mobile') {
+                const canvasAngle = Math.atan2(-Math.sin(src.heading) * height, Math.cos(src.heading) * width);
+
+                // VIT turbulent wake halo behind vehicle
+                if (src.vitEnabled && !src.paused) {
+                    const tailX = sx - Math.cos(canvasAngle) * 11;
+                    const tailY = sy - Math.sin(canvasAngle) * 11;
+                    simCtx.beginPath();
+                    simCtx.arc(tailX, tailY, 8 + pulse * 5, 0, Math.PI * 2);
+                    simCtx.strokeStyle = 'rgba(34, 211, 238, 0.48)';
+                    simCtx.lineWidth = 1.6;
+                    simCtx.stroke();
+                }
+
+                // Rotated aerodynamic vehicle / ship capsule pointing along v_m(t)
+                simCtx.save();
+                simCtx.translate(sx, sy);
+                simCtx.rotate(canvasAngle);
+
+                simCtx.beginPath();
+                simCtx.moveTo(10, 0);
+                simCtx.lineTo(-7, -6);
+                simCtx.lineTo(-4, 0);
+                simCtx.lineTo(-7, 6);
+                simCtx.closePath();
+                simCtx.fillStyle = src.paused ? '#94a3b8' : (src.vehicleKind === 'ship' ? '#a855f7' : '#06b6d4');
+                simCtx.fill();
+                simCtx.lineWidth = 1.8;
+                simCtx.strokeStyle = '#f8fafc';
+                simCtx.stroke();
+                simCtx.restore();
+
+                simCtx.font = '700 10px Inter, sans-serif';
+                simCtx.strokeStyle = 'rgba(2, 6, 23, 0.9)';
+                simCtx.lineWidth = 3;
+                simCtx.strokeText(src.label, sx + 11, sy + 3);
+                simCtx.fillStyle = src.vehicleKind === 'ship' ? '#e9d5ff' : '#a5f3fc';
+                simCtx.fillText(src.label, sx + 11, sy + 3);
+            } else {
+                // Stationary Chimney Source
+                simCtx.beginPath();
+                simCtx.arc(sx, sy, 9 + pulse * 5, 0, Math.PI * 2);
+                simCtx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+                simCtx.lineWidth = 2.0;
+                simCtx.stroke();
+
+                simCtx.beginPath();
+                simCtx.arc(sx, sy, 6.5, 0, Math.PI * 2);
+                simCtx.fillStyle = '#f59e0b';
+                simCtx.fill();
+                simCtx.lineWidth = 2;
+                simCtx.strokeStyle = '#0f172a';
+                simCtx.stroke();
+
+                simCtx.font = '700 10px Inter, sans-serif';
+                simCtx.strokeStyle = 'rgba(2, 6, 23, 0.9)';
+                simCtx.lineWidth = 3;
+                simCtx.strokeText(src.label, sx + 10, sy + 4);
+                simCtx.fillStyle = '#fde68a';
+                simCtx.fillText(src.label, sx + 10, sy + 4);
+            }
+        }
+
+        // 4. Interactive Building Tool Preview Overlay (Rectangle drag or Brush/Eraser cursor)
+        if (interactionMode === 'building' && viewMode === '2D') {
+            const cellW = width / NX;
+            const cellH = height / NY;
+            simCtx.save();
+            if (buildingTool === 'rect' && pointerState.rectActive) {
+                const minX = Math.min(pointerState.startGridX, pointerState.currGridX);
+                const maxX = Math.max(pointerState.startGridX, pointerState.currGridX);
+                const minY = Math.min(pointerState.startGridY, pointerState.currGridY);
+                const maxY = Math.max(pointerState.startGridY, pointerState.currGridY);
+                const rx = minX * cellW;
+                const ry = (NY - 1 - maxY) * cellH;
+                const rw = (maxX - minX + 1) * cellW;
+                const rh = (maxY - minY + 1) * cellH;
+
+                simCtx.fillStyle = 'rgba(45, 212, 191, 0.25)';
+                simCtx.strokeStyle = '#2dd4bf';
+                simCtx.lineWidth = 2;
+                simCtx.setLineDash([4, 3]);
+                simCtx.fillRect(rx, ry, rw, rh);
+                simCtx.strokeRect(rx, ry, rw, rh);
+            } else if ((buildingTool === 'brush' || buildingTool === 'erase') && pointerState.hasHover) {
+                const r = 1;
+                const rx = (pointerState.currGridX - r) * cellW;
+                const ry = (NY - 1 - (pointerState.currGridY + r)) * cellH;
+                const rw = (2 * r + 1) * cellW;
+                const rh = (2 * r + 1) * cellH;
+                simCtx.strokeStyle = buildingTool === 'erase' ? '#fb7185' : '#2dd4bf';
+                simCtx.lineWidth = 1.8;
+                simCtx.strokeRect(rx, ry, rw, rh);
+            }
+            simCtx.restore();
+        }
+    }
+
     function render2D(width, height) {
         const leafletEl = document.getElementById('hcmLeafletMap');
         if (leafletEl) leafletEl.style.display = 'block';
 
         simCtx.clearRect(0, 0, width, height);
 
-        // 1. Fill offscreen ImageData from concentration field C (with smooth alpha)
+        // 1. Concentration Heatmap ImageData (transparent inside buildings so 2.5D roofs draw cleanly)
         const data = heatmapImgData.data;
         for (let j = 0; j < NY; j++) {
             const canvasY = NY - 1 - j;
+            const row = j * NX;
             for (let i = 0; i < NX; i++) {
-                const cVal = C[j * NX + i];
+                const idx = row + i;
+                const pIdx = (canvasY * NX + i) * 4;
+                if (obstacleMask[idx] === 1) {
+                    data[pIdx] = 0;
+                    data[pIdx + 1] = 0;
+                    data[pIdx + 2] = 0;
+                    data[pIdx + 3] = 0;
+                    continue;
+                }
+                const cVal = C[idx];
                 const norm = Math.min(1, Math.max(0, cVal / 300.0));
                 const lutIdx = Math.floor(norm * (COLOR_LUT_SIZE - 1)) * 4;
-                const pIdx = (canvasY * NX + i) * 4;
                 data[pIdx]     = colorLUT[lutIdx];
                 data[pIdx + 1] = colorLUT[lutIdx + 1];
                 data[pIdx + 2] = colorLUT[lutIdx + 2];
@@ -879,96 +2304,85 @@
         }
         offCtx.putImageData(heatmapImgData, 0, 0);
 
-        // Draw semi-transparent heatmap over the TP.HCM map
         simCtx.save();
         simCtx.imageSmoothingEnabled = true;
         simCtx.imageSmoothingQuality = 'high';
         simCtx.drawImage(offscreenCanvas, 0, 0, width, height);
 
-        // 2. Draw TP.HCM Rivers, Highways & District Labels
+        // 2. GIS Overlay
         drawHcmGisOverlay2D(width, height);
 
-        // 3. Optional AQI Threshold Contours (50 QCVN and 150 Red Alert)
+        // 3. Optional AQI Threshold Contours
         if (showContours) {
             drawContourCells(width, height, 50, 'rgba(250, 204, 21, 0.42)');
             drawContourCells(width, height, 150, 'rgba(244, 63, 94, 0.65)');
         }
 
-        // 4. Animated Wind / Rain Particles across TP.HCM
-        if (showParticles) {
-            const rad = (params.windAngle * Math.PI) / 180;
-            const ux = params.windSpeed * Math.cos(rad);
-            const uy = params.windSpeed * Math.sin(rad);
+        // 4. 2.5D Urban Buildings
+        drawBuildings2D(width, height);
 
-            simCtx.strokeStyle = params.lambda >= 0.15 ? 'rgba(125, 211, 252, 0.72)' : 'rgba(241, 245, 249, 0.48)';
+        // 5. Optional CFD Wind Vector Arrows u(x,y)
+        if (showWindVectors) {
+            drawWindVectorField2D(width, height);
+        }
+
+        // 6. Tracer Wind Particles advected by ACTUAL CFD Flow Field u(x,y)!
+        if (showParticles) {
+            simCtx.strokeStyle = params.lambda >= 0.15 ? 'rgba(125, 211, 252, 0.78)' : 'rgba(241, 245, 249, 0.55)';
             simCtx.lineWidth = params.lambda >= 0.15 ? 1.8 : 1.4;
 
             for (let p = 0; p < particles.length; p++) {
                 const pt = particles[p];
+                sampleVelocityBilinear(pt.x, pt.y, sampleVelScratch);
+                const localUx = sampleVelScratch[0];
+                const localUy = sampleVelScratch[1];
+                const spd = Math.hypot(localUx, localUy);
+
                 const px = (pt.x / (NX - 1)) * width;
                 const py = ((NY - 1 - pt.y) / (NY - 1)) * height;
 
-                const tailLen = Math.max(5, params.windSpeed * 5.2);
-                const tx = px - Math.cos(rad) * tailLen;
-                const ty = py + Math.sin(rad) * tailLen;
+                if (spd > 0.03 && !isObstacleCell(Math.round(pt.x), Math.round(pt.y))) {
+                    const tailScale = Math.min(18, Math.max(4, spd * 4.8));
+                    const tx = px - (localUx / spd) * tailScale;
+                    const ty = py + (localUy / spd) * tailScale;
 
-                simCtx.beginPath();
-                simCtx.moveTo(tx, ty);
-                simCtx.lineTo(px, py);
-                simCtx.stroke();
+                    simCtx.beginPath();
+                    simCtx.moveTo(tx, ty);
+                    simCtx.lineTo(px, py);
+                    simCtx.stroke();
 
-                simCtx.fillStyle = 'rgba(255,255,255,0.75)';
-                simCtx.fillRect(px - 1, py - 1, 2, 2);
+                    simCtx.fillStyle = 'rgba(255,255,255,0.82)';
+                    simCtx.fillRect(px - 1, py - 1, 2, 2);
+                }
 
                 if (isRunning) {
-                    const jitter = params.sigma * 0.25;
-                    pt.x += ux * 0.20 + (Math.random() - 0.5) * jitter;
-                    pt.y += uy * 0.20 + (Math.random() - 0.5) * jitter;
+                    const jitter = params.sigma * 0.18;
+                    let nx = pt.x + localUx * 0.22 + (Math.random() - 0.5) * jitter;
+                    let ny = pt.y + localUy * 0.22 + (Math.random() - 0.5) * jitter;
                     pt.age += 1;
 
-                    if (pt.x < 0) pt.x += NX - 1;
-                    if (pt.x >= NX - 1) pt.x -= NX - 1;
-                    if (pt.y < 0) pt.y += NY - 1;
-                    if (pt.y >= NY - 1) pt.y -= NY - 1;
-                    if (pt.age > 120) {
-                        pt.x = Math.random() * (NX - 1);
-                        pt.y = Math.random() * (NY - 1);
+                    if (nx < 1) nx += NX - 3;
+                    if (nx >= NX - 1) nx -= NX - 3;
+                    if (ny < 1) ny += NY - 3;
+                    if (ny >= NY - 1) ny -= NY - 3;
+
+                    // Respawn particles that hit obstacles or stagnate
+                    if (pt.age > 115 || isObstacleCell(Math.round(nx), Math.round(ny))) {
+                        pt.x = Math.random() * (NX - 4) + 2;
+                        pt.y = Math.random() * (NY - 4) + 2;
                         pt.age = 0;
+                    } else {
+                        pt.x = nx;
+                        pt.y = ny;
                     }
                 }
             }
         }
 
-        // 5. Draw Active Pollution Sources on TP.HCM Map
-        const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.006);
-        for (let s = 0; s < sources.length; s++) {
-            const src = sources[s];
-            const sx = (src.x / (NX - 1)) * width;
-            const sy = ((NY - 1 - src.y) / (NY - 1)) * height;
+        // 7. Trajectories, Draft Polyline, Building Tool Previews & Sources
+        drawTrajectoriesAndSources2D(width, height);
 
-            simCtx.beginPath();
-            simCtx.arc(sx, sy, 10 + pulse * 6, 0, Math.PI * 2);
-            simCtx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
-            simCtx.lineWidth = 2.2;
-            simCtx.stroke();
-
-            simCtx.beginPath();
-            simCtx.arc(sx, sy, 7, 0, Math.PI * 2);
-            simCtx.fillStyle = '#f59e0b';
-            simCtx.fill();
-            simCtx.lineWidth = 2;
-            simCtx.strokeStyle = '#0f172a';
-            simCtx.stroke();
-
-            simCtx.font = '700 10.5px Inter, sans-serif';
-            simCtx.strokeStyle = 'rgba(2, 6, 23, 0.9)';
-            simCtx.lineWidth = 3;
-            simCtx.strokeText(src.label || `Nguồn #${s + 1}`, sx + 10, sy + 4);
-            simCtx.fillStyle = '#fde68a';
-            simCtx.fillText(src.label || `Nguồn #${s + 1}`, sx + 10, sy + 4);
-        }
-
-        // 6. Draw Monitoring Station Marker
+        // 8. Monitoring Station Marker
         const stX = (station.x / (NX - 1)) * width;
         const stY = ((NY - 1 - station.y) / (NY - 1)) * height;
 
@@ -1018,6 +2432,7 @@
         for (let j = 1; j < NY - 1; j++) {
             const row = j * NX;
             for (let i = 1; i < NX - 1; i++) {
+                if (obstacleMask[row + i] === 1) continue;
                 const c = C[row + i];
                 if (c >= threshold) {
                     if (
@@ -1037,9 +2452,18 @@
     }
 
     // ============================================================================
-    // 7. 3D SURFACE PLUME RENDERER (WITH 3D SAIGON RIVER & HCMC DISTRICTS)
+    // 11. ZERO-ALLOCATION 3D SURFACE PLUME + EXTRUDED SKYSCRAPER RENDERER
     // ============================================================================
-    function project3DPoint(gx, gy, gz, width, height) {
+    const projScratchA = { x: 0, y: 0, depth: 0 };
+    const projScratchB = { x: 0, y: 0, depth: 0 };
+    const projScratchC = { x: 0, y: 0, depth: 0 };
+    const projScratchD = { x: 0, y: 0, depth: 0 };
+    const projTopA = { x: 0, y: 0, depth: 0 };
+    const projTopB = { x: 0, y: 0, depth: 0 };
+    const projTopC = { x: 0, y: 0, depth: 0 };
+    const projTopD = { x: 0, y: 0, depth: 0 };
+
+    function project3DInto(gx, gy, gz, width, height, out) {
         const nx = (gx / (NX - 1)) * 2.0 - 1.0;
         const ny = (gy / (NY - 1)) * 2.0 - 1.0;
         const nz = (gz / 260.0) * 0.95;
@@ -1058,10 +2482,9 @@
         const dist = 3.2;
         const scale = Math.min(width, height) * 0.42 * (fov / (dist + cy * 0.65));
 
-        const screenX = width * 0.5 + rx * scale;
-        const screenY = height * 0.57 - cz * scale;
-
-        return { x: screenX, y: screenY, depth: cy };
+        out.x = width * 0.5 + rx * scale;
+        out.y = height * 0.57 - cz * scale;
+        out.depth = cy;
     }
 
     function unproject3DFloor(screenX, screenY, width, height) {
@@ -1071,9 +2494,9 @@
 
         for (let j = 2; j < NY - 2; j += 2) {
             for (let i = 2; i < NX - 2; i += 2) {
-                const pt = project3DPoint(i, j, 0, width, height);
-                const dx = pt.x - screenX;
-                const dy = pt.y - screenY;
+                project3DInto(i, j, 0, width, height, projScratchA);
+                const dx = projScratchA.x - screenX;
+                const dy = projScratchA.y - screenY;
                 const d2 = dx * dx + dy * dy;
                 if (d2 < minDist2) {
                     minDist2 = d2;
@@ -1083,6 +2506,109 @@
             }
         }
         return { x: bestI, y: bestJ };
+    }
+
+    function drawQuadPath(p0, p1, p2, p3) {
+        simCtx.beginPath();
+        simCtx.moveTo(p0.x, p0.y);
+        simCtx.lineTo(p1.x, p1.y);
+        simCtx.lineTo(p2.x, p2.y);
+        simCtx.lineTo(p3.x, p3.y);
+        simCtx.closePath();
+    }
+
+    function drawExtrudedBuilding3D(i, j, bHeight, width, height, isRobin) {
+        const s = STRIDE_3D;
+        project3DInto(i, j, 0, width, height, projScratchA);
+        project3DInto(i + s, j, 0, width, height, projScratchB);
+        project3DInto(i + s, j + s, 0, width, height, projScratchC);
+        project3DInto(i, j + s, 0, width, height, projScratchD);
+
+        project3DInto(i, j, bHeight, width, height, projTopA);
+        project3DInto(i + s, j, bHeight, width, height, projTopB);
+        project3DInto(i + s, j + s, bHeight, width, height, projTopC);
+        project3DInto(i, j + s, bHeight, width, height, projTopD);
+
+        const wallDark = isRobin ? 'rgba(15, 58, 52, 0.96)' : 'rgba(15, 23, 42, 0.96)';
+        const wallLit = isRobin ? 'rgba(20, 83, 73, 0.96)' : 'rgba(30, 41, 59, 0.96)';
+        const roofCol = isRobin ? 'rgba(45, 212, 191, 0.88)' : 'rgba(71, 85, 105, 0.95)';
+        const edgeCol = isRobin ? 'rgba(110, 231, 183, 0.65)' : 'rgba(148, 163, 184, 0.55)';
+
+        simCtx.lineWidth = 0.8;
+        simCtx.strokeStyle = edgeCol;
+
+        // Draw back-to-front vertical walls based on camera yaw
+        const cosY = Math.cos(camera3D.yaw);
+        const sinY = Math.sin(camera3D.yaw);
+
+        // South vs North face
+        if (cosY >= 0) {
+            drawQuadPath(projScratchA, projScratchB, projTopB, projTopA);
+            simCtx.fillStyle = wallLit;
+            simCtx.fill();
+            simCtx.stroke();
+        } else {
+            drawQuadPath(projScratchD, projScratchC, projTopC, projTopD);
+            simCtx.fillStyle = wallLit;
+            simCtx.fill();
+            simCtx.stroke();
+        }
+
+        // West vs East face
+        if (sinY <= 0) {
+            drawQuadPath(projScratchA, projScratchD, projTopD, projTopA);
+            simCtx.fillStyle = wallDark;
+            simCtx.fill();
+            simCtx.stroke();
+        } else {
+            drawQuadPath(projScratchB, projScratchC, projTopC, projTopB);
+            simCtx.fillStyle = wallDark;
+            simCtx.fill();
+            simCtx.stroke();
+        }
+
+        // Front-most remaining walls
+        if (cosY < 0) {
+            drawQuadPath(projScratchA, projScratchB, projTopB, projTopA);
+            simCtx.fillStyle = wallLit;
+            simCtx.fill();
+            simCtx.stroke();
+        } else {
+            drawQuadPath(projScratchD, projScratchC, projTopC, projTopD);
+            simCtx.fillStyle = wallLit;
+            simCtx.fill();
+            simCtx.stroke();
+        }
+
+        if (sinY > 0) {
+            drawQuadPath(projScratchA, projScratchD, projTopD, projTopA);
+            simCtx.fillStyle = wallDark;
+            simCtx.fill();
+            simCtx.stroke();
+        } else {
+            drawQuadPath(projScratchB, projScratchC, projTopC, projTopB);
+            simCtx.fillStyle = wallDark;
+            simCtx.fill();
+            simCtx.stroke();
+        }
+
+        // Roof cap
+        drawQuadPath(projTopA, projTopB, projTopC, projTopD);
+        simCtx.fillStyle = roofCol;
+        simCtx.fill();
+        simCtx.stroke();
+    }
+
+    function sampleAirVertexHeight(i, j) {
+        const idx = j * NX + i;
+        if (obstacleMask[idx] === 0) return C[idx];
+        // Sample adjacent air cell so plume skirt hugs building walls smoothly without dropping to 0
+        let sum = 0.0, cnt = 0;
+        if (i > 0 && obstacleMask[idx - 1] === 0) { sum += C[idx - 1]; cnt++; }
+        if (i < NX - 1 && obstacleMask[idx + 1] === 0) { sum += C[idx + 1]; cnt++; }
+        if (j > 0 && obstacleMask[idx - NX] === 0) { sum += C[idx - NX]; cnt++; }
+        if (j < NY - 1 && obstacleMask[idx + NX] === 0) { sum += C[idx + NX]; cnt++; }
+        return cnt > 0 ? sum / cnt : AMBIENT_BG_HCMC;
     }
 
     function render3D(width, height) {
@@ -1096,63 +2622,113 @@
         simCtx.fillStyle = grad;
         simCtx.fillRect(0, 0, width, height);
 
-        const stride = 2;
-        const quads = [];
+        const s = STRIDE_3D;
+        const isRobin = params.wallBC === 'robin';
+        let itemCount = 0;
 
-        for (let j = 0; j < NY - stride; j += stride) {
-            for (let i = 0; i < NX - stride; i += stride) {
-                const c00 = C[j * NX + i];
-                const c10 = C[j * NX + (i + stride)];
-                const c11 = C[(j + stride) * NX + (i + stride)];
-                const c01 = C[(j + stride) * NX + i];
+        for (let gy = 0; gy < GY_3D; gy++) {
+            const j = gy * s;
+            for (let gx = 0; gx < GX_3D; gx++) {
+                const i = gx * s;
 
-                const p00 = project3DPoint(i, j, c00, width, height);
-                const p10 = project3DPoint(i + stride, j, c10, width, height);
-                const p11 = project3DPoint(i + stride, j + stride, c11, width, height);
-                const p01 = project3DPoint(i, j + stride, c01, width, height);
+                // Check if coarse 2x2 block contains a building
+                const m00 = obstacleMask[j * NX + i];
+                const m10 = obstacleMask[j * NX + i + 1];
+                const m01 = obstacleMask[(j + 1) * NX + i];
+                const m11 = obstacleMask[(j + 1) * NX + i + 1];
+                const hasBldg = (m00 | m10 | m01 | m11) === 1;
 
-                const avgDepth = (p00.depth + p10.depth + p11.depth + p01.depth) * 0.25;
+                const c00 = sampleAirVertexHeight(i, j);
+                const c10 = sampleAirVertexHeight(i + s, j);
+                const c11 = sampleAirVertexHeight(i + s, j + s);
+                const c01 = sampleAirVertexHeight(i, j + s);
                 const avgC = (c00 + c10 + c11 + c01) * 0.25;
 
-                quads.push({ p00, p10, p11, p01, depth: avgDepth, c: avgC });
+                project3DInto(i + 1, j + 1, avgC * 0.5, width, height, projScratchA);
+
+                // Add surface plume quad
+                item3DType[itemCount] = 0;
+                item3DI[itemCount] = i;
+                item3DJ[itemCount] = j;
+                item3DDepth[itemCount] = projScratchA.depth;
+                item3DVal[itemCount] = avgC;
+                sortOrder3D[itemCount] = itemCount;
+                itemCount++;
+
+                // Add extruded 3D skyscraper prism if present
+                if (hasBldg) {
+                    const bH = Math.max(
+                        obstacleHeight[j * NX + i],
+                        obstacleHeight[j * NX + i + 1],
+                        obstacleHeight[(j + 1) * NX + i],
+                        obstacleHeight[(j + 1) * NX + i + 1],
+                        160
+                    );
+                    project3DInto(i + 1, j + 1, bH * 0.45, width, height, projScratchB);
+                    item3DType[itemCount] = 1;
+                    item3DI[itemCount] = i;
+                    item3DJ[itemCount] = j;
+                    item3DDepth[itemCount] = projScratchB.depth - 0.008;
+                    item3DVal[itemCount] = bH;
+                    sortOrder3D[itemCount] = itemCount;
+                    itemCount++;
+                }
             }
         }
 
-        quads.sort((a, b) => b.depth - a.depth);
+        // In-place insertion/timsort on active prefix via pre-allocated index array (back-to-front Painter's Algorithm)
+        // Unused tail slots get -Infinity so they stay at the end without slicing/allocating!
+        for (let k = itemCount; k < MAX_3D_ITEMS; k++) {
+            item3DDepth[k] = -1e9;
+            sortOrder3D[k] = k;
+        }
+        sortOrder3D.sort((a, b) => item3DDepth[b] - item3DDepth[a]);
 
-        for (let q = 0; q < quads.length; q++) {
-            const quad = quads[q];
-            const [r, g, b] = getColorRGB(quad.c);
+        for (let n = 0; n < itemCount; n++) {
+            const idx = sortOrder3D[n];
+            const i = item3DI[idx];
+            const j = item3DJ[idx];
 
-            simCtx.beginPath();
-            simCtx.moveTo(quad.p00.x, quad.p00.y);
-            simCtx.lineTo(quad.p10.x, quad.p10.y);
-            simCtx.lineTo(quad.p11.x, quad.p11.y);
-            simCtx.lineTo(quad.p01.x, quad.p01.y);
-            simCtx.closePath();
+            if (item3DType[idx] === 1) {
+                drawExtrudedBuilding3D(i, j, item3DVal[idx], width, height, isRobin);
+            } else {
+                const c00 = sampleAirVertexHeight(i, j);
+                const c10 = sampleAirVertexHeight(i + s, j);
+                const c11 = sampleAirVertexHeight(i + s, j + s);
+                const c01 = sampleAirVertexHeight(i, j + s);
 
-            simCtx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.86)`;
-            simCtx.fill();
+                project3DInto(i, j, c00, width, height, projScratchA);
+                project3DInto(i + s, j, c10, width, height, projScratchB);
+                project3DInto(i + s, j + s, c11, width, height, projScratchC);
+                project3DInto(i, j + s, c01, width, height, projScratchD);
 
-            simCtx.strokeStyle = quad.c > 25 ? `rgba(255, 255, 255, 0.16)` : `rgba(51, 65, 85, 0.35)`;
-            simCtx.lineWidth = 0.7;
-            simCtx.stroke();
+                const avgC = item3DVal[idx];
+                const rgb = getColorRGB(avgC);
+
+                drawQuadPath(projScratchA, projScratchB, projScratchC, projScratchD);
+                simCtx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.84)`;
+                simCtx.fill();
+
+                simCtx.strokeStyle = avgC > 25 ? 'rgba(255, 255, 255, 0.15)' : 'rgba(51, 65, 85, 0.34)';
+                simCtx.lineWidth = 0.65;
+                simCtx.stroke();
+            }
         }
 
-        // Draw 3D Saigon River on surface
+        // 3D Saigon River Ribbon
         simCtx.beginPath();
         for (let k = 0; k < SAIGON_RIVER_LATLON.length; k++) {
             const pt = SAIGON_RIVER_LATLON[k];
             const cSurf = sampleConcentration(pt.x, pt.y);
-            const p3 = project3DPoint(pt.fx, pt.fy, cSurf + 2, width, height);
-            if (k === 0) simCtx.moveTo(p3.x, p3.y);
-            else simCtx.lineTo(p3.x, p3.y);
+            project3DInto(pt.fx, pt.fy, cSurf + 3, width, height, projScratchA);
+            if (k === 0) simCtx.moveTo(projScratchA.x, projScratchA.y);
+            else simCtx.lineTo(projScratchA.x, projScratchA.y);
         }
         simCtx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        simCtx.lineWidth = 3.2;
+        simCtx.lineWidth = 3.0;
         simCtx.stroke();
 
-        // Draw Major HCMC District names in 3D
+        // 3D District Labels
         if (showHcmLabels) {
             simCtx.font = '700 10px Inter, sans-serif';
             simCtx.textAlign = 'center';
@@ -1160,49 +2736,50 @@
                 const lm = HCM_LANDMARKS[i];
                 if (!lm.major) continue;
                 const cSurf = sampleConcentration(lm.gx, lm.gy);
-                const p3 = project3DPoint(lm.gx, lm.gy, cSurf + 8, width, height);
+                project3DInto(lm.gx, lm.gy, cSurf + 10, width, height, projScratchA);
                 simCtx.fillStyle = 'rgba(248, 250, 252, 0.88)';
-                simCtx.fillText(lm.name, p3.x, p3.y);
+                simCtx.fillText(lm.name, projScratchA.x, projScratchA.y);
             }
         }
 
-        // Draw vertical beacon pillars for Emission Sources
-        for (let s = 0; s < sources.length; s++) {
-            const src = sources[s];
+        // 3D Source Beacons (Stationary = Amber, Mobile = Cyan/Violet moving smoothly!)
+        for (let m = 0; m < sources.length; m++) {
+            const src = sources[m];
             const cTop = Math.max(sampleConcentration(src.x, src.y), 90);
-            const pBase = project3DPoint(src.x, src.y, 0, width, height);
-            const pTop = project3DPoint(src.x, src.y, cTop + 35, width, height);
+            project3DInto(src.x, src.y, 0, width, height, projScratchA);
+            project3DInto(src.x, src.y, cTop + 42, width, height, projScratchB);
 
+            const isMob = src.type === 'mobile';
             simCtx.beginPath();
-            simCtx.moveTo(pBase.x, pBase.y);
-            simCtx.lineTo(pTop.x, pTop.y);
-            simCtx.strokeStyle = '#f59e0b';
+            simCtx.moveTo(projScratchA.x, projScratchA.y);
+            simCtx.lineTo(projScratchB.x, projScratchB.y);
+            simCtx.strokeStyle = isMob ? '#22d3ee' : '#f59e0b';
             simCtx.lineWidth = 2.2;
             simCtx.stroke();
 
             simCtx.beginPath();
-            simCtx.arc(pTop.x, pTop.y, 5, 0, Math.PI * 2);
-            simCtx.fillStyle = '#fbbf24';
+            simCtx.arc(projScratchB.x, projScratchB.y, 5.2, 0, Math.PI * 2);
+            simCtx.fillStyle = isMob ? '#67e8f9' : '#fbbf24';
             simCtx.fill();
             simCtx.strokeStyle = '#0f172a';
             simCtx.lineWidth = 1.5;
             simCtx.stroke();
         }
 
-        // Draw Monitoring Station 3D Beacon
+        // 3D Monitoring Station Beacon
         const stC = sampleConcentration(station.x, station.y);
-        const stBase = project3DPoint(station.x, station.y, stC, width, height);
-        const stTop = project3DPoint(station.x, station.y, stC + 75, width, height);
+        project3DInto(station.x, station.y, stC, width, height, projScratchA);
+        project3DInto(station.x, station.y, stC + 78, width, height, projScratchB);
 
         simCtx.beginPath();
-        simCtx.moveTo(stBase.x, stBase.y);
-        simCtx.lineTo(stTop.x, stTop.y);
+        simCtx.moveTo(projScratchA.x, projScratchA.y);
+        simCtx.lineTo(projScratchB.x, projScratchB.y);
         simCtx.strokeStyle = '#38bdf8';
         simCtx.lineWidth = 2.2;
         simCtx.stroke();
 
         simCtx.beginPath();
-        simCtx.arc(stTop.x, stTop.y, 6, 0, Math.PI * 2);
+        simCtx.arc(projScratchB.x, projScratchB.y, 6, 0, Math.PI * 2);
         simCtx.fillStyle = '#0ea5e9';
         simCtx.fill();
         simCtx.strokeStyle = '#ffffff';
@@ -1212,17 +2789,18 @@
         const nearLm = findNearestLandmark(station.x, station.y);
         simCtx.font = '700 11px JetBrains Mono, monospace';
         simCtx.fillStyle = '#7dd3fc';
-        simCtx.fillText(`Trạm ${nearLm.name}: ${stC.toFixed(1)} µg/m³`, stTop.x - 55, stTop.y - 10);
+        simCtx.fillText(`Trạm ${nearLm.name}: ${stC.toFixed(1)} µg/m³`, projScratchB.x - 55, projScratchB.y - 10);
 
         simCtx.restore();
     }
 
     // ============================================================================
-    // 8. REAL-TIME LINE CHART & COMPASS RENDERERS
+    // 12. REAL-TIME LINE CHART & COMPASS RENDERERS
     // ============================================================================
     function sampleConcentration(gx, gy) {
         const ix = Math.min(NX - 1, Math.max(0, Math.round(gx)));
         const iy = Math.min(NY - 1, Math.max(0, Math.round(gy)));
+        if (obstacleMask[iy * NX + ix] === 1) return 0.0;
         return C[iy * NX + ix];
     }
 
@@ -1266,14 +2844,8 @@
         const headLen = 7;
         compassCtx.beginPath();
         compassCtx.moveTo(ax, ay);
-        compassCtx.lineTo(
-            ax - headLen * Math.cos(rad - 0.45),
-            ay + headLen * Math.sin(rad - 0.45)
-        );
-        compassCtx.lineTo(
-            ax - headLen * Math.cos(rad + 0.45),
-            ay + headLen * Math.sin(rad + 0.45)
-        );
+        compassCtx.lineTo(ax - headLen * Math.cos(rad - 0.45), ay + headLen * Math.sin(rad - 0.45));
+        compassCtx.lineTo(ax - headLen * Math.cos(rad + 0.45), ay + headLen * Math.sin(rad + 0.45));
         compassCtx.closePath();
         compassCtx.fillStyle = '#38bdf8';
         compassCtx.fill();
@@ -1295,7 +2867,7 @@
         for (let i = 0; i < historyInstant.length; i++) {
             if (historyInstant[i] > maxY) maxY = historyInstant[i];
         }
-        maxY = Math.ceil(maxY * 1.15 / 25) * 25;
+        maxY = Math.ceil((maxY * 1.15) / 25) * 25;
 
         const padL = 36, padR = 12, padT = 12, padB = 20;
         const plotW = w - padL - padR;
@@ -1317,7 +2889,6 @@
             chartCtx.fillText(Math.round(yVal), padL - 5, yPos + 3);
         }
 
-        // Area under SPDE curve
         chartCtx.beginPath();
         for (let i = 0; i < historyInstant.length; i++) {
             const x = padL + (i / (MAX_HISTORY - 1)) * plotW;
@@ -1336,7 +2907,6 @@
         chartCtx.fillStyle = areaGrad;
         chartCtx.fill();
 
-        // Moving Average
         chartCtx.beginPath();
         for (let i = 0; i < historySmooth.length; i++) {
             const x = padL + (i / (MAX_HISTORY - 1)) * plotW;
@@ -1350,7 +2920,6 @@
         chartCtx.stroke();
         chartCtx.setLineDash([]);
 
-        // Instant SPDE curve
         chartCtx.beginPath();
         for (let i = 0; i < historyInstant.length; i++) {
             const x = padL + (i / (MAX_HISTORY - 1)) * plotW;
@@ -1364,7 +2933,7 @@
     }
 
     // ============================================================================
-    // 9. UI SYNCHRONIZATION & SOURCE LIST MANAGEMENT
+    // 13. UI STATE SYNC, 4-MODE CONTROLLER & SOURCE PILL LIST
     // ============================================================================
     function getVietnameseCompassName(deg) {
         const dirs = ['Đông', 'Đông-Bắc', 'Bắc', 'Tây-Bắc', 'Tây', 'Tây-Nam', 'Nam', 'Đông-Nam'];
@@ -1394,35 +2963,106 @@
         document.getElementById('sliderS0').value = params.S0;
         document.getElementById('valS0').textContent = `${Math.round(params.S0)} µg/m³·s`;
 
+        document.getElementById('sliderVWall').value = params.vWall;
         renderCompass();
+    }
+
+    function updateWallBCUI() {
+        const isRobin = params.wallBC === 'robin';
+        document.querySelectorAll('.wallbc-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-wallbc') === params.wallBC);
+        });
+        const robinBox = document.getElementById('robinSliderBox');
+        const valEl = document.getElementById('valVWall');
+        const headerBadge = document.getElementById('headerBcBadge');
+
+        if (robinBox) robinBox.style.opacity = isRobin ? '1' : '0.5';
+        if (valEl) {
+            valEl.textContent = isRobin
+                ? `v_d = ${params.vWall.toFixed(2)} (Hấp thụ)`
+                : `${params.vWall.toFixed(2)} (Đang tắt - Neumann)`;
+        }
+        if (headerBadge) {
+            headerBadge.textContent = isRobin ? `∂B: Robin (v_d=${params.vWall.toFixed(2)})` : '∂B: Neumann (∂C/∂n=0)';
+        }
+    }
+
+    function updateBuildingBadgeUI() {
+        const badge = document.getElementById('buildingCountBadge');
+        if (badge) {
+            badge.textContent = `${countBuildingCells()} ô nhà`;
+        }
+    }
+
+    function updateWaypointDraftUI() {
+        const badge = document.getElementById('waypointDraftBadge');
+        const row = document.getElementById('polylineActionRow');
+        if (badge) {
+            badge.textContent = mobileConfig.trajType === 'random'
+                ? 'Click 1 điểm để thả'
+                : `${draftWaypoints.length} điểm dừng`;
+        }
+        if (row) {
+            row.style.display = mobileConfig.trajType === 'random' ? 'none' : 'flex';
+        }
     }
 
     window.removeSourceAtIndex = function (idx) {
         if (idx >= 0 && idx < sources.length) {
             const removed = sources.splice(idx, 1)[0];
             updateSourceCountUI();
-            showToast(`🗑️ Đã xóa nguồn ô nhiễm: ${removed.label}`);
+            showToast(`🗑️ Đã xóa nguồn: ${removed.label}`);
+        }
+    };
+
+    window.toggleMobileSourcePause = function (idx) {
+        if (idx >= 0 && idx < sources.length && sources[idx].type === 'mobile') {
+            const src = sources[idx];
+            src.paused = !src.paused;
+            updateSourceCountUI();
+            showToast(src.paused ? `⏸ Đã tạm dừng: ${src.label}` : `▶ Tiếp tục di chuyển: ${src.label}`);
         }
     };
 
     function updateSourceCountUI() {
         const badge = document.getElementById('sourceCountBadge');
         if (badge) {
-            badge.textContent = `${sources.length} nguồn đang phát`;
+            badge.textContent = `${sources.length} nguồn`;
         }
         const listEl = document.getElementById('activeSourcesList');
         if (!listEl) return;
+
         if (sources.length === 0) {
-            listEl.innerHTML = `<span class="text-[11px] text-slate-500 italic px-1">Chưa có nguồn phát thải nào. Bật nút "Tạo Nguồn Ô Nhiễm" rồi click vào bản đồ TP.HCM!</span>`;
+            listEl.innerHTML = `<span class="text-[11px] text-slate-500 italic px-1">Chưa có nguồn phát thải nào. Chọn chế độ "Nguồn đứng yên" hoặc "Nguồn di động" để thêm!</span>`;
             return;
         }
-        listEl.innerHTML = sources.map((s, idx) => `
-            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                <span>${s.label}</span>
-                <button type="button" onclick="window.removeSourceAtIndex(${idx})" class="text-amber-400 hover:text-rose-400 font-bold ml-0.5" title="Xóa nguồn này">×</button>
-            </span>
-        `).join('');
+
+        listEl.innerHTML = sources.map((s, idx) => {
+            if (s.type === 'mobile') {
+                const iconCls = s.vehicleKind === 'ship' ? 'fa-ship text-purple-300' : 'fa-truck-fast text-cyan-300';
+                const pillCls = s.vehicleKind === 'ship'
+                    ? 'bg-purple-500/15 text-purple-200 border-purple-500/35'
+                    : 'bg-cyan-500/15 text-cyan-200 border-cyan-500/35';
+                const pauseIcon = s.paused ? '▶' : '⏸';
+                const spdTxt = s.paused ? 'Dừng' : `${s.speed.toFixed(1)}ô/s`;
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium border ${pillCls}">
+                        <i class="fa-solid ${iconCls} text-[10px]"></i>
+                        <span class="truncate max-w-[135px]" title="${s.label}">${s.label}</span>
+                        <span class="text-[9px] font-mono opacity-80">(${spdTxt})</span>
+                        <button type="button" onclick="window.toggleMobileSourcePause(${idx})" class="hover:text-white font-bold px-0.5" title="Tạm dừng / Chạy nguồn di động này">${pauseIcon}</button>
+                        <button type="button" onclick="window.removeSourceAtIndex(${idx})" class="text-slate-400 hover:text-rose-400 font-bold" title="Xóa nguồn này">×</button>
+                    </span>
+                `;
+            }
+            return `
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30">
+                    <i class="fa-solid fa-industry text-amber-400 text-[10px]"></i>
+                    <span class="truncate max-w-[155px]" title="${s.label}">${s.label}</span>
+                    <button type="button" onclick="window.removeSourceAtIndex(${idx})" class="text-amber-400 hover:text-rose-400 font-bold ml-0.5" title="Xóa nguồn này">×</button>
+                </span>
+            `;
+        }).join('');
     }
 
     function updateStationBadgeUI() {
@@ -1434,77 +3074,227 @@
         }
     }
 
-    function updateSourceModeUI() {
-        const btn = document.getElementById('toggleSourceModeBtn');
-        const dot = document.getElementById('sourceModeDot');
-        const label = document.getElementById('sourceModeLabel');
-        const actionBadge = document.getElementById('sourceModeActionBadge');
+    function setInteractionMode(newMode) {
+        interactionMode = newMode;
+        if (newMode !== 'mobile_source') {
+            draftWaypoints = [];
+        }
+
+        const activeCls = `active-${newMode}`;
+        document.querySelectorAll('.mode-select-btn, .toolbar-mode-btn').forEach(btn => {
+            btn.classList.remove('active-station', 'active-static_source', 'active-mobile_source', 'active-building');
+            if (btn.getAttribute('data-mode') === newMode) {
+                btn.classList.add(activeCls);
+            }
+        });
+
+        const mobPanel = document.getElementById('mobileSourceSubPanel');
+        const bldgPanel = document.getElementById('buildingSubPanel');
         const hint = document.getElementById('interactionHintText');
         const bannerDot = document.getElementById('bannerIndicatorDot');
         const bannerText = document.getElementById('bannerModeText');
-        const toolbarBtn = document.getElementById('toolbarToggleSourceBtn');
-        const toolbarTxt = document.getElementById('toolbarSourceBtnText');
 
-        if (isSourcePlaceMode) {
-            btn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-between transition-all duration-200 border-2 bg-amber-500/20 border-amber-400 text-amber-200 source-btn-active shadow-lg';
-            dot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-ping';
-            label.textContent = 'Nút Tạo Nguồn Ô Nhiễm: ĐANG BẬT';
-            actionBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-400 text-slate-950 font-bold';
-            actionBadge.textContent = 'Bấm để TẮT';
-            hint.innerHTML = '<i class="fa-solid fa-fire-burner text-amber-400 mr-1"></i><b>CHẾ ĐỘ TẠO NGUỒN ĐANG BẬT:</b> Click chuột vào bất kỳ Quận/Huyện nào trên bản đồ TP.HCM để đặt nguồn phát thải bụi mịn mới. Khi không muốn tạo nữa, hãy bấm TẮT nút trên!';
-            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
-            bannerText.textContent = 'ĐANG BẬT TẠO NGUỒN Ô NHIỄM: Click vào bản đồ TP.HCM để đặt nguồn phát thải mới';
-            simCanvas.style.cursor = 'copy';
+        mobPanel.classList.toggle('hidden', newMode !== 'mobile_source');
+        bldgPanel.classList.toggle('hidden', newMode !== 'building');
 
-            if (toolbarBtn && toolbarTxt) {
-                toolbarBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 transition flex items-center gap-2 bg-amber-500/25 border-amber-400 text-amber-200 source-btn-active';
-                toolbarTxt.textContent = 'Tạo nguồn ô nhiễm: ĐANG BẬT (Click bản đồ)';
-            }
-        } else {
-            btn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-between transition-all duration-200 border-2 bg-slate-800/90 border-slate-700 text-slate-200 hover:border-slate-500 shadow-md';
-            dot.className = 'w-3 h-3 rounded-full bg-slate-400';
-            label.textContent = 'Nút Tạo Nguồn Ô Nhiễm: ĐANG TẮT';
-            actionBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-700 text-slate-300';
-            actionBadge.textContent = 'Bấm để BẬT';
-            hint.innerHTML = '<i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>Khi <b>ĐANG TẮT</b>: Click lên bản đồ TP.HCM để dời <b>Trạm quan trắc AQI</b> tới Quận/Huyện cần đo (hoặc kéo chuột xoay 3D) mà không tạo nguồn ô nhiễm.';
-            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
-            bannerText.textContent = viewMode === '2D'
-                ? 'Chế độ Trạm quan trắc (Tạo nguồn TẮT): Click lên bản đồ TP.HCM để dời Trạm đo AQI'
-                : 'Chế độ 3D (Tạo nguồn TẮT): Kéo chuột để xoay 3D hoặc click để dời Trạm đo AQI';
+        if (newMode === 'station') {
+            hint.innerHTML = '<i class="fa-solid fa-tower-broadcast text-sky-400 mr-1"></i><b>Chế độ Trạm đo AQI:</b> Click lên vùng không khí TP.HCM để dời Trạm quan trắc (hoặc kéo chuột xoay góc nhìn 3D). Không đặt được trong khối nhà.';
+            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
+            bannerText.textContent = viewMode === '3D'
+                ? 'Chế độ 3D • Trạm AQI: Kéo chuột xoay 3D hoặc click vùng thoáng để dời Trạm đo'
+                : 'Chế độ Trạm đo AQI: Click vùng không khí trên bản đồ TP.HCM để đo PM2.5';
             simCanvas.style.cursor = viewMode === '3D' ? 'grab' : 'crosshair';
+        } else if (newMode === 'static_source') {
+            hint.innerHTML = '<i class="fa-solid fa-industry text-amber-400 mr-1"></i><b>Chế độ Nguồn đứng yên:</b> Click 1 điểm không khí trên bản đồ TP.HCM để đặt ống khói nhà máy hoặc điểm đốt sinh khối cố định.';
+            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0';
+            bannerText.textContent = 'Chế độ Nguồn đứng yên: Click vào điểm không khí trên bản đồ để đặt ống khói cố định';
+            simCanvas.style.cursor = 'copy';
+        } else if (newMode === 'mobile_source') {
+            const modeDesc = mobileConfig.trajType === 'random'
+                ? 'Click 1 điểm không khí trên bản đồ để thả phương tiện chạy ngẫu nhiên SDE (tự tránh tòa nhà).'
+                : 'Click lần lượt nhiều điểm để vẽ tuyến đường xe chạy; nhấn <b>Hoàn tất tuyến</b>, <b>Enter</b> hoặc <b>Click đúp</b> để chạy (<b>Esc</b> để hủy).';
+            hint.innerHTML = `<i class="fa-solid fa-truck-fast text-cyan-400 mr-1"></i><b>Chế độ Nguồn di động:</b> ${modeDesc}`;
+            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0';
+            bannerText.textContent = mobileConfig.trajType === 'random'
+                ? 'Nguồn di động (SDE): Click 1 điểm trên bản đồ để thả xe chuyển động ngẫu nhiên'
+                : 'Nguồn di động (Vẽ tuyến): Click các điểm tạo đường đi • Đúp chuột hoặc Enter để thả xe';
+            simCanvas.style.cursor = 'crosshair';
+            updateWaypointDraftUI();
+        } else if (newMode === 'building') {
+            const toolText = buildingTool === 'rect'
+                ? 'Kéo thả hình chữ nhật trên bản đồ 2D để dựng khối cao ốc chắn gió.'
+                : (buildingTool === 'brush' ? 'Nhấn giữ và quét chuột để vẽ cụm nhà đô thị.' : 'Nhấn giữ và quét chuột để tẩy xóa vật cản, mở lại hành lang gió.');
+            hint.innerHTML = `<i class="fa-solid fa-city text-teal-400 mr-1"></i><b>Chế độ Địa hình Tòa nhà:</b> ${toolText}`;
+            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0';
+            bannerText.textContent = `Vẽ Tòa nhà (${buildingTool === 'rect' ? 'Kéo khối chữ nhật' : (buildingTool === 'brush' ? 'Cọ vẽ cụm nhà' : 'Tẩy vật cản')}): Trường gió CFD u(x,y) tự cập nhật`;
+            simCanvas.style.cursor = 'cell';
+        }
+    }
 
-            if (toolbarBtn && toolbarTxt) {
-                toolbarBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-2 bg-slate-800 border-slate-700 text-slate-200 hover:border-amber-400/60';
-                toolbarTxt.textContent = 'Tạo nguồn ô nhiễm: TẮT (Bấm để Bật)';
+    function finalizeDraftMobileRoute() {
+        if (draftWaypoints.length < 2) {
+            showToast('⚠️ Hãy click ít nhất 2 điểm trên bản đồ để tạo tuyến đường cho nguồn di động!');
+            return;
+        }
+        const firstLm = findNearestLandmark(draftWaypoints[0].x, draftWaypoints[0].y);
+        const lastLm = findNearestLandmark(draftWaypoints[draftWaypoints.length - 1].x, draftWaypoints[draftWaypoints.length - 1].y);
+        const isLoop = mobileConfig.trajType === 'loop' || mobileConfig.routeBehavior === 'loop';
+        const routeLabel = isLoop
+            ? `Vòng xe ${firstLm.name} (${draftWaypoints.length} điểm)`
+            : `Tuyến xe ${firstLm.name} → ${lastLm.name}`;
+
+        const newMob = createMobileSource({
+            vehicleKind: 'truck',
+            motionMode: mobileConfig.trajType,
+            routeBehavior: mobileConfig.trajType === 'loop' ? 'loop' : mobileConfig.routeBehavior,
+            waypoints: draftWaypoints.slice(),
+            speed: mobileConfig.speed,
+            power: params.S0 * 0.9,
+            vitEnabled: mobileConfig.vitEnabled,
+            resuspEnabled: mobileConfig.resuspEnabled,
+            label: routeLabel
+        });
+
+        sources.push(newMob);
+        draftWaypoints = [];
+        updateWaypointDraftUI();
+        updateSourceCountUI();
+        showToast(`🚚 Đã hoàn tất tuyến và thả nguồn di động: ${routeLabel}`);
+    }
+
+    // ============================================================================
+    // 14. DOM EVENT BINDINGS & CLEAN POINTER / TOUCH / KEYBOARD SEPARATION
+    // ============================================================================
+    document.querySelectorAll('.mode-select-btn, .toolbar-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setInteractionMode(btn.getAttribute('data-mode'));
+        });
+    });
+
+    document.querySelectorAll('.traj-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            mobileConfig.trajType = btn.getAttribute('data-traj');
+            draftWaypoints = [];
+            document.querySelectorAll('.traj-type-btn').forEach(b => {
+                b.classList.toggle('active', b === btn);
+            });
+            setInteractionMode('mobile_source');
+        });
+    });
+
+    document.getElementById('finishRouteBtn').addEventListener('click', finalizeDraftMobileRoute);
+    document.getElementById('cancelRouteBtn').addEventListener('click', () => {
+        draftWaypoints = [];
+        updateWaypointDraftUI();
+        showToast('✖ Đã hủy tuyến đường đang vẽ.');
+    });
+
+    window.addEventListener('keydown', (e) => {
+        if (interactionMode === 'mobile_source' && draftWaypoints.length > 0) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                finalizeDraftMobileRoute();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                draftWaypoints = [];
+                updateWaypointDraftUI();
+                showToast('✖ Đã hủy tuyến đường đang vẽ.');
             }
         }
-    }
+    });
 
-    function toggleSourceCreationMode() {
-        isSourcePlaceMode = !isSourcePlaceMode;
-        updateSourceModeUI();
-        if (isSourcePlaceMode) {
-            showToast('🔥 Đã BẬT chế độ Tạo nguồn ô nhiễm: Click lên bản đồ TP.HCM để đặt nguồn!');
-        } else {
-            showToast('🛡️ Đã TẮT chế độ Tạo nguồn ô nhiễm: Click bản đồ sẽ dời Trạm quan trắc AQI.');
+    document.getElementById('sliderMobileSpeed').addEventListener('input', (e) => {
+        mobileConfig.speed = parseFloat(e.target.value);
+        const kmh = Math.round(mobileConfig.speed * 16);
+        document.getElementById('valMobileSpeed').textContent = `${mobileConfig.speed.toFixed(1)} ô/s (~${kmh} km/h)`;
+        sources.forEach(s => {
+            if (s.type === 'mobile') s.speed = mobileConfig.speed;
+        });
+        updateSourceCountUI();
+    });
+
+    document.getElementById('selectRouteBehavior').addEventListener('change', (e) => {
+        mobileConfig.routeBehavior = e.target.value;
+        sources.forEach(s => {
+            if (s.type === 'mobile' && s.motionMode !== 'random' && s.motionMode !== 'loop') {
+                s.routeBehavior = mobileConfig.routeBehavior;
+            }
+        });
+    });
+
+    document.getElementById('chkMobileVIT').addEventListener('change', (e) => {
+        mobileConfig.vitEnabled = e.target.checked;
+        sources.forEach(s => {
+            if (s.type === 'mobile') s.vitEnabled = mobileConfig.vitEnabled;
+        });
+    });
+
+    document.getElementById('chkMobileResusp').addEventListener('change', (e) => {
+        mobileConfig.resuspEnabled = e.target.checked;
+        sources.forEach(s => {
+            if (s.type === 'mobile') s.resuspEnabled = mobileConfig.resuspEnabled;
+        });
+    });
+
+    document.querySelectorAll('.mobile-route-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            spawnPresetMobileRoute(btn.getAttribute('data-route-preset'), false);
+        });
+    });
+
+    // Building sub-tools & Wall BCs
+    document.querySelectorAll('.btool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            buildingTool = btn.getAttribute('data-btool');
+            document.querySelectorAll('.btool-btn').forEach(b => {
+                b.classList.toggle('active', b === btn);
+            });
+            setInteractionMode('building');
+        });
+    });
+
+    document.querySelectorAll('.wallbc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            params.wallBC = btn.getAttribute('data-wallbc');
+            updateWallBCUI();
+            showToast(params.wallBC === 'robin'
+                ? `🌿 Đã bật Tường cây xanh hấp thụ (Robin: v_d = ${params.vWall.toFixed(2)})`
+                : '🧱 Đã bật Tường bê tông không thấm (Neumann: ∂C/∂n = 0)');
+        });
+    });
+
+    document.getElementById('sliderVWall').addEventListener('input', (e) => {
+        params.vWall = parseFloat(e.target.value);
+        if (params.wallBC !== 'robin') {
+            params.wallBC = 'robin';
         }
-    }
+        updateWallBCUI();
+    });
 
-    document.getElementById('toggleSourceModeBtn').addEventListener('click', toggleSourceCreationMode);
-    document.getElementById('toolbarToggleSourceBtn').addEventListener('click', toggleSourceCreationMode);
+    document.getElementById('clearBuildingsBtn').addEventListener('click', () => {
+        clearAllBuildings(false);
+    });
 
+    document.querySelectorAll('.building-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            loadBuildingPreset(btn.getAttribute('data-bpreset'), false);
+        });
+    });
+
+    // Clear & Pause controls
     document.getElementById('clearSourcesBtn').addEventListener('click', () => {
         sources = [];
+        draftWaypoints = [];
+        updateWaypointDraftUI();
         updateSourceCountUI();
-        showToast('🗑️ Đã xóa toàn bộ nguồn phát thải trên bản đồ TP.HCM.');
+        showToast('🗑️ Đã xóa toàn bộ nguồn tĩnh và nguồn di động trên bản đồ.');
     });
 
     document.getElementById('clearAirBtn').addEventListener('click', () => {
-        C.fill(AMBIENT_BG_HCMC);
-        C_next.fill(AMBIENT_BG_HCMC);
+        resetAirConcentrationField(AMBIENT_BG_HCMC);
         historyInstant.length = 0;
         historySmooth.length = 0;
-        showToast('🌬️ Đã làm mới bầu không khí TP.HCM về mức nền tự nhiên.');
+        showToast('🌬️ Đã làm sạch bầu khí quyển TP.HCM về mức nền tự nhiên (giữ nguyên tòa nhà & nguồn).');
     });
 
     document.getElementById('pauseResumeBtn').addEventListener('click', () => {
@@ -1525,12 +3315,11 @@
 
     document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const key = btn.getAttribute('data-preset');
-            loadPreset(key);
+            loadPreset(btn.getAttribute('data-preset'));
         });
     });
 
-    // Sliders
+    // Atmospheric Sliders
     document.getElementById('sliderK').addEventListener('input', (e) => {
         params.K = parseFloat(e.target.value);
         syncSlidersFromParams();
@@ -1538,10 +3327,12 @@
     document.getElementById('sliderU').addEventListener('input', (e) => {
         params.windSpeed = parseFloat(e.target.value);
         syncSlidersFromParams();
+        stepCFD(0.22, 18);
     });
     document.getElementById('sliderTheta').addEventListener('input', (e) => {
         params.windAngle = parseFloat(e.target.value);
         syncSlidersFromParams();
+        stepCFD(0.22, 18);
     });
     document.getElementById('sliderLambda').addEventListener('input', (e) => {
         params.lambda = parseFloat(e.target.value);
@@ -1554,10 +3345,12 @@
     document.getElementById('sliderS0').addEventListener('input', (e) => {
         params.S0 = parseFloat(e.target.value);
         syncSlidersFromParams();
-        sources.forEach(s => { s.power = params.S0; });
+        sources.forEach(s => {
+            s.power = s.type === 'mobile' ? params.S0 * 0.9 : params.S0;
+        });
     });
 
-    // Interactive Compass Click/Drag
+    // Interactive Compass
     function updateWindFromCompassEvent(e) {
         const rect = compassCanvas.getBoundingClientRect();
         const cx = rect.width / 2;
@@ -1568,6 +3361,7 @@
         if (deg < 0) deg += 360;
         params.windAngle = Math.round(deg);
         syncSlidersFromParams();
+        stepCFD(0.22, 18);
     }
     let isDraggingCompass = false;
     compassCanvas.addEventListener('pointerdown', (e) => {
@@ -1581,7 +3375,7 @@
         isDraggingCompass = false;
     });
 
-    // 2D / 3D View Switcher
+    // 2D / 3D Switcher & Visual Toggles
     const view2DBtn = document.getElementById('view2DBtn');
     const view3DBtn = document.getElementById('view3DBtn');
     const resetCamBtn = document.getElementById('resetCamera3DBtn');
@@ -1591,7 +3385,7 @@
         view2DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow';
         view3DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200';
         resetCamBtn.classList.add('hidden');
-        updateSourceModeUI();
+        setInteractionMode(interactionMode);
         if (hcmMap) setTimeout(() => hcmMap.invalidateSize(), 50);
     });
 
@@ -1600,7 +3394,7 @@
         view3DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow';
         view2DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200';
         resetCamBtn.classList.remove('hidden');
-        updateSourceModeUI();
+        setInteractionMode(interactionMode);
     });
 
     resetCamBtn.addEventListener('click', () => {
@@ -1608,6 +3402,9 @@
         camera3D.pitch = 0.64;
     });
 
+    document.getElementById('toggleWindVectors').addEventListener('change', (e) => {
+        showWindVectors = e.target.checked;
+    });
     document.getElementById('toggleHcmLabels').addEventListener('change', (e) => {
         showHcmLabels = e.target.checked;
     });
@@ -1618,48 +3415,13 @@
         showContours = e.target.checked;
     });
 
-    // ============================================================================
-    // 10. CANVAS POINTER INTERACTION (CREATE POLLUTION SOURCE vs MOVE STATION)
-    // ============================================================================
-    simCanvas.addEventListener('pointerdown', (e) => {
+    // Canvas Coordinate Conversion (Handles both 2D Map & 3D Floor Unprojection)
+    function clientEventToGrid(e) {
         const rect = simCanvas.getBoundingClientRect();
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
-
-        camera3D.isDragging = true;
-        camera3D.lastX = px;
-        camera3D.lastY = py;
-        camera3D.dragDistance = 0;
-    });
-
-    window.addEventListener('pointermove', (e) => {
-        if (!camera3D.isDragging) return;
-        const rect = simCanvas.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-        const dx = px - camera3D.lastX;
-        const dy = py - camera3D.lastY;
-        camera3D.dragDistance += Math.hypot(dx, dy);
-
-        if (viewMode === '3D' && !isSourcePlaceMode) {
-            camera3D.yaw += dx * 0.008;
-            camera3D.pitch = Math.min(1.25, Math.max(0.22, camera3D.pitch + dy * 0.006));
-        }
-
-        camera3D.lastX = px;
-        camera3D.lastY = py;
-    });
-
-    simCanvas.addEventListener('pointerup', (e) => {
-        const wasClick = camera3D.dragDistance < 6;
-        camera3D.isDragging = false;
-        if (!wasClick) return;
-
-        const rect = simCanvas.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-
         let gx, gy;
+
         if (viewMode === '2D') {
             gx = Math.round((px / rect.width) * (NX - 1));
             gy = Math.round(((rect.height - py) / rect.height) * (NY - 1));
@@ -1668,46 +3430,218 @@
             gx = floorPt.x;
             gy = floorPt.y;
         }
-
         gx = Math.min(NX - 3, Math.max(2, gx));
         gy = Math.min(NY - 3, Math.max(2, gy));
+        return { px, py, gx, gy };
+    }
 
+    simCanvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        simCanvas.setPointerCapture(e.pointerId);
+
+        const pt = clientEventToGrid(e);
+        pointerState.isDown = true;
+        pointerState.startX = pt.px;
+        pointerState.startY = pt.py;
+        pointerState.currX = pt.px;
+        pointerState.currY = pt.py;
+        pointerState.startGridX = pt.gx;
+        pointerState.startGridY = pt.gy;
+        pointerState.currGridX = pt.gx;
+        pointerState.currGridY = pt.gy;
+        pointerState.dragDistance = 0;
+        pointerState.brushModified = false;
+
+        // Building Tools in 2D (or non-orbit)
+        if (interactionMode === 'building' && viewMode === '2D') {
+            if (buildingTool === 'rect') {
+                pointerState.rectActive = true;
+            } else if (buildingTool === 'brush') {
+                if (applyBuildingBrush(pt.gx, pt.gy, 1, false)) {
+                    pointerState.brushModified = true;
+                }
+            } else if (buildingTool === 'erase') {
+                if (applyBuildingBrush(pt.gx, pt.gy, 1, true)) {
+                    pointerState.brushModified = true;
+                }
+            }
+        }
+    });
+
+    simCanvas.addEventListener('pointermove', (e) => {
+        const pt = clientEventToGrid(e);
+        pointerState.hasHover = true;
+
+        if (!pointerState.isDown) {
+            pointerState.currGridX = pt.gx;
+            pointerState.currGridY = pt.gy;
+            return;
+        }
+
+        const dx = pt.px - pointerState.currX;
+        const dy = pt.py - pointerState.currY;
+        pointerState.dragDistance += Math.hypot(dx, dy);
+        pointerState.currX = pt.px;
+        pointerState.currY = pt.py;
+        pointerState.currGridX = pt.gx;
+        pointerState.currGridY = pt.gy;
+
+        if (viewMode === '3D') {
+            // In 3D mode, dragging always orbits the 3D camera smoothly
+            camera3D.yaw += dx * 0.008;
+            camera3D.pitch = Math.min(1.25, Math.max(0.22, camera3D.pitch + dy * 0.006));
+            return;
+        }
+
+        if (interactionMode === 'building') {
+            if (buildingTool === 'brush') {
+                if (applyBuildingBrush(pt.gx, pt.gy, 1, false)) {
+                    pointerState.brushModified = true;
+                    stepCFD(0.18, 10);
+                }
+            } else if (buildingTool === 'erase') {
+                if (applyBuildingBrush(pt.gx, pt.gy, 1, true)) {
+                    pointerState.brushModified = true;
+                    stepCFD(0.18, 10);
+                }
+            }
+        }
+    });
+
+    simCanvas.addEventListener('pointerleave', () => {
+        pointerState.hasHover = false;
+    });
+
+    simCanvas.addEventListener('pointerup', (e) => {
+        if (!pointerState.isDown) return;
+        pointerState.isDown = false;
+
+        const pt = clientEventToGrid(e);
+        const wasClick = pointerState.dragDistance < 6;
+
+        // 1. Handle Building Mode Finalization
+        if (interactionMode === 'building') {
+            if (viewMode === '2D' && buildingTool === 'rect' && pointerState.rectActive) {
+                pointerState.rectActive = false;
+                fillBuildingRect(pointerState.startGridX, pointerState.startGridY, pt.gx, pt.gy, 175);
+                sanitizeEntitiesAfterBuildingEdit();
+                warmupCFD(14);
+                showToast('🏢 Đã dựng khối tòa nhà và tính lại trường dòng chảy CFD u(x,y)!');
+                return;
+            }
+            if (pointerState.brushModified) {
+                sanitizeEntitiesAfterBuildingEdit();
+                warmupCFD(12);
+                pointerState.brushModified = false;
+                return;
+            }
+            if (viewMode === '3D' && wasClick) {
+                if (buildingTool === 'erase') {
+                    applyBuildingBrush(pt.gx, pt.gy, 1, true);
+                } else {
+                    fillBuildingRect(pt.gx - 1, pt.gy - 1, pt.gx + 1, pt.gy + 1, 185);
+                }
+                sanitizeEntitiesAfterBuildingEdit();
+                warmupCFD(12);
+                return;
+            }
+            return;
+        }
+
+        // For Station / Static Source / Mobile Source, ignore camera drag gestures
+        if (!wasClick) return;
+
+        const gx = pt.gx;
+        const gy = pt.gy;
         const nearLm = findNearestLandmark(gx, gy);
 
-        if (isSourcePlaceMode) {
-            const newLabel = `Nguồn #${sources.length + 1} (${nearLm.name})`;
-            sources.push({
-                x: gx,
-                y: gy,
-                power: params.S0,
-                label: newLabel
-            });
-            C[gy * NX + gx] = Math.min(MAX_CONCENTRATION, C[gy * NX + gx] + params.S0 * 0.65);
-            updateSourceCountUI();
-            showToast(`🏭 Đã tạo ${newLabel} với công suất ${params.S0} µg/m³·s`);
-        } else {
+        // 2. Mode: AQI Monitoring Station
+        if (interactionMode === 'station') {
+            if (isObstacleCell(gx, gy)) {
+                showToast('⚠️ Không thể đặt Trạm đo AQI bên trong khối tòa nhà! Hãy click vào vùng thoáng khí.');
+                return;
+            }
             station.x = gx;
             station.y = gy;
             updateStationBadgeUI();
             showToast(`📡 Đã dời Trạm quan trắc AQI tới khu vực ${nearLm.name}`);
+            return;
+        }
+
+        // 3. Mode: Stationary Source
+        if (interactionMode === 'static_source') {
+            if (isObstacleCell(gx, gy)) {
+                showToast('⚠️ Không thể đặt ống khói bên trong khối tòa nhà! Hãy chọn ô không khí.');
+                return;
+            }
+            const newLabel = `Ống khói #${sourceIdCounter} (${nearLm.name})`;
+            const src = createStaticSource(gx, gy, params.S0, newLabel);
+            sources.push(src);
+            injectGaussianKernelAtPoint(src.x, src.y, params.S0 * 0.45);
+            updateSourceCountUI();
+            showToast(`🏭 Đã đặt ${newLabel} (${params.S0} µg/m³·s)`);
+            return;
+        }
+
+        // 4. Mode: Mobile Source
+        if (interactionMode === 'mobile_source') {
+            if (isObstacleCell(gx, gy)) {
+                showToast('⚠️ Điểm quỹ đạo nằm trong tòa nhà! Hãy chọn vị trí trên đường/không khí.');
+                return;
+            }
+            if (mobileConfig.trajType === 'random') {
+                const label = `Xe SDE #${sourceIdCounter} (${nearLm.name})`;
+                const sdeSrc = createMobileSource({
+                    vehicleKind: 'motorbike',
+                    motionMode: 'random',
+                    x: gx,
+                    y: gy,
+                    speed: mobileConfig.speed,
+                    power: params.S0 * 0.88,
+                    vitEnabled: mobileConfig.vitEnabled,
+                    resuspEnabled: mobileConfig.resuspEnabled,
+                    label
+                });
+                sources.push(sdeSrc);
+                updateSourceCountUI();
+                showToast(`🎲 Đã thả nguồn chuyển động ngẫu nhiên: ${label}`);
+            } else {
+                // Avoid duplicate consecutive waypoint on double-click second event
+                const lastWp = draftWaypoints[draftWaypoints.length - 1];
+                if (!lastWp || lastWp.x !== gx || lastWp.y !== gy) {
+                    draftWaypoints.push({ x: gx, y: gy });
+                    updateWaypointDraftUI();
+                }
+            }
+        }
+    });
+
+    simCanvas.addEventListener('dblclick', (e) => {
+        if (interactionMode === 'mobile_source' && mobileConfig.trajType !== 'random' && draftWaypoints.length >= 2) {
+            e.preventDefault();
+            finalizeDraftMobileRoute();
         }
     });
 
     // ============================================================================
-    // 11. MAIN SIMULATION & ANALYTICS LOOP
+    // 15. MAIN 60 FPS SIMULATION & ANALYTICS LOOP (ZERO ALLOCATIONS IN LOOP)
     // ============================================================================
     let frameCounter = 0;
 
     function updateAnalyticsUI() {
-        let maxC = 0;
-        let sumC = 0;
-        const totalCells = NX * NY;
-        for (let i = 0; i < totalCells; i++) {
-            const val = C[i];
-            if (val > maxC) maxC = val;
-            sumC += val;
+        let maxC = 0.0;
+        let sumC = 0.0;
+        let airCount = 0;
+
+        for (let k = 0; k < N_CELLS; k++) {
+            if (obstacleMask[k] === 0) {
+                const val = C[k];
+                if (val > maxC) maxC = val;
+                sumC += val;
+                airCount++;
+            }
         }
-        const meanC = sumC / totalCells;
+        const meanC = airCount > 0 ? sumC / airCount : 0.0;
 
         document.getElementById('domainMaxVal').textContent = `${maxC.toFixed(1)} µg/m³`;
         document.getElementById('domainMeanVal').textContent = `${meanC.toFixed(1)} µg/m³`;
@@ -1740,9 +3674,11 @@
     function animate() {
         const rect = simCanvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-            if (simCanvas.width !== Math.floor(rect.width) || simCanvas.height !== Math.floor(rect.height)) {
-                simCanvas.width = Math.floor(rect.width);
-                simCanvas.height = Math.floor(rect.height);
+            const targetW = Math.floor(rect.width);
+            const targetH = Math.floor(rect.height);
+            if (simCanvas.width !== targetW || simCanvas.height !== targetH) {
+                simCanvas.width = targetW;
+                simCanvas.height = targetH;
                 if (hcmMap) {
                     hcmMap.invalidateSize();
                     hcmMap.fitBounds([[LAT_MIN, LON_MIN], [LAT_MAX, LON_MAX]], { animate: false, padding: [0, 0] });
@@ -1770,7 +3706,8 @@
     window.onload = function () {
         initLeafletMap();
         renderDustQuiz();
-        updateSourceModeUI();
+        setInteractionMode('station');
+        updateWallBCUI();
         loadPreset('industrial');
         updateAnalyticsUI();
         animate();
