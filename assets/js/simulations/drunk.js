@@ -1,3 +1,7 @@
+// ==============================================================
+// CHẾ ĐỘ 1: MÔ PHỎNG CƠ BẢN 1D / 2D / 3D TỰ DO (GIỮ NGUYÊN 100%)
+// ==============================================================
+
 // --- 1. Lấy các phần tử DOM ---
 const ui = {
     dimSelect: document.getElementById('dimSelect'),
@@ -32,15 +36,18 @@ let state = {
     maxDist: 10    // Giới hạn trục khoảng cách (Độ xa)
 };
 
+// Trạng thái chuyển đổi chế độ con trong #simView ('basic' | 'urban')
+let currentSubMode = 'basic';
+
 // Bảng màu cho các quỹ đạo
 const colorPalette = [
-    '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', 
+    '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6',
     '#ec4899', '#14b8a6', '#f43f5e', '#84cc16', '#0ea5e9',
     '#d946ef', '#f97316', '#06b6d4', '#eab308', '#6366f1'
 ];
 function getColor(i) { return colorPalette[i % colorPalette.length]; }
 
-// --- STREAMING_CHUNK: Hàm Cập nhật Bối cảnh (Context) ---
+// --- Hàm Cập nhật Bối cảnh (Context) ---
 function updateContext() {
     state.dim = parseInt(ui.dimSelect.value);
     if (state.dim === 1) {
@@ -55,7 +62,7 @@ function updateContext() {
     }
 }
 
-// --- STREAMING_CHUNK: Thuật toán Sinh dữ liệu Random Walk Rời rạc ---
+// --- Thuật toán Sinh dữ liệu Random Walk Rời rạc ---
 function generateWalks() {
     state.drunks = parseInt(ui.numDrunks.value);
     state.steps = parseInt(ui.numSteps.value);
@@ -72,15 +79,15 @@ function generateWalks() {
         for (let s = 1; s <= state.steps; s++) {
             if (state.dim === 1) {
                 cx += (Math.random() < 0.5) ? 1 : -1;
-                cy = 0; // Đưa về 0 vì biểu diễn đồ thị sẽ dùng trục thời gian riêng
-            } 
+                cy = 0;
+            }
             else if (state.dim === 2) {
                 const r = Math.floor(Math.random() * 4);
                 if (r === 0) cx += 1;
                 else if (r === 1) cx -= 1;
                 else if (r === 2) cy += 1;
                 else cy -= 1;
-            } 
+            }
             else if (state.dim === 3) {
                 const r = Math.floor(Math.random() * 6);
                 if (r === 0) cx += 1;
@@ -91,8 +98,7 @@ function generateWalks() {
                 else cz -= 1;
             }
 
-            // Tính khoảng cách Euclidean
-            let currentDist = Math.sqrt(cx*cx + cy*cy + cz*cz);
+            let currentDist = Math.sqrt(cx * cx + cy * cy + cz * cz);
 
             walk.t.push(s);
             walk.x.push(cx);
@@ -100,7 +106,6 @@ function generateWalks() {
             walk.z.push(cz);
             walk.dist.push(currentDist);
 
-            // Cập nhật Min/Max cho khung đồ thị
             let currentMax = Math.max(Math.abs(cx), Math.abs(cy), Math.abs(cz));
             if (currentMax > state.maxLimit) state.maxLimit = currentMax;
             if (currentDist > state.maxDist) state.maxDist = currentDist;
@@ -112,7 +117,7 @@ function generateWalks() {
     state.maxDist = Math.max(5, Math.ceil(state.maxDist + 2));
 }
 
-// --- STREAMING_CHUNK: Cấu hình Layout Đồ thị Plotly ---
+// --- Cấu hình Layout Đồ thị Plotly ---
 function getPlotLayout() {
     const bg = 'rgba(0,0,0,0)';
     const gridCol = '#334155';
@@ -131,12 +136,12 @@ function getPlotLayout() {
         layout.title = 'Vị trí theo thời gian (1D)';
         layout.xaxis = { title: 'Thời gian (Số bước)', range: [0, state.steps], gridcolor: gridCol, zerolinecolor: zeroCol };
         layout.yaxis = { title: 'Vị trí X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: '#ef4444', zerolinewidth: 2 };
-    } 
+    }
     else if (state.dim === 2) {
         layout.title = 'Quỹ đạo (2D)';
         layout.xaxis = { title: 'Trục X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol };
         layout.yaxis = { title: 'Trục Y', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, scaleanchor: 'x' };
-    } 
+    }
     else if (state.dim === 3) {
         layout.title = 'Quỹ đạo (3D)';
         layout.margin = { l: 0, r: 0, t: 30, b: 0 };
@@ -144,7 +149,7 @@ function getPlotLayout() {
             xaxis: { title: 'X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: '#1e293b', showbackground: true },
             yaxis: { title: 'Y', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: '#1e293b', showbackground: true },
             zaxis: { title: 'Z', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: '#1e293b', showbackground: true },
-            camera: { eye: {x: 1.5, y: 1.5, z: 1.2} }
+            camera: { eye: { x: 1.5, y: 1.5, z: 1.2 } }
         };
     }
     return layout;
@@ -166,7 +171,7 @@ function getDistancePlotLayout() {
     };
 }
 
-// --- STREAMING_CHUNK: Logic Render Frame Animation ---
+// --- Logic Render Frame Animation (Chế độ 1) ---
 function renderStep() {
     try {
         let trajTraces = [];
@@ -174,11 +179,9 @@ function renderStep() {
         let headX = [], headY = [], headZ = [], headTexts = [], headColors = [];
         let distHeadX = [], distHeadY = [], distHeadColors = [];
 
-        // Cài đặt Icon
         const icon = state.dim === 3 ? '🚁' : '🚶‍♂️';
 
-        // 1. Trace tâm (Ngôi nhà) cho đồ thị quỹ đạo
-        if(state.dim !== 1) {
+        if (state.dim !== 1) {
             trajTraces.push({
                 x: [0], y: [0], z: state.dim === 3 ? [0] : undefined,
                 mode: 'text',
@@ -188,16 +191,14 @@ function renderStep() {
             });
         }
 
-        // 2. Data Prep & Line Traces
         for (let i = 0; i < state.drunks; i++) {
             let w = state.walksData[i];
             let c = getColor(i);
 
-            // --- Vẽ Đồ thị Quỹ đạo ---
             let tx, ty, tz;
             if (state.dim === 1) {
-                tx = w.t.slice(0, state.currentStep + 1); // Trục X là Thời gian
-                ty = w.x.slice(0, state.currentStep + 1); // Trục Y là Vị trí
+                tx = w.t.slice(0, state.currentStep + 1);
+                ty = w.x.slice(0, state.currentStep + 1);
             } else {
                 tx = w.x.slice(0, state.currentStep + 1);
                 ty = w.y.slice(0, state.currentStep + 1);
@@ -218,7 +219,6 @@ function renderStep() {
             headTexts.push(icon);
             headColors.push(c);
 
-            // --- Vẽ Đồ thị Khoảng cách ---
             let dt = w.t.slice(0, state.currentStep + 1);
             let dd = w.dist.slice(0, state.currentStep + 1);
 
@@ -234,36 +234,33 @@ function renderStep() {
             distHeadColors.push(c);
         }
 
-        // 3. Traces cho Icon ở Đầu (Heads)
         trajTraces.push({
             x: headX, y: headY, z: state.dim === 3 ? headZ : undefined,
-            mode: 'markers+text', // Markers để hiện đốm màu nhận diện, Text để hiện Emoji
+            mode: 'markers+text',
             type: state.dim === 3 ? 'scatter3d' : 'scatter',
             text: headTexts,
             textfont: { size: 24 },
             textposition: 'top center',
-            marker: { size: 6, color: headColors, line: {color: 'white', width: 1} }
+            marker: { size: 6, color: headColors, line: { color: 'white', width: 1 } }
         });
 
         distTraces.push({
             x: distHeadX, y: distHeadY,
             mode: 'markers', type: 'scatter',
-            marker: { size: 8, color: distHeadColors, line: {color: 'white', width: 1} }
+            marker: { size: 8, color: distHeadColors, line: { color: 'white', width: 1 } }
         });
 
-        // Cập nhật DOM
         ui.progressText.innerText = state.currentStep;
 
-        // Plotly React (Cập nhật 2 biểu đồ song song)
-        Plotly.react(ui.chart, trajTraces, getPlotLayout(), {responsive: true, displayModeBar: false});
-        Plotly.react(ui.distChart, distTraces, getDistancePlotLayout(), {responsive: true, displayModeBar: false});
+        Plotly.react(ui.chart, trajTraces, getPlotLayout(), { responsive: true, displayModeBar: false });
+        Plotly.react(ui.distChart, distTraces, getDistancePlotLayout(), { responsive: true, displayModeBar: false });
     } catch (err) {
         console.error("Lỗi Render Đồ thị:", err);
         pauseAnimation();
     }
 }
 
-// --- STREAMING_CHUNK: Quản lý vòng lặp Animation ---
+// --- Quản lý vòng lặp Animation (Chế độ 1) ---
 function stepAnimation() {
     if (!state.isPlaying) return;
 
@@ -284,7 +281,7 @@ function playAnimation() {
     ui.btnPlay.classList.add('opacity-50', 'cursor-not-allowed');
     ui.btnPause.classList.remove('opacity-50', 'cursor-not-allowed');
 
-    if(state.animationTimer) clearInterval(state.animationTimer);
+    if (state.animationTimer) clearInterval(state.animationTimer);
 
     const intervalMs = 1000 / state.fps;
     state.animationTimer = setInterval(stepAnimation, intervalMs);
@@ -294,7 +291,7 @@ function pauseAnimation() {
     state.isPlaying = false;
     ui.btnPlay.classList.remove('opacity-50', 'cursor-not-allowed');
     ui.btnPause.classList.add('opacity-50', 'cursor-not-allowed');
-    if(state.animationTimer) clearInterval(state.animationTimer);
+    if (state.animationTimer) clearInterval(state.animationTimer);
 }
 
 function resetSimulation() {
@@ -305,7 +302,7 @@ function resetSimulation() {
     renderStep();
 }
 
-// --- STREAMING_CHUNK: Lắng nghe Sự kiện UI ---
+// --- Lắng nghe Sự kiện UI (Chế độ 1) ---
 ui.numDrunks.addEventListener('input', (e) => ui.numDrunksVal.innerText = e.target.value);
 ui.numSteps.addEventListener('input', (e) => {
     ui.numStepsVal.innerText = e.target.value;
@@ -315,14 +312,1621 @@ ui.speed.addEventListener('input', (e) => {
     ui.speedVal.innerText = e.target.value;
     state.fps = parseInt(e.target.value);
     if (state.isPlaying) {
-        playAnimation(); 
+        playAnimation();
     }
 });
 
-ui.btnPlay.addEventListener('click', () => { if(!state.isPlaying) playAnimation(); });
+ui.btnPlay.addEventListener('click', () => { if (!state.isPlaying) playAnimation(); });
 ui.btnPause.addEventListener('click', pauseAnimation);
 ui.btnReset.addEventListener('click', resetSimulation);
 ui.dimSelect.addEventListener('change', resetSimulation);
+
+// ==============================================================
+// CHẾ ĐỘ 2: MODULE BƯỚC ĐI NGẪU NHIÊN ĐÔ THỊ 2D (MARKOV + MONTE CARLO)
+// ==============================================================
+
+const URBAN_L = 21;
+const URBAN_CELLS = URBAN_L * URBAN_L; // 441 ô
+const URBAN_DIRS = [
+    { dx: 0, dy: -1, label: 'Bắc' },   // 0
+    { dx: 1, dy: 0, label: 'Đông' },   // 1
+    { dx: 0, dy: 1, label: 'Nam' },    // 2
+    { dx: -1, dy: 0, label: 'Tây' },   // 3
+    { dx: 0, dy: 0, label: 'Đứng yên / Xuất phát' } // 4: d_{-1} = (0,0)
+];
+const URBAN_NUM_STATES = URBAN_CELLS * 5; // 2.205 trạng thái mở rộng (v, d_{t-1})
+
+const urbanState = {
+    initialized: false,
+    obstacles: new Uint8Array(URBAN_CELLS), // 1 = Tòa nhà/Tường (thuộc O), 0 = Đường đi (thuộc V)
+    pubX: 3, pubY: 10,                      // Quán rượu xuất phát A
+    homeX: 17, homeY: 10,                   // Nhà hấp thụ H
+    activeTool: 'wall',                     // 'wall' | 'pub' | 'home'
+    activeMapPreset: 'utrap',
+    activeBehavPreset: 'drunk',
+
+    // Tham số Toán học
+    beta: 0.0,                              // Độ tỉnh táo nhớ vị trí nhà β ≥ 0
+    gamma: 0.0,                             // Quán tính bước chân γ ≥ 0
+    phiMode: 'euclidean',                   // 'euclidean' | 'geodesic'
+    lazyReflection: false,                  // false = Chuẩn hóa trên N(v), true = Lazy Neumann
+
+    // Tham số Mô phỏng & Hiển thị
+    numWalkers: 60,                         // M ∈ [1, 200] cho animation trực tiếp
+    activeEnsembleSize: 60,                 // Có thể là M hoặc 1.000 khi bấm chạy nhanh Monte Carlo
+    maxSteps: 300,                          // N ∈ [50, 1000]
+    fps: 30,
+    currentStep: 0,
+    isPlaying: false,
+    rafId: null,
+    lastStepTimestamp: 0,
+    lastPlotRenderTime: 0,
+
+    // Cờ kiểm tra liên thông & Dữ liệu trường thế
+    isConnected: true,
+    geodesicDist: new Float64Array(URBAN_CELLS),
+    euclideanDist: new Float64Array(URBAN_CELLS),
+    potentialField: new Float64Array(URBAN_CELLS),
+    maxFinitePotential: 1,
+
+    // Bảng chuyển tiếp Markov thưa trên (v, d_{t-1})
+    transCount: new Uint8Array(URBAN_NUM_STATES),
+    transNextCell: new Int16Array(URBAN_NUM_STATES * 4),
+    transNextDir: new Uint8Array(URBAN_NUM_STATES * 4),
+    transProb: new Float64Array(URBAN_NUM_STATES * 4),
+    transCumProb: new Float64Array(URBAN_NUM_STATES * 4),
+    reachableStates: [],
+
+    // Kết quả Lý thuyết Markov chính xác P_home(t) = 1 - e_A^T Q^t 1
+    theoryCumProb: new Float64Array(301),
+    theoryStepPMF: new Float64Array(301),
+    theoryCondMfpt: null,
+
+    // Kết quả Thực nghiệm Monte Carlo
+    walkersDisplay: [],                     // Tối đa 200 hạt để vẽ quỹ đạo mượt 60 FPS
+    mcArrivedByStep: new Uint32Array(301),  // Số hạt có τ_H ≤ t
+    mcHitStepCount: new Uint32Array(301),   // Số hạt chạm đích đúng tại bước t
+    mcHitTimes: [],                         // Danh sách các giá trị τ_H hữu hạn ≤ N
+    visitCounts: new Uint32Array(URBAN_CELLS), // Lượt ghé thăm tích lũy tới bước hiện tại
+    maxVisitCount: 1,
+
+    // Lớp phủ & Tab đồ thị
+    showPotential: true,
+    showHeatmap: true,
+    showTrails: true,
+    plotTab: 'prob',                        // 'prob' (Tab A) | 'hist' (Tab B)
+
+    // Vẽ Canvas & Tương tác chuột
+    offscreenCanvas: null,
+    isPointerDown: false,
+    paintWallValue: 1,
+    mapDirtyDuringDrag: false,
+    hoverCellX: -1,
+    hoverCellY: -1
+};
+
+function cellIndex(x, y) {
+    return y * URBAN_L + x;
+}
+
+// --- Chuyển đổi giữa Chế độ 1 (Cơ bản) và Chế độ 2 (Đô thị 2D) ---
+function switchSubMode(mode) {
+    if (mode === currentSubMode) return;
+    currentSubMode = mode;
+
+    const btnBasic = document.getElementById('subModeBasicBtn');
+    const btnUrban = document.getElementById('subModeUrbanBtn');
+    const basicMain = document.getElementById('basicModeMain');
+    const urbanSec = document.getElementById('urbanModeSection');
+
+    if (mode === 'urban') {
+        pauseAnimation();
+        if (btnBasic) btnBasic.classList.remove('active');
+        if (btnUrban) btnUrban.classList.add('active');
+        if (basicMain) basicMain.style.display = 'none';
+        if (urbanSec) urbanSec.style.display = 'grid';
+
+        if (!urbanState.initialized) {
+            initUrbanModule();
+        }
+        requestAnimationFrame(() => {
+            resizeUrbanCanvas();
+            renderOffscreenUrbanMap();
+            renderUrbanCanvas();
+            renderUrbanPlot(true);
+            const uPlot = document.getElementById('urbanPlotlyChart');
+            if (uPlot) Plotly.Plots.resize(uPlot);
+        });
+    } else {
+        pauseUrbanSim();
+        if (btnUrban) btnUrban.classList.remove('active');
+        if (btnBasic) btnBasic.classList.add('active');
+        if (urbanSec) urbanSec.style.display = 'none';
+        if (basicMain) basicMain.style.display = 'grid';
+
+        setTimeout(() => {
+            Plotly.Plots.resize(ui.chart);
+            Plotly.Plots.resize(ui.distChart);
+        }, 50);
+    }
+}
+
+// --- 4 Bản đồ mẫu khu phố 2D (Map Presets) ---
+function loadMapPresetGeometry(presetName) {
+    urbanState.obstacles.fill(0);
+    urbanState.activeMapPreset = presetName;
+
+    if (presetName === 'open') {
+        // 1. Quảng trường trống (đối chứng chuẩn)
+        urbanState.pubX = 3; urbanState.pubY = 10;
+        urbanState.homeX = 17; urbanState.homeY = 10;
+    }
+    else if (presetName === 'utrap') {
+        // 2. Bẫy bức tường chữ U (mở miệng về phía A để bẫy cực tiểu cục bộ với Φ_Euc)
+        urbanState.pubX = 6; urbanState.pubY = 10;
+        urbanState.homeX = 15; urbanState.homeY = 10;
+
+        // Tường đáy chữ U tại x = 12, y = 8..12
+        for (let y = 8; y <= 12; y++) {
+            urbanState.obstacles[cellIndex(12, y)] = 1;
+        }
+        // Hai nhánh ngang kéo về phía A (x = 10..12 tại y = 8 và y = 12)
+        for (let x = 10; x <= 12; x++) {
+            urbanState.obstacles[cellIndex(x, 8)] = 1;
+            urbanState.obstacles[cellIndex(x, 12)] = 1;
+        }
+    }
+    else if (presetName === 'deadends') {
+        // 3. Khu phố ngõ cụt (Entropic Traps - nhiều nhánh hẻm cụt dọc hai bên trục đường chính y = 10)
+        urbanState.pubX = 1; urbanState.pubY = 10;
+        urbanState.homeX = 19; urbanState.homeY = 10;
+
+        // Xây khối nhà dày đặc hai bên đường chính y = 10, trừ các hẻm cụt rẽ Bắc/Nam
+        for (let y = 1; y <= 19; y++) {
+            if (y === 10) continue;
+            for (let x = 2; x <= 18; x++) {
+                urbanState.obstacles[cellIndex(x, y)] = 1;
+            }
+        }
+        // Khoét các hẻm cụt sâu dọc trục chính và các ngách cụt chữ T ở đáy hẻm
+        const deepAlleys = [3, 7, 11, 15];
+        const mediumAlleys = [5, 9, 13, 17];
+
+        deepAlleys.forEach((ax) => {
+            for (let y = 2; y <= 9; y++) urbanState.obstacles[cellIndex(ax, y)] = 0;
+            for (let y = 11; y <= 18; y++) urbanState.obstacles[cellIndex(ax, y)] = 0;
+            // Mở ngách chữ T ở cuối hẻm (tăng bẫy entropy)
+            urbanState.obstacles[cellIndex(ax - 1, 2)] = 0;
+            urbanState.obstacles[cellIndex(ax + 1, 2)] = 0;
+            urbanState.obstacles[cellIndex(ax - 1, 18)] = 0;
+            urbanState.obstacles[cellIndex(ax + 1, 18)] = 0;
+        });
+
+        mediumAlleys.forEach((ax) => {
+            for (let y = 4; y <= 9; y++) urbanState.obstacles[cellIndex(ax, y)] = 0;
+            for (let y = 11; y <= 16; y++) urbanState.obstacles[cellIndex(ax, y)] = 0;
+        });
+    }
+    else if (presetName === 'blocks') {
+        // 4. Khu phố bàn cờ đô thị (các khối tòa nhà chữ nhật có giao lộ)
+        urbanState.pubX = 1; urbanState.pubY = 19;
+        urbanState.homeX = 19; urbanState.homeY = 1;
+
+        const blockRanges = [
+            [2, 5],
+            [7, 9],
+            [11, 13],
+            [15, 18]
+        ];
+        blockRanges.forEach(([x0, x1]) => {
+            blockRanges.forEach(([y0, y1]) => {
+                for (let y = y0; y <= y1; y++) {
+                    for (let x = x0; x <= x1; x++) {
+                        urbanState.obstacles[cellIndex(x, y)] = 1;
+                    }
+                }
+            });
+        });
+    }
+
+    // Đảm bảo A và H không bao giờ bị đè bởi vật cản
+    urbanState.obstacles[cellIndex(urbanState.pubX, urbanState.pubY)] = 0;
+    urbanState.obstacles[cellIndex(urbanState.homeX, urbanState.homeY)] = 0;
+
+    updateMapPresetButtonsUI();
+}
+
+function updateMapPresetButtonsUI() {
+    ['open', 'utrap', 'deadends', 'blocks'].forEach((id) => {
+        const btn = document.getElementById(`mapPreset-${id}`);
+        if (!btn) return;
+        if (urbanState.activeMapPreset === id) btn.classList.add('active');
+        else btn.classList.remove('active');
+    });
+}
+
+function applyMapPreset(presetName) {
+    pauseUrbanSim();
+    loadMapPresetGeometry(presetName);
+    rebuildUrbanModelAndReset();
+}
+
+// --- 4 Kịch bản hành vi cài sẵn (Behavior Presets) ---
+const BEHAVIOR_PRESETS = {
+    drunk: {
+        beta: 0.0,
+        gamma: 0.0,
+        phiMode: null, // Giữ nguyên công tắc Φ hiện tại
+        title: '🍻 Kịch bản 1 — Say hoàn toàn (β = 0.0, γ = 0.0)',
+        desc: 'Bước đi ngẫu nhiên thuần túy trên đồ thị: người đi chọn đều các ô láng giềng hợp lệ N(v), không nhớ hướng nhà và dễ dàng bị giam lâu trong các khu hẻm cụt.'
+    },
+    inertia: {
+        beta: 0.0,
+        gamma: 1.6,
+        phiMode: null,
+        title: '🏃 Kịch bản 2 — Say có quán tính (β = 0.0, γ = 1.6)',
+        desc: 'Bước đi ngẫu nhiên tương quan (Persistent Random Walk): dù không nhớ nhà (β = 0), quán tính bước chân γ = 1.6 giúp hạn chế quay đầu 180°, đi thẳng dọc con phố nhanh hơn.'
+    },
+    crow: {
+        beta: 2.2,
+        gamma: 0.0,
+        phiMode: 'euclidean',
+        title: '🪤 Kịch bản 3 — Nhớ hướng chim bay (β = 2.2, γ = 0.0, Φ_Euc)',
+        desc: 'Người đi lao thẳng về hướng nhà theo đường chim bay ‖v−H‖₂. Trên bản đồ "Bẫy tường chữ U", β = 2.2 làm hạt kẹt cứng ở đáy chữ U! Hãy thử giảm β xuống 0.6–0.8 để thấy "nhiễu vừa đủ giúp thoát bẫy", hoặc chuyển sang Φ_Geo!'
+    },
+    tipsy: {
+        beta: 1.2,
+        gamma: 1.2,
+        phiMode: null,
+        title: '🧭 Kịch bản 4 — Hơi say: Định hướng + Quán tính (β = 1.2, γ = 1.2)',
+        desc: 'Kết hợp cả trí nhớ hướng nhà (β = 1.2) lẫn đà bước chân (γ = 1.2). Hãy bật/tắt giữa Φ_Euc (nhớ phương hướng) và Φ_Geo (thuộc sơ đồ ngõ hẻm BFS) để so sánh tốc độ về nhà!'
+    }
+};
+
+function applyBehaviorPreset(presetKey) {
+    const preset = BEHAVIOR_PRESETS[presetKey];
+    if (!preset) return;
+
+    pauseUrbanSim();
+    urbanState.activeBehavPreset = presetKey;
+    urbanState.beta = preset.beta;
+    urbanState.gamma = preset.gamma;
+    if (preset.phiMode) {
+        urbanState.phiMode = preset.phiMode;
+    }
+
+    // Đồng bộ thanh trượt & nút UI
+    const betaSlider = document.getElementById('urbanBeta');
+    const gammaSlider = document.getElementById('urbanGamma');
+    if (betaSlider) betaSlider.value = urbanState.beta.toFixed(1);
+    if (gammaSlider) gammaSlider.value = urbanState.gamma.toFixed(1);
+    document.getElementById('urbanBetaVal').innerText = urbanState.beta.toFixed(1);
+    document.getElementById('urbanGammaVal').innerText = urbanState.gamma.toFixed(1);
+
+    updatePotentialSwitchUI();
+    updateBehaviorPresetUI(presetKey, preset.title, preset.desc);
+    rebuildUrbanModelAndReset();
+}
+
+function updateBehaviorPresetUI(activeKey, title, desc) {
+    ['drunk', 'inertia', 'crow', 'tipsy'].forEach((k) => {
+        const btn = document.getElementById(`behavPreset-${k}`);
+        if (!btn) return;
+        if (k === activeKey) btn.classList.add('active');
+        else btn.classList.remove('active');
+    });
+    if (title) document.getElementById('urbanContextTitle').innerText = title;
+    if (desc) document.getElementById('urbanContextDesc').innerText = desc;
+}
+
+// --- Công cụ chỉnh sửa bản đồ ---
+function setUrbanTool(tool) {
+    urbanState.activeTool = tool;
+    ['wall', 'pub', 'home'].forEach((t) => {
+        const btn = document.getElementById(`urbanTool-${t}`);
+        if (!btn) return;
+        if (t === tool) btn.classList.add('active');
+        else btn.classList.remove('active');
+    });
+
+    const badge = document.getElementById('urbanActiveToolBadge');
+    if (badge) {
+        if (tool === 'wall') badge.innerText = 'Công cụ: 🧱 Vẽ / Xóa tòa nhà';
+        else if (tool === 'pub') badge.innerText = 'Công cụ: 🍻 Đặt Quán rượu (A)';
+        else if (tool === 'home') badge.innerText = 'Công cụ: 🏠 Đặt Nhà (H)';
+    }
+}
+
+function clearUrbanObstacles() {
+    pauseUrbanSim();
+    urbanState.obstacles.fill(0);
+    urbanState.activeMapPreset = null;
+    updateMapPresetButtonsUI();
+    rebuildUrbanModelAndReset();
+    showToast('🗑️ Đã xóa toàn bộ vật cản trên khu phố!');
+}
+
+function setUrbanPotential(mode) {
+    if (urbanState.phiMode === mode) return;
+    pauseUrbanSim();
+    urbanState.phiMode = mode;
+    updatePotentialSwitchUI();
+    rebuildUrbanModelAndReset();
+}
+
+function updatePotentialSwitchUI() {
+    const btnEuc = document.getElementById('phiBtn-euclidean');
+    const btnGeo = document.getElementById('phiBtn-geodesic');
+    if (btnEuc && btnGeo) {
+        btnEuc.classList.toggle('active', urbanState.phiMode === 'euclidean');
+        btnGeo.classList.toggle('active', urbanState.phiMode === 'geodesic');
+    }
+}
+
+function toggleUrbanLazyReflection(checked) {
+    pauseUrbanSim();
+    urbanState.lazyReflection = Boolean(checked);
+    rebuildUrbanModelAndReset();
+}
+
+function updateUrbanOverlays() {
+    urbanState.showPotential = document.getElementById('togglePotentialLayer').checked;
+    urbanState.showHeatmap = document.getElementById('toggleHeatmapLayer').checked;
+    urbanState.showTrails = document.getElementById('toggleTrailsLayer').checked;
+    renderOffscreenUrbanMap();
+    renderUrbanCanvas();
+}
+
+// ==============================================================
+// TOÁN HỌC CỐT LÕI: BFS TRẮC ĐỊA, MA TRẬN BOLTZMANN & XÍCH MARKOV
+// ==============================================================
+
+// 1. Tính khoảng cách BFS d_G(v, H), kiểm tra liên thông A -> H và trường thế Φ(v)
+function computeGeodesicAndPotential() {
+    const geo = urbanState.geodesicDist;
+    const euc = urbanState.euclideanDist;
+    const pot = urbanState.potentialField;
+    const obs = urbanState.obstacles;
+
+    geo.fill(Infinity);
+    const homeIdx = cellIndex(urbanState.homeX, urbanState.homeY);
+    const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
+
+    // Hàng đợi BFS từ Nhà H trên tập ô đường đi V
+    const queue = new Int16Array(URBAN_CELLS);
+    let head = 0, tail = 0;
+    geo[homeIdx] = 0;
+    queue[tail++] = homeIdx;
+
+    while (head < tail) {
+        const v = queue[head++];
+        const vx = v % URBAN_L;
+        const vy = (v / URBAN_L) | 0;
+        const nextDist = geo[v] + 1;
+
+        for (let d = 0; d < 4; d++) {
+            const ux = vx + URBAN_DIRS[d].dx;
+            const uy = vy + URBAN_DIRS[d].dy;
+            if (ux < 0 || ux >= URBAN_L || uy < 0 || uy >= URBAN_L) continue;
+            const u = uy * URBAN_L + ux;
+            if (obs[u] === 1 || geo[u] !== Infinity) continue;
+            geo[u] = nextDist;
+            queue[tail++] = u;
+        }
+    }
+
+    // Kiểm tra liên thông giữa A và H
+    urbanState.isConnected = Number.isFinite(geo[pubIdx]);
+
+    // Tính khoảng cách Euclidean & hàm thế Φ(v)
+    let maxPot = 1e-6;
+    for (let y = 0; y < URBAN_L; y++) {
+        for (let x = 0; x < URBAN_L; x++) {
+            const idx = y * URBAN_L + x;
+            euc[idx] = Math.hypot(x - urbanState.homeX, y - urbanState.homeY);
+            if (obs[idx] === 1) {
+                pot[idx] = Infinity;
+            } else {
+                pot[idx] = (urbanState.phiMode === 'geodesic') ? geo[idx] : euc[idx];
+                if (Number.isFinite(pot[idx]) && pot[idx] > maxPot) {
+                    maxPot = pot[idx];
+                }
+            }
+        }
+    }
+    urbanState.maxFinitePotential = maxPot;
+
+    // Hiển thị/ẩn banner cảnh báo mất liên thông
+    const alertBanner = document.getElementById('urbanDisconnectAlert');
+    if (alertBanner) {
+        alertBanner.classList.toggle('hidden', urbanState.isConnected);
+    }
+}
+
+// 2. Xây dựng ma trận chuyển trạng thái Boltzmann trên không gian mở rộng (X_t, d_{t-1})
+function buildMarkovTransitionTable() {
+    const {
+        obstacles, potentialField, geodesicDist,
+        beta, gamma, phiMode, lazyReflection, homeX, homeY
+    } = urbanState;
+
+    const homeIdx = cellIndex(homeX, homeY);
+    urbanState.transCount.fill(0);
+    urbanState.reachableStates = [];
+
+    if (!urbanState.isConnected) return;
+
+    const candCells = new Int16Array(4);
+    const candDirs = new Uint8Array(4);
+    const candEtas = new Float64Array(4);
+    const candWeights = new Float64Array(4);
+
+    for (let v = 0; v < URBAN_CELLS; v++) {
+        // Bỏ qua ô vật cản, ô đích hấp thụ H, hoặc ô bị cô lập khỏi H
+        if (obstacles[v] === 1 || v === homeIdx || !Number.isFinite(geodesicDist[v])) {
+            continue;
+        }
+
+        const vx = v % URBAN_L;
+        const vy = (v / URBAN_L) | 0;
+        const phiV = potentialField[v];
+
+        for (let prevDir = 0; prevDir < 5; prevDir++) {
+            const pdx = URBAN_DIRS[prevDir].dx;
+            const pdy = URBAN_DIRS[prevDir].dy;
+            const stateId = v * 5 + prevDir;
+
+            let count = 0;
+            let maxEta = -Infinity;
+
+            if (!lazyReflection) {
+                // MẶC ĐỊNH: Phản xạ chuẩn hóa theo bậc trên tập láng giềng hợp lệ N(v)
+                for (let dir = 0; dir < 4; dir++) {
+                    const dx = URBAN_DIRS[dir].dx;
+                    const dy = URBAN_DIRS[dir].dy;
+                    const ux = vx + dx;
+                    const uy = vy + dy;
+                    if (ux < 0 || ux >= URBAN_L || uy < 0 || uy >= URBAN_L) continue;
+                    const u = uy * URBAN_L + ux;
+                    if (obstacles[u] === 1) continue;
+
+                    const deltaPhi = phiV - potentialField[u];
+                    const dot = dx * pdx + dy * pdy; // +1 (thẳng), 0 (rẽ 90°), -1 (quay đầu 180°)
+                    const eta = beta * deltaPhi + gamma * dot;
+
+                    candCells[count] = u;
+                    candDirs[count] = dir;
+                    candEtas[count] = eta;
+                    if (eta > maxEta) maxEta = eta;
+                    count++;
+                }
+            } else {
+                // TÙY CHỌN: Lazy Reflection / Biên Neumann (chọn 4 hướng, trúng tường đứng nguyên tại v và reset hướng về 0)
+                for (let dir = 0; dir < 4; dir++) {
+                    const dx = URBAN_DIRS[dir].dx;
+                    const dy = URBAN_DIRS[dir].dy;
+                    const ux = vx + dx;
+                    const uy = vy + dy;
+                    const inBounds = (ux >= 0 && ux < URBAN_L && uy >= 0 && uy < URBAN_L);
+                    const isRoad = inBounds && obstacles[uy * URBAN_L + ux] === 0;
+
+                    let phiTarget;
+                    if (phiMode === 'euclidean') {
+                        // Đường chim bay tính tới ô đích dự kiến kể cả khi bị tường chắn
+                        phiTarget = Math.hypot(ux - homeX, uy - homeY);
+                    } else {
+                        phiTarget = isRoad ? geodesicDist[uy * URBAN_L + ux] : phiV;
+                    }
+
+                    const deltaPhi = phiV - phiTarget;
+                    const dot = dx * pdx + dy * pdy;
+                    const eta = beta * deltaPhi + gamma * dot;
+
+                    candCells[count] = isRoad ? (uy * URBAN_L + ux) : v;
+                    candDirs[count] = isRoad ? dir : 4; // Va tường mất đà: reset hướng về (0,0)
+                    candEtas[count] = eta;
+                    if (eta > maxEta) maxEta = eta;
+                    count++;
+                }
+            }
+
+            if (count === 0) continue;
+
+            // Trick trừ maxEta trước khi lấy Math.exp để khử hoàn toàn tràn số (overflow)
+            let sumW = 0;
+            for (let k = 0; k < count; k++) {
+                const w = Math.exp(candEtas[k] - maxEta);
+                candWeights[k] = w;
+                sumW += w;
+            }
+
+            const base = stateId * 4;
+            let cum = 0;
+            for (let k = 0; k < count; k++) {
+                const p = candWeights[k] / sumW;
+                cum += p;
+                urbanState.transNextCell[base + k] = candCells[k];
+                urbanState.transNextDir[base + k] = candDirs[k];
+                urbanState.transProb[base + k] = p;
+                urbanState.transCumProb[base + k] = (k === count - 1) ? 1.0 : cum;
+            }
+
+            urbanState.transCount[stateId] = count;
+            urbanState.reachableStates.push(stateId);
+        }
+    }
+}
+
+// 3. Lan truyền xác suất Markov chính xác: p_{t+1} = p_t * Q, P_home(t) = 1 - e_A^T Q^t 1
+function computeExactMarkovTheory() {
+    const N = urbanState.maxSteps;
+    urbanState.theoryCumProb = new Float64Array(N + 1);
+    urbanState.theoryStepPMF = new Float64Array(N + 1);
+    urbanState.theoryCondMfpt = null;
+
+    if (!urbanState.isConnected) return;
+
+    const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
+    const homeIdx = cellIndex(urbanState.homeX, urbanState.homeY);
+
+    if (pubIdx === homeIdx) {
+        urbanState.theoryCumProb.fill(1.0);
+        urbanState.theoryCondMfpt = 0;
+        return;
+    }
+
+    let pCurr = new Float64Array(URBAN_NUM_STATES);
+    let pNext = new Float64Array(URBAN_NUM_STATES);
+
+    // Tại t = 0: xuất phát tại Quán rượu A với d_{-1} = (0, 0) (chỉ số hướng 4)
+    pCurr[pubIdx * 5 + 4] = 1.0;
+    urbanState.theoryCumProb[0] = 0.0;
+
+    const states = urbanState.reachableStates;
+    const tCount = urbanState.transCount;
+    const tNextCell = urbanState.transNextCell;
+    const tNextDir = urbanState.transNextDir;
+    const tProb = urbanState.transProb;
+
+    let cumAbsorbed = 0.0;
+    let weightedHitSum = 0.0;
+
+    for (let t = 1; t <= N; t++) {
+        pNext.fill(0.0);
+        let hitAtStepT = 0.0;
+
+        for (let i = 0; i < states.length; i++) {
+            const s = states[i];
+            const ps = pCurr[s];
+            if (ps === 0.0) continue;
+
+            const base = s * 4;
+            const cnt = tCount[s];
+            for (let k = 0; k < cnt; k++) {
+                const nc = tNextCell[base + k];
+                const probMass = ps * tProb[base + k];
+                if (nc === homeIdx) {
+                    hitAtStepT += probMass;
+                } else {
+                    pNext[nc * 5 + tNextDir[base + k]] += probMass;
+                }
+            }
+        }
+
+        urbanState.theoryStepPMF[t] = hitAtStepT;
+        cumAbsorbed += hitAtStepT;
+        weightedHitSum += t * hitAtStepT;
+
+        // Tính tổng xác suất còn lại trên các trạng thái chuyển tiếp: e_A^T Q^t 1
+        let sumTransient = 0.0;
+        for (let i = 0; i < states.length; i++) {
+            sumTransient += pNext[states[i]];
+        }
+
+        // Tránh sai số khử số học ở cả miền P nhỏ lẫn miền P → 1
+        const exactP = (sumTransient < 0.5)
+            ? Math.max(0.0, Math.min(1.0, 1.0 - sumTransient))
+            : Math.max(0.0, Math.min(1.0, cumAbsorbed));
+        urbanState.theoryCumProb[t] = exactP;
+
+        const tmp = pCurr;
+        pCurr = pNext;
+        pNext = tmp;
+    }
+
+    if (urbanState.theoryCumProb[N] > 1e-12) {
+        urbanState.theoryCondMfpt = weightedHitSum / urbanState.theoryCumProb[N];
+    }
+}
+
+// 4. Mô phỏng Thực nghiệm Monte Carlo cho M hạt độc lập
+function simulateUrbanMonteCarlo(ensembleSize, accumulateFullVisits = false) {
+    const N = urbanState.maxSteps;
+    urbanState.activeEnsembleSize = ensembleSize;
+    urbanState.walkersDisplay = [];
+    urbanState.mcArrivedByStep = new Uint32Array(N + 1);
+    urbanState.mcHitStepCount = new Uint32Array(N + 1);
+    urbanState.mcHitTimes = [];
+    urbanState.visitCounts.fill(0);
+    urbanState.maxVisitCount = 1;
+
+    if (!urbanState.isConnected) return;
+
+    const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
+    const homeIdx = cellIndex(urbanState.homeX, urbanState.homeY);
+    const displayLimit = Math.min(ensembleSize, 200);
+
+    const tCount = urbanState.transCount;
+    const tNextCell = urbanState.transNextCell;
+    const tNextDir = urbanState.transNextDir;
+    const tCumProb = urbanState.transCumProb;
+
+    for (let m = 0; m < ensembleSize; m++) {
+        let cell = pubIdx;
+        let dir = 4; // d_{-1} = (0, 0)
+        let hitStep = -1;
+
+        const keepDisplay = (m < displayLimit);
+        const pathCells = keepDisplay ? new Int16Array(N + 1) : null;
+        const pathDirs = keepDisplay ? new Uint8Array(N + 1) : null;
+
+        if (keepDisplay) {
+            pathCells[0] = cell;
+            pathDirs[0] = dir;
+        }
+        if (accumulateFullVisits) {
+            urbanState.visitCounts[cell]++;
+        }
+
+        for (let t = 1; t <= N; t++) {
+            if (cell !== homeIdx) {
+                const s = cell * 5 + dir;
+                const cnt = tCount[s];
+                if (cnt > 0) {
+                    const base = s * 4;
+                    const r = Math.random();
+                    let chosen = cnt - 1;
+                    for (let k = 0; k < cnt; k++) {
+                        if (r <= tCumProb[base + k]) {
+                            chosen = k;
+                            break;
+                        }
+                    }
+                    cell = tNextCell[base + chosen];
+                    dir = tNextDir[base + chosen];
+
+                    if (cell === homeIdx) {
+                        hitStep = t;
+                        urbanState.mcHitStepCount[t]++;
+                        urbanState.mcHitTimes.push(t);
+                    } else if (accumulateFullVisits) {
+                        urbanState.visitCounts[cell]++;
+                    }
+                }
+            }
+
+            if (keepDisplay) {
+                pathCells[t] = cell;
+                pathDirs[t] = dir;
+            }
+        }
+
+        if (keepDisplay) {
+            urbanState.walkersDisplay.push({
+                cells: pathCells,
+                dirs: pathDirs,
+                hitStep: hitStep,
+                // Độ lệch nhỏ cố định trong ô để các hạt không đè khít lên nhau thành 1 điểm
+                jitterX: ((m * 37) % 19 - 9) / 28,
+                jitterY: ((m * 53) % 19 - 9) / 28
+            });
+        }
+    }
+
+    // Cộng dồn số hạt đã về nhà P̂_home(t) = (# hạt có τ_H ≤ t) / M
+    let runningArrived = 0;
+    for (let t = 0; t <= N; t++) {
+        runningArrived += urbanState.mcHitStepCount[t];
+        urbanState.mcArrivedByStep[t] = runningArrived;
+    }
+
+    if (accumulateFullVisits) {
+        recomputeMaxVisitCount();
+    } else {
+        // Khởi tạo mật độ ghé thăm tại t = 0
+        urbanState.visitCounts[pubIdx] = urbanState.walkersDisplay.length;
+        urbanState.maxVisitCount = Math.max(1, urbanState.walkersDisplay.length);
+    }
+}
+
+function recomputeMaxVisitCount() {
+    let maxV = 1;
+    const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
+    for (let i = 0; i < URBAN_CELLS; i++) {
+        // Không để ô xuất phát A làm mờ toàn bộ dải màu nhiệt trên đường đi
+        if (i === pubIdx) continue;
+        if (urbanState.visitCounts[i] > maxV) maxV = urbanState.visitCounts[i];
+    }
+    urbanState.maxVisitCount = maxV;
+}
+
+// Cộng thêm lượt ghé thăm khi animation tiến từ bước (t - 1) sang bước t
+function accumulateVisitsAtStep(stepT) {
+    const homeIdx = cellIndex(urbanState.homeX, urbanState.homeY);
+    const walkers = urbanState.walkersDisplay;
+    for (let i = 0; i < walkers.length; i++) {
+        const w = walkers[i];
+        if (w.hitStep !== -1 && stepT >= w.hitStep) continue;
+        const c = w.cells[stepT];
+        if (c !== homeIdx) {
+            urbanState.visitCounts[c]++;
+        }
+    }
+    recomputeMaxVisitCount();
+}
+
+// ==============================================================
+// CẬP NHẬT THANH CÔNG THỨC BOLTZMANN, THẺ KPI & ĐỒ THỊ PLOTLY
+// ==============================================================
+
+function updateBoltzmannFormulaAndKPIs() {
+    // 1. Thanh công thức Boltzmann động
+    document.getElementById('formulaBetaBadge').innerText = `β = ${urbanState.beta.toFixed(1)}`;
+    document.getElementById('formulaGammaBadge').innerText = `γ = ${urbanState.gamma.toFixed(1)}`;
+    document.getElementById('formulaPhiBadge').innerText = (urbanState.phiMode === 'geodesic')
+        ? 'Φ = Trắc địa BFS d_G(v,H)'
+        : 'Φ = Euclidean ‖v−H‖₂';
+    document.getElementById('formulaBoundaryBadge').innerText = urbanState.lazyReflection
+        ? 'Lazy Neumann (Va tường đứng lại)'
+        : 'Chuẩn hóa trên N(v)';
+
+    const N = urbanState.maxSteps;
+    const t = Math.min(urbanState.currentStep, N);
+    const M = urbanState.activeEnsembleSize;
+
+    document.getElementById('urbanStepText').innerText = t;
+    document.getElementById('urbanStepTotal').innerText = N;
+    document.getElementById('urbanEnsembleBadge').innerText = (M === 1000)
+        ? '⚡ Monte Carlo M = 1.000 hạt'
+        : `Mẫu M = ${M} hạt`;
+
+    const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
+    const dGeoAH = urbanState.geodesicDist[pubIdx];
+    const dEucAH = urbanState.euclideanDist[pubIdx];
+
+    // KPI 4: Khoảng cách ngắn nhất d_G(A, H)
+    const kpiShort = document.getElementById('kpiShortestPath');
+    const kpiShortSub = document.getElementById('kpiShortestSub');
+    if (!urbanState.isConnected) {
+        kpiShort.innerText = '∞ (Bị chắn)';
+        kpiShortSub.innerText = `Chim bay ‖A−H‖₂ = ${dEucAH.toFixed(1)}`;
+        document.getElementById('kpiEmpProb').innerText = '--';
+        document.getElementById('kpiEmpSub').innerText = 'Lối đi đang bị tường bịt kín';
+        document.getElementById('kpiTheoryProb').innerText = '--';
+        document.getElementById('kpiTheorySub').innerText = 'Mở lối đi để tính Markov';
+        document.getElementById('kpiMfpt').innerText = '--';
+        document.getElementById('kpiMfptSub').innerText = 'Chưa có đường tới H';
+        return;
+    }
+
+    kpiShort.innerText = `${dGeoAH} bước`;
+    kpiShortSub.innerText = `Chim bay ‖A−H‖₂ = ${dEucAH.toFixed(1)}`;
+
+    // KPI 1: Tỉ lệ thực nghiệm P̂_home(t)
+    const arrivedCount = urbanState.mcArrivedByStep[t] || 0;
+    const empProbPct = (arrivedCount / M) * 100;
+    document.getElementById('kpiEmpProb').innerText = `${empProbPct.toFixed(1)}%`;
+    document.getElementById('kpiEmpSub').innerText = `${arrivedCount} / ${M} hạt đã chạm H`;
+
+    // KPI 2: Lý thuyết chính xác P_home(t) và P_home(N)
+    const thNowPct = (urbanState.theoryCumProb[t] || 0) * 100;
+    const thEndPct = (urbanState.theoryCumProb[N] || 0) * 100;
+    document.getElementById('kpiTheoryProb').innerText = `${thNowPct.toFixed(1)}%`;
+    document.getElementById('kpiTheorySub').innerText = `Tại bước cuối N=${N}: ${thEndPct.toFixed(1)}%`;
+
+    // KPI 3: MFPT trung bình có điều kiện (các hạt đã về nhà tới bước t)
+    let sumTau = 0;
+    let countTau = 0;
+    for (let s = 1; s <= t; s++) {
+        const c = urbanState.mcHitStepCount[s];
+        if (c > 0) {
+            sumTau += s * c;
+            countTau += c;
+        }
+    }
+    const kpiMfpt = document.getElementById('kpiMfpt');
+    const kpiMfptSub = document.getElementById('kpiMfptSub');
+    if (countTau > 0) {
+        const meanTau = sumTau / countTau;
+        kpiMfpt.innerText = `${meanTau.toFixed(1)} bước`;
+    } else {
+        kpiMfpt.innerText = '--';
+    }
+
+    if (urbanState.theoryCondMfpt !== null) {
+        kpiMfptSub.innerText = `Lý thuyết (τ≤${N}): ${urbanState.theoryCondMfpt.toFixed(1)} bước`;
+    } else {
+        kpiMfptSub.innerText = `Lý thuyết (τ≤${N}): --`;
+    }
+}
+
+function switchUrbanPlotTab(tab) {
+    if (urbanState.plotTab === tab) return;
+    urbanState.plotTab = tab;
+    document.getElementById('urbanTabProbBtn').classList.toggle('active', tab === 'prob');
+    document.getElementById('urbanTabHistBtn').classList.toggle('active', tab === 'hist');
+    renderUrbanPlot(true);
+}
+
+function renderUrbanPlot(force = false) {
+    const now = performance.now();
+    if (!force && (now - urbanState.lastPlotRenderTime < 75)) return;
+    urbanState.lastPlotRenderTime = now;
+
+    const plotEl = document.getElementById('urbanPlotlyChart');
+    if (!plotEl) return;
+
+    const N = urbanState.maxSteps;
+    const curT = Math.min(urbanState.currentStep, N);
+    const M = urbanState.activeEnsembleSize;
+    const bg = 'rgba(0,0,0,0)';
+    const gridCol = '#1e293b';
+
+    if (!urbanState.isConnected) {
+        Plotly.react(plotEl, [], {
+            paper_bgcolor: bg, plot_bgcolor: bg,
+            font: { color: '#94a3b8', family: 'Inter', size: 12 },
+            title: { text: 'Lối đi A → H đang bị chắn kín', font: { size: 14, color: '#fb7185' } },
+            xaxis: { visible: false }, yaxis: { visible: false },
+            margin: { l: 40, r: 20, t: 50, b: 40 }
+        }, { responsive: true, displayModeBar: false });
+        return;
+    }
+
+    if (urbanState.plotTab === 'prob') {
+        // TAB A: Xác suất về nhà P_home(t) Lý thuyết Markov vs. Thực nghiệm Monte Carlo
+        const xFull = new Array(N + 1);
+        const yTheory = new Array(N + 1);
+        for (let s = 0; s <= N; s++) {
+            xFull[s] = s;
+            yTheory[s] = urbanState.theoryCumProb[s];
+        }
+
+        const xEmp = new Array(curT + 1);
+        const yEmp = new Array(curT + 1);
+        for (let s = 0; s <= curT; s++) {
+            xEmp[s] = s;
+            yEmp[s] = urbanState.mcArrivedByStep[s] / M;
+        }
+
+        const traces = [
+            {
+                x: xFull,
+                y: yTheory,
+                mode: 'lines',
+                name: 'Lý thuyết Markov P_home(t)',
+                line: { color: '#10b981', width: 2.6, dash: 'dash' },
+                hovertemplate: 'Bước t=%{x}<br>Lý thuyết: %{y:.3f}<extra></extra>'
+            },
+            {
+                x: xEmp,
+                y: yEmp,
+                mode: 'lines',
+                name: `Monte Carlo P̂_home(t) (M=${M})`,
+                line: { color: '#38bdf8', width: 2.6 },
+                fill: 'tozeroy',
+                fillcolor: 'rgba(56, 189, 248, 0.08)',
+                hovertemplate: 'Bước t=%{x}<br>Thực nghiệm: %{y:.3f}<extra></extra>'
+            },
+            {
+                x: [curT],
+                y: [yEmp[curT]],
+                mode: 'markers',
+                showlegend: false,
+                marker: { size: 9, color: '#f59e0b', line: { color: '#ffffff', width: 1.5 } },
+                hoverinfo: 'skip'
+            }
+        ];
+
+        const layout = {
+            paper_bgcolor: bg,
+            plot_bgcolor: bg,
+            font: { color: '#e2e8f0', family: 'Inter', size: 11 },
+            title: { text: 'Xác suất về nhà P_home(t) theo bước t', font: { size: 13, color: '#f8fafc' } },
+            margin: { l: 46, r: 16, t: 42, b: 42 },
+            xaxis: { title: 'Số bước thời gian (t)', range: [0, N], gridcolor: gridCol, zerolinecolor: '#334155' },
+            yaxis: { title: 'Xác suất về nhà', range: [0, 1.04], gridcolor: gridCol, zerolinecolor: '#334155' },
+            legend: { orientation: 'h', x: 0, y: 1.13, font: { size: 10.5 } },
+            uirevision: 'urban-prob',
+            transition: { duration: 0 }
+        };
+
+        Plotly.react(plotEl, traces, layout, { responsive: true, displayModeBar: false });
+    } else {
+        // TAB B: Histogram phân bố thời gian chạm đích τ_H (các hạt đã về nhà tới bước curT)
+        const observedHits = [];
+        let sumHits = 0;
+        for (let i = 0; i < urbanState.mcHitTimes.length; i++) {
+            const tau = urbanState.mcHitTimes[i];
+            if (tau <= curT) {
+                observedHits.push(tau);
+                sumHits += tau;
+            }
+        }
+
+        const xTheoryT = [];
+        const yTheoryCount = [];
+        const binSize = Math.max(2, Math.round(N / 25));
+        for (let bStart = 1; bStart <= N; bStart += binSize) {
+            const bEnd = Math.min(N, bStart + binSize - 1);
+            let mass = 0;
+            for (let s = bStart; s <= bEnd; s++) mass += urbanState.theoryStepPMF[s];
+            xTheoryT.push((bStart + bEnd) / 2);
+            yTheoryCount.push(mass * M);
+        }
+
+        const traces = [
+            {
+                x: observedHits,
+                type: 'histogram',
+                name: `Thực nghiệm τ_H (${observedHits.length}/${M} hạt)`,
+                xbins: { start: 0.5, end: N + 0.5, size: binSize },
+                marker: {
+                    color: 'rgba(56, 189, 248, 0.58)',
+                    line: { color: '#38bdf8', width: 1 }
+                },
+                hovertemplate: 'Khoảng bước: %{x}<br>Số hạt về nhà: %{y}<extra></extra>'
+            },
+            {
+                x: xTheoryT,
+                y: yTheoryCount,
+                mode: 'lines',
+                name: 'Kỳ vọng Markov mỗi bin',
+                line: { color: '#10b981', width: 2.2, dash: 'dot', shape: 'spline' },
+                hovertemplate: 'Bước ~%{x:.0f}<br>Lý thuyết: %{y:.1f} hạt<extra></extra>'
+            }
+        ];
+
+        const shapes = [];
+        const annotations = [];
+        if (observedHits.length > 0) {
+            const meanTau = sumHits / observedHits.length;
+            shapes.push({
+                type: 'line',
+                x0: meanTau, x1: meanTau,
+                y0: 0, y1: 1,
+                yref: 'paper',
+                line: { color: '#f59e0b', width: 2.5, dash: 'dash' }
+            });
+            annotations.push({
+                x: meanTau,
+                y: 0.96,
+                yref: 'paper',
+                text: `MFPT = ${meanTau.toFixed(1)}`,
+                showarrow: false,
+                font: { color: '#fbbf24', size: 11, family: 'Inter' },
+                bgcolor: 'rgba(15, 23, 42, 0.85)',
+                bordercolor: '#f59e0b',
+                borderpad: 3
+            });
+        }
+
+        const layout = {
+            paper_bgcolor: bg,
+            plot_bgcolor: bg,
+            font: { color: '#e2e8f0', family: 'Inter', size: 11 },
+            title: { text: 'Phân bố thời gian chạm đích τ_H & MFPT', font: { size: 13, color: '#f8fafc' } },
+            margin: { l: 46, r: 16, t: 42, b: 42 },
+            xaxis: { title: 'Thời điểm về nhà lần đầu τ_H (bước)', range: [0, N], gridcolor: gridCol },
+            yaxis: { title: 'Số lượng hạt', gridcolor: gridCol },
+            legend: { orientation: 'h', x: 0, y: 1.13, font: { size: 10.5 } },
+            shapes: shapes,
+            annotations: annotations,
+            bargap: 0.08,
+            uirevision: 'urban-hist',
+            transition: { duration: 0 }
+        };
+
+        Plotly.react(plotEl, traces, layout, { responsive: true, displayModeBar: false });
+    }
+}
+
+// ==============================================================
+// DỰNG HÌNH CANVAS 2D HIỆU NĂNG CAO (60 FPS + OFFSCREEN CACHE)
+// ==============================================================
+
+function resizeUrbanCanvas() {
+    const canvas = document.getElementById('urbanCanvas');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const cssSize = Math.max(300, Math.floor(rect.width));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetPx = Math.floor(cssSize * dpr);
+
+    if (canvas.width !== targetPx || canvas.height !== targetPx) {
+        canvas.width = targetPx;
+        canvas.height = targetPx;
+    }
+
+    if (!urbanState.offscreenCanvas) {
+        urbanState.offscreenCanvas = document.createElement('canvas');
+    }
+    if (urbanState.offscreenCanvas.width !== targetPx || urbanState.offscreenCanvas.height !== targetPx) {
+        urbanState.offscreenCanvas.width = targetPx;
+        urbanState.offscreenCanvas.height = targetPx;
+        renderOffscreenUrbanMap();
+    }
+}
+
+// Màu trường thế Φ(v): xanh ngọc thấp ở gần H → chàm tím → đỏ sẫm ở xa H
+function potentialColorRGBA(normVal) {
+    const t = Math.max(0, Math.min(1, normVal));
+    const r = Math.round(16 + 75 * Math.pow(t, 1.25));
+    const g = Math.round(135 * (1 - 0.72 * t) + 18);
+    const b = Math.round(125 * (1 - 0.35 * t) + 65 * Math.sin(Math.PI * t));
+    return `rgba(${r}, ${g}, ${b}, 0.36)`;
+}
+
+// Render lớp nền tĩnh (đường phố, trường thế Φ(v), tòa nhà 3D giả lập) lên Offscreen Canvas
+function renderOffscreenUrbanMap() {
+    const off = urbanState.offscreenCanvas;
+    if (!off) return;
+    const ctx = off.getContext('2d');
+    const W = off.width;
+    const cellPx = W / URBAN_L;
+
+    ctx.clearRect(0, 0, W, W);
+    ctx.fillStyle = '#090e1a';
+    ctx.fillRect(0, 0, W, W);
+
+    const obs = urbanState.obstacles;
+    const pot = urbanState.potentialField;
+    const geo = urbanState.geodesicDist;
+    const maxPot = urbanState.maxFinitePotential || 1;
+
+    // 1. Vẽ ô đường đi & lớp màu trường thế Φ(v)
+    for (let y = 0; y < URBAN_L; y++) {
+        for (let x = 0; x < URBAN_L; x++) {
+            const idx = y * URBAN_L + x;
+            const px = x * cellPx;
+            const py = y * cellPx;
+
+            if (obs[idx] === 0) {
+                if (!Number.isFinite(geo[idx])) {
+                    // Ô bị cô lập hoàn toàn khỏi Nhà H
+                    ctx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+                    ctx.fillRect(px, py, cellPx, cellPx);
+                } else if (urbanState.showPotential && Number.isFinite(pot[idx])) {
+                    ctx.fillStyle = potentialColorRGBA(pot[idx] / maxPot);
+                    ctx.fillRect(px, py, cellPx, cellPx);
+                }
+            }
+        }
+    }
+
+    // 2. Vẽ đường kẻ lưới khu phố mảnh
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+    ctx.lineWidth = Math.max(1, cellPx * 0.03);
+    ctx.beginPath();
+    for (let i = 0; i <= URBAN_L; i++) {
+        const pos = i * cellPx;
+        ctx.moveTo(pos, 0); ctx.lineTo(pos, W);
+        ctx.moveTo(0, pos); ctx.lineTo(W, pos);
+    }
+    ctx.stroke();
+
+    // 3. Vẽ các khối Tòa nhà / Vật cản với hiệu ứng mái nổi 3D
+    const pad = cellPx * 0.06;
+    for (let y = 0; y < URBAN_L; y++) {
+        for (let x = 0; x < URBAN_L; x++) {
+            const idx = y * URBAN_L + x;
+            if (obs[idx] !== 1) continue;
+
+            const px = x * cellPx;
+            const py = y * cellPx;
+
+            // Chân khối nhà
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(px + 0.5, py + 0.5, cellPx - 1, cellPx - 1);
+
+            // Mái tòa nhà sáng hơn
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(px + pad, py + pad, cellPx - pad * 2.2, cellPx - pad * 2.2);
+
+            // Viền sáng cạnh trên-trái tạo chiều sâu đô thị
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
+            ctx.lineWidth = Math.max(1, cellPx * 0.04);
+            ctx.strokeRect(px + pad, py + pad, cellPx - pad * 2.2, cellPx - pad * 2.2);
+
+            // Ô cửa sổ trang trí nhỏ
+            if (cellPx >= 18) {
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+                const wSize = cellPx * 0.13;
+                ctx.fillRect(px + cellPx * 0.24, py + cellPx * 0.24, wSize, wSize);
+                ctx.fillRect(px + cellPx * 0.54, py + cellPx * 0.54, wSize, wSize);
+            }
+        }
+    }
+}
+
+// Render khung hình động 60 FPS trên Canvas chính
+function renderUrbanCanvas() {
+    const canvas = document.getElementById('urbanCanvas');
+    if (!canvas) return;
+    if (!urbanState.offscreenCanvas) {
+        resizeUrbanCanvas();
+        renderOffscreenUrbanMap();
+    }
+
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const cellPx = W / URBAN_L;
+    const curT = Math.min(urbanState.currentStep, urbanState.maxSteps);
+    const homeIdx = cellIndex(urbanState.homeX, urbanState.homeY);
+
+    // 1. Blit nền khu phố từ Offscreen Canvas
+    ctx.drawImage(urbanState.offscreenCanvas, 0, 0);
+
+    // 2. Bản đồ nhiệt mật độ ghé thăm (Visit Heatmap)
+    if (urbanState.showHeatmap && curT > 0) {
+        const visits = urbanState.visitCounts;
+        const logMax = Math.log1p(urbanState.maxVisitCount);
+        if (logMax > 0) {
+            for (let y = 0; y < URBAN_L; y++) {
+                for (let x = 0; x < URBAN_L; x++) {
+                    const idx = y * URBAN_L + x;
+                    const vCount = visits[idx];
+                    if (vCount === 0 || urbanState.obstacles[idx] === 1) continue;
+
+                    const intensity = Math.min(1, Math.log1p(vCount) / logMax);
+                    const r = 251;
+                    const g = Math.round(191 - 135 * intensity);
+                    const b = Math.round(36 + 70 * intensity);
+                    const alpha = 0.12 + 0.52 * intensity;
+                    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+                    ctx.fillRect(x * cellPx + 1, y * cellPx + 1, cellPx - 2, cellPx - 2);
+                }
+            }
+        }
+    }
+
+    // 3. Vẽ Quỹ đạo mờ gần nhất của các hạt đang hiển thị
+    const walkers = urbanState.walkersDisplay;
+    if (urbanState.showTrails && curT > 0 && walkers.length > 0) {
+        const tailLen = 16;
+        ctx.lineWidth = Math.max(1.2, cellPx * 0.055);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+        ctx.beginPath();
+
+        for (let i = 0; i < walkers.length; i++) {
+            const w = walkers[i];
+            const endStep = (w.hitStep !== -1 && w.hitStep < curT) ? w.hitStep : curT;
+            if (w.hitStep !== -1 && curT - w.hitStep > 8) continue; // Làm mờ quỹ đạo hạt đã về nhà lâu
+
+            const startStep = Math.max(0, endStep - tailLen);
+            if (endStep <= startStep) continue;
+
+            const c0 = w.cells[startStep];
+            ctx.moveTo(
+                ((c0 % URBAN_L) + 0.5 + w.jitterX * 0.6) * cellPx,
+                (((c0 / URBAN_L) | 0) + 0.5 + w.jitterY * 0.6) * cellPx
+            );
+            for (let s = startStep + 1; s <= endStep; s++) {
+                const cs = w.cells[s];
+                const jScale = (cs === homeIdx) ? 0 : 0.6;
+                ctx.lineTo(
+                    ((cs % URBAN_L) + 0.5 + w.jitterX * jScale) * cellPx,
+                    (((cs / URBAN_L) | 0) + 0.5 + w.jitterY * jScale) * cellPx
+                );
+            }
+        }
+        ctx.stroke();
+    }
+
+    // 4. Đánh dấu ô Quán rượu A (🍻) và ô Nhà hấp thụ H (🏠)
+    drawSpecialTile(ctx, urbanState.pubX, urbanState.pubY, cellPx, '#f59e0b', 'rgba(245, 158, 11, 0.25)', '🍻', 'A');
+    drawSpecialTile(ctx, urbanState.homeX, urbanState.homeY, cellPx, '#10b981', 'rgba(16, 185, 129, 0.28)', '🏠', 'H');
+
+    // 5. Vẽ các hạt đang di chuyển & Hiệu ứng lóe sáng khi chạm đích H
+    const dotRadius = Math.max(2.6, cellPx * 0.14);
+    const homeCx = (urbanState.homeX + 0.5) * cellPx;
+    const homeCy = (urbanState.homeY + 0.5) * cellPx;
+
+    for (let i = 0; i < walkers.length; i++) {
+        const w = walkers[i];
+
+        // Hiệu ứng vòng sóng ngọc bích khi hạt vừa về tới Nhà H
+        if (w.hitStep !== -1 && curT >= w.hitStep) {
+            const age = curT - w.hitStep;
+            if (age <= 8) {
+                const prog = age / 8;
+                const ringR = cellPx * (0.28 + 0.65 * prog);
+                ctx.strokeStyle = `rgba(52, 211, 153, ${(0.85 * (1 - prog)).toFixed(3)})`;
+                ctx.lineWidth = Math.max(1.5, cellPx * 0.08 * (1 - prog * 0.5));
+                ctx.beginPath();
+                ctx.arc(homeCx, homeCy, ringR, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            continue;
+        }
+
+        const c = w.cells[curT];
+        const dir = w.dirs[curT];
+        const cx = ((c % URBAN_L) + 0.5 + w.jitterX) * cellPx;
+        const cy = (((c / URBAN_L) | 0) + 0.5 + w.jitterY) * cellPx;
+
+        // Vẽ vệt mũi hướng d_{t-1} nếu có quán tính hoặc đã bước đi
+        if (dir < 4) {
+            const ux = URBAN_DIRS[dir].dx;
+            const uy = URBAN_DIRS[dir].dy;
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+            ctx.lineWidth = Math.max(1.2, cellPx * 0.055);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + ux * dotRadius * 1.65, cy + uy * dotRadius * 1.65);
+            ctx.stroke();
+        }
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(cx, cy, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(0.8, cellPx * 0.03);
+        ctx.stroke();
+    }
+
+    // 6. Highlight ô đang rê chuột trên lưới
+    if (urbanState.hoverCellX >= 0 && urbanState.hoverCellY >= 0) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+        ctx.lineWidth = Math.max(1.5, cellPx * 0.06);
+        ctx.strokeRect(
+            urbanState.hoverCellX * cellPx + 1,
+            urbanState.hoverCellY * cellPx + 1,
+            cellPx - 2,
+            cellPx - 2
+        );
+    }
+}
+
+function drawSpecialTile(ctx, gx, gy, cellPx, strokeColor, fillBg, emoji, tag) {
+    const px = gx * cellPx;
+    const py = gy * cellPx;
+
+    ctx.fillStyle = fillBg;
+    ctx.fillRect(px + 1, py + 1, cellPx - 2, cellPx - 2);
+
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = Math.max(2, cellPx * 0.08);
+    ctx.strokeRect(px + 1.5, py + 1.5, cellPx - 3, cellPx - 3);
+
+    ctx.font = `${Math.max(11, Math.floor(cellPx * 0.56))}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(emoji, px + cellPx * 0.5, py + cellPx * 0.52);
+
+    if (cellPx >= 20) {
+        ctx.font = `bold ${Math.max(8, Math.floor(cellPx * 0.24))}px Inter, sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(tag, px + cellPx * 0.82, py + cellPx * 0.22);
+    }
+}
+
+// ==============================================================
+// ĐIỀU KHIỂN VÒNG LẶP ANIMATION ĐÔ THỊ 2D & SỰ KIỆN TƯƠNG TÁC
+// ==============================================================
+
+function rebuildUrbanModelAndReset(ensembleOverride = null) {
+    pauseUrbanSim();
+    urbanState.numWalkers = parseInt(document.getElementById('urbanNumWalkers').value);
+    urbanState.maxSteps = parseInt(document.getElementById('urbanMaxSteps').value);
+    urbanState.fps = parseInt(document.getElementById('urbanSpeed').value);
+
+    computeGeodesicAndPotential();
+    buildMarkovTransitionTable();
+    computeExactMarkovTheory();
+
+    const targetM = ensembleOverride || urbanState.numWalkers;
+    const fullVisits = (ensembleOverride !== null);
+    simulateUrbanMonteCarlo(targetM, fullVisits);
+
+    urbanState.currentStep = fullVisits ? urbanState.maxSteps : 0;
+
+    renderOffscreenUrbanMap();
+    renderUrbanCanvas();
+    updateBoltzmannFormulaAndKPIs();
+    renderUrbanPlot(true);
+}
+
+function urbanAnimationLoop(timestamp) {
+    if (!urbanState.isPlaying) return;
+
+    const intervalMs = 1000 / Math.max(1, urbanState.fps);
+    if (!urbanState.lastStepTimestamp) {
+        urbanState.lastStepTimestamp = timestamp;
+    }
+
+    const elapsed = timestamp - urbanState.lastStepTimestamp;
+    if (elapsed >= intervalMs) {
+        // Bù bước nếu FPS cao để giữ tiến độ thời gian mượt
+        const stepsToAdvance = Math.min(3, Math.max(1, Math.floor(elapsed / intervalMs)));
+        urbanState.lastStepTimestamp = timestamp - (elapsed % intervalMs);
+
+        for (let k = 0; k < stepsToAdvance; k++) {
+            if (urbanState.currentStep < urbanState.maxSteps) {
+                urbanState.currentStep++;
+                accumulateVisitsAtStep(urbanState.currentStep);
+            }
+        }
+
+        renderUrbanCanvas();
+        updateBoltzmannFormulaAndKPIs();
+        const reachedEnd = (urbanState.currentStep >= urbanState.maxSteps);
+        renderUrbanPlot(reachedEnd);
+
+        if (reachedEnd) {
+            pauseUrbanSim();
+            return;
+        }
+    }
+
+    urbanState.rafId = requestAnimationFrame(urbanAnimationLoop);
+}
+
+function playUrbanSim() {
+    computeGeodesicAndPotential();
+    if (!urbanState.isConnected) {
+        showToast('🚧 Lối đi từ Quán rượu (A) tới Nhà (H) đang bị tường chắn kín! Hãy mở lối đi trước khi chạy.');
+        return;
+    }
+
+    // Nếu trước đó đang ở kết quả cuối N (hoặc sau khi chạy nhanh 1.000 hạt), đặt lại về bước 0 với M hạt
+    if (urbanState.currentStep >= urbanState.maxSteps || urbanState.activeEnsembleSize !== urbanState.numWalkers) {
+        simulateUrbanMonteCarlo(urbanState.numWalkers, false);
+        urbanState.currentStep = 0;
+        updateBoltzmannFormulaAndKPIs();
+        renderUrbanPlot(true);
+    }
+
+    urbanState.isPlaying = true;
+    urbanState.lastStepTimestamp = 0;
+    document.getElementById('btnUrbanPlay').classList.add('opacity-50', 'cursor-not-allowed');
+    document.getElementById('btnUrbanPause').classList.remove('opacity-50', 'cursor-not-allowed');
+
+    if (urbanState.rafId) cancelAnimationFrame(urbanState.rafId);
+    urbanState.rafId = requestAnimationFrame(urbanAnimationLoop);
+}
+
+function pauseUrbanSim() {
+    urbanState.isPlaying = false;
+    if (urbanState.rafId) {
+        cancelAnimationFrame(urbanState.rafId);
+        urbanState.rafId = null;
+    }
+    const btnP = document.getElementById('btnUrbanPlay');
+    const btnS = document.getElementById('btnUrbanPause');
+    if (btnP) btnP.classList.remove('opacity-50', 'cursor-not-allowed');
+    if (btnS) btnS.classList.add('opacity-50', 'cursor-not-allowed');
+}
+
+function resetUrbanSim() {
+    rebuildUrbanModelAndReset(null);
+}
+
+function runFastMonteCarlo1000() {
+    computeGeodesicAndPotential();
+    if (!urbanState.isConnected) {
+        showToast('🚧 Không thể chạy Monte Carlo: đường từ Quán rượu (A) đến Nhà (H) đang bị chắn kín!');
+        return;
+    }
+    rebuildUrbanModelAndReset(1000);
+    showToast('⚡ Đã hoàn tất Monte Carlo 1.000 hạt độc lập và đối chiếu với nghiệm Markov chính xác!');
+}
+
+// --- Xử lý chuột / cảm ứng chỉnh sửa bản đồ khu phố trên Canvas ---
+function getGridCoordsFromPointer(evt, canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const relX = (evt.clientX - rect.left) / rect.width;
+    const relY = (evt.clientY - rect.top) / rect.height;
+    const gx = Math.floor(relX * URBAN_L);
+    const gy = Math.floor(relY * URBAN_L);
+    if (gx < 0 || gx >= URBAN_L || gy < 0 || gy >= URBAN_L) return null;
+    return { gx, gy, px: evt.clientX - rect.left, py: evt.clientY - rect.top, wrapW: rect.width };
+}
+
+function updateCanvasHoverTooltip(info) {
+    const tip = document.getElementById('urbanCanvasTooltip');
+    if (!tip) return;
+    if (!info) {
+        tip.classList.add('hidden');
+        return;
+    }
+
+    const { gx, gy, px, py, wrapW } = info;
+    const idx = cellIndex(gx, gy);
+    let role = 'Đường đi';
+    if (gx === urbanState.pubX && gy === urbanState.pubY) role = '🍻 Quán rượu (A)';
+    else if (gx === urbanState.homeX && gy === urbanState.homeY) role = '🏠 Nhà đích (H)';
+    else if (urbanState.obstacles[idx] === 1) role = '🧱 Tòa nhà';
+
+    const dG = urbanState.geodesicDist[idx];
+    const phi = urbanState.potentialField[idx];
+    const visits = urbanState.visitCounts[idx];
+
+    const dGStr = Number.isFinite(dG) ? dG : '∞';
+    const phiStr = Number.isFinite(phi) ? phi.toFixed(2) : '∞';
+
+    tip.innerHTML = `<b>(${gx}, ${gy})</b> • ${role} | Φ=${phiStr} • d<sub>G</sub>=${dGStr} • Ghé=${visits}`;
+    tip.classList.remove('hidden');
+
+    const leftPos = (px > wrapW * 0.55) ? Math.max(6, px - tip.offsetWidth - 12) : (px + 12);
+    const topPos = Math.max(6, py - 34);
+    tip.style.left = `${leftPos}px`;
+    tip.style.top = `${topPos}px`;
+}
+
+function applyCanvasEditAtCell(gx, gy, isInitialClick) {
+    const idx = cellIndex(gx, gy);
+
+    if (urbanState.activeTool === 'wall') {
+        if ((gx === urbanState.pubX && gy === urbanState.pubY) ||
+            (gx === urbanState.homeX && gy === urbanState.homeY)) {
+            if (isInitialClick) {
+                showToast('⚠️ Không thể xây tòa nhà đè lên Quán rượu (A) hoặc Nhà (H)!');
+            }
+            return;
+        }
+
+        if (isInitialClick) {
+            urbanState.paintWallValue = urbanState.obstacles[idx] === 1 ? 0 : 1;
+        }
+        if (urbanState.obstacles[idx] !== urbanState.paintWallValue) {
+            pauseUrbanSim();
+            urbanState.obstacles[idx] = urbanState.paintWallValue;
+            urbanState.activeMapPreset = null;
+            updateMapPresetButtonsUI();
+            urbanState.mapDirtyDuringDrag = true;
+
+            computeGeodesicAndPotential();
+            renderOffscreenUrbanMap();
+            renderUrbanCanvas();
+        }
+    }
+    else if (urbanState.activeTool === 'pub' && isInitialClick) {
+        if (gx === urbanState.homeX && gy === urbanState.homeY) {
+            showToast('⚠️ Quán rượu (A) không được trùng vị trí với Nhà (H)!');
+            return;
+        }
+        pauseUrbanSim();
+        urbanState.obstacles[idx] = 0;
+        urbanState.pubX = gx;
+        urbanState.pubY = gy;
+        urbanState.activeMapPreset = null;
+        updateMapPresetButtonsUI();
+        rebuildUrbanModelAndReset();
+    }
+    else if (urbanState.activeTool === 'home' && isInitialClick) {
+        if (gx === urbanState.pubX && gy === urbanState.pubY) {
+            showToast('⚠️ Nhà (H) không được trùng vị trí với Quán rượu (A)!');
+            return;
+        }
+        pauseUrbanSim();
+        urbanState.obstacles[idx] = 0;
+        urbanState.homeX = gx;
+        urbanState.homeY = gy;
+        urbanState.activeMapPreset = null;
+        updateMapPresetButtonsUI();
+        rebuildUrbanModelAndReset();
+    }
+}
+
+function initUrbanModule() {
+    urbanState.initialized = true;
+
+    // Nạp bản đồ mẫu mặc định (Bẫy bức tường chữ U) & Kịch bản 1
+    loadMapPresetGeometry('utrap');
+    pauseUrbanSim();
+
+    const canvas = document.getElementById('urbanCanvas');
+    if (canvas) {
+        canvas.addEventListener('pointerdown', (e) => {
+            canvas.setPointerCapture(e.pointerId);
+            const info = getGridCoordsFromPointer(e, canvas);
+            if (!info) return;
+            urbanState.isPointerDown = true;
+            urbanState.mapDirtyDuringDrag = false;
+            applyCanvasEditAtCell(info.gx, info.gy, true);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            const info = getGridCoordsFromPointer(e, canvas);
+            if (!info) {
+                urbanState.hoverCellX = -1;
+                urbanState.hoverCellY = -1;
+                updateCanvasHoverTooltip(null);
+                renderUrbanCanvas();
+                return;
+            }
+
+            const cellChanged = (info.gx !== urbanState.hoverCellX || info.gy !== urbanState.hoverCellY);
+            urbanState.hoverCellX = info.gx;
+            urbanState.hoverCellY = info.gy;
+
+            if (urbanState.isPointerDown && urbanState.activeTool === 'wall' && cellChanged) {
+                applyCanvasEditAtCell(info.gx, info.gy, false);
+            } else if (cellChanged) {
+                renderUrbanCanvas();
+            }
+            updateCanvasHoverTooltip(info);
+        });
+
+        const finishPointer = () => {
+            if (urbanState.isPointerDown && urbanState.mapDirtyDuringDrag) {
+                urbanState.mapDirtyDuringDrag = false;
+                rebuildUrbanModelAndReset();
+            }
+            urbanState.isPointerDown = false;
+        };
+
+        canvas.addEventListener('pointerup', finishPointer);
+        canvas.addEventListener('pointercancel', finishPointer);
+        canvas.addEventListener('pointerleave', () => {
+            urbanState.hoverCellX = -1;
+            urbanState.hoverCellY = -1;
+            updateCanvasHoverTooltip(null);
+            renderUrbanCanvas();
+        });
+    }
+
+    // Gắn sự kiện cho các thanh trượt Chế độ 2
+    let paramRebuildTimer = null;
+    const scheduleUrbanRebuild = () => {
+        clearTimeout(paramRebuildTimer);
+        paramRebuildTimer = setTimeout(() => {
+            rebuildUrbanModelAndReset();
+        }, 45);
+    };
+
+    document.getElementById('urbanBeta').addEventListener('input', (e) => {
+        urbanState.beta = parseFloat(e.target.value);
+        document.getElementById('urbanBetaVal').innerText = urbanState.beta.toFixed(1);
+        document.getElementById('formulaBetaBadge').innerText = `β = ${urbanState.beta.toFixed(1)}`;
+        updateBehaviorPresetUI(null);
+        scheduleUrbanRebuild();
+    });
+
+    document.getElementById('urbanGamma').addEventListener('input', (e) => {
+        urbanState.gamma = parseFloat(e.target.value);
+        document.getElementById('urbanGammaVal').innerText = urbanState.gamma.toFixed(1);
+        document.getElementById('formulaGammaBadge').innerText = `γ = ${urbanState.gamma.toFixed(1)}`;
+        updateBehaviorPresetUI(null);
+        scheduleUrbanRebuild();
+    });
+
+    document.getElementById('urbanNumWalkers').addEventListener('input', (e) => {
+        document.getElementById('urbanNumWalkersVal').innerText = e.target.value;
+    });
+    document.getElementById('urbanNumWalkers').addEventListener('change', () => {
+        rebuildUrbanModelAndReset();
+    });
+
+    document.getElementById('urbanMaxSteps').addEventListener('input', (e) => {
+        document.getElementById('urbanMaxStepsVal').innerText = e.target.value;
+        document.getElementById('urbanStepTotal').innerText = e.target.value;
+    });
+    document.getElementById('urbanMaxSteps').addEventListener('change', () => {
+        rebuildUrbanModelAndReset();
+    });
+
+    document.getElementById('urbanSpeed').addEventListener('input', (e) => {
+        urbanState.fps = parseInt(e.target.value);
+        document.getElementById('urbanSpeedVal').innerText = e.target.value;
+    });
+
+    resizeUrbanCanvas();
+    rebuildUrbanModelAndReset();
+}
 
 // ==============================================================
 // PHẦN CÂU HỎI DỰ ĐOÁN HIỆN TƯỢNG (RANDOM WALK - 5 CÂU HỎI)
@@ -428,6 +2032,7 @@ function switchMainTab(tab) {
 
     if (tab === 'quiz') {
         pauseAnimation();
+        pauseUrbanSim();
         if (btnSim) btnSim.classList.remove('active');
         if (btnQuiz) btnQuiz.classList.add('active');
         if (simView) simView.style.display = 'none';
@@ -437,10 +2042,17 @@ function switchMainTab(tab) {
         if (btnSim) btnSim.classList.add('active');
         if (quizView) quizView.style.display = 'none';
         if (simView) simView.style.display = 'flex';
-        // Resize Plotly charts
         setTimeout(() => {
-            Plotly.Plots.resize(ui.chart);
-            Plotly.Plots.resize(ui.distChart);
+            if (currentSubMode === 'basic') {
+                Plotly.Plots.resize(ui.chart);
+                Plotly.Plots.resize(ui.distChart);
+            } else if (urbanState.initialized) {
+                resizeUrbanCanvas();
+                renderOffscreenUrbanMap();
+                renderUrbanCanvas();
+                const uPlot = document.getElementById('urbanPlotlyChart');
+                if (uPlot) Plotly.Plots.resize(uPlot);
+            }
         }, 50);
     }
 }
@@ -614,7 +2226,9 @@ function resetQuiz() {
 
 function startSimFromQuiz() {
     switchMainTab('sim');
-    // Chạy mô phỏng ngay để học sinh kiểm chứng
+    if (currentSubMode !== 'basic') {
+        switchSubMode('basic');
+    }
     resetSimulation();
     playAnimation();
     showToast('🚀 Đang chạy mô phỏng để kiểm chứng dự đoán của em!');
@@ -626,7 +2240,15 @@ window.onload = () => {
     resetSimulation();
 
     window.addEventListener('resize', () => {
-        Plotly.Plots.resize(ui.chart);
-        Plotly.Plots.resize(ui.distChart);
+        if (currentSubMode === 'basic') {
+            Plotly.Plots.resize(ui.chart);
+            Plotly.Plots.resize(ui.distChart);
+        } else if (urbanState.initialized) {
+            resizeUrbanCanvas();
+            renderOffscreenUrbanMap();
+            renderUrbanCanvas();
+            const uPlot = document.getElementById('urbanPlotlyChart');
+            if (uPlot) Plotly.Plots.resize(uPlot);
+        }
     });
 };
