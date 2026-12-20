@@ -49,15 +49,14 @@ function initWebSocket() {
     ws = new WebSocket(wsUrl);
 
     ws.onopen = () => {
-        document.getElementById('connStatusText').innerText = "Đã kết nối Server";
-        document.getElementById('connStatusBadge').className = "flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30";
+        document.getElementById('connStatusText').innerText = "Đã kết nối";
+        document.getElementById('connStatusBadge').className = "ds-badge ds-badge-success";
 
-        // Đăng ký với bài học cooking
         ws.send(JSON.stringify({
             type: "teacher_join",
             lesson: LESSON_ID
         }));
-        showToast("✅ Kết nối máy chủ thành công (Bài Cooking)!");
+        showToast("Đã kết nối máy chủ phòng học.");
     };
 
     ws.onmessage = (event) => {
@@ -79,8 +78,8 @@ function initWebSocket() {
     };
 
     ws.onclose = () => {
-        document.getElementById('connStatusText').innerText = "Mất kết nối Server";
-        document.getElementById('connStatusBadge').className = "flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-950/60 text-rose-400 border border-rose-500/30";
+        document.getElementById('connStatusText').innerText = "Mất kết nối";
+        document.getElementById('connStatusBadge').className = "ds-badge ds-badge-danger";
         setTimeout(initWebSocket, 2500);
     };
 }
@@ -105,34 +104,33 @@ function updateStatsUI(stats) {
     const lockStatus = document.getElementById('kpiAnswerLockStatus');
 
     if (stats.quiz_unlocked) {
-        unlockText.innerText = "Khóa Đáp Án (Học sinh đang xem)";
-        unlockIcon.innerText = "🔒";
-        unlockBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs md:text-sm px-4 py-2 rounded-xl transition-all shadow-lg flex items-center gap-1.5";
-        lockStatus.innerText = "Đã mở khóa đáp án";
-        lockStatus.className = "text-xs text-emerald-400 font-medium";
+        unlockText.innerText = "Khóa lại đáp án";
+        unlockIcon.innerText = "";
+        unlockBtn.className = "ds-btn active";
+        lockStatus.innerText = "Đã mở đáp án";
+        lockStatus.className = "cl-kpi-meta";
     } else {
-        unlockText.innerText = "Mở Khóa Đáp Án Cho Học Sinh";
-        unlockIcon.innerText = "🔓";
-        unlockBtn.className = "bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs md:text-sm px-4 py-2 rounded-xl transition-all shadow-lg shadow-orange-600/30 flex items-center gap-1.5";
+        unlockText.innerText = "Mở đáp án cho học sinh";
+        unlockIcon.innerText = "";
+        unlockBtn.className = "ds-btn ds-btn-primary";
         lockStatus.innerText = "Chưa mở đáp án";
-        lockStatus.className = "text-xs text-slate-400 font-medium";
+        lockStatus.className = "cl-kpi-meta";
     }
 
-    const acceptingBtn = document.getElementById('btnToggleAccepting');
     const acceptingText = document.getElementById('acceptingText');
     const acceptingIcon = document.getElementById('acceptingIcon');
     const quizStatus = document.getElementById('kpiQuizStatus');
 
     if (stats.quiz_accepting) {
-        acceptingText.innerText = "Khóa Cổng Nhận Bài";
-        acceptingIcon.innerText = "🛑";
+        acceptingText.innerText = "Khóa nhận bài";
+        acceptingIcon.innerText = "";
         quizStatus.innerText = "Đang nhận bài";
-        quizStatus.className = "text-sm font-bold text-emerald-400";
+        quizStatus.style.color = "var(--success)";
     } else {
-        acceptingText.innerText = "Mở Cổng Nhận Bài";
-        acceptingIcon.innerText = "▶";
-        quizStatus.innerText = "Đã khóa nộp bài";
-        quizStatus.className = "text-sm font-bold text-rose-400";
+        acceptingText.innerText = "Mở nhận bài";
+        acceptingIcon.innerText = "";
+        quizStatus.innerText = "Đã khóa nộp";
+        quizStatus.style.color = "var(--danger)";
     }
 
     renderScoreDistributionChart(stats.score_distribution);
@@ -141,25 +139,25 @@ function updateStatsUI(stats) {
 }
 
 function renderScoreDistributionChart(scoreDist) {
-    const x = ['0 điểm', '1 điểm', '2 điểm', '3 điểm', '4 điểm', '5 điểm (Tuyệt đối)'];
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', accent: '#1d4ed8' };
+    const x = ['0 điểm', '1 điểm', '2 điểm', '3 điểm', '4 điểm', '5 điểm'];
     const y = [scoreDist[0] || 0, scoreDist[1] || 0, scoreDist[2] || 0, scoreDist[3] || 0, scoreDist[4] || 0, scoreDist[5] || 0];
 
     const trace = {
         x: x, y: y, type: 'bar',
-        marker: {
-            color: ['#f43f5e', '#fb923c', '#facc15', '#38bdf8', '#fb923c', '#10b981'],
-            line: { color: 'rgba(255,255,255,0.2)', width: 1 }
-        },
+        marker: { color: pal.accent },
         text: y.map(v => v > 0 ? `${v} HS` : ''),
         textposition: 'auto', hoverinfo: 'x+y'
     };
 
     const layout = {
         paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-        font: { color: '#e2e8f0', family: 'Inter', size: 11 },
-        margin: { l: 30, r: 20, t: 15, b: 35 },
-        xaxis: { gridcolor: '#1e293b' },
-        yaxis: { title: 'Số học sinh', gridcolor: '#334155', dtick: 2 },
+        font: { color: pal.text, family: 'Inter', size: 11 },
+        margin: { l: 32, r: 20, t: 15, b: 35 },
+        xaxis: { gridcolor: pal.grid },
+        yaxis: { title: 'Số học sinh', gridcolor: pal.grid, dtick: 2 },
         showlegend: false
     };
 
@@ -168,6 +166,9 @@ function renderScoreDistributionChart(scoreDist) {
 
 function renderQuestionsCharts(qStats) {
     if (!qStats) return;
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', muted: '#6c7587', grid: '#e3e7ef', success: '#15803d' };
 
     qStats.forEach(q => {
         const elemId = `chartQ${q.id}`;
@@ -177,34 +178,31 @@ function renderQuestionsCharts(qStats) {
         const badge = document.getElementById(`q${q.id}RateBadge`);
         if (badge) {
             badge.innerText = `Đúng: ${q.correct_percentage}% (${q.correct_count} HS)`;
-            if (q.correct_percentage >= 70) badge.className = "text-xs font-bold px-2 py-0.5 rounded correct-badge whitespace-nowrap";
-            else if (q.correct_percentage >= 40) badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 whitespace-nowrap";
-            else badge.className = "text-xs font-bold px-2 py-0.5 rounded wrong-badge whitespace-nowrap";
+            if (q.correct_percentage >= 70) badge.className = "ds-badge ds-badge-success";
+            else if (q.correct_percentage >= 40) badge.className = "ds-badge ds-badge-warning";
+            else badge.className = "ds-badge ds-badge-danger";
         }
 
-        const optionsLabels = ['Phương án A', 'Phương án B', 'Phương án C', 'Phương án D'];
+        const optionsLabels = ['A', 'B', 'C', 'D'];
         const counts = [q.counts[0], q.counts[1], q.counts[2], q.counts[3]];
         const pcts = [q.percentages[0], q.percentages[1], q.percentages[2], q.percentages[3]];
 
-        // Đổi màu: Đáp án đúng sẽ có màu xanh lá và viền sáng
-        let colors = ['#64748b', '#64748b', '#64748b', '#64748b'];
-        let borderColors = ['transparent', 'transparent', 'transparent', 'transparent'];
-        colors[q.correct] = '#10b981';
-        borderColors[q.correct] = '#34d399';
+        const colors = ['#94a3b8', '#94a3b8', '#94a3b8', '#94a3b8'];
+        colors[q.correct] = pal.success;
 
         const trace = {
             x: optionsLabels, y: counts, type: 'bar',
-            marker: { color: colors, line: { color: borderColors, width: 2 } },
+            marker: { color: colors },
             text: pcts.map((p, idx) => counts[idx] > 0 ? `${counts[idx]} (${p}%)` : '0'),
             textposition: 'auto', hoverinfo: 'x+y'
         };
 
         const layout = {
             paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-            font: { color: '#cbd5e1', family: 'Inter', size: 10 },
-            margin: { l: 25, r: 15, t: 10, b: 30 },
-            xaxis: { gridcolor: '#1e293b' },
-            yaxis: { gridcolor: '#334155' },
+            font: { color: pal.text, family: 'Inter', size: 10.5 },
+            margin: { l: 28, r: 15, t: 10, b: 30 },
+            xaxis: { gridcolor: pal.grid },
+            yaxis: { gridcolor: pal.grid },
             showlegend: false
         };
 
@@ -220,35 +218,31 @@ function renderStudentsTable(students) {
     countBadge.innerText = `${students.length} học sinh`;
 
     if (students.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-500">Chưa có học sinh nào nộp bài.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="cl-center" style="padding:24px;color:var(--text-muted);">Chưa có học sinh nào nộp bài.</td></tr>`;
         return;
     }
 
-    // Đáp án chuẩn Cooking: C1: 0, C2: 1, C3: 0, C4: 0, C5: 0
     const correctKeys = { 1: 0, 2: 1, 3: 0, 4: 0, 5: 0 };
 
     let html = '';
     students.forEach((s) => {
-        const statusBadge = s.submitted 
-            ? `<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded text-[11px] font-semibold">Đã nộp ${s.submitted_at || ''}</span>`
-            : `<span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded text-[11px]">Đang làm bài</span>`;
+        const statusBadge = s.submitted
+            ? `<span class="ds-badge ds-badge-success">Đã nộp ${s.submitted_at || ''}</span>`
+            : `<span class="ds-badge ds-badge-warning">Đang làm</span>`;
 
         const scoreBadge = s.submitted
-            ? `<span class="font-extrabold text-sm ${s.score >= 4 ? 'text-emerald-400' : (s.score >= 3 ? 'text-orange-400' : 'text-rose-400')}">${s.score} / 5</span>`
-            : `<span class="text-slate-500">-</span>`;
+            ? `<strong>${s.score} / 5</strong>`
+            : `<span>-</span>`;
 
         let qCells = '';
         for (let q = 1; q <= 5; q++) {
             if (s.submitted) {
                 const isCorrect = s.answers && s.answers[q] === correctKeys[q];
                 const optLetter = s.answers && s.answers[q] !== undefined ? ['A', 'B', 'C', 'D'][s.answers[q]] : '-';
-                if (isCorrect) {
-                    qCells += `<td class="p-3 text-center"><span class="inline-block w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold leading-6">${optLetter} ✔</span></td>`;
-                } else {
-                    qCells += `<td class="p-3 text-center"><span class="inline-block w-6 h-6 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold leading-6">${optLetter} ✘</span></td>`;
-                }
+                const cls = isCorrect ? 'cl-ans-ok' : 'cl-ans-err';
+                qCells += `<td class="cl-center"><span class="cl-ans-pill ${cls}">${optLetter}</span></td>`;
             } else {
-                qCells += `<td class="p-3 text-center text-slate-600">-</td>`;
+                qCells += `<td class="cl-center">-</td>`;
             }
         }
 
@@ -260,19 +254,17 @@ function renderStudentsTable(students) {
                 }
             }
         }
-        const notesHtml = notesSummary.length > 0 
-            ? `<div class="max-w-xs truncate text-[11px] text-slate-300" title="${notesSummary.join(' | ')}">${notesSummary.join(' • ')}</div>`
-            : `<span class="text-slate-600 italic">Không có ghi chú</span>`;
+        const notesHtml = notesSummary.length > 0
+            ? `<div style="max-width:300px;font-size:12px;">${notesSummary.join(' • ')}</div>`
+            : `<span style="color:var(--text-muted);font-size:12px;">-</span>`;
 
         html += `
-            <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="p-3 font-semibold text-white flex items-center gap-2">
-                    <span>${s.is_mock ? '🤖' : '👤'}</span> ${s.name}
-                </td>
-                <td class="p-3 text-center">${statusBadge}</td>
-                <td class="p-3 text-center">${scoreBadge}</td>
+            <tr>
+                <td><strong>${s.name}</strong>${s.is_mock ? ' <span class="ds-badge ds-badge-neutral">Mẫu</span>' : ''}</td>
+                <td class="cl-center">${statusBadge}</td>
+                <td class="cl-center">${scoreBadge}</td>
                 ${qCells}
-                <td class="p-3">${notesHtml}</td>
+                <td>${notesHtml}</td>
             </tr>
         `;
     });
@@ -371,9 +363,9 @@ function switchTab(tab) {
     document.getElementById('viewSim').style.display = tab === 'sim' ? 'flex' : 'none';
     document.getElementById('viewStudents').style.display = tab === 'students' ? 'flex' : 'none';
 
-    document.getElementById('tabBtnAnalytics').className = `tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center gap-2 ${tab === 'analytics' ? 'active' : ''}`;
-    document.getElementById('tabBtnSim').className = `tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center gap-2 ${tab === 'sim' ? 'active' : ''}`;
-    document.getElementById('tabBtnStudents').className = `tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center gap-2 ${tab === 'students' ? 'active' : ''}`;
+    document.getElementById('tabBtnAnalytics').className = `ds-tab ${tab === 'analytics' ? 'active' : ''}`;
+    document.getElementById('tabBtnSim').className = `ds-tab ${tab === 'sim' ? 'active' : ''}`;
+    document.getElementById('tabBtnStudents').className = `ds-tab ${tab === 'students' ? 'active' : ''}`;
 
     if (tab === 'sim' && simMode === 'micro') {
         setTimeout(onWindowResize, 50);
@@ -400,21 +392,21 @@ function closeQRModal() { document.getElementById('qrModal').classList.add('hidd
 function copyStudentUrl() {
     navigator.clipboard.writeText(serverConfig.studentUrl).then(() => {
         const btn = document.getElementById('copyBtnText');
-        if (btn) btn.innerText = "Đã copy!";
-        showToast("📋 Đã copy link bài Cooking của Học sinh!");
-        setTimeout(() => { if (btn) btn.innerText = "Copy Link"; }, 2000);
+        if (btn) btn.innerText = "Đã sao chép";
+        showToast("Đã sao chép liên kết cho học sinh.");
+        setTimeout(() => { if (btn) btn.innerText = "Sao chép link"; }, 2000);
     });
 }
 
+let toastTimer = null;
 function showToast(msg) {
     const toast = document.getElementById('appToast');
     if (!toast) return;
     toast.innerHTML = msg;
-    toast.style.opacity = '1';
-    toast.style.transform = 'translate(-50%, 0)';
-    setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, 20px)';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
     }, 2600);
 }
 
@@ -427,13 +419,13 @@ function switchSimViewMode(mode) {
     const microContainer = document.getElementById('simMicroContainer');
 
     if (mode === 'macro') {
-        btnMacro.className = "flex-1 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white transition-all flex items-center justify-center gap-1.5";
-        btnMicro.className = "flex-1 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5";
+        btnMacro.className = "ds-tab active";
+        btnMicro.className = "ds-tab";
         macroContainer.classList.remove('hidden');
         microContainer.classList.add('hidden');
     } else {
-        btnMicro.className = "flex-1 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white transition-all flex items-center justify-center gap-1.5";
-        btnMacro.className = "flex-1 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5";
+        btnMicro.className = "ds-tab active";
+        btnMacro.className = "ds-tab";
         macroContainer.classList.add('hidden');
         microContainer.classList.remove('hidden');
 
@@ -455,14 +447,14 @@ function toggleStove() {
 
     if (stoveIsOn) {
         fire.classList.add('active');
-        btnText.innerText = "Tắt Bếp Lửa";
-        statusText.innerText = "🔥 Bếp đang bật • Nước đang nhận nhiệt từ đáy";
-        showToast("🔥 Bếp đã bật! Mâm nhiệt bắt đầu truyền nhiệt năng.");
+        btnText.innerText = "Tắt bếp đun";
+        statusText.innerText = "Bếp đang bật • Nước đang nóng dần từ đáy nồi";
+        showToast("Đã bật bếp đun nước.");
     } else {
         fire.classList.remove('active');
-        btnText.innerText = "Bật Bếp Lửa Đun Nước";
-        statusText.innerText = "Bếp đang tắt • Nước tản nhiệt tự nhiên";
-        showToast("Đã tắt bếp lửa.");
+        btnText.innerText = "Bật bếp đun nước";
+        statusText.innerText = "Bếp đang tắt • Nước nguội dần";
+        showToast("Đã tắt bếp.");
     }
 
     if (isBroadcasting) broadcastSimState();
@@ -485,10 +477,8 @@ function changeParamExtra(val) {
 function toggleTrails() {
     cookingParams.showTrails = !cookingParams.showTrails;
     const btn = document.getElementById('btnToggleTrails');
-    btn.innerText = cookingParams.showTrails ? "Tắt vết (10 hạt)" : "Bật vết (10 hạt)";
-    btn.className = cookingParams.showTrails 
-        ? "text-xs bg-orange-600 text-white px-3 py-1 rounded-lg font-semibold"
-        : "text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1 rounded-lg font-semibold";
+    btn.innerText = cookingParams.showTrails ? "Ẩn vết đường đi" : "Hiện vết đường đi (10 hạt)";
+    btn.className = cookingParams.showTrails ? "ds-btn active" : "ds-btn";
     trackedLines.forEach(l => { if (l.mesh) l.mesh.visible = cookingParams.showTrails; });
     if (isBroadcasting) broadcastSimState();
 }
@@ -498,16 +488,14 @@ function toggleBroadcast(enabled) {
     const label = document.getElementById('broadcastLabel');
     const badge = document.getElementById('broadcastBadge');
     if (enabled) {
-        label.innerText = "Đang phát sóng trực tiếp";
-        label.className = "ml-2.5 text-xs font-bold text-rose-400";
+        label.innerText = "Đang phát trực tiếp";
         badge.classList.remove('hidden');
         broadcastSimState();
-        showToast("📡 Bắt đầu phát sóng Cooking tới Học sinh!");
+        showToast("Đã bật đồng bộ mô phỏng tới học sinh.");
     } else {
-        label.innerText = "Tắt phát sóng";
-        label.className = "ml-2.5 text-xs font-semibold text-slate-300";
+        label.innerText = "Chưa phát sóng";
         badge.classList.add('hidden');
-        showToast("Đã dừng phát sóng.");
+        showToast("Đã tắt đồng bộ mô phỏng.");
     }
 }
 
@@ -818,4 +806,7 @@ function onWindowResize() {
 
 window.addEventListener('load', () => {
     initWebSocket();
+    window.addEventListener('stem-theme-change', () => {
+        if (latestStats) updateStatsUI(latestStats);
+    });
 });

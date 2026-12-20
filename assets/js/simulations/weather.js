@@ -4,11 +4,21 @@ function updateVal(inputId, displayId) {
 }
 
 // Khởi tạo Trái Đất 3D bằng Globe.gl
+const globeContainer = document.getElementById('globeViz');
 const world = Globe()
-    (document.getElementById('globeViz'))
-    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg') // Giao diện ban ngày sáng hơn
+    (globeContainer)
+    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
     .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
-    .backgroundColor('#f0f8ff');
+    .backgroundColor('#0e131b');
+
+function syncGlobeSize() {
+    if (!globeContainer) return;
+    const w = globeContainer.clientWidth || window.innerWidth;
+    const h = globeContainer.clientHeight || (window.innerHeight - 52);
+    world.width(w).height(h);
+}
+window.addEventListener('DOMContentLoaded', syncGlobeSize);
+setTimeout(syncGlobeSize, 60);
 
 // Định dạng cấu trúc hiển thị đường đi (Paths)
 world.pathPoints('coords')
@@ -24,10 +34,10 @@ world.pathPoints('coords')
 // Định dạng cấu trúc tâm bão (Labels)
 world.labelLat(d => d.lat)
     .labelLng(d => d.lng)
-    .labelText(() => '🌀')
-    .labelSize(3.5)
-    .labelColor(() => 'red')
-    .labelDotRadius(0.5);
+    .labelText(() => '●')
+    .labelSize(2.0)
+    .labelColor(() => '#ef4444')
+    .labelDotRadius(0.45);
 
 // Lưu trữ dữ liệu bão
 let stormsPathsData = [];
@@ -114,6 +124,4 @@ function clearStorms() {
 }
 
 // Tự động điều chỉnh kích thước khi thay đổi màn hình
-window.addEventListener('resize', () => {
-    world.width(window.innerWidth).height(window.innerHeight);
-});
+window.addEventListener('resize', syncGlobeSize);

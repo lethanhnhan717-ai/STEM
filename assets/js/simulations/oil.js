@@ -360,13 +360,13 @@ function updateViewUI() {
     const btn2d = document.getElementById('btn-mode-2d');
 
     if (is2DMode) {
-        if (viewText) viewText.innerText = 'Chuyển Sang Góc Nhìn 3D';
-        if (viewIcon) viewIcon.innerText = '🧊';
+        if (viewText) viewText.innerText = 'Xem góc nhìn 3D';
+        if (viewIcon) viewIcon.innerText = '';
         if (btn3d) btn3d.classList.remove('active');
         if (btn2d) btn2d.classList.add('active');
     } else {
-        if (viewText) viewText.innerText = 'Chuyển Sang Góc Nhìn 2D (Top-down)';
-        if (viewIcon) viewIcon.innerText = '🗺️';
+        if (viewText) viewText.innerText = 'Xem bản đồ 2D';
+        if (viewIcon) viewIcon.innerText = '';
         if (btn3d) btn3d.classList.add('active');
         if (btn2d) btn2d.classList.remove('active');
     }
@@ -440,16 +440,14 @@ window.togglePlaceMode = function() {
         controls.enabled = false;
         instruction.style.display = 'block';
         container.classList.add('placing-mode');
-        btn.innerHTML = '❌ Tắt Tạo Vết Dầu';
-        btn.classList.remove('btn-primary');
-        btn.classList.add('btn-active');
+        btn.innerText = 'Xong đặt nguồn';
+        btn.classList.add('active');
     } else {
         controls.enabled = !isTransitioningCamera;
         instruction.style.display = 'none';
         container.classList.remove('placing-mode');
-        btn.innerHTML = '➕ Tạo Vết Dầu';
-        btn.classList.add('btn-primary');
-        btn.classList.remove('btn-active');
+        btn.innerText = 'Đặt điểm tràn dầu';
+        btn.classList.remove('active');
     }
 };
 
@@ -457,11 +455,11 @@ window.togglePause = function() {
     state.isPaused = !state.isPaused;
     const btn = document.getElementById('btn-pause');
     if (state.isPaused) {
-        btn.innerText = '▶ Tiếp Tục Mô Phỏng';
-        btn.style.background = '#10b981';
+        btn.innerText = 'Tiếp tục';
+        btn.classList.add('active');
     } else {
-        btn.innerText = '⏸ Tạm Dừng Mô Phỏng';
-        btn.style.background = '#8b5cf6';
+        btn.innerText = 'Tạm dừng';
+        btn.classList.remove('active');
     }
 };
 

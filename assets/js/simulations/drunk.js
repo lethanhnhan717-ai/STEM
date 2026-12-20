@@ -51,14 +51,14 @@ function getColor(i) { return colorPalette[i % colorPalette.length]; }
 function updateContext() {
     state.dim = parseInt(ui.dimSelect.value);
     if (state.dim === 1) {
-        ui.contextTitle.innerHTML = "🚶‍♂️ Con hẻm hẹp (1D)";
-        ui.contextDesc.innerText = "Gã say chỉ tiến hoặc lùi. Biểu đồ Quỹ đạo (trái) vẽ sự thay đổi Vị trí theo Thời gian. Biểu đồ Khoảng cách (phải) đo độ xa tuyệt đối so với điểm gốc.";
+        ui.contextTitle.innerText = "Con hẻm thẳng (1 chiều)";
+        ui.contextDesc.innerText = "Người đi chỉ tiến hoặc lùi trên một đường thẳng. Biểu đồ trái thể hiện vị trí theo từng bước; biểu đồ phải đo khoảng cách tới điểm xuất phát.";
     } else if (state.dim === 2) {
-        ui.contextTitle.innerHTML = "🚶‍♂️ Quảng trường (2D)";
-        ui.contextDesc.innerText = "Gã say đi ngẫu nhiên 4 hướng. Biểu đồ trái mô tả quỹ đạo loạng choạng nhìn từ trên cao. Biểu đồ phải đo khoảng cách đường chim bay.";
+        ui.contextTitle.innerText = "Quảng trường phẳng (2 chiều)";
+        ui.contextDesc.innerText = "Người đi rẽ ngẫu nhiên theo 4 hướng trên mặt phẳng. Biểu đồ trái là vết đường đi nhìn từ trên cao; biểu đồ phải là khoảng cách tới điểm xuất phát.";
     } else if (state.dim === 3) {
-        ui.contextTitle.innerHTML = "🚁 Drone hỏng cảm biến (3D)";
-        ui.contextDesc.innerText = "Drone bay hỗn loạn theo 6 hướng trong không gian. Biểu đồ trái là không gian bay 3D thực tế, biểu đồ phải là khoảng cách drone lọt khỏi điểm xuất phát.";
+        ui.contextTitle.innerText = "Không trung (3 chiều)";
+        ui.contextDesc.innerText = "Vật thể bay ngẫu nhiên theo 6 hướng trong không gian 3 chiều. Biểu đồ trái là đường bay 3D; biểu đồ phải là khoảng cách tới vị trí ban đầu.";
     }
 }
 
@@ -119,36 +119,39 @@ function generateWalks() {
 
 // --- Cấu hình Layout Đồ thị Plotly ---
 function getPlotLayout() {
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', zero: '#9aa3b5', sceneBg: '#f3f5f8' };
     const bg = 'rgba(0,0,0,0)';
-    const gridCol = '#334155';
-    const zeroCol = '#94a3b8';
+    const gridCol = pal.grid;
+    const zeroCol = pal.zero;
 
     let layout = {
         paper_bgcolor: bg, plot_bgcolor: bg,
-        font: { color: '#e2e8f0', family: 'Inter' },
-        margin: { l: 40, r: 20, t: 40, b: 40 },
+        font: { color: pal.text, family: 'Inter' },
+        margin: { l: 44, r: 20, t: 40, b: 42 },
         showlegend: false,
         hovermode: false,
         transition: { duration: 0 }
     };
 
     if (state.dim === 1) {
-        layout.title = 'Vị trí theo thời gian (1D)';
-        layout.xaxis = { title: 'Thời gian (Số bước)', range: [0, state.steps], gridcolor: gridCol, zerolinecolor: zeroCol };
-        layout.yaxis = { title: 'Vị trí X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: '#ef4444', zerolinewidth: 2 };
+        layout.title = 'Vị trí theo số bước (1D)';
+        layout.xaxis = { title: 'Số bước', range: [0, state.steps], gridcolor: gridCol, zerolinecolor: zeroCol };
+        layout.yaxis = { title: 'Vị trí', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: '#dc2626', zerolinewidth: 1.5 };
     }
     else if (state.dim === 2) {
-        layout.title = 'Quỹ đạo (2D)';
-        layout.xaxis = { title: 'Trục X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol };
-        layout.yaxis = { title: 'Trục Y', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, scaleanchor: 'x' };
+        layout.title = 'Đường đi trên mặt phẳng (2D)';
+        layout.xaxis = { title: 'Đông – Tây (X)', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol };
+        layout.yaxis = { title: 'Nam – Bắc (Y)', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, scaleanchor: 'x' };
     }
     else if (state.dim === 3) {
-        layout.title = 'Quỹ đạo (3D)';
-        layout.margin = { l: 0, r: 0, t: 30, b: 0 };
+        layout.title = 'Đường đi trong không gian (3D)';
+        layout.margin = { l: 0, r: 0, t: 32, b: 0 };
         layout.scene = {
-            xaxis: { title: 'X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: '#1e293b', showbackground: true },
-            yaxis: { title: 'Y', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: '#1e293b', showbackground: true },
-            zaxis: { title: 'Z', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: '#1e293b', showbackground: true },
+            xaxis: { title: 'X', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: pal.sceneBg, showbackground: true },
+            yaxis: { title: 'Y', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: pal.sceneBg, showbackground: true },
+            zaxis: { title: 'Z', range: [-state.maxLimit, state.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, backgroundcolor: pal.sceneBg, showbackground: true },
             camera: { eye: { x: 1.5, y: 1.5, z: 1.2 } }
         };
     }
@@ -156,17 +159,19 @@ function getPlotLayout() {
 }
 
 function getDistancePlotLayout() {
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', zero: '#9aa3b5' };
     const bg = 'rgba(0,0,0,0)';
-    const gridCol = '#334155';
     return {
         paper_bgcolor: bg, plot_bgcolor: bg,
-        font: { color: '#e2e8f0', family: 'Inter' },
-        margin: { l: 40, r: 20, t: 40, b: 40 },
+        font: { color: pal.text, family: 'Inter' },
+        margin: { l: 44, r: 20, t: 40, b: 42 },
         showlegend: false,
         hovermode: false,
-        title: 'Khoảng cách so với Gốc',
-        xaxis: { title: 'Thời gian (Bước)', range: [0, state.steps], gridcolor: gridCol },
-        yaxis: { title: 'Khoảng cách (d)', range: [0, state.maxDist], gridcolor: gridCol, zerolinecolor: '#94a3b8' },
+        title: 'Khoảng cách tới điểm xuất phát',
+        xaxis: { title: 'Số bước', range: [0, state.steps], gridcolor: pal.grid },
+        yaxis: { title: 'Khoảng cách', range: [0, state.maxDist], gridcolor: pal.grid, zerolinecolor: pal.zero },
         transition: { duration: 0 }
     };
 }
@@ -556,30 +561,30 @@ const BEHAVIOR_PRESETS = {
     drunk: {
         beta: 0.0,
         gamma: 0.0,
-        phiMode: null, // Giữ nguyên công tắc Φ hiện tại
-        title: '🍻 Kịch bản 1 — Say hoàn toàn (β = 0.0, γ = 0.0)',
-        desc: 'Bước đi ngẫu nhiên thuần túy trên đồ thị: người đi chọn đều các ô láng giềng hợp lệ N(v), không nhớ hướng nhà và dễ dàng bị giam lâu trong các khu hẻm cụt.'
+        phiMode: null,
+        title: 'Tình huống 1 — Ngẫu nhiên hoàn toàn',
+        desc: 'Người đi chọn đều giữa các lối rẽ trống ở mỗi ngã tư, không nhớ hướng nhà nên rất dễ đi lòng vòng lâu trong các khu nhiều hẻm cụt.'
     },
     inertia: {
         beta: 0.0,
         gamma: 1.6,
         phiMode: null,
-        title: '🏃 Kịch bản 2 — Say có quán tính (β = 0.0, γ = 1.6)',
-        desc: 'Bước đi ngẫu nhiên tương quan (Persistent Random Walk): dù không nhớ nhà (β = 0), quán tính bước chân γ = 1.6 giúp hạn chế quay đầu 180°, đi thẳng dọc con phố nhanh hơn.'
+        title: 'Tình huống 2 — Có đà đi thẳng',
+        desc: 'Dù không nhớ nhà ở đâu, việc giữ đà bước thẳng giúp hạn chế quay đầu ngược lại và đi dọc các con phố nhanh hơn.'
     },
     crow: {
         beta: 2.2,
         gamma: 0.0,
         phiMode: 'euclidean',
-        title: '🪤 Kịch bản 3 — Nhớ hướng chim bay (β = 2.2, γ = 0.0, Φ_Euc)',
-        desc: 'Người đi lao thẳng về hướng nhà theo đường chim bay ‖v−H‖₂. Trên bản đồ "Bẫy tường chữ U", β = 2.2 làm hạt kẹt cứng ở đáy chữ U! Hãy thử giảm β xuống 0.6–0.8 để thấy "nhiễu vừa đủ giúp thoát bẫy", hoặc chuyển sang Φ_Geo!'
+        title: 'Tình huống 3 — Nhắm hướng chim bay',
+        desc: 'Người đi cứ tiến thẳng về phía nhà theo đường chim bay. Khi gặp bức tường chữ U chắn ngang, họ dễ bị kẹt ở đáy chữ U nếu không chịu đi vòng.'
     },
     tipsy: {
         beta: 1.2,
         gamma: 1.2,
         phiMode: null,
-        title: '🧭 Kịch bản 4 — Hơi say: Định hướng + Quán tính (β = 1.2, γ = 1.2)',
-        desc: 'Kết hợp cả trí nhớ hướng nhà (β = 1.2) lẫn đà bước chân (γ = 1.2). Hãy bật/tắt giữa Φ_Euc (nhớ phương hướng) và Φ_Geo (thuộc sơ đồ ngõ hẻm BFS) để so sánh tốc độ về nhà!'
+        title: 'Tình huống 4 — Có định hướng & giữ đà',
+        desc: 'Kết hợp cả việc nhớ hướng về nhà lẫn đà bước chân. Hãy thử chuyển giữa "Nhắm thẳng đường chim bay" và "Biết đường vòng qua tường" để so sánh tốc độ về nhà.'
     }
 };
 
@@ -631,9 +636,9 @@ function setUrbanTool(tool) {
 
     const badge = document.getElementById('urbanActiveToolBadge');
     if (badge) {
-        if (tool === 'wall') badge.innerText = 'Công cụ: 🧱 Vẽ / Xóa tòa nhà';
-        else if (tool === 'pub') badge.innerText = 'Công cụ: 🍻 Đặt Quán rượu (A)';
-        else if (tool === 'home') badge.innerText = 'Công cụ: 🏠 Đặt Nhà (H)';
+        if (tool === 'wall') badge.innerText = 'Công cụ: Vẽ / xóa tường';
+        else if (tool === 'pub') badge.innerText = 'Công cụ: Đặt điểm đi (A)';
+        else if (tool === 'home') badge.innerText = 'Công cụ: Đặt đích nhà (H)';
     }
 }
 
@@ -1070,15 +1075,14 @@ function accumulateVisitsAtStep(stepT) {
 // ==============================================================
 
 function updateBoltzmannFormulaAndKPIs() {
-    // 1. Thanh công thức Boltzmann động
-    document.getElementById('formulaBetaBadge').innerText = `β = ${urbanState.beta.toFixed(1)}`;
-    document.getElementById('formulaGammaBadge').innerText = `γ = ${urbanState.gamma.toFixed(1)}`;
+    document.getElementById('formulaBetaBadge').innerText = `Xu hướng = ${urbanState.beta.toFixed(1)}`;
+    document.getElementById('formulaGammaBadge').innerText = `Đà = ${urbanState.gamma.toFixed(1)}`;
     document.getElementById('formulaPhiBadge').innerText = (urbanState.phiMode === 'geodesic')
-        ? 'Φ = Trắc địa BFS d_G(v,H)'
-        : 'Φ = Euclidean ‖v−H‖₂';
+        ? 'Biết đường vòng'
+        : 'Đường chim bay';
     document.getElementById('formulaBoundaryBadge').innerText = urbanState.lazyReflection
-        ? 'Lazy Neumann (Va tường đứng lại)'
-        : 'Chuẩn hóa trên N(v)';
+        ? 'Đụng tường đứng lại'
+        : 'Chỉ rẽ lối trống';
 
     const N = urbanState.maxSteps;
     const t = Math.min(urbanState.currentStep, N);
@@ -1086,45 +1090,39 @@ function updateBoltzmannFormulaAndKPIs() {
 
     document.getElementById('urbanStepText').innerText = t;
     document.getElementById('urbanStepTotal').innerText = N;
-    document.getElementById('urbanEnsembleBadge').innerText = (M === 1000)
-        ? '⚡ Monte Carlo M = 1.000 hạt'
-        : `Mẫu M = ${M} hạt`;
+    document.getElementById('urbanEnsembleBadge').innerText = `${M} người đi`;
 
     const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
     const dGeoAH = urbanState.geodesicDist[pubIdx];
     const dEucAH = urbanState.euclideanDist[pubIdx];
 
-    // KPI 4: Khoảng cách ngắn nhất d_G(A, H)
     const kpiShort = document.getElementById('kpiShortestPath');
     const kpiShortSub = document.getElementById('kpiShortestSub');
     if (!urbanState.isConnected) {
-        kpiShort.innerText = '∞ (Bị chắn)';
-        kpiShortSub.innerText = `Chim bay ‖A−H‖₂ = ${dEucAH.toFixed(1)}`;
+        kpiShort.innerText = 'Bị chắn kín';
+        kpiShortSub.innerText = `Khoảng cách thẳng: ${dEucAH.toFixed(1)} ô`;
         document.getElementById('kpiEmpProb').innerText = '--';
-        document.getElementById('kpiEmpSub').innerText = 'Lối đi đang bị tường bịt kín';
+        document.getElementById('kpiEmpSub').innerText = 'Lối đi đang bị tường chặn';
         document.getElementById('kpiTheoryProb').innerText = '--';
-        document.getElementById('kpiTheorySub').innerText = 'Mở lối đi để tính Markov';
+        document.getElementById('kpiTheorySub').innerText = 'Chưa có lối thông tới H';
         document.getElementById('kpiMfpt').innerText = '--';
         document.getElementById('kpiMfptSub').innerText = 'Chưa có đường tới H';
         return;
     }
 
     kpiShort.innerText = `${dGeoAH} bước`;
-    kpiShortSub.innerText = `Chim bay ‖A−H‖₂ = ${dEucAH.toFixed(1)}`;
+    kpiShortSub.innerText = `Khoảng cách thẳng: ${dEucAH.toFixed(1)} ô`;
 
-    // KPI 1: Tỉ lệ thực nghiệm P̂_home(t)
     const arrivedCount = urbanState.mcArrivedByStep[t] || 0;
     const empProbPct = (arrivedCount / M) * 100;
     document.getElementById('kpiEmpProb').innerText = `${empProbPct.toFixed(1)}%`;
-    document.getElementById('kpiEmpSub').innerText = `${arrivedCount} / ${M} hạt đã chạm H`;
+    document.getElementById('kpiEmpSub').innerText = `${arrivedCount} / ${M} người đã tới đích`;
 
-    // KPI 2: Lý thuyết chính xác P_home(t) và P_home(N)
     const thNowPct = (urbanState.theoryCumProb[t] || 0) * 100;
     const thEndPct = (urbanState.theoryCumProb[N] || 0) * 100;
     document.getElementById('kpiTheoryProb').innerText = `${thNowPct.toFixed(1)}%`;
-    document.getElementById('kpiTheorySub').innerText = `Tại bước cuối N=${N}: ${thEndPct.toFixed(1)}%`;
+    document.getElementById('kpiTheorySub').innerText = `Sau ${N} bước: ${thEndPct.toFixed(1)}%`;
 
-    // KPI 3: MFPT trung bình có điều kiện (các hạt đã về nhà tới bước t)
     let sumTau = 0;
     let countTau = 0;
     for (let s = 1; s <= t; s++) {
@@ -1144,9 +1142,9 @@ function updateBoltzmannFormulaAndKPIs() {
     }
 
     if (urbanState.theoryCondMfpt !== null) {
-        kpiMfptSub.innerText = `Lý thuyết (τ≤${N}): ${urbanState.theoryCondMfpt.toFixed(1)} bước`;
+        kpiMfptSub.innerText = `Trung bình dự kiến: ${urbanState.theoryCondMfpt.toFixed(1)} bước`;
     } else {
-        kpiMfptSub.innerText = `Lý thuyết (τ≤${N}): --`;
+        kpiMfptSub.innerText = `Trung bình dự kiến: --`;
     }
 }
 
@@ -1169,14 +1167,17 @@ function renderUrbanPlot(force = false) {
     const N = urbanState.maxSteps;
     const curT = Math.min(urbanState.currentStep, N);
     const M = urbanState.activeEnsembleSize;
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', muted: '#6c7587', grid: '#e3e7ef', zero: '#9aa3b5', accent: '#1d4ed8', success: '#15803d', tooltipBg: 'rgba(255,255,255,0.95)' };
     const bg = 'rgba(0,0,0,0)';
-    const gridCol = '#1e293b';
+    const gridCol = pal.grid;
 
     if (!urbanState.isConnected) {
         Plotly.react(plotEl, [], {
             paper_bgcolor: bg, plot_bgcolor: bg,
-            font: { color: '#94a3b8', family: 'Inter', size: 12 },
-            title: { text: 'Lối đi A → H đang bị chắn kín', font: { size: 14, color: '#fb7185' } },
+            font: { color: pal.muted, family: 'Inter', size: 12 },
+            title: { text: 'Lối đi A → H đang bị chắn kín', font: { size: 14, color: '#dc2626' } },
             xaxis: { visible: false }, yaxis: { visible: false },
             margin: { l: 40, r: 20, t: 50, b: 40 }
         }, { responsive: true, displayModeBar: false });
@@ -1184,7 +1185,6 @@ function renderUrbanPlot(force = false) {
     }
 
     if (urbanState.plotTab === 'prob') {
-        // TAB A: Xác suất về nhà P_home(t) Lý thuyết Markov vs. Thực nghiệm Monte Carlo
         const xFull = new Array(N + 1);
         const yTheory = new Array(N + 1);
         for (let s = 0; s <= N; s++) {
@@ -1204,26 +1204,26 @@ function renderUrbanPlot(force = false) {
                 x: xFull,
                 y: yTheory,
                 mode: 'lines',
-                name: 'Lý thuyết Markov P_home(t)',
-                line: { color: '#10b981', width: 2.6, dash: 'dash' },
-                hovertemplate: 'Bước t=%{x}<br>Lý thuyết: %{y:.3f}<extra></extra>'
+                name: 'Xu hướng trung bình',
+                line: { color: pal.success, width: 2.2, dash: 'dash' },
+                hovertemplate: 'Bước %{x}<br>Dự kiến: %{y:.1%}<extra></extra>'
             },
             {
                 x: xEmp,
                 y: yEmp,
                 mode: 'lines',
-                name: `Monte Carlo P̂_home(t) (M=${M})`,
-                line: { color: '#38bdf8', width: 2.6 },
+                name: `Thực tế (${M} người)`,
+                line: { color: pal.accent, width: 2.4 },
                 fill: 'tozeroy',
-                fillcolor: 'rgba(56, 189, 248, 0.08)',
-                hovertemplate: 'Bước t=%{x}<br>Thực nghiệm: %{y:.3f}<extra></extra>'
+                fillcolor: 'rgba(37, 99, 235, 0.08)',
+                hovertemplate: 'Bước %{x}<br>Thực tế: %{y:.1%}<extra></extra>'
             },
             {
                 x: [curT],
                 y: [yEmp[curT]],
                 mode: 'markers',
                 showlegend: false,
-                marker: { size: 9, color: '#f59e0b', line: { color: '#ffffff', width: 1.5 } },
+                marker: { size: 8, color: '#d97706', line: { color: '#ffffff', width: 1.5 } },
                 hoverinfo: 'skip'
             }
         ];
@@ -1231,11 +1231,11 @@ function renderUrbanPlot(force = false) {
         const layout = {
             paper_bgcolor: bg,
             plot_bgcolor: bg,
-            font: { color: '#e2e8f0', family: 'Inter', size: 11 },
-            title: { text: 'Xác suất về nhà P_home(t) theo bước t', font: { size: 13, color: '#f8fafc' } },
+            font: { color: pal.text, family: 'Inter', size: 11 },
+            title: { text: 'Tỉ lệ người đã về đến nhà theo số bước', font: { size: 13, color: pal.text } },
             margin: { l: 46, r: 16, t: 42, b: 42 },
-            xaxis: { title: 'Số bước thời gian (t)', range: [0, N], gridcolor: gridCol, zerolinecolor: '#334155' },
-            yaxis: { title: 'Xác suất về nhà', range: [0, 1.04], gridcolor: gridCol, zerolinecolor: '#334155' },
+            xaxis: { title: 'Số bước đi', range: [0, N], gridcolor: gridCol, zerolinecolor: pal.zero },
+            yaxis: { title: 'Tỉ lệ về nhà', range: [0, 1.04], gridcolor: gridCol, zerolinecolor: pal.zero },
             legend: { orientation: 'h', x: 0, y: 1.13, font: { size: 10.5 } },
             uirevision: 'urban-prob',
             transition: { duration: 0 }
@@ -1243,7 +1243,6 @@ function renderUrbanPlot(force = false) {
 
         Plotly.react(plotEl, traces, layout, { responsive: true, displayModeBar: false });
     } else {
-        // TAB B: Histogram phân bố thời gian chạm đích τ_H (các hạt đã về nhà tới bước curT)
         const observedHits = [];
         let sumHits = 0;
         for (let i = 0; i < urbanState.mcHitTimes.length; i++) {
@@ -1269,21 +1268,21 @@ function renderUrbanPlot(force = false) {
             {
                 x: observedHits,
                 type: 'histogram',
-                name: `Thực nghiệm τ_H (${observedHits.length}/${M} hạt)`,
+                name: `Số người về nhà (${observedHits.length}/${M})`,
                 xbins: { start: 0.5, end: N + 0.5, size: binSize },
                 marker: {
-                    color: 'rgba(56, 189, 248, 0.58)',
-                    line: { color: '#38bdf8', width: 1 }
+                    color: 'rgba(37, 99, 235, 0.52)',
+                    line: { color: pal.accent, width: 1 }
                 },
-                hovertemplate: 'Khoảng bước: %{x}<br>Số hạt về nhà: %{y}<extra></extra>'
+                hovertemplate: 'Khoảng bước: %{x}<br>Số người: %{y}<extra></extra>'
             },
             {
                 x: xTheoryT,
                 y: yTheoryCount,
                 mode: 'lines',
-                name: 'Kỳ vọng Markov mỗi bin',
-                line: { color: '#10b981', width: 2.2, dash: 'dot', shape: 'spline' },
-                hovertemplate: 'Bước ~%{x:.0f}<br>Lý thuyết: %{y:.1f} hạt<extra></extra>'
+                name: 'Dự kiến trung bình',
+                line: { color: pal.success, width: 2.0, dash: 'dot', shape: 'spline' },
+                hovertemplate: 'Bước ~%{x:.0f}<br>Dự kiến: %{y:.1f} người<extra></extra>'
             }
         ];
 
@@ -1296,17 +1295,17 @@ function renderUrbanPlot(force = false) {
                 x0: meanTau, x1: meanTau,
                 y0: 0, y1: 1,
                 yref: 'paper',
-                line: { color: '#f59e0b', width: 2.5, dash: 'dash' }
+                line: { color: '#d97706', width: 2.2, dash: 'dash' }
             });
             annotations.push({
                 x: meanTau,
                 y: 0.96,
                 yref: 'paper',
-                text: `MFPT = ${meanTau.toFixed(1)}`,
+                text: `TB = ${meanTau.toFixed(1)} bước`,
                 showarrow: false,
-                font: { color: '#fbbf24', size: 11, family: 'Inter' },
-                bgcolor: 'rgba(15, 23, 42, 0.85)',
-                bordercolor: '#f59e0b',
+                font: { color: pal.text, size: 11, family: 'Inter' },
+                bgcolor: pal.tooltipBg,
+                bordercolor: '#d97706',
                 borderpad: 3
             });
         }
@@ -1314,11 +1313,11 @@ function renderUrbanPlot(force = false) {
         const layout = {
             paper_bgcolor: bg,
             plot_bgcolor: bg,
-            font: { color: '#e2e8f0', family: 'Inter', size: 11 },
-            title: { text: 'Phân bố thời gian chạm đích τ_H & MFPT', font: { size: 13, color: '#f8fafc' } },
+            font: { color: pal.text, family: 'Inter', size: 11 },
+            title: { text: 'Phân bố số bước cần thiết để về đến nhà', font: { size: 13, color: pal.text } },
             margin: { l: 46, r: 16, t: 42, b: 42 },
-            xaxis: { title: 'Thời điểm về nhà lần đầu τ_H (bước)', range: [0, N], gridcolor: gridCol },
-            yaxis: { title: 'Số lượng hạt', gridcolor: gridCol },
+            xaxis: { title: 'Số bước đi tới khi chạm đích', range: [0, N], gridcolor: gridCol },
+            yaxis: { title: 'Số người', gridcolor: gridCol },
             legend: { orientation: 'h', x: 0, y: 1.13, font: { size: 10.5 } },
             shapes: shapes,
             annotations: annotations,
@@ -1754,10 +1753,8 @@ function updateCanvasHoverTooltip(info) {
     const phi = urbanState.potentialField[idx];
     const visits = urbanState.visitCounts[idx];
 
-    const dGStr = Number.isFinite(dG) ? dG : '∞';
-    const phiStr = Number.isFinite(phi) ? phi.toFixed(2) : '∞';
-
-    tip.innerHTML = `<b>(${gx}, ${gy})</b> • ${role} | Φ=${phiStr} • d<sub>G</sub>=${dGStr} • Ghé=${visits}`;
+    const dGStr = Number.isFinite(dG) ? `${dG} ô` : 'Bị chắn';
+    tip.innerHTML = `<b>Ô (${gx}, ${gy})</b> • ${role} • Cách nhà: ${dGStr} • Đã qua: ${visits} lượt`;
     tip.classList.remove('hidden');
 
     const leftPos = (px > wrapW * 0.55) ? Math.max(6, px - tip.offsetWidth - 12) : (px + 12);
@@ -1934,68 +1931,68 @@ function initUrbanModule() {
 const quizQuestions = [
     {
         id: 1,
-        topic: "Kỳ vọng vị trí trung bình",
-        question: "Trong không gian 1D (hẻm hẹp) hoặc 2D (quảng trường), ở mỗi bước gã say có xác suất rẽ sang các hướng là hoàn toàn bằng nhau (50% tiến/lùi trong 1D; 25% mỗi hướng trong 2D). Nếu cho một số lượng lớn (ví dụ 50 gã say) cùng xuất phát tại gốc tọa độ (nhà) và cùng đi 200 bước, vị trí trung bình (tọa độ trọng tâm) của cả nhóm gã say lúc này dự kiến sẽ ở đâu?",
+        topic: "Vị trí trung tâm đám đông",
+        question: "Cho 50 người cùng xuất phát từ một điểm và bước 200 bước ngẫu nhiên với cơ hội rẽ mọi hướng ngang nhau. Khi đó, vị trí trung bình (tâm đám đông) nằm ở đâu?",
         options: [
-            "Xấp xỉ tại điểm gốc (0, 0) vì các bước đi sang các hướng đối xứng triệt tiêu lẫn nhau khi lấy trung bình.",
-            "Luôn dạt về góc trên bên phải (tọa độ cực đại dương).",
-            "Tất cả các gã say đều kết thúc tại cùng một điểm duy nhất cách nhà đúng 200 bước.",
-            "Tất cả các gã say đều tự động quay trở lại nhà và đứng yên tại đó."
+            "Vẫn nằm quanh điểm xuất phát ban đầu vì các bước rẽ trái – phải, tiến – lùi của đám đông bù trừ lẫn nhau.",
+            "Dịch chuyển hẳn về một góc xa cố định trên mặt sân.",
+            "Cả 50 người cùng dừng lại tại một vị trí duy nhất cách vạch xuất phát đúng 200 bước.",
+            "Từng người đều quay về đứng đúng ngay tại điểm xuất phát sau bước thứ 200."
         ],
         correct: 0,
-        explanation: "Theo tính chất đối xứng của bước đi ngẫu nhiên không thiên vị (Unbiased Random Walk), kỳ vọng toán học của độ dời ở mỗi bước bằng 0 (E[ΔX] = 0). Do đó, vị trí trung bình (ensemble average) của một tập hợp lớn các hạt hoặc gã say sau N bước luôn xấp xỉ hội tụ về điểm xuất phát ban đầu (0, 0)."
+        explanation: "Từng người riêng lẻ có thể dạt đi khá xa điểm đầu, nhưng có người lệch sang trái thì cũng có người lệch sang phải với tỉ lệ tương đương. Khi lấy vị trí trung bình của cả nhóm đông người, tâm chung luôn xoay quanh vạch xuất phát."
     },
     {
         id: 2,
-        topic: "Quy luật khoảng cách theo số bước",
-        question: "Quan sát biểu đồ 'Khoảng cách so với Gốc' (biểu đồ bên phải). Khi một gã say bước được N = 100 bước rồi tiếp tục bước lên N = 400 bước (số bước tăng gấp 4 lần), khoảng cách trung bình của anh ta so với điểm xuất phát ban đầu sẽ tăng như thế nào?",
+        topic: "Khoảng cách khi tăng số bước",
+        question: "Khi số bước đi ngẫu nhiên tăng gấp 4 lần (từ 100 bước lên 400 bước), khoảng cách trung bình tính từ điểm xuất phát tăng lên khoảng bao nhiêu lần?",
         options: [
-            "Tăng gấp khoảng 2 lần (tỉ lệ thuận với căn bậc hai của số bước: d ∝ √N).",
-            "Tăng gấp 4 lần theo tỉ lệ thuận tuyến tính với số bước (d ∝ N).",
-            "Tăng gấp 16 lần theo hàm bậc hai (d ∝ N²).",
-            "Khoảng cách không đổi vì anh ta đi ngẫu nhiên nên không bao giờ rời xa gốc."
+            "Chỉ tăng khoảng 2 lần, vì nhiều bước đi ngược và rẽ ngang làm chậm tốc độ rời xa điểm đầu.",
+            "Tăng đúng 4 lần giống như người đi bộ thẳng một mạch về một phía.",
+            "Tăng vọt gấp 16 lần do càng đi xa càng sải bước rộng hơn.",
+            "Giữ nguyên không đổi dù đi bao nhiêu bước đi nữa."
         ],
         correct: 0,
-        explanation: "Đây là định luật căn bản nổi tiếng nhất của Bước đi ngẫu nhiên và Chuyển động Brown (Albert Einstein chứng minh năm 1905): Khoảng cách căn quân phương (Root Mean Square Distance) tỉ lệ thuận với căn bậc hai của số bước (d_rms = √(⟨R²⟩) ∝ √N). Khi số bước tăng 4 lần (100 -> 400), khoảng cách trung bình chỉ tăng √4 = 2 lần!"
+        explanation: "Khác với đi thẳng một chiều, người đi ngẫu nhiên liên tục có những bước quay lui xóa bớt quãng đường vừa tiến. Vì vậy muốn đi xa gấp đôi so với điểm xuất phát, trung bình phải tốn gấp bốn lần số bước."
     },
     {
         id: 3,
-        topic: "Số chiều không gian & Khả năng về nhà",
-        question: "Nhà toán học George Pólya đã chứng minh một định lý lừng danh: 'Gã say chắc chắn sẽ tìm được đường về nhà, nhưng cánh chim say có thể lạc mãi mãi'. Khi bạn đổi từ không gian 1D, 2D sang 3D (Drone trong không gian), xác suất để hạt quay trở lại điểm xuất phát ban đầu ít nhất 1 lần sẽ như thế nào nếu số bước đi đủ lớn?",
+        topic: "Khả năng tình cờ quay lại điểm đầu",
+        question: "Nếu cứ tiếp tục đi ngẫu nhiên rất lâu, khả năng tình cờ đi ngang lại vạch xuất phát ở trên đường thẳng hoặc mặt sân (1D, 2D) khác gì so với bay trong không trung (3D)?",
         options: [
-            "Ở 1D và 2D xác suất quay lại điểm gốc là 100% (chắc chắn xảy ra); nhưng ở 3D xác suất quay lại điểm gốc chỉ khoảng 34% (có thể đi xa mãi không bao giờ trở lại).",
-            "Ở cả 1D, 2D và 3D xác suất quay lại điểm gốc đều bằng 0% vì hạt luôn bay thẳng ra vô cực.",
-            "Ở không gian 3D thì dễ quay lại điểm gốc hơn rất nhiều so với 1D vì có tới 6 hướng đi tự do.",
-            "Không gian càng nhiều chiều thì quỹ đạo càng thu hẹp và bắt buộc phải quay về gốc sau 50 bước."
+            "Ở 1D và 2D sớm muộn cũng đi ngang lại điểm đầu, còn trong không gian 3D phần lớn sẽ bay lạc xa dần (chỉ khoảng 34% quay lại).",
+            "Ở cả 1D, 2D lẫn 3D đều không bao giờ có cơ hội đi ngang lại vị trí ban đầu.",
+            "Trong không gian 3D dễ quay lại điểm đầu nhất vì có thêm hướng lên và xuống để quay về.",
+            "Càng nhiều chiều không gian thì phạm vi di chuyển càng hẹp nên bắt buộc quay về sau vài chục bước."
         ],
         correct: 0,
-        explanation: "Định lý George Pólya (1921): Bước đi ngẫu nhiên trên lưới nguyên là 'hồi quy' (recurrent) trong không gian 1D và 2D (xác suất trở về gốc P = 1). Nhưng trong không gian 3 chiều (3D), bước đi trở thành 'nhất thời' (transient) với xác suất trở về gốc chỉ khoảng 34.05%, nghĩa là có tới gần 66% khả năng gã say (hay drone) sẽ đi xa mãi mà không một lần quay lại gốc!"
+        explanation: "Trên lối đi hẹp 1D hay mặt sân 2D, số hướng rẽ còn ít nên đi đủ lâu chắc chắn sẽ có lúc tạt ngang lại chỗ cũ. Khi lên không gian 3D, có thêm chiều cao mở ra quá nhiều ngả rẽ mới khiến đa số quỹ đạo trôi xa dần mà không gặp lại điểm xuất phát."
     },
     {
         id: 4,
-        topic: "Phân bố của đám đông hạt & Khuếch tán",
-        question: "Nếu bạn tăng thanh trượt 'Số gã say' lên tối đa (50 gã say) và chạy mô phỏng hết 200 bước, khi nhìn toàn cảnh vị trí kết thúc của 50 gã say trên biểu đồ Quỹ đạo, mật độ phân bố không gian của họ sẽ có hình thái nào?",
+        topic: "Hình dạng đám đông",
+        question: "Khi thả 50 người cùng đi ngẫu nhiên hết 200 bước trên mặt sân 2D, vị trí dừng chân của họ phân bố như thế nào?",
         options: [
-            "Tập trung đông đúc nhất ở khu vực gần điểm gốc và thưa dần khi ra xa, tạo thành Phân bố Chuẩn (Gaussian / Phân bố hình chuông).",
-            "Tất cả 50 gã say xếp thành một vòng tròn rỗng hoàn hảo ở rìa ngoài, ở giữa không có ai.",
-            "Tất cả 50 gã say đều dồn hết về một hướng duy nhất như bị gió thổi.",
-            "Phân bố đều chằn chặn như các ô bàn cờ với khoảng cách giữa mọi người bằng nhau tuyệt đối."
+            "Tập trung đông nhất ở vùng gần điểm xuất phát và thưa dần khi ra xa, giống giọt mực loang trên giấy.",
+            "Xếp thành một vòng tròn rỗng ở rìa ngoài, còn vùng gần điểm xuất phát hoàn toàn trống.",
+            "Dồn cả đám đông về cùng một hướng duy nhất như bị gió thổi.",
+            "Rải đều tăm tắp khắp mặt sân với khoảng cách giữa mọi người bằng nhau."
         ],
         correct: 0,
-        explanation: "Theo Định lý Giới hạn Trung tâm (Central Limit Theorem), tổng hợp của vô số bước đi ngẫu nhiên độc lập sẽ tạo nên Phân bố Gauss (Phân bố chuẩn hình chuông). Mật độ hạt dày đặc nhất ở gần điểm xuất phát ban đầu và thưa dần ra ngoài theo hàm e^(-r² / 2σ²). Đây chính là nguồn gốc toán học của định luật khuếch tán chất và truyền nhiệt trong tự nhiên!"
+        explanation: "Để dạt ra thật xa cần rất nhiều bước tình cờ cùng chung một hướng — điều hiếm khi xảy ra, trong khi các tổ hợp bước tiến lùi xen kẽ lại rất phổ biến. Nhờ đó đám đông tụ dày ở vùng gần tâm và loãng dần ra rìa ngoài, đúng như cách mùi hương hay giọt mực khuếch tán."
     },
     {
         id: 5,
-        topic: "Bản chất hình học của quỹ đạo",
-        question: "Quan sát từng đường nét quỹ đạo của gã say trên biểu đồ, hình dạng của đường đi có đặc điểm hình học gì?",
+        topic: "Hình dạng vết đường đi",
+        question: "Quan sát vết di chuyển của một người đi ngẫu nhiên trên biểu đồ, đường đi đó có đặc điểm gì?",
         options: [
-            "Là đường gấp khúc dích dắc ngẫu nhiên (Random Walk) tự cắt qua chính mình nhiều lần, có tính tự tương đồng dạng Fractal và không thể đoán trước hướng bước tiếp theo.",
-            "Là đường parabol trơn tru mềm mại giống đường bay của quả bóng khi ném lên cao.",
-            "Là đường thẳng tắp không bao giờ đổi hướng từ lúc bắt đầu đến khi kết thúc.",
-            "Luôn tạo thành các hình vuông hoặc tam giác đều khép kín lặp đi lặp lại tuần hoàn."
+            "Là đường gấp khúc dích dắc, tự cắt qua lối cũ nhiều lần và không thể đoán trước hướng rẽ kế tiếp.",
+            "Là đường cong trơn mượt giống quỹ đạo quả bóng được ném lên cao.",
+            "Là đường thẳng kéo dài một mạch từ lúc xuất phát đến khi dừng.",
+            "Luôn khép kín thành các hình vuông hoặc hình tròn lặp đi lặp lại đều đặn."
         ],
         correct: 0,
-        explanation: "Quỹ đạo của bước đi ngẫu nhiên là đường liên tục nhưng không khả vi (không có tiếp tuyến mượt ở bất kỳ đâu) và mang tính chất Fractal với số chiều Hausdorff D = 2. Sau mỗi bước, hướng đi hoàn toàn độc lập với các bước trong quá khứ (tính chất Markov vô ký ức)."
+        explanation: "Mỗi bước chân mới được chọn độc lập, không phụ thuộc vào bước trước đó vừa rẽ hướng nào. Vì vậy vết đường đi liên tục gãy góc, quẩn quanh một vùng một lúc rồi bất ngờ chuyển sang vùng khác."
     }
 ];
 
@@ -2077,9 +2074,9 @@ function renderQuizCards() {
             }
 
             optionsHtml += `
-                <div class="quiz-option-item ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
-                    <div class="opt-indicator">${optLetters[optIdx]}</div>
-                    <div class="flex-grow">${optText}</div>
+                <div class="ds-quiz-opt ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
+                    <div class="ds-opt-letter">${optLetters[optIdx]}</div>
+                    <div>${optText}</div>
                 </div>
             `;
         });
@@ -2090,37 +2087,32 @@ function renderQuizCards() {
         let statusBadgeHtml = '';
         if (quizSubmitted) {
             if (userAnswers[q.id] === q.correct) {
-                statusBadgeHtml = `<span class="text-emerald-400 text-xs font-semibold">✔ Dự đoán đúng (+1)</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-success">Đúng</span>`;
             } else if (userAnswers[q.id] !== undefined) {
-                statusBadgeHtml = `<span class="text-rose-400 text-xs font-semibold">✘ Dự đoán chưa đúng</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-danger">Chưa đúng</span>`;
             } else {
-                statusBadgeHtml = `<span class="text-slate-400 text-xs font-medium">⚪ Chưa trả lời</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-neutral">Chưa chọn</span>`;
             }
         }
 
         html += `
-            <div class="quiz-card flex flex-col gap-3.5" id="quiz-card-${q.id}">
-                <div class="flex justify-between items-center">
-                    <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-3 py-1 rounded-full text-xs font-semibold">
-                        Câu ${q.id} • ${q.topic}
-                    </span>
+            <div class="ds-quiz-card" id="quiz-card-${q.id}">
+                <div class="ds-quiz-meta">
+                    <span class="ds-quiz-topic">Câu ${q.id} • ${q.topic}</span>
                     <span id="quiz-status-${q.id}">${statusBadgeHtml}</span>
                 </div>
-                <div class="text-white font-medium text-base md:text-lg leading-relaxed">
-                    ${q.question}
-                </div>
-                <div class="flex flex-col gap-2.5">
+                <p class="ds-quiz-q">${q.question}</p>
+                <div class="ds-quiz-options">
                     ${optionsHtml}
                 </div>
                 <div>
-                    <input type="text" class="w-full bg-slate-900/60 border border-slate-700/80 rounded-lg px-3.5 py-2 text-xs md:text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 transition-colors"
-                        placeholder="✏️ Viết ghi chú ngắn / giải thích lý do dự đoán của em (tùy chọn)..."
+                    <input type="text" class="ds-quiz-note"
+                        placeholder="Ghi chú nhanh lý do em chọn phương án này (không bắt buộc)..."
                         value="${savedNote}"
                         oninput="updateQuizNote(${q.id}, this.value)">
                 </div>
-                <div class="quiz-explanation-box" id="quiz-exp-${q.id}" style="${explanationStyle}">
-                    <b class="text-emerald-400">💡 Giải thích khoa học & Điều cần quan sát trong mô phỏng:</b><br>
-                    <span class="mt-1 block text-slate-300">${q.explanation}</span>
+                <div class="ds-quiz-explain" id="quiz-exp-${q.id}" style="${explanationStyle}">
+                    <b>Giải thích:</b> ${q.explanation}
                 </div>
             </div>
         `;
@@ -2154,7 +2146,7 @@ function updateQuizProgress() {
 function submitQuiz() {
     let answeredCount = Object.keys(userAnswers).length;
     if (answeredCount === 0) {
-        showToast('⚠️ Em chưa chọn câu trả lời nào! Hãy chọn ít nhất 1 câu dự đoán trước khi nộp.');
+        showToast('Hãy chọn ít nhất 1 câu trả lời dự đoán trước khi nộp.');
         return;
     }
 
@@ -2174,18 +2166,16 @@ function submitQuiz() {
 
     if (scoreBanner) {
         scoreBanner.classList.remove('hidden');
+        if (scoreIcon) scoreIcon.innerText = `Kết quả: ${correctCount}/5`;
         if (correctCount >= 4) {
-            scoreIcon.innerText = '🌟';
-            scoreTitle.innerText = `Xuất sắc! Em đã dự đoán đúng ${correctCount}/5 câu!`;
-            scoreDesc.innerText = 'Dự đoán của em rất chính xác theo lý thuyết xác suất & quá trình ngẫu nhiên. Hãy bấm "Bắt Đầu Mô Phỏng" để quan sát trực tiếp các quy luật này!';
+            scoreTitle.innerText = `Rất tốt! Bạn dự đoán đúng ${correctCount}/5 câu.`;
+            scoreDesc.innerText = 'Hãy mở mô phỏng để quan sát trực tiếp chuyển động ngẫu nhiên và độ xa trung bình theo từng bước.';
         } else if (correctCount >= 2) {
-            scoreIcon.innerText = '👍';
-            scoreTitle.innerText = `Tốt lắm! Em đã dự đoán đúng ${correctCount}/5 câu.`;
-            scoreDesc.innerText = 'Hãy đọc kỹ phần giải thích khoa học màu xanh ở các câu hỏi, sau đó vào chạy mô phỏng để kiểm chứng lại nhé!';
+            scoreTitle.innerText = `Bạn dự đoán đúng ${correctCount}/5 câu.`;
+            scoreDesc.innerText = 'Xem nhanh lời giải thích dưới mỗi câu hỏi, sau đó chạy mô phỏng để kiểm chứng lại.';
         } else {
-            scoreIcon.innerText = '💡';
             scoreTitle.innerText = `Đã ghi nhận dự đoán (${correctCount}/5 câu đúng).`;
-            scoreDesc.innerText = 'Đừng lo lắng! Mô phỏng 2 biểu đồ (Quỹ đạo & Khoảng cách) sẽ giúp em nhìn thấy trực quan chuyển động ngẫu nhiên để hiểu bài học sâu sắc hơn.';
+            scoreDesc.innerText = 'Hãy mở hai biểu đồ Quỹ đạo và Khoảng cách để quan sát trực tiếp quy luật bước đi ngẫu nhiên.';
         }
 
         scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2193,7 +2183,7 @@ function submitQuiz() {
 
     const submitBtn = document.getElementById('btnSubmitQuiz');
     if (submitBtn) {
-        submitBtn.innerHTML = '✅ Đã Nộp Dự Đoán (Bấm để cập nhật)';
+        submitBtn.innerText = 'Đã nộp dự đoán (bấm để cập nhật)';
     }
 }
 
@@ -2210,7 +2200,7 @@ function resetQuiz() {
     const submitBtn = document.getElementById('btnSubmitQuiz');
     if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '✅ Nộp Dự Đoán & Nhận Nhận Xét';
+        submitBtn.innerText = 'Nộp dự đoán';
     }
 
     renderQuizCards();
@@ -2221,7 +2211,7 @@ function resetQuiz() {
         quizView.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    showToast('🔄 Đã làm lại bài dự đoán! Mời em chọn lại các phương án.');
+    showToast('Đã làm mới phiếu câu hỏi dự đoán.');
 }
 
 function startSimFromQuiz() {
@@ -2231,7 +2221,7 @@ function startSimFromQuiz() {
     }
     resetSimulation();
     playAnimation();
-    showToast('🚀 Đang chạy mô phỏng để kiểm chứng dự đoán của em!');
+    showToast('Đang chạy mô phỏng để kiểm chứng dự đoán.');
 }
 
 // Khởi tạo lần đầu
@@ -2249,6 +2239,14 @@ window.onload = () => {
             renderUrbanCanvas();
             const uPlot = document.getElementById('urbanPlotlyChart');
             if (uPlot) Plotly.Plots.resize(uPlot);
+        }
+    });
+
+    window.addEventListener('stem-theme-change', () => {
+        if (currentSubMode === 'basic') {
+            renderStep();
+        } else if (urbanState.initialized) {
+            renderUrbanPlot(true);
         }
     });
 };

@@ -1,6 +1,6 @@
 """
 STEM Classroom Server: Nền tảng Giảng dạy & Khảo sát Mô phỏng Tương tác Đa Bài Học
-Hỗ trợ kết nối đồng thời nhiều bài thí nghiệm (Cooking, Drunk, Oil, Weather, Dust)
+Hỗ trợ kết nối đồng thời nhiều bài thí nghiệm (Cooking, Drunk, Oil, Weather, Dust, Fire)
 Giữa Giáo viên (Teacher Dashboard) và Học sinh (Student Portal) qua WebSocket LAN.
 """
 

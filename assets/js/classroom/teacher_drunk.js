@@ -42,12 +42,11 @@ function initWebSocket() {
     ws = new WebSocket(wsUrl);
 
     ws.onopen = () => {
-        document.getElementById('connStatusText').innerText = "Đã kết nối Server";
-        document.getElementById('connStatusBadge').className = "flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30";
+        document.getElementById('connStatusText').innerText = "Đã kết nối";
+        document.getElementById('connStatusBadge').className = "ds-badge ds-badge-success";
 
-        // Đăng ký vai trò Teacher với máy chủ
         ws.send(JSON.stringify({ type: "teacher_join" }));
-        showToast("✅ Kết nối máy chủ thành công!");
+        showToast("Đã kết nối máy chủ phòng học.");
     };
 
     ws.onmessage = (event) => {
@@ -60,9 +59,8 @@ function initWebSocket() {
     };
 
     ws.onclose = () => {
-        document.getElementById('connStatusText').innerText = "Mất kết nối Server";
-        document.getElementById('connStatusBadge').className = "flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-950/60 text-rose-400 border border-rose-500/30";
-        // Tự động thử kết nối lại sau 2.5 giây
+        document.getElementById('connStatusText').innerText = "Mất kết nối";
+        document.getElementById('connStatusBadge').className = "ds-badge ds-badge-danger";
         setTimeout(initWebSocket, 2500);
     };
 
@@ -106,69 +104,61 @@ function updateStatsUI(stats) {
     const lockStatus = document.getElementById('kpiAnswerLockStatus');
 
     if (stats.quiz_unlocked) {
-        unlockText.innerText = "Khóa Đáp Án (Học sinh đang xem)";
-        unlockIcon.innerText = "🔒";
-        unlockBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs md:text-sm px-4 py-2 rounded-xl transition-all shadow-lg flex items-center gap-1.5";
-        lockStatus.innerText = "Đã mở khóa đáp án";
-        lockStatus.className = "text-xs text-emerald-400 font-medium";
+        unlockText.innerText = "Khóa lại đáp án";
+        unlockIcon.innerText = "";
+        unlockBtn.className = "ds-btn active";
+        lockStatus.innerText = "Đã mở đáp án";
+        lockStatus.className = "cl-kpi-meta";
     } else {
-        unlockText.innerText = "Mở Khóa Đáp Án Cho Học Sinh";
-        unlockIcon.innerText = "🔓";
-        unlockBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs md:text-sm px-4 py-2 rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-1.5";
+        unlockText.innerText = "Mở đáp án cho học sinh";
+        unlockIcon.innerText = "";
+        unlockBtn.className = "ds-btn ds-btn-primary";
         lockStatus.innerText = "Chưa mở đáp án";
-        lockStatus.className = "text-xs text-slate-400 font-medium";
+        lockStatus.className = "cl-kpi-meta";
     }
 
-    const acceptingBtn = document.getElementById('btnToggleAccepting');
     const acceptingText = document.getElementById('acceptingText');
     const acceptingIcon = document.getElementById('acceptingIcon');
     const quizStatus = document.getElementById('kpiQuizStatus');
 
     if (stats.quiz_accepting) {
-        acceptingText.innerText = "Khóa Cổng Nhận Bài";
-        acceptingIcon.innerText = "🛑";
+        acceptingText.innerText = "Khóa nhận bài";
+        acceptingIcon.innerText = "";
         quizStatus.innerText = "Đang nhận bài";
-        quizStatus.className = "text-sm font-bold text-emerald-400";
+        quizStatus.style.color = "var(--success)";
     } else {
-        acceptingText.innerText = "Mở Cổng Nhận Bài";
-        acceptingIcon.innerText = "▶";
-        quizStatus.innerText = "Đã khóa nộp bài";
-        quizStatus.className = "text-sm font-bold text-rose-400";
+        acceptingText.innerText = "Mở nhận bài";
+        acceptingIcon.innerText = "";
+        quizStatus.innerText = "Đã khóa nộp";
+        quizStatus.style.color = "var(--danger)";
     }
 
-    // Vẽ các biểu đồ thống kê
     renderScoreDistributionChart(stats.score_distribution);
     renderQuestionsCharts(stats.questions_stats);
-
-    // Render bảng danh sách học sinh
     renderStudentsTable(stats.students_list);
 }
 
-// --- 4. Vẽ Biểu Đồ Bằng Plotly ---
 function renderScoreDistributionChart(scoreDist) {
-    const x = ['0 điểm', '1 điểm', '2 điểm', '3 điểm', '4 điểm', '5 điểm (Tuyệt đối)'];
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', accent: '#1d4ed8' };
+    const x = ['0 điểm', '1 điểm', '2 điểm', '3 điểm', '4 điểm', '5 điểm'];
     const y = [scoreDist[0] || 0, scoreDist[1] || 0, scoreDist[2] || 0, scoreDist[3] || 0, scoreDist[4] || 0, scoreDist[5] || 0];
 
     const trace = {
-        x: x,
-        y: y,
-        type: 'bar',
-        marker: {
-            color: ['#f43f5e', '#fb923c', '#facc15', '#38bdf8', '#818cf8', '#10b981'],
-            line: { color: 'rgba(255,255,255,0.2)', width: 1 }
-        },
+        x: x, y: y, type: 'bar',
+        marker: { color: pal.accent },
         text: y.map(v => v > 0 ? `${v} HS` : ''),
-        textposition: 'auto',
-        hoverinfo: 'x+y'
+        textposition: 'auto', hoverinfo: 'x+y'
     };
 
     const layout = {
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
-        font: { color: '#e2e8f0', family: 'Inter', size: 11 },
-        margin: { l: 30, r: 20, t: 15, b: 35 },
-        xaxis: { gridcolor: '#1e293b' },
-        yaxis: { title: 'Số học sinh', gridcolor: '#334155', dtick: 2 },
+        font: { color: pal.text, family: 'Inter', size: 11 },
+        margin: { l: 32, r: 20, t: 15, b: 35 },
+        xaxis: { gridcolor: pal.grid },
+        yaxis: { title: 'Số học sinh', gridcolor: pal.grid, dtick: 2 },
         showlegend: false
     };
 
@@ -177,49 +167,43 @@ function renderScoreDistributionChart(scoreDist) {
 
 function renderQuestionsCharts(qStats) {
     if (!qStats) return;
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', success: '#15803d' };
 
     qStats.forEach(q => {
         const elemId = `chartQ${q.id}`;
         const elem = document.getElementById(elemId);
         if (!elem) return;
 
-        // Cập nhật badge tỷ lệ đúng
         const badge = document.getElementById(`q${q.id}RateBadge`);
         if (badge) {
             badge.innerText = `Đúng: ${q.correct_percentage}% (${q.correct_count} HS)`;
-            if (q.correct_percentage >= 70) badge.className = "text-xs font-bold px-2 py-0.5 rounded correct-badge whitespace-nowrap";
-            else if (q.correct_percentage >= 40) badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 whitespace-nowrap";
-            else badge.className = "text-xs font-bold px-2 py-0.5 rounded wrong-badge whitespace-nowrap";
+            if (q.correct_percentage >= 70) badge.className = "ds-badge ds-badge-success";
+            else if (q.correct_percentage >= 40) badge.className = "ds-badge ds-badge-warning";
+            else badge.className = "ds-badge ds-badge-danger";
         }
 
-        const optionsLabels = ['Phương án A', 'Phương án B', 'Phương án C', 'Phương án D'];
+        const optionsLabels = ['A', 'B', 'C', 'D'];
         const counts = [q.counts[0], q.counts[1], q.counts[2], q.counts[3]];
         const pcts = [q.percentages[0], q.percentages[1], q.percentages[2], q.percentages[3]];
 
-        // Màu sắc: Đáp án đúng A sẽ có viền sáng xanh lá, các đáp án khác là slate/indigo
-        const colors = ['#10b981', '#64748b', '#64748b', '#64748b'];
-        const borderColors = ['#34d399', 'transparent', 'transparent', 'transparent'];
+        const colors = [pal.success, '#94a3b8', '#94a3b8', '#94a3b8'];
 
         const trace = {
-            x: optionsLabels,
-            y: counts,
-            type: 'bar',
-            marker: {
-                color: colors,
-                line: { color: borderColors, width: 2 }
-            },
+            x: optionsLabels, y: counts, type: 'bar',
+            marker: { color: colors },
             text: pcts.map((p, idx) => counts[idx] > 0 ? `${counts[idx]} (${p}%)` : '0'),
-            textposition: 'auto',
-            hoverinfo: 'x+y'
+            textposition: 'auto', hoverinfo: 'x+y'
         };
 
         const layout = {
             paper_bgcolor: 'rgba(0,0,0,0)',
             plot_bgcolor: 'rgba(0,0,0,0)',
-            font: { color: '#cbd5e1', family: 'Inter', size: 10 },
-            margin: { l: 25, r: 15, t: 10, b: 30 },
-            xaxis: { gridcolor: '#1e293b' },
-            yaxis: { gridcolor: '#334155' },
+            font: { color: pal.text, family: 'Inter', size: 10.5 },
+            margin: { l: 28, r: 15, t: 10, b: 30 },
+            xaxis: { gridcolor: pal.grid },
+            yaxis: { gridcolor: pal.grid },
             showlegend: false
         };
 
@@ -227,7 +211,6 @@ function renderQuestionsCharts(qStats) {
     });
 }
 
-// --- 5. Bảng Danh Sách Học Sinh ---
 function renderStudentsTable(students) {
     const tbody = document.getElementById('studentsTableBody');
     const countBadge = document.getElementById('studentsCountBadge');
@@ -236,37 +219,32 @@ function renderStudentsTable(students) {
     countBadge.innerText = `${students.length} học sinh`;
 
     if (students.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-500">Chưa có học sinh nào kết nối.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="cl-center" style="padding:24px;color:var(--text-muted);">Chưa có học sinh nào kết nối.</td></tr>`;
         return;
     }
 
     let html = '';
-    students.forEach((s, idx) => {
-        const statusBadge = s.submitted 
-            ? `<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded text-[11px] font-semibold">Đã nộp lúc ${s.submitted_at || ''}</span>`
-            : `<span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded text-[11px]">Đang làm bài</span>`;
+    students.forEach((s) => {
+        const statusBadge = s.submitted
+            ? `<span class="ds-badge ds-badge-success">Đã nộp ${s.submitted_at || ''}</span>`
+            : `<span class="ds-badge ds-badge-warning">Đang làm</span>`;
 
         const scoreBadge = s.submitted
-            ? `<span class="font-extrabold text-sm ${s.score >= 4 ? 'text-emerald-400' : (s.score >= 3 ? 'text-indigo-400' : 'text-rose-400')}">${s.score} / 5</span>`
-            : `<span class="text-slate-500">-</span>`;
+            ? `<strong>${s.score} / 5</strong>`
+            : `<span>-</span>`;
 
-        // Render câu 1 -> 5
         let qCells = '';
         for (let q = 1; q <= 5; q++) {
             if (s.submitted) {
                 const isCorrect = s.answers && s.answers[q] === 0;
                 const optLetter = s.answers && s.answers[q] !== undefined ? ['A', 'B', 'C', 'D'][s.answers[q]] : '-';
-                if (isCorrect) {
-                    qCells += `<td class="p-3 text-center"><span class="inline-block w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold leading-6">${optLetter} ✔</span></td>`;
-                } else {
-                    qCells += `<td class="p-3 text-center"><span class="inline-block w-6 h-6 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold leading-6">${optLetter} ✘</span></td>`;
-                }
+                const cls = isCorrect ? 'cl-ans-ok' : 'cl-ans-err';
+                qCells += `<td class="cl-center"><span class="cl-ans-pill ${cls}">${optLetter}</span></td>`;
             } else {
-                qCells += `<td class="p-3 text-center text-slate-600">-</td>`;
+                qCells += `<td class="cl-center">-</td>`;
             }
         }
 
-        // Gộp các ghi chú của học sinh
         let notesSummary = [];
         if (s.notes) {
             for (let q in s.notes) {
@@ -275,19 +253,17 @@ function renderStudentsTable(students) {
                 }
             }
         }
-        const notesHtml = notesSummary.length > 0 
-            ? `<div class="max-w-xs truncate text-[11px] text-slate-300" title="${notesSummary.join(' | ')}">${notesSummary.join(' • ')}</div>`
-            : `<span class="text-slate-600 italic">Không có ghi chú</span>`;
+        const notesHtml = notesSummary.length > 0
+            ? `<div style="max-width:300px;font-size:12px;">${notesSummary.join(' • ')}</div>`
+            : `<span style="color:var(--text-muted);font-size:12px;">-</span>`;
 
         html += `
-            <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="p-3 font-semibold text-white flex items-center gap-2">
-                    <span>${s.is_mock ? '🤖' : '👤'}</span> ${s.name}
-                </td>
-                <td class="p-3 text-center">${statusBadge}</td>
-                <td class="p-3 text-center">${scoreBadge}</td>
+            <tr>
+                <td><strong>${s.name}</strong>${s.is_mock ? ' <span class="ds-badge ds-badge-neutral">Mẫu</span>' : ''}</td>
+                <td class="cl-center">${statusBadge}</td>
+                <td class="cl-center">${scoreBadge}</td>
                 ${qCells}
-                <td class="p-3">${notesHtml}</td>
+                <td>${notesHtml}</td>
             </tr>
         `;
     });
@@ -378,9 +354,9 @@ function switchTab(tab) {
     document.getElementById('viewSim').style.display = tab === 'sim' ? 'flex' : 'none';
     document.getElementById('viewStudents').style.display = tab === 'students' ? 'flex' : 'none';
 
-    document.getElementById('tabBtnAnalytics').className = `tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center gap-2 ${tab === 'analytics' ? 'active' : ''}`;
-    document.getElementById('tabBtnSim').className = `tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center gap-2 ${tab === 'sim' ? 'active' : ''}`;
-    document.getElementById('tabBtnStudents').className = `tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center gap-2 ${tab === 'students' ? 'active' : ''}`;
+    document.getElementById('tabBtnAnalytics').className = `ds-tab ${tab === 'analytics' ? 'active' : ''}`;
+    document.getElementById('tabBtnSim').className = `ds-tab ${tab === 'sim' ? 'active' : ''}`;
+    document.getElementById('tabBtnStudents').className = `ds-tab ${tab === 'students' ? 'active' : ''}`;
 
     if (tab === 'sim') {
         setTimeout(() => {
@@ -417,38 +393,37 @@ function closeQRModal() {
 function copyStudentUrl() {
     navigator.clipboard.writeText(serverConfig.studentUrl).then(() => {
         const btn = document.getElementById('copyBtnText');
-        if (btn) btn.innerText = "Đã copy!";
-        showToast("📋 Đã copy link tham gia của Học sinh!");
-        setTimeout(() => { if (btn) btn.innerText = "Copy Link"; }, 2000);
+        if (btn) btn.innerText = "Đã sao chép";
+        showToast("Đã sao chép liên kết cho học sinh.");
+        setTimeout(() => { if (btn) btn.innerText = "Sao chép link"; }, 2000);
     });
 }
 
+let toastTimer = null;
 function showToast(msg) {
     const toast = document.getElementById('appToast');
     if (!toast) return;
     toast.innerHTML = msg;
-    toast.style.opacity = '1';
-    toast.style.transform = 'translate(-50%, 0)';
-    setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, 20px)';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
     }, 2600);
 }
 
-// --- 9. Thuật Toán Mô Phỏng Mẫu Giảng Dạy (Sim Engine) ---
 function updateSimContext() {
     simState.dim = parseInt(document.getElementById('simDimSelect').value);
     const title = document.getElementById('simContextTitle');
     const desc = document.getElementById('simContextDesc');
     if (simState.dim === 1) {
-        title.innerHTML = "🚶‍♂️ Con hẻm hẹp (1D)";
-        desc.innerText = "Gã say chỉ tiến hoặc lùi với xác suất 50-50. Đồ thị trái vẽ Vị trí theo Thời gian.";
+        title.innerText = "Con hẻm thẳng (1 chiều)";
+        desc.innerText = "Người đi chỉ tiến hoặc lùi với khả năng ngang nhau. Biểu đồ trái thể hiện vị trí theo từng bước.";
     } else if (simState.dim === 2) {
-        title.innerHTML = "🚶‍♂️ Quảng trường (2D)";
-        desc.innerText = "Gã say đi ngẫu nhiên 4 hướng. Đồ thị trái vẽ mặt bằng quảng trường nhìn từ trên xuống.";
+        title.innerText = "Quảng trường (2 chiều)";
+        desc.innerText = "Người đi rẽ ngẫu nhiên theo 4 hướng trên mặt phẳng. Biểu đồ trái là đường đi nhìn từ trên cao.";
     } else if (simState.dim === 3) {
-        title.innerHTML = "🚁 Không gian 3D (Drone ngẫu nhiên)";
-        desc.innerText = "Bay hỗn loạn 6 hướng trong không gian. Kiểm chứng định lý George Pólya (xác suất về nhà chỉ ~34%).";
+        title.innerText = "Không trung (3 chiều)";
+        desc.innerText = "Di chuyển ngẫu nhiên 6 hướng trong không gian 3 chiều, khó tình cờ quay lại điểm xuất phát hơn nhiều.";
     }
 }
 
@@ -504,49 +479,55 @@ function generateSimWalks() {
 }
 
 function getSimPlotLayout() {
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', zero: '#9aa3b5', sceneBg: '#f3f5f8' };
     const bg = 'rgba(0,0,0,0)';
-    const gridCol = '#1e293b';
-    const zeroCol = '#94a3b8';
+    const gridCol = pal.grid;
+    const zeroCol = pal.zero;
 
     let layout = {
         paper_bgcolor: bg, plot_bgcolor: bg,
-        font: { color: '#e2e8f0', family: 'Inter', size: 11 },
-        margin: { l: 40, r: 20, t: 40, b: 40 },
+        font: { color: pal.text, family: 'Inter', size: 11 },
+        margin: { l: 42, r: 20, t: 40, b: 40 },
         showlegend: false,
         hovermode: false,
         transition: { duration: 0 }
     };
 
     if (simState.dim === 1) {
-        layout.title = 'Vị trí theo thời gian (1D)';
-        layout.xaxis = { title: 'Số bước (Thời gian)', range: [0, simState.steps], gridcolor: gridCol };
-        layout.yaxis = { title: 'Tọa độ X', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, zerolinecolor: '#ef4444' };
+        layout.title = 'Vị trí theo số bước (1D)';
+        layout.xaxis = { title: 'Số bước', range: [0, simState.steps], gridcolor: gridCol };
+        layout.yaxis = { title: 'Vị trí', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, zerolinecolor: '#dc2626' };
     } else if (simState.dim === 2) {
-        layout.title = 'Mặt bằng quảng trường (2D)';
-        layout.xaxis = { title: 'Trục X', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol };
-        layout.yaxis = { title: 'Trục Y', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, scaleanchor: 'x' };
+        layout.title = 'Đường đi trên mặt phẳng (2D)';
+        layout.xaxis = { title: 'Đông – Tây (X)', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol };
+        layout.yaxis = { title: 'Nam – Bắc (Y)', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, zerolinecolor: zeroCol, scaleanchor: 'x' };
     } else if (simState.dim === 3) {
-        layout.title = 'Không gian bay 3D';
+        layout.title = 'Đường đi trong không gian (3D)';
         layout.margin = { l: 0, r: 0, t: 30, b: 0 };
         layout.scene = {
-            xaxis: { title: 'X', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, backgroundcolor: '#0f172a' },
-            yaxis: { title: 'Y', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, backgroundcolor: '#0f172a' },
-            zaxis: { title: 'Z', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, backgroundcolor: '#0f172a' }
+            xaxis: { title: 'X', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, backgroundcolor: pal.sceneBg },
+            yaxis: { title: 'Y', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, backgroundcolor: pal.sceneBg },
+            zaxis: { title: 'Z', range: [-simState.maxLimit, simState.maxLimit], gridcolor: gridCol, backgroundcolor: pal.sceneBg }
         };
     }
     return layout;
 }
 
 function getSimDistLayout() {
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', zero: '#9aa3b5' };
     return {
         paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-        font: { color: '#e2e8f0', family: 'Inter', size: 11 },
-        margin: { l: 40, r: 20, t: 40, b: 40 },
+        font: { color: pal.text, family: 'Inter', size: 11 },
+        margin: { l: 42, r: 20, t: 40, b: 40 },
         showlegend: false,
         hovermode: false,
-        title: 'Khoảng cách so với Gốc ban đầu',
-        xaxis: { title: 'Số bước', range: [0, simState.steps], gridcolor: '#1e293b' },
-        yaxis: { title: 'Khoảng cách (d)', range: [0, simState.maxDist], gridcolor: '#1e293b', zerolinecolor: '#94a3b8' },
+        title: 'Khoảng cách tới điểm xuất phát',
+        xaxis: { title: 'Số bước', range: [0, simState.steps], gridcolor: pal.grid },
+        yaxis: { title: 'Khoảng cách', range: [0, simState.maxDist], gridcolor: pal.grid, zerolinecolor: pal.zero },
         transition: { duration: 0 }
     };
 }
@@ -680,16 +661,14 @@ function toggleBroadcast(enabled) {
     const label = document.getElementById('broadcastLabel');
     const badge = document.getElementById('broadcastBadge');
     if (enabled) {
-        label.innerText = "Đang phát sóng trực tiếp";
-        label.className = "ml-2.5 text-xs font-bold text-rose-400";
+        label.innerText = "Đang phát trực tiếp";
         badge.classList.remove('hidden');
         broadcastSimState();
-        showToast("📡 Bắt đầu phát sóng mô phỏng tới Học sinh!");
+        showToast("Đã bật đồng bộ mô phỏng tới học sinh.");
     } else {
-        label.innerText = "Tắt phát sóng";
-        label.className = "ml-2.5 text-xs font-semibold text-slate-300";
+        label.innerText = "Chưa phát sóng";
         badge.classList.add('hidden');
-        showToast("Đã dừng phát sóng.");
+        showToast("Đã tắt đồng bộ mô phỏng.");
     }
 }
 
@@ -732,4 +711,8 @@ window.addEventListener('load', () => {
     updateSimContext();
     generateSimWalks();
     renderSimStep();
+    window.addEventListener('stem-theme-change', () => {
+        if (latestStats) updateStatsUI(latestStats);
+        renderSimStep();
+    });
 });

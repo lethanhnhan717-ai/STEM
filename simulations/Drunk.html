@@ -1,600 +1,368 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mô phỏng Gã Say Rượu - Random Walk</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="../assets/css/simulations/drunk.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Bước Đi Ngẫu Nhiên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="stylesheet" href="../assets/css/simulations/drunk.css" />
+  <script src="../assets/js/theme.js"></script>
 </head>
-
-<body class="min-h-screen flex flex-col p-4 md:p-6 gap-6">
-
-    <header class="text-center w-full max-w-7xl mx-auto">
-        <h1 class="text-3xl md:text-5xl font-bold mb-3"><span class="gradient-text">Bài Toán Gã Say Rượu</span> 🍻</h1>
-        <p class="text-slate-400 text-sm md:text-base">Mô hình Bước Đi Ngẫu Nhiên Rời Rạc (Discrete Random Walk) &amp;
-            Xích Markov Đô Thị Có Vật Cản</p>
-
-        <!-- Navigation Tabs -->
-        <nav class="flex justify-center gap-3 mt-4">
-            <button id="tabNavSim" onclick="switchMainTab('sim')"
-                class="tab-btn active px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2">
-                <span>🔬</span> Thí Nghiệm Mô Phỏng
-            </button>
-            <button id="tabNavQuiz" onclick="switchMainTab('quiz')"
-                class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2">
-                <span>📝</span> Dự Đoán Bài Học
-                <span id="quizBadgeCounter"
-                    class="bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 px-2 py-0.5 rounded-full text-xs">0/5</span>
-            </button>
-        </nav>
-    </header>
-
-    <!-- 1. Giao diện Thí nghiệm Mô phỏng -->
-    <div id="simView" class="w-full flex flex-col gap-5">
-        <!-- Banner mời gọi học sinh làm bài dự đoán -->
-        <div id="quizInviteBanner"
-            class="w-full max-w-7xl mx-auto glass-panel p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 border border-indigo-500/30 bg-gradient-to-r from-indigo-950/40 via-purple-950/30 to-slate-900/60">
-            <div class="flex items-center gap-3">
-                <span class="text-2xl">💡</span>
-                <div>
-                    <p class="text-sm font-semibold text-slate-200">
-                        <span class="text-indigo-400 font-bold">Thử thách dự đoán trước khi mô phỏng:</span> Hãy trả lời
-                        5 câu hỏi dự đoán hiện tượng để kiểm chứng với đồ thị mô phỏng!
-                    </p>
-                    <p class="text-xs text-slate-400">Khám phá quy luật khoảng cách <span
-                            class="font-semibold text-indigo-300">√<span>N</span></span>, số chiều không gian (Định lý
-                        Pólya) và phân bố Gauss.</p>
-                </div>
-            </div>
-            <button onclick="switchMainTab('quiz')"
-                class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs md:text-sm px-4 py-2 rounded-lg transition-colors shadow-lg shadow-indigo-600/30 flex items-center gap-1.5">
-                Làm bài dự đoán →
-            </button>
-        </div>
-
-        <!-- Thanh chuyển chế độ (Sub-mode Switcher) nằm ngay phía trên <main> -->
-        <div class="w-full max-w-7xl mx-auto flex justify-center">
-            <div class="submode-switcher inline-flex flex-wrap justify-center gap-2">
-                <button id="subModeBasicBtn" onclick="switchSubMode('basic')"
-                    class="submode-btn active flex items-center gap-2">
-                    <span>🎲</span>
-                    <span>Chế độ 1 — Cơ bản (1D / 2D / 3D Tự do)</span>
-                </button>
-                <button id="subModeUrbanBtn" onclick="switchSubMode('urban')"
-                    class="submode-btn flex items-center gap-2">
-                    <span>🏙️</span>
-                    <span>Chế độ 2 — Đô thị 2D (Vật cản, Về nhà &amp; Quán tính)</span>
-                    <span
-                        class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide">Markov
-                        + Monte Carlo</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- ============================================================== -->
-        <!-- CHẾ ĐỘ 1: MÔ PHỎNG CƠ BẢN 1D / 2D / 3D (GIỮ NGUYÊN 100%) -->
-        <!-- ============================================================== -->
-        <main id="basicModeMain" class="flex-grow w-full max-w-[98vw] mx-auto grid grid-cols-1 xl:grid-cols-4 gap-6">
-
-            <!-- Bảng điều khiển (Sidebar) -->
-            <aside
-                class="glass-panel rounded-2xl p-5 xl:col-span-1 flex flex-col gap-5 h-fit max-h-full overflow-y-auto">
-
-                <!-- Box Bối cảnh -->
-                <div id="contextBox"
-                    class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 transition-colors duration-300">
-                    <h3 id="contextTitle" class="font-bold text-lg text-indigo-400 mb-2 flex items-center gap-2">
-                        <span>🏙️</span> Quảng trường (2D)
-                    </h3>
-                    <p id="contextDesc" class="text-sm text-slate-300 leading-relaxed">
-                        Gã say đứng giữa quảng trường. Ở mỗi bước, anh ta đi ngẫu nhiên 1 trong 4 hướng (Bắc, Nam, Đông,
-                        Tây).
-                    </p>
-                </div>
-
-                <hr class="border-slate-700">
-
-                <!-- Các điều khiển -->
-                <div class="flex flex-col gap-4">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-200 mb-1">Không gian:</label>
-                        <select id="dimSelect"
-                            class="w-full bg-slate-800 border border-slate-600 text-white rounded-lg p-2 focus:ring-2 focus:ring-indigo-500 outline-none">
-                            <option value="1">1D - Con hẻm hẹp (2 Hướng)</option>
-                            <option value="2" selected>2D - Quảng trường (4 Hướng)</option>
-                            <option value="3">3D - Không trọng lực (6 Hướng)</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <label class="text-sm font-semibold text-slate-200">Số gã say (Hạt):</label>
-                            <span id="numDrunksVal" class="text-sm font-bold text-blue-400">5</span>
-                        </div>
-                        <input type="range" id="numDrunks" min="1" max="50" value="5" class="w-full">
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <label class="text-sm font-semibold text-slate-200">Số bước di chuyển:</label>
-                            <span id="numStepsVal" class="text-sm font-bold text-fuchsia-400">200</span>
-                        </div>
-                        <input type="range" id="numSteps" min="10" max="500" value="200" class="w-full">
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <label class="text-sm font-semibold text-slate-200">Tốc độ (FPS):</label>
-                            <span id="speedVal" class="text-sm font-bold text-emerald-400">30</span>
-                        </div>
-                        <input type="range" id="speed" min="1" max="60" value="30" class="w-full">
-                    </div>
-                </div>
-
-                <!-- Nút điều khiển Animation -->
-                <div class="grid grid-cols-2 gap-3 mt-2">
-                    <button id="btnReset"
-                        class="col-span-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
-                        🔄 Tạo dữ liệu mới
-                    </button>
-                    <button onclick="switchMainTab('quiz')"
-                        class="col-span-2 bg-slate-800/90 hover:bg-slate-700 border border-indigo-500/35 text-indigo-300 font-semibold py-2 px-3 rounded-lg transition-colors text-xs flex items-center justify-center gap-2">
-                        <span>📝</span> Xem Lại Câu Hỏi Dự Đoán
-                    </button>
-                    <button id="btnPlay"
-                        class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition-colors flex items-center justify-center gap-1">
-                        ▶ Play
-                    </button>
-                    <button id="btnPause"
-                        class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition-colors flex items-center justify-center gap-1">
-                        ⏸ Pause
-                    </button>
-                </div>
-
-                <div class="text-center mt-2">
-                    <p class="text-sm text-slate-400">Tiến trình: <span id="progressText"
-                            class="font-bold text-white">0</span> / <span id="progressTotal">200</span> bước</p>
-                </div>
-            </aside>
-
-            <div
-                class="glass-panel rounded-2xl xl:col-span-3 min-h-[600px] h-[75vh] xl:h-auto relative overflow-hidden flex flex-col p-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full h-full flex-grow">
-                    <!-- Biểu đồ 1: Quỹ đạo -->
-                    <div id="plotlyChart" class="w-full h-full min-h-[300px]"></div>
-                    <!-- Biểu đồ 2: Khoảng cách -->
-                    <div id="plotlyDistanceChart" class="w-full h-full min-h-[300px]"></div>
-                </div>
-            </div>
-        </main>
-
-        <!-- ============================================================== -->
-        <!-- CHẾ ĐỘ 2: ĐÔ THỊ 2D (VẬT CẢN, VỀ NHÀ & QUÁN TÍNH MARKOV) -->
-        <!-- ============================================================== -->
-        <section id="urbanModeSection"
-            class="flex-grow w-full max-w-[98vw] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-6" style="display: none;">
-
-            <!-- CỘT TRÁI: SIDEBAR ĐIỀU KHIỂN ĐÔ THỊ 2D -->
-            <aside class="glass-panel rounded-2xl p-5 xl:col-span-4 flex flex-col gap-4 h-fit">
-
-                <!-- Khung giải thích bối cảnh kịch bản -->
-                <div id="urbanContextBox" class="p-3.5 rounded-xl bg-slate-900/80 border border-indigo-500/30">
-                    <h3 id="urbanContextTitle"
-                        class="font-bold text-sm md:text-base text-sky-400 mb-1.5 flex items-center gap-2">
-                        <span>🍻</span> Kịch bản 1 — Say hoàn toàn (β = 0, γ = 0)
-                    </h3>
-                    <p id="urbanContextDesc" class="text-xs text-slate-300 leading-relaxed">
-                        Người đi chọn ngẫu nhiên đều giữa các hướng đường hợp lệ N(v), hoàn toàn không nhớ phương hướng
-                        nhà và không có quán tính bước chân.
-                    </p>
-                </div>
-
-                <!-- 4 Kịch bản hành vi cài sẵn (Behavior Presets) -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">🎭 4 Kịch Bản Hành Vi
-                            Cài Sẵn</span>
-                        <span class="text-[11px] text-slate-400">Tự động đặt β, γ, Φ</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="behavPreset-drunk" onclick="applyBehaviorPreset('drunk')"
-                            class="preset-chip active">
-                            <div class="text-sky-300 font-bold">1. Say hoàn toàn</div>
-                            <div class="text-[11px] text-slate-400 font-normal">β = 0.0 • γ = 0.0</div>
-                        </button>
-                        <button id="behavPreset-inertia" onclick="applyBehaviorPreset('inertia')" class="preset-chip">
-                            <div class="text-amber-300 font-bold">2. Say có quán tính</div>
-                            <div class="text-[11px] text-slate-400 font-normal">β = 0.0 • γ = 1.6</div>
-                        </button>
-                        <button id="behavPreset-crow" onclick="applyBehaviorPreset('crow')" class="preset-chip">
-                            <div class="text-rose-300 font-bold">3. Nhớ hướng chim bay</div>
-                            <div class="text-[11px] text-slate-400 font-normal">β = 2.2 • γ = 0.0 • Φ_Euc</div>
-                        </button>
-                        <button id="behavPreset-tipsy" onclick="applyBehaviorPreset('tipsy')" class="preset-chip">
-                            <div class="text-emerald-300 font-bold">4. Hơi say (Định hướng)</div>
-                            <div class="text-[11px] text-slate-400 font-normal">β = 1.2 • γ = 1.2</div>
-                        </button>
-                    </div>
-                </div>
-
-                <hr class="border-slate-700/80">
-
-                <!-- Công cụ chỉnh sửa bản đồ & 4 Bản đồ mẫu -->
-                <div class="flex flex-col gap-3">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🛠️ Công Cụ Bản Đồ
-                                Khu Phố (21×21)</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button id="urbanTool-wall" onclick="setUrbanTool('wall')" class="urban-tool-btn active">
-                                <span>🧱</span> Vẽ / Xóa tòa nhà
-                            </button>
-                            <button id="urbanTool-pub" onclick="setUrbanTool('pub')" class="urban-tool-btn">
-                                <span>🍻</span> Đặt Quán rượu (A)
-                            </button>
-                            <button id="urbanTool-home" onclick="setUrbanTool('home')" class="urban-tool-btn">
-                                <span>🏠</span> Đặt Nhà (H)
-                            </button>
-                            <button id="urbanTool-clear" onclick="clearUrbanObstacles()" class="urban-tool-btn danger">
-                                <span>🗑️</span> Xóa sạch vật cản
-                            </button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="block text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">🗺️ 4 Bản Đồ
-                            Mẫu (Map Presets)</span>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button id="mapPreset-open" onclick="applyMapPreset('open')" class="preset-chip">
-                                1. Quảng trường trống
-                            </button>
-                            <button id="mapPreset-utrap" onclick="applyMapPreset('utrap')" class="preset-chip active">
-                                2. Bẫy tường chữ U (U-Trap)
-                            </button>
-                            <button id="mapPreset-deadends" onclick="applyMapPreset('deadends')" class="preset-chip">
-                                3. Khu phố ngõ cụt
-                            </button>
-                            <button id="mapPreset-blocks" onclick="applyMapPreset('blocks')" class="preset-chip">
-                                4. Bàn cờ đô thị
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <hr class="border-slate-700/80">
-
-                <!-- Cơ chế Toán học: Thế khoảng cách Φ(v) & Biên phản xạ -->
-                <div class="flex flex-col gap-3">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1.5">
-                            🧭 Hàm thế khoảng cách về nhà Φ(v):
-                        </label>
-                        <div class="flex gap-2">
-                            <button id="phiBtn-euclidean" onclick="setUrbanPotential('euclidean')"
-                                class="phi-switch-btn active">
-                                Đường chim bay Φ<sub>Euc</sub> = ‖v−H‖₂
-                            </button>
-                            <button id="phiBtn-geodesic" onclick="setUrbanPotential('geodesic')" class="phi-switch-btn">
-                                Trắc địa BFS Φ<sub>Geo</sub> = d<sub>G</sub>(v,H)
-                            </button>
-                        </div>
-                    </div>
-
-                    <label
-                        class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/65 border border-slate-700/80 cursor-pointer hover:border-indigo-400/50 transition-colors">
-                        <input type="checkbox" id="urbanLazyToggle" onchange="toggleUrbanLazyReflection(this.checked)"
-                            class="mt-0.5 accent-indigo-500 w-4 h-4 rounded">
-                        <div class="text-xs leading-snug">
-                            <div class="font-semibold text-slate-200">Chế độ va tường đứng lại (Lazy Reflection / Biên
-                                Neumann)</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">Tắt (mặc định): chuẩn hóa trên N(v), ngõ cụt
-                                quay đầu xác suất 1. Bật: chọn 4 hướng, trúng tường đứng yên tại v (mất đà d<sub>t</sub>
-                                = 0).</div>
-                        </div>
-                    </label>
-                </div>
-
-                <!-- Các thanh trượt tham số -->
-                <div class="flex flex-col gap-3 bg-slate-900/50 p-3.5 rounded-xl border border-slate-800">
-                    <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <label class="font-semibold text-slate-200">Độ tỉnh táo nhớ nhà (β):</label>
-                            <span id="urbanBetaVal" class="font-mono font-bold text-emerald-400">0.0</span>
-                        </div>
-                        <input type="range" id="urbanBeta" min="0" max="4" step="0.1" value="0" class="w-full">
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <label class="font-semibold text-slate-200">Quán tính bước chân (γ):</label>
-                            <span id="urbanGammaVal" class="font-mono font-bold text-amber-400">0.0</span>
-                        </div>
-                        <input type="range" id="urbanGamma" min="0" max="3" step="0.1" value="0" class="w-full">
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 pt-1">
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-1">
-                                <label class="text-slate-300 font-medium">Số hạt M:</label>
-                                <span id="urbanNumWalkersVal" class="font-mono font-bold text-sky-400">60</span>
-                            </div>
-                            <input type="range" id="urbanNumWalkers" min="1" max="200" step="1" value="60"
-                                class="w-full">
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-1">
-                                <label class="text-slate-300 font-medium">Số bước N:</label>
-                                <span id="urbanMaxStepsVal" class="font-mono font-bold text-fuchsia-400">300</span>
-                            </div>
-                            <input type="range" id="urbanMaxSteps" min="50" max="1000" step="10" value="300"
-                                class="w-full">
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between text-[11px] mb-1">
-                                <label class="text-slate-300 font-medium">Tốc độ FPS:</label>
-                                <span id="urbanSpeedVal" class="font-mono font-bold text-indigo-400">30</span>
-                            </div>
-                            <input type="range" id="urbanSpeed" min="1" max="60" step="1" value="30" class="w-full">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lớp phủ trực quan trên Canvas -->
-                <div class="flex flex-wrap gap-3 text-xs text-slate-300 px-1">
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" id="togglePotentialLayer" checked onchange="updateUrbanOverlays()"
-                            class="accent-emerald-500">
-                        <span>Trường thế Φ(v)</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" id="toggleHeatmapLayer" checked onchange="updateUrbanOverlays()"
-                            class="accent-amber-500">
-                        <span>Nhiệt mật độ ghé thăm</span>
-                    </label>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" id="toggleTrailsLayer" checked onchange="updateUrbanOverlays()"
-                            class="accent-sky-500">
-                        <span>Quỹ đạo mờ</span>
-                    </label>
-                </div>
-
-                <!-- Nút điều khiển chạy Animation & Fast Monte Carlo 1.000 hạt -->
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button id="btnUrbanPlay" onclick="playUrbanSim()"
-                        class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-indigo-600/25 transition-colors text-sm flex items-center justify-center gap-1.5">
-                        ▶ Chạy mô phỏng
-                    </button>
-                    <button id="btnUrbanPause" onclick="pauseUrbanSim()"
-                        class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-rose-600/20 transition-colors text-sm flex items-center justify-center gap-1.5">
-                        ⏸ Tạm dừng
-                    </button>
-                    <button id="btnUrbanReset" onclick="resetUrbanSim()"
-                        class="col-span-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 rounded-xl transition-colors text-xs md:text-sm">
-                        🔄 Đặt lại &amp; Sinh mẫu hạt mới
-                    </button>
-                    <button id="btnUrbanFastMC" onclick="runFastMonteCarlo1000()"
-                        class="col-span-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl shadow-lg shadow-amber-500/20 transition-all text-xs md:text-sm flex items-center justify-center gap-1.5">
-                        ⚡ Chạy nhanh Monte Carlo 1.000 hạt
-                    </button>
-                </div>
-
-                <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-                    <span>Bước: <strong id="urbanStepText" class="text-white font-mono">0</strong> / <span
-                            id="urbanStepTotal" class="font-mono">300</span></span>
-                    <span id="urbanEnsembleBadge"
-                        class="bg-sky-500/15 text-sky-300 border border-sky-400/30 px-2 py-0.5 rounded-full text-[11px] font-semibold">Mẫu
-                        M = 60 hạt</span>
-                </div>
-            </aside>
-
-            <!-- CỘT PHẢI: CÔNG THỨC BOLTZMANN + KPI + CANVAS ĐÔ THỊ 2D + ĐỒ THỊ PLOTLY -->
-            <div class="xl:col-span-8 flex flex-col gap-4">
-
-                <!-- Cảnh báo mất liên thông BFS giữa A và H -->
-                <div id="urbanDisconnectAlert" class="urban-alert-banner hidden flex items-center gap-3">
-                    <span class="text-2xl">🚧</span>
-                    <div class="text-xs md:text-sm text-rose-100">
-                        <strong class="text-white">Không tồn tại đường đi từ Quán rượu (A) đến Nhà (H)!</strong>
-                        Kiểm tra BFS phát hiện tường chắn đã cô lập hoàn toàn A và H (d<sub>G</sub>(A, H) = ∞). Hãy dùng
-                        công cụ <strong>🧱 Vẽ / Xóa tòa nhà</strong> để mở ít nhất 1 lối thông trước khi chạy.
-                    </div>
-                </div>
-
-                <!-- Thanh công thức chuyển trạng thái Boltzmann động -->
-                <div class="boltzmann-bar flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2 text-xs md:text-sm text-slate-200">
-                        <span class="text-indigo-300 font-bold">Xác suất chuyển Markov–Boltzmann:</span>
-                        <span
-                            class="font-mono text-xs md:text-sm bg-slate-950/80 border border-slate-700/80 px-3 py-1.5 rounded-lg text-slate-100">
-                            P((v, d<sub>t−1</sub>) → (u, d<sub>t</sub>)) =
-                            <span class="text-sky-300">Z⁻¹</span> · exp(
-                            <span id="formulaBetaBadge"
-                                class="math-pill bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">β =
-                                0.0</span>
-                            · ΔΦ<sub>v→u</sub> +
-                            <span id="formulaGammaBadge"
-                                class="math-pill bg-amber-500/20 text-amber-300 border border-amber-400/30">γ =
-                                0.0</span>
-                            · (d<sub>t</sub> · d<sub>t−1</sub>) )
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-2 text-[11px]">
-                        <span id="formulaPhiBadge"
-                            class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-600 text-emerald-300 font-semibold">Φ
-                            = Euclidean ‖v−H‖₂</span>
-                        <span id="formulaBoundaryBadge"
-                            class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-600 text-indigo-300 font-semibold">Chuẩn
-                            hóa trên N(v)</span>
-                    </div>
-                </div>
-
-                <!-- 4 Thẻ KPI Trực Tiếp -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div class="urban-kpi-card" style="--kpi-accent: #38bdf8;">
-                        <div class="text-[11px] font-semibold text-slate-400">Tỉ lệ về nhà P̂<sub>home</sub>(t)</div>
-                        <div id="kpiEmpProb" class="text-xl md:text-2xl font-bold text-sky-400 font-mono mt-0.5">0.0%
-                        </div>
-                        <div id="kpiEmpSub" class="text-[11px] text-slate-400 mt-0.5">0 / 60 hạt đã chạm H</div>
-                    </div>
-
-                    <div class="urban-kpi-card" style="--kpi-accent: #10b981;">
-                        <div class="text-[11px] font-semibold text-slate-400">Lý thuyết Markov P<sub>home</sub>(t)</div>
-                        <div id="kpiTheoryProb" class="text-xl md:text-2xl font-bold text-emerald-400 font-mono mt-0.5">
-                            0.0%</div>
-                        <div id="kpiTheorySub" class="text-[11px] text-slate-400 mt-0.5">Tại bước cuối N: --%</div>
-                    </div>
-
-                    <div class="urban-kpi-card" style="--kpi-accent: #f59e0b;">
-                        <div class="text-[11px] font-semibold text-slate-400">MFPT trung bình (τ̄<sub>H</sub>)</div>
-                        <div id="kpiMfpt" class="text-xl md:text-2xl font-bold text-amber-400 font-mono mt-0.5">--</div>
-                        <div id="kpiMfptSub" class="text-[11px] text-slate-400 mt-0.5">Lý thuyết có ĐK: -- bước</div>
-                    </div>
-
-                    <div class="urban-kpi-card" style="--kpi-accent: #a855f7;">
-                        <div class="text-[11px] font-semibold text-slate-400">Đường ngắn nhất d<sub>G</sub>(A, H)</div>
-                        <div id="kpiShortestPath"
-                            class="text-xl md:text-2xl font-bold text-purple-400 font-mono mt-0.5">--</div>
-                        <div id="kpiShortestSub" class="text-[11px] text-slate-400 mt-0.5">Chim bay ‖A−H‖₂ = --</div>
-                    </div>
-                </div>
-
-                <!-- Khu vực chính: Canvas Khu Phố 2D (trái) + Đồ thị Thống kê Plotly (phải) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow">
-
-                    <!-- Khung Canvas Bản đồ Khu phố 2D -->
-                    <div class="glass-panel rounded-2xl p-4 lg:col-span-7 flex flex-col gap-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <h3 class="font-bold text-sm md:text-base text-white">🗺️ Khu Phố Lưới 2D (21 × 21)</h3>
-                                <span id="urbanActiveToolBadge"
-                                    class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-semibold">
-                                    Công cụ: 🧱 Vẽ / Xóa tòa nhà
-                                </span>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-300">
-                                <span class="inline-flex items-center gap-1"><span
-                                        class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> A: Quán
-                                    rượu</span>
-                                <span class="inline-flex items-center gap-1"><span
-                                        class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span> H: Nhà (Hấp
-                                    thụ)</span>
-                                <span class="inline-flex items-center gap-1"><span
-                                        class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Đang đi</span>
-                            </div>
-                        </div>
-
-                        <div class="urban-canvas-wrap">
-                            <canvas id="urbanCanvas" width="630" height="630"></canvas>
-                            <div id="urbanCanvasTooltip" class="urban-canvas-tooltip hidden"></div>
-                        </div>
-
-                        <p class="text-[11px] text-slate-400 text-center">
-                            💡 Click hoặc giữ kéo chuột trên lưới để vẽ/xóa tòa nhà. Rê chuột lên từng ô để xem tọa độ
-                            (x, y), thế Φ(v), khoảng cách BFS d<sub>G</sub>(v, H) và số lượt ghé thăm.
-                        </p>
-                    </div>
-
-                    <!-- Khung Biểu đồ Thống kê Plotly (2 Sub-tabs) -->
-                    <div class="glass-panel rounded-2xl p-4 lg:col-span-5 flex flex-col gap-3 min-h-[480px]">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex gap-1.5">
-                                <button id="urbanTabProbBtn" onclick="switchUrbanPlotTab('prob')"
-                                    class="plot-subtab-btn active">
-                                    📈 Tab A: Xác suất P<sub>home</sub>(t)
-                                </button>
-                                <button id="urbanTabHistBtn" onclick="switchUrbanPlotTab('hist')"
-                                    class="plot-subtab-btn">
-                                    📊 Tab B: Phân bố τ<sub>H</sub> &amp; MFPT
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="urbanPlotlyChart" class="w-full flex-grow min-h-[360px]"></div>
-
-                        <div
-                            class="p-3 rounded-xl bg-slate-900/75 border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
-                            <strong class="text-emerald-400">Đối chiếu Luật Số Lớn:</strong> Đường <span
-                                class="text-emerald-300 font-semibold">nét đứt</span> là nghiệm chính xác Xích Markov
-                            <span class="font-mono">P<sub>home</sub>(t) = 1 −
-                                e<sub>A</sub><sup>T</sup>Q<sup>t</sup>1</span> trên không gian trạng thái mở rộng <span
-                                class="font-mono">(X<sub>t</sub>, d<sub>t−1</sub>)</span>; đường <span
-                                class="text-sky-300 font-semibold">nét liền</span> là tỉ lệ thực nghiệm Monte Carlo
-                            <span class="font-mono">P̂<sub>home</sub>(t)</span>. Hãy bấm <strong>⚡ Chạy nhanh 1.000
-                                hạt</strong> để thấy hai đường hội tụ sát nhau!
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+<body>
+  <!-- THANH TIÊU ĐỀ TRÊN CÙNG -->
+  <header class="ds-topbar">
+    <div class="ds-brand">
+      <h1 class="ds-brand-title">Bước Đi Ngẫu Nhiên</h1>
+      <p class="ds-brand-sub">Khảo sát chuyển động ngẫu nhiên trong không gian mở và khu phố có vật cản</p>
     </div>
 
-    <!-- 2. Giao diện Phiếu Dự Đoán Hiện Tượng (5 Câu Hỏi) -->
-    <div id="quizView" class="w-full max-w-4xl mx-auto flex flex-col gap-6" style="display: none;">
-        <!-- Header Phiếu -->
-        <div class="glass-panel rounded-2xl p-6 flex flex-wrap justify-between items-center gap-4">
-            <div>
-                <h2 class="text-xl md:text-2xl font-bold text-indigo-400 flex items-center gap-2">
-                    <span>📝</span> Phiếu Dự Đoán Hiện Tượng: Bước Đi Ngẫu Nhiên (Random Walk)
-                </h2>
-                <p class="text-slate-400 text-sm mt-1">
-                    Hãy vận dụng kiến thức xác suất thống kê &amp; vật lý để dự đoán các quy luật trước khi quan sát mô
-                    phỏng.
-                </p>
-            </div>
-            <div class="min-w-[180px] text-right">
-                <div class="text-sm font-semibold text-slate-300 mb-1.5">
-                    Tiến độ dự đoán: <span id="quizAnsweredCount" class="text-indigo-400 font-bold">0</span>/5 câu
-                </div>
-                <div class="progress-track">
-                    <div id="quizProgressBar" class="progress-bar" style="width: 0%;"></div>
-                </div>
-            </div>
-        </div>
+    <div class="ds-topbar-actions">
+      <div class="ds-tabs">
+        <button id="tabNavSim" type="button" onclick="switchMainTab('sim')" class="ds-tab active">Mô phỏng</button>
+        <button id="tabNavQuiz" type="button" onclick="switchMainTab('quiz')" class="ds-tab">
+          <span>Câu hỏi dự đoán</span>
+          <span id="quizBadgeCounter" class="ds-badge">0/5</span>
+        </button>
+      </div>
+      <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Giao diện tối</button>
+    </div>
+  </header>
 
-        <!-- Banner Kết Quả (hiện sau khi nộp) -->
-        <div id="quizScoreBanner"
-            class="quiz-score-banner glass-panel rounded-2xl p-5 border border-emerald-500/30 bg-emerald-950/20 flex items-center gap-4 hidden">
-            <div id="quizScoreIcon" class="text-4xl">🎉</div>
-            <div class="flex-grow">
-                <h4 id="quizScoreTitle" class="text-lg font-bold text-white mb-1">Kết quả dự đoán</h4>
-                <p id="quizScoreDesc" class="text-sm text-slate-300 leading-relaxed"></p>
-            </div>
-        </div>
-
-        <!-- 5 Thẻ Câu Hỏi -->
-        <div id="quizCardsContainer" class="flex flex-col gap-5">
-            <!-- Được render tự động bằng Javascript -->
-        </div>
-
-        <!-- Thanh Nút Hành Động -->
-        <div class="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-3">
-                <button id="btnSubmitQuiz" onclick="submitQuiz()"
-                    class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2">
-                    ✅ Nộp Dự Đoán &amp; Nhận Nhận Xét
-                </button>
-                <button id="btnResetQuiz" onclick="resetQuiz()"
-                    class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2.5 px-5 rounded-xl transition-all flex items-center gap-2">
-                    🔄 Làm Lại
-                </button>
-            </div>
-            <button id="btnGoSim" onclick="startSimFromQuiz()"
-                class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition-all flex items-center gap-2">
-                🚀 Bắt Đầu Mô Phỏng Để Kiểm Chứng →
-            </button>
-        </div>
+  <!-- ==================== 1. GIAO DIỆN MÔ PHỎNG ==================== -->
+  <div id="simView" class="drunk-page">
+    <!-- Thanh chọn chế độ con -->
+    <div class="submode-bar">
+      <div class="ds-tabs">
+        <button id="subModeBasicBtn" type="button" onclick="switchSubMode('basic')" class="ds-tab active">
+          1. Không gian mở (1D / 2D / 3D)
+        </button>
+        <button id="subModeUrbanBtn" type="button" onclick="switchSubMode('urban')" class="ds-tab">
+          2. Đường phố có vật cản (2D)
+        </button>
+      </div>
     </div>
 
-    <script src="../assets/js/simulations/drunk.js"></script>
+    <!-- CHẾ ĐỘ 1: KHÔNG GIAN MỞ 1D / 2D / 3D -->
+    <main id="basicModeMain" class="basic-grid">
+      <aside class="ds-card side-panel">
+        <div id="contextBox" class="context-card">
+          <h3 id="contextTitle">Quảng trường (2D)</h3>
+          <p id="contextDesc">
+            Người đi đứng ở giữa quảng trường, mỗi bước rẽ ngẫu nhiên theo 1 trong 4 hướng Đông, Tây, Nam, Bắc với khả năng ngang nhau.
+          </p>
+        </div>
+
+        <div class="ctrl-stack">
+          <div class="ctrl-field">
+            <label for="dimSelect">Không gian di chuyển</label>
+            <select id="dimSelect">
+              <option value="1">1 chiều — Con hẻm thẳng (2 hướng)</option>
+              <option value="2" selected>2 chiều — Quảng trường phẳng (4 hướng)</option>
+              <option value="3">3 chiều — Không trung (6 hướng)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-field">
+            <div class="ctrl-row">
+              <label for="numDrunks">Số người cùng xuất phát</label>
+              <span id="numDrunksVal" class="ctrl-num">5</span>
+            </div>
+            <input type="range" id="numDrunks" min="1" max="50" value="5" />
+          </div>
+
+          <div class="ctrl-field">
+            <div class="ctrl-row">
+              <label for="numSteps">Tổng số bước đi</label>
+              <span id="numStepsVal" class="ctrl-num">200</span>
+            </div>
+            <input type="range" id="numSteps" min="10" max="500" value="200" />
+          </div>
+
+          <div class="ctrl-field">
+            <div class="ctrl-row">
+              <label for="speed">Tốc độ chạy (bước/giây)</label>
+              <span id="speedVal" class="ctrl-num">30</span>
+            </div>
+            <input type="range" id="speed" min="1" max="60" value="30" />
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button id="btnPlay" type="button" class="ds-btn ds-btn-primary">Chạy</button>
+          <button id="btnPause" type="button" class="ds-btn">Tạm dừng</button>
+          <button id="btnReset" type="button" class="ds-btn span-2">Tạo lượt đi mới</button>
+        </div>
+
+        <div class="step-readout">
+          Tiến độ: <strong id="progressText">0</strong> / <span id="progressTotal">200</span> bước
+        </div>
+      </aside>
+
+      <section class="ds-card charts-panel">
+        <div class="basic-charts-grid">
+          <div id="plotlyChart" class="plot-box"></div>
+          <div id="plotlyDistanceChart" class="plot-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CHẾ ĐỘ 2: ĐƯỜNG PHỐ CÓ VẬT CẢN 2D -->
+    <section id="urbanModeSection" class="urban-grid" style="display: none;">
+      <!-- CỘT TRÁI: ĐIỀU KHIỂN -->
+      <aside class="ds-card side-panel">
+        <div id="urbanContextBox" class="context-card">
+          <h3 id="urbanContextTitle">Tình huống 1 — Đi hoàn toàn ngẫu nhiên</h3>
+          <p id="urbanContextDesc">
+            Người đi chọn ngẫu nhiên một lối rẽ trống ở mỗi ngã tư, không nhớ hướng nhà và không giữ đà bước thẳng.
+          </p>
+        </div>
+
+        <!-- 4 Tình huống hành vi -->
+        <div class="panel-group">
+          <div class="group-title">Kiểu di chuyển mẫu</div>
+          <div class="chip-grid">
+            <button id="behavPreset-drunk" type="button" onclick="applyBehaviorPreset('drunk')" class="preset-chip active">
+              <strong>1. Ngẫu nhiên hoàn toàn</strong>
+              <span>Không nhớ hướng · Không đà</span>
+            </button>
+            <button id="behavPreset-inertia" type="button" onclick="applyBehaviorPreset('inertia')" class="preset-chip">
+              <strong>2. Có đà đi thẳng</strong>
+              <span>Ít quay đầu ngược lại</span>
+            </button>
+            <button id="behavPreset-crow" type="button" onclick="applyBehaviorPreset('crow')" class="preset-chip">
+              <strong>3. Nhắm hướng chim bay</strong>
+              <span>Dễ kẹt khi gặp tường chắn</span>
+            </button>
+            <button id="behavPreset-tipsy" type="button" onclick="applyBehaviorPreset('tipsy')" class="preset-chip">
+              <strong>4. Có định hướng &amp; đà</strong>
+              <span>Vừa nhớ hướng vừa giữ nhịp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Công cụ chỉnh bản đồ & bản đồ mẫu -->
+        <div class="panel-group">
+          <div class="group-title">Bản đồ khu phố (21 × 21 ô)</div>
+          <div class="chip-grid" style="margin-bottom: 8px;">
+            <button id="urbanTool-wall" type="button" onclick="setUrbanTool('wall')" class="urban-tool-btn active">Vẽ / xóa tường</button>
+            <button id="urbanTool-pub" type="button" onclick="setUrbanTool('pub')" class="urban-tool-btn">Đặt điểm đi (A)</button>
+            <button id="urbanTool-home" type="button" onclick="setUrbanTool('home')" class="urban-tool-btn">Đặt đích nhà (H)</button>
+            <button id="urbanTool-clear" type="button" onclick="clearUrbanObstacles()" class="urban-tool-btn danger">Xóa hết tường</button>
+          </div>
+
+          <div class="chip-grid">
+            <button id="mapPreset-open" type="button" onclick="applyMapPreset('open')" class="preset-chip">1. Khu đất trống</button>
+            <button id="mapPreset-utrap" type="button" onclick="applyMapPreset('utrap')" class="preset-chip active">2. Tường chắn chữ U</button>
+            <button id="mapPreset-deadends" type="button" onclick="applyMapPreset('deadends')" class="preset-chip">3. Nhiều hẻm cụt</button>
+            <button id="mapPreset-blocks" type="button" onclick="applyMapPreset('blocks')" class="preset-chip">4. Phố ô bàn cờ</button>
+          </div>
+        </div>
+
+        <!-- Cách tìm đường & Thanh trượt chính -->
+        <div class="panel-group">
+          <div class="group-title">Mức độ nhớ đường &amp; Số lượng thử</div>
+          <div class="seg-row" style="margin-bottom: 10px;">
+            <button id="phiBtn-euclidean" type="button" onclick="setUrbanPotential('euclidean')" class="phi-switch-btn active">
+              Nhắm thẳng đường chim bay
+            </button>
+            <button id="phiBtn-geodesic" type="button" onclick="setUrbanPotential('geodesic')" class="phi-switch-btn">
+              Biết đường vòng qua tường
+            </button>
+          </div>
+
+          <div class="ctrl-stack">
+            <div class="ctrl-field">
+              <div class="ctrl-row">
+                <label for="urbanBeta">Xu hướng đi về phía nhà</label>
+                <span id="urbanBetaVal" class="ctrl-num">0.0</span>
+              </div>
+              <input type="range" id="urbanBeta" min="0" max="4" step="0.1" value="0" />
+            </div>
+
+            <div class="ctrl-field">
+              <div class="ctrl-row">
+                <label for="urbanGamma">Đà bước thẳng</label>
+                <span id="urbanGammaVal" class="ctrl-num">0.0</span>
+              </div>
+              <input type="range" id="urbanGamma" min="0" max="3" step="0.1" value="0" />
+            </div>
+
+            <div class="ctrl-2col">
+              <div class="ctrl-field">
+                <div class="ctrl-row">
+                  <label for="urbanNumWalkers">Số người đi</label>
+                  <span id="urbanNumWalkersVal" class="ctrl-num">60</span>
+                </div>
+                <input type="range" id="urbanNumWalkers" min="1" max="200" step="1" value="60" />
+              </div>
+
+              <div class="ctrl-field">
+                <div class="ctrl-row">
+                  <label for="urbanMaxSteps">Số bước tối đa</label>
+                  <span id="urbanMaxStepsVal" class="ctrl-num">300</span>
+                </div>
+                <input type="range" id="urbanMaxSteps" min="50" max="1000" step="10" value="300" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút điều khiển chạy -->
+        <div class="action-grid">
+          <button id="btnUrbanPlay" type="button" onclick="playUrbanSim()" class="ds-btn ds-btn-primary">Chạy</button>
+          <button id="btnUrbanPause" type="button" onclick="pauseUrbanSim()" class="ds-btn">Tạm dừng</button>
+          <button id="btnUrbanReset" type="button" onclick="resetUrbanSim()" class="ds-btn span-2">Đặt lại lượt mới</button>
+          <button id="btnUrbanFastMC" type="button" onclick="runFastMonteCarlo1000()" class="ds-btn ds-btn-subtle span-2">
+            Thử nhanh 1.000 người đi
+          </button>
+        </div>
+
+        <div class="step-readout step-readout-between">
+          <span>Bước: <strong id="urbanStepText">0</strong> / <span id="urbanStepTotal">300</span></span>
+          <span id="urbanEnsembleBadge" class="ds-badge ds-badge-neutral">60 người đi</span>
+        </div>
+
+        <!-- TÙY CHỌN NÂNG CAO (Đóng mặc định theo Lựa chọn 1) -->
+        <details class="ds-advanced">
+          <summary>Tùy chọn &amp; thông số nâng cao</summary>
+          <div class="ds-advanced-body">
+            <div class="ctrl-field">
+              <div class="ctrl-row">
+                <label for="urbanSpeed">Tốc độ mô phỏng (FPS)</label>
+                <span id="urbanSpeedVal" class="ctrl-num">30</span>
+              </div>
+              <input type="range" id="urbanSpeed" min="1" max="60" step="1" value="30" />
+            </div>
+
+            <div class="check-list">
+              <label><input type="checkbox" id="togglePotentialLayer" checked onchange="updateUrbanOverlays()" /> Hiện màu khoảng cách tới nhà</label>
+              <label><input type="checkbox" id="toggleHeatmapLayer" checked onchange="updateUrbanOverlays()" /> Hiện vùng đi qua nhiều lần</label>
+              <label><input type="checkbox" id="toggleTrailsLayer" checked onchange="updateUrbanOverlays()" /> Hiện vết đường đi mờ</label>
+              <label><input type="checkbox" id="urbanLazyToggle" onchange="toggleUrbanLazyReflection(this.checked)" /> Va vào tường thì đứng lại 1 nhịp</label>
+            </div>
+
+            <div class="adv-summary-box">
+              <div class="adv-row">
+                <span>Xác suất lý thuyết:</span>
+                <strong id="kpiTheoryProb">0.0%</strong>
+              </div>
+              <div class="adv-sub" id="kpiTheorySub">Cuối lượt: --%</div>
+              <div class="adv-pills">
+                <span id="formulaBetaBadge" class="ds-badge ds-badge-neutral">Xu hướng = 0.0</span>
+                <span id="formulaGammaBadge" class="ds-badge ds-badge-neutral">Đà = 0.0</span>
+                <span id="formulaPhiBadge" class="ds-badge ds-badge-neutral">Đường chim bay</span>
+                <span id="formulaBoundaryBadge" class="ds-badge ds-badge-neutral">Rẽ lối trống</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </aside>
+
+      <!-- CỘT PHẢI: CHỈ SỐ + BẢN ĐỒ KHU PHỐ + ĐỒ THỊ -->
+      <div class="urban-main">
+        <div id="urbanDisconnectAlert" class="urban-alert-banner hidden">
+          <strong>Lối đi từ điểm xuất phát (A) đến Nhà (H) đang bị tường chắn kín.</strong>
+          Hãy dùng công cụ <em>Vẽ / xóa tường</em> để mở ít nhất một lối thông trước khi chạy.
+        </div>
+
+        <!-- 3 Thẻ chỉ số trực quan -->
+        <div class="urban-kpi-row">
+          <div class="ds-card urban-kpi-card">
+            <div class="kpi-label">Tỉ lệ đã về đến nhà</div>
+            <div id="kpiEmpProb" class="kpi-value">0.0%</div>
+            <div id="kpiEmpSub" class="kpi-sub">0 / 60 người đã tới đích</div>
+          </div>
+
+          <div class="ds-card urban-kpi-card">
+            <div class="kpi-label">Số bước trung bình để tới nhà</div>
+            <div id="kpiMfpt" class="kpi-value">--</div>
+            <div id="kpiMfptSub" class="kpi-sub">Dự kiến: -- bước</div>
+          </div>
+
+          <div class="ds-card urban-kpi-card">
+            <div class="kpi-label">Đường đi ngắn nhất (A → H)</div>
+            <div id="kpiShortestPath" class="kpi-value">--</div>
+            <div id="kpiShortestSub" class="kpi-sub">Khoảng cách thẳng: --</div>
+          </div>
+        </div>
+
+        <!-- Bản đồ 2D + Biểu đồ -->
+        <div class="urban-visuals">
+          <div class="ds-card map-card">
+            <div class="card-bar">
+              <div class="card-bar-left">
+                <h3>Sơ đồ khu phố (21 × 21)</h3>
+                <span id="urbanActiveToolBadge" class="ds-badge ds-badge-neutral">Công cụ: Vẽ / xóa tường</span>
+              </div>
+              <div class="map-legend">
+                <span><i class="lg-box lg-pub"></i>Điểm đi (A)</span>
+                <span><i class="lg-box lg-home"></i>Nhà (H)</span>
+                <span><i class="lg-dot lg-walker"></i>Người đi</span>
+              </div>
+            </div>
+
+            <div class="urban-canvas-wrap">
+              <canvas id="urbanCanvas" width="630" height="630"></canvas>
+              <div id="urbanCanvasTooltip" class="urban-canvas-tooltip hidden"></div>
+            </div>
+
+            <p class="map-hint">Nhấp hoặc kéo chuột trên các ô để dựng thêm hoặc xóa bớt tường chắn.</p>
+          </div>
+
+          <div class="ds-card plot-card">
+            <div class="card-bar">
+              <div class="ds-tabs">
+                <button id="urbanTabProbBtn" type="button" onclick="switchUrbanPlotTab('prob')" class="ds-tab active">
+                  Tỉ lệ về nhà theo bước
+                </button>
+                <button id="urbanTabHistBtn" type="button" onclick="switchUrbanPlotTab('hist')" class="ds-tab">
+                  Phân bố số bước tới đích
+                </button>
+              </div>
+            </div>
+            <div id="urbanPlotlyChart" class="urban-plot-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 2. PHIẾU DỰ ĐOÁN 5 CÂU HỎI ==================== -->
+  <div id="quizView" class="ds-quiz-container" style="display: none;">
+    <div class="ds-quiz-header">
+      <div>
+        <h2>Phiếu dự đoán: Bước đi ngẫu nhiên</h2>
+        <p>Dự đoán kết quả của các bước đi ngẫu nhiên trước khi chạy mô phỏng kiểm chứng.</p>
+      </div>
+      <div>
+        <div class="quiz-progress-label">Đã chọn: <strong id="quizAnsweredCount">0</strong>/5 câu</div>
+        <div class="ds-progress-track">
+          <div id="quizProgressBar" class="ds-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizScoreBanner" class="ds-quiz-score hidden">
+      <div>
+        <span id="quizScoreIcon" class="quiz-score-badge">Kết quả</span>
+        <h4 id="quizScoreTitle" class="quiz-score-heading">Kết quả dự đoán</h4>
+        <p id="quizScoreDesc" class="quiz-score-sub"></p>
+      </div>
+    </div>
+
+    <div id="quizCardsContainer" class="quiz-cards-stack"></div>
+
+    <div class="quiz-actions-bar">
+      <button id="btnSubmitQuiz" type="button" onclick="submitQuiz()" class="ds-btn ds-btn-primary">Nộp dự đoán</button>
+      <button id="btnResetQuiz" type="button" onclick="resetQuiz()" class="ds-btn">Làm lại</button>
+      <button id="btnGoSim" type="button" onclick="startSimFromQuiz()" class="ds-btn ds-btn-subtle">Mở mô phỏng kiểm chứng →</button>
+    </div>
+  </div>
+
+  <script src="../assets/js/simulations/drunk.js"></script>
 </body>
-
 </html>

@@ -2,68 +2,68 @@
 const quizQuestions = [
     {
         id: 1,
-        topic: "Kỳ vọng vị trí trung bình",
-        question: "Trong không gian 1D hoặc 2D, ở mỗi bước gã say có xác suất rẽ các hướng đối xứng bằng nhau (50-50 trong 1D, 25% trong 2D). Nếu cho 50 gã say cùng xuất phát tại nhà (0,0) và đi 200 bước, vị trí trung bình (trọng tâm đám đông) sẽ ở đâu?",
+        topic: "Vị trí trung tâm đám đông",
+        question: "Cho 50 người cùng xuất phát từ một điểm và bước 200 bước ngẫu nhiên với cơ hội rẽ mọi hướng ngang nhau. Khi đó, vị trí trung bình (tâm đám đông) nằm ở đâu?",
         options: [
-            "A. Xấp xỉ tại điểm gốc (0, 0) vì các bước đi sang các hướng đối xứng triệt tiêu lẫn nhau khi lấy trung bình.",
-            "B. Luôn dạt về góc trên bên phải (tọa độ cực đại dương).",
-            "C. Tất cả đều kết thúc tại cùng một điểm duy nhất cách nhà đúng 200 bước.",
-            "D. Tất cả tự động quay trở lại nhà và đứng yên tại đó."
+            "Vẫn nằm quanh điểm xuất phát ban đầu vì các bước rẽ trái – phải, tiến – lùi của đám đông bù trừ lẫn nhau.",
+            "Dịch chuyển hẳn về một góc xa cố định trên mặt sân.",
+            "Cả 50 người cùng dừng lại tại một vị trí duy nhất cách vạch xuất phát đúng 200 bước.",
+            "Từng người đều quay về đứng đúng ngay tại điểm xuất phát sau bước thứ 200."
         ],
         correct: 0,
-        explanation: "Theo tính chất đối xứng của bước đi ngẫu nhiên không thiên vị, kỳ vọng toán học E[ΔX] = 0. Do đó vị trí trung bình của tập hợp hạt lớn sau N bước luôn hội tụ về điểm gốc ban đầu (0, 0)."
+        explanation: "Từng người riêng lẻ có thể dạt đi khá xa điểm đầu, nhưng có người lệch sang trái thì cũng có người lệch sang phải với tỉ lệ tương đương. Khi lấy vị trí trung bình của cả nhóm đông người, tâm chung luôn xoay quanh vạch xuất phát."
     },
     {
         id: 2,
-        topic: "Quy luật khoảng cách theo số bước",
-        question: "Khi một gã say bước được N = 100 bước rồi tiếp tục bước lên N = 400 bước (số bước tăng gấp 4 lần), khoảng cách trung bình của anh ta so với điểm xuất phát ban đầu sẽ tăng như thế nào?",
+        topic: "Khoảng cách khi tăng số bước",
+        question: "Khi số bước đi ngẫu nhiên tăng gấp 4 lần (từ 100 bước lên 400 bước), khoảng cách trung bình tính từ điểm xuất phát tăng lên khoảng bao nhiêu lần?",
         options: [
-            "A. Tăng gấp khoảng 2 lần (tỉ lệ thuận với căn bậc hai của số bước: d ∝ √N).",
-            "B. Tăng gấp 4 lần theo tỉ lệ thuận tuyến tính với số bước (d ∝ N).",
-            "C. Tăng gấp 16 lần theo hàm bậc hai (d ∝ N²).",
-            "D. Khoảng cách không đổi vì anh ta đi ngẫu nhiên nên không rời xa gốc."
+            "Chỉ tăng khoảng 2 lần, vì nhiều bước đi ngược và rẽ ngang làm chậm tốc độ rời xa điểm đầu.",
+            "Tăng đúng 4 lần giống như người đi bộ thẳng một mạch về một phía.",
+            "Tăng vọt gấp 16 lần do càng đi xa càng sải bước rộng hơn.",
+            "Giữ nguyên không đổi dù đi bao nhiêu bước đi nữa."
         ],
         correct: 0,
-        explanation: "Đây là định luật căn bản của Einstein (1905) về chuyển động Brown: Khoảng cách căn quân phương tỉ lệ thuận với căn bậc hai của số bước d ∝ √N. Khi bước tăng 4 lần (100 -> 400), khoảng cách trung bình chỉ tăng √4 = 2 lần!"
+        explanation: "Khác với đi thẳng một chiều, người đi ngẫu nhiên liên tục có những bước quay lui xóa bớt quãng đường vừa tiến. Vì vậy muốn đi xa gấp đôi so với điểm xuất phát, trung bình phải tốn gấp bốn lần số bước."
     },
     {
         id: 3,
-        topic: "Số chiều không gian & Khả năng về nhà",
-        question: "George Pólya đã chứng minh định lý lừng danh: 'Gã say chắc chắn về nhà, nhưng cánh chim say có thể lạc mãi mãi'. Khi đổi từ không gian 1D, 2D sang 3D (Drone trong không gian), xác suất để hạt quay lại điểm xuất phát ít nhất 1 lần sẽ như thế nào?",
+        topic: "Khả năng tình cờ quay lại điểm đầu",
+        question: "Nếu cứ tiếp tục đi ngẫu nhiên rất lâu, khả năng tình cờ đi ngang lại vạch xuất phát ở trên đường thẳng hoặc mặt sân (1D, 2D) khác gì so với bay trong không trung (3D)?",
         options: [
-            "A. Ở 1D và 2D xác suất quay lại điểm gốc là 100% (chắc chắn xảy ra); nhưng ở 3D xác suất chỉ khoảng 34% (có thể đi xa mãi không bao giờ trở lại).",
-            "B. Ở cả 1D, 2D và 3D xác suất quay lại gốc đều bằng 0%.",
-            "C. Ở 3D dễ quay lại gốc hơn 1D rất nhiều vì có tới 6 hướng tự do.",
-            "D. Không gian càng nhiều chiều thì quỹ đạo càng thu hẹp và bắt buộc phải quay về gốc sau 50 bước."
+            "Ở 1D và 2D sớm muộn cũng đi ngang lại điểm đầu, còn trong không gian 3D phần lớn sẽ bay lạc xa dần (chỉ khoảng 34% quay lại).",
+            "Ở cả 1D, 2D lẫn 3D đều không bao giờ có cơ hội đi ngang lại vị trí ban đầu.",
+            "Trong không gian 3D dễ quay lại điểm đầu nhất vì có thêm hướng lên và xuống để quay về.",
+            "Càng nhiều chiều không gian thì phạm vi di chuyển càng hẹp nên bắt buộc quay về sau vài chục bước."
         ],
         correct: 0,
-        explanation: "Định lý George Pólya (1921): Bước đi ngẫu nhiên là hồi quy (recurrent) trong 1D và 2D (xác suất trở về P = 1). Nhưng trong 3D, bước đi trở thành nhất thời (transient) với xác suất trở về chỉ khoảng 34.05%!"
+        explanation: "Trên lối đi hẹp 1D hay mặt sân 2D, số hướng rẽ còn ít nên đi đủ lâu chắc chắn sẽ có lúc tạt ngang lại chỗ cũ. Khi lên không gian 3D, có thêm chiều cao mở ra quá nhiều ngả rẽ mới khiến đa số quỹ đạo trôi xa dần mà không gặp lại điểm xuất phát."
     },
     {
         id: 4,
-        topic: "Phân bố của đám đông hạt & Khuếch tán",
-        question: "Nếu tăng số gã say lên tối đa (50 gã say) và chạy hết 200 bước, khi nhìn toàn cảnh vị trí kết thúc của 50 gã say, mật độ phân bố không gian sẽ có hình thái nào?",
+        topic: "Hình dạng đám đông",
+        question: "Khi thả 50 người cùng đi ngẫu nhiên hết 200 bước trên mặt sân 2D, vị trí dừng chân của họ phân bố như thế nào?",
         options: [
-            "A. Tập trung đông đúc nhất ở gần điểm gốc và thưa dần khi ra xa, tạo thành Phân bố Chuẩn (Gaussian / Phân bố hình chuông).",
-            "B. Tất cả 50 gã say xếp thành một vòng tròn rỗng hoàn hảo ở rìa ngoài.",
-            "C. Tất cả dồn hết về một hướng duy nhất như bị gió thổi mạnh.",
-            "D. Phân bố đều chằn chặn như các ô bàn cờ với khoảng cách bằng nhau tuyệt đối."
+            "Tập trung đông nhất ở vùng gần điểm xuất phát và thưa dần khi ra xa, giống giọt mực loang trên giấy.",
+            "Xếp thành một vòng tròn rỗng ở rìa ngoài, còn vùng gần điểm xuất phát hoàn toàn trống.",
+            "Dồn cả đám đông về cùng một hướng duy nhất như bị gió thổi.",
+            "Rải đều tăm tắp khắp mặt sân với khoảng cách giữa mọi người bằng nhau."
         ],
         correct: 0,
-        explanation: "Theo Định lý Giới hạn Trung tâm, tổng hợp các bước đi ngẫu nhiên tạo nên Phân bố Gauss. Mật độ hạt dày đặc nhất gần gốc và loang dần theo hàm e^(-r² / 2σ²). Đây là cơ chế của định luật khuếch tán chất!"
+        explanation: "Để dạt ra thật xa cần rất nhiều bước tình cờ cùng chung một hướng — điều hiếm khi xảy ra, trong khi các tổ hợp bước tiến lùi xen kẽ lại rất phổ biến. Nhờ đó đám đông tụ dày ở vùng gần tâm và loãng dần ra rìa ngoài, đúng như cách mùi hương hay giọt mực khuếch tán."
     },
     {
         id: 5,
-        topic: "Bản chất hình học của quỹ đạo",
-        question: "Quan sát từng đường nét di chuyển của gã say trên biểu đồ, hình dạng của đường đi có đặc điểm hình học gì?",
+        topic: "Hình dạng vết đường đi",
+        question: "Quan sát vết di chuyển của một người đi ngẫu nhiên trên biểu đồ, đường đi đó có đặc điểm gì?",
         options: [
-            "A. Là đường gấp khúc dích dắc ngẫu nhiên (Random Walk) tự cắt chính mình nhiều lần, có tính tự tương đồng dạng Fractal và không thể đoán trước hướng bước tới.",
-            "B. Là đường parabol trơn tru mềm mại giống đường bay của quả bóng khi ném lên cao.",
-            "C. Là đường thẳng tắp không bao giờ đổi hướng.",
-            "D. Luôn tạo thành các hình vuông hoặc tam giác đều khép kín lặp lại tuần hoàn."
+            "Là đường gấp khúc dích dắc, tự cắt qua lối cũ nhiều lần và không thể đoán trước hướng rẽ kế tiếp.",
+            "Là đường cong trơn mượt giống quỹ đạo quả bóng được ném lên cao.",
+            "Là đường thẳng kéo dài một mạch từ lúc xuất phát đến khi dừng.",
+            "Luôn khép kín thành các hình vuông hoặc hình tròn lặp đi lặp lại đều đặn."
         ],
         correct: 0,
-        explanation: "Quỹ đạo bước đi ngẫu nhiên là đường liên tục nhưng không khả vi (không có tiếp tuyến ở bất kỳ đâu) và mang tính chất Fractal với số chiều Hausdorff D = 2."
+        explanation: "Mỗi bước chân mới được chọn độc lập, không phụ thuộc vào bước trước đó vừa rẽ hướng nào. Vì vậy vết đường đi liên tục gãy góc, quẩn quanh một vùng một lúc rồi bất ngờ chuyển sang vùng khác."
     }
 ];
 
@@ -124,14 +124,13 @@ function initWebSocket() {
 
     ws.onopen = () => {
         document.getElementById('studentConnText').innerText = "Đã kết nối";
-        document.getElementById('studentConnBadge').className = "flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30";
+        document.getElementById('studentConnBadge').className = "ds-badge ds-badge-success";
 
-        // Gửi thông tin tham gia lớp
         ws.send(JSON.stringify({
             type: "student_join",
             name: studentState.name
         }));
-        showToast("👋 Đã kết nối với Thầy/Cô!");
+        showToast("Đã kết nối lớp học.");
     };
 
     ws.onmessage = (event) => {
@@ -145,7 +144,7 @@ function initWebSocket() {
 
     ws.onclose = () => {
         document.getElementById('studentConnText').innerText = "Mất kết nối";
-        document.getElementById('studentConnBadge').className = "flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-rose-950/60 text-rose-400 border border-rose-500/30";
+        document.getElementById('studentConnBadge').className = "ds-badge ds-badge-danger";
         setTimeout(initWebSocket, 2500);
     };
 }
@@ -167,7 +166,7 @@ function handleServerMessage(msg) {
             studentState.quizUnlocked = msg.quiz_unlocked;
             updateSubmissionStatusUI();
             renderQuizCards();
-            showToast("🎉 Nộp bài thành công! Thầy/Cô đã nhận được câu trả lời.");
+            showToast("Đã nộp bài thành công. Thầy/Cô đã nhận được câu trả lời.");
         } else {
             alert(msg.message || "Không thể nộp bài lúc này.");
         }
@@ -177,15 +176,15 @@ function handleServerMessage(msg) {
         updateSubmissionStatusUI();
         renderQuizCards();
         if (msg.quiz_unlocked) {
-            showToast("🔓 Thầy/Cô đã mở khóa đáp án & giải thích!");
+            showToast("Thầy/Cô đã mở đáp án và lời giải thích.");
         }
     } 
     else if (msg.type === "quiz_accepting_change") {
         studentState.quizAccepting = msg.quiz_accepting;
         if (!msg.quiz_accepting) {
-            showToast("🛑 Thầy/Cô đã khóa cổng nhận bài.");
+            showToast("Thầy/Cô đã khóa cổng nhận bài.");
         } else {
-            showToast("▶ Thầy/Cô đã mở lại cổng nhận bài.");
+            showToast("Thầy/Cô đã mở lại cổng nhận bài.");
         }
     } 
     else if (msg.type === "sim_broadcast") {
@@ -202,7 +201,7 @@ function handleServerMessage(msg) {
         studentState.quizUnlocked = false;
         updateSubmissionStatusUI();
         renderQuizCards();
-        showToast("🔄 Thầy/Cô đã làm mới phiên học.");
+        showToast("Thầy/Cô đã làm mới phiên học.");
     }
 }
 
@@ -228,10 +227,11 @@ function renderQuizCards() {
                 extraClass = 'selected';
             }
 
+            const cleanOpt = optText.replace(/^[A-D]\.\s*/, '');
             optionsHtml += `
-                <div class="quiz-opt-btn ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
-                    <div class="opt-circle">${optLetters[optIdx]}</div>
-                    <div class="flex-grow">${optText}</div>
+                <div class="ds-quiz-opt ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
+                    <div class="ds-opt-letter">${optLetters[optIdx]}</div>
+                    <div>${cleanOpt}</div>
                 </div>
             `;
         });
@@ -242,38 +242,33 @@ function renderQuizCards() {
         let statusBadgeHtml = '';
         if (studentState.quizUnlocked) {
             if (studentState.answers[q.id] === q.correct) {
-                statusBadgeHtml = `<span class="text-emerald-400 text-xs font-semibold">✔ Đúng (+1 điểm)</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-success">Đúng</span>`;
             } else if (studentState.answers[q.id] !== undefined) {
-                statusBadgeHtml = `<span class="text-rose-400 text-xs font-semibold">✘ Chưa chính xác</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-danger">Chưa đúng</span>`;
             } else {
-                statusBadgeHtml = `<span class="text-slate-500 text-xs font-medium">⚪ Chưa chọn</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-neutral">Chưa chọn</span>`;
             }
         }
 
         html += `
-            <div class="glass-card p-4 md:p-5 flex flex-col gap-3.5" id="quiz-card-${q.id}">
-                <div class="flex justify-between items-center">
-                    <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-2.5 py-0.5 rounded-full text-xs font-semibold">
-                        Câu ${q.id} • ${q.topic}
-                    </span>
+            <div class="ds-quiz-card" id="quiz-card-${q.id}">
+                <div class="ds-quiz-meta">
+                    <span class="ds-quiz-topic">Câu ${q.id} • ${q.topic}</span>
                     <span>${statusBadgeHtml}</span>
                 </div>
-                <div class="text-white font-medium text-sm md:text-base leading-relaxed">
-                    ${q.question}
-                </div>
-                <div class="flex flex-col gap-2">
+                <p class="ds-quiz-q">${q.question}</p>
+                <div class="ds-quiz-options">
                     ${optionsHtml}
                 </div>
                 <div>
-                    <input type="text" class="w-full bg-slate-900/70 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500 transition-colors"
-                        placeholder="✏️ Viết ghi chú ngắn / giải thích lý do dự đoán của em..."
+                    <input type="text" class="ds-quiz-note"
+                        placeholder="Ghi chú nhanh lý do em chọn phương án này (không bắt buộc)..."
                         value="${savedNote}"
                         oninput="updateQuizNote(${q.id}, this.value)"
                         ${studentState.submitted && !studentState.quizUnlocked ? 'disabled' : ''}>
                 </div>
-                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs text-slate-300 leading-relaxed" style="${explanationStyle}">
-                    <b class="text-emerald-400 flex items-center gap-1 mb-1">💡 Giải thích khoa học:</b>
-                    <span>${q.explanation}</span>
+                <div class="ds-quiz-explain" style="${explanationStyle}">
+                    <b>Giải thích:</b> ${q.explanation}
                 </div>
             </div>
         `;
@@ -349,49 +344,38 @@ function updateSubmissionStatusUI() {
     const submitBtn = document.getElementById('btnSubmitQuiz');
 
     if (studentState.submitted) {
-        badge.innerText = "✅ Đã nộp bài";
-        badge.className = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2.5 py-1 rounded-xl text-[11px] font-semibold";
+        badge.innerText = "Đã nộp";
+        badge.className = "ds-badge ds-badge-success";
         notice.classList.remove('hidden');
-        submitBtn.innerText = "✔ Em Đã Nộp Bài";
-        submitBtn.className = "w-full sm:w-auto bg-slate-800 text-slate-400 font-bold py-3 px-8 rounded-xl text-xs md:text-sm cursor-not-allowed";
+        submitBtn.innerText = "Đã gửi bài";
+        submitBtn.className = "ds-btn";
     } else {
-        badge.innerText = "⚪ Chưa nộp bài";
-        badge.className = "bg-slate-800 text-slate-400 border border-slate-700 px-2.5 py-1 rounded-xl text-[11px] font-semibold";
+        badge.innerText = "Chưa nộp";
+        badge.className = "ds-badge ds-badge-neutral";
         notice.classList.add('hidden');
-        submitBtn.innerText = "📤 Nộp Bài Cho Thầy / Cô";
-        submitBtn.className = "w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 px-8 rounded-xl text-xs md:text-sm shadow-lg shadow-indigo-600/30 transition-all";
+        submitBtn.innerText = "Gửi bài cho giáo viên";
+        submitBtn.className = "ds-btn ds-btn-primary";
     }
 
-    // Nếu Thầy/Cô đã mở khóa đáp án
     if (studentState.quizUnlocked) {
         resultBanner.classList.remove('hidden');
         notice.classList.add('hidden');
         const score = studentState.score !== null ? studentState.score : 0;
-        document.getElementById('quizScoreTitle').innerText = `Điểm số của em: ${score} / 5 câu chính xác!`;
-
-        if (score === 5) {
-            document.getElementById('quizScoreEmoji').innerText = "🌟";
-            document.getElementById('quizScoreDesc').innerText = "Xuất sắc! Em đã dự đoán chính xác tất cả các quy luật vật lý và toán học của bước đi ngẫu nhiên!";
-        } else if (score >= 3) {
-            document.getElementById('quizScoreEmoji').innerText = "🎉";
-            document.getElementById('quizScoreDesc').innerText = "Rất tốt! Hãy xem lại các ô giải thích chi tiết phía dưới để hiểu sâu hơn về hiện tượng nhé.";
-        } else {
-            document.getElementById('quizScoreEmoji').innerText = "💡";
-            document.getElementById('quizScoreDesc').innerText = "Đừng lo lắng! Bước đi ngẫu nhiên có nhiều hiện tượng nghịch lý bất ngờ. Hãy xem giải thích khoa học dưới đây nhé.";
-        }
+        document.getElementById('quizScoreEmoji').innerText = `Điểm: ${score}/5`;
+        document.getElementById('quizScoreTitle').innerText = `Em trả lời đúng ${score} / 5 câu dự đoán`;
+        document.getElementById('quizScoreDesc').innerText = "Xem phần giải thích bên dưới mỗi câu hỏi để đối chiếu với biểu đồ mô phỏng.";
     } else {
         resultBanner.classList.add('hidden');
     }
 }
 
-// --- 5. Điều Hướng Tab Giao Diện ---
 function switchStudentTab(tab) {
     studentState.currentTab = tab;
     document.getElementById('sectionQuiz').style.display = tab === 'quiz' ? 'flex' : 'none';
     document.getElementById('sectionSim').style.display = tab === 'sim' ? 'flex' : 'none';
 
-    document.getElementById('navBtnQuiz').className = `tab-btn flex-1 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 ${tab === 'quiz' ? 'active' : ''}`;
-    document.getElementById('navBtnSim').className = `tab-btn flex-1 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 ${tab === 'sim' ? 'active' : ''}`;
+    document.getElementById('navBtnQuiz').className = `ds-tab ${tab === 'quiz' ? 'active' : ''}`;
+    document.getElementById('navBtnSim').className = `ds-tab ${tab === 'sim' ? 'active' : ''}`;
 
     if (tab === 'sim') {
         setTimeout(() => {
@@ -409,14 +393,14 @@ function setSimMode(mode) {
     const freeCard = document.getElementById('freeControlsCard');
 
     if (mode === 'sync') {
-        syncBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-all flex items-center gap-1";
-        freeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-1";
+        syncBtn.className = "ds-tab active";
+        freeBtn.className = "ds-tab";
         syncCard.classList.remove('hidden');
         freeCard.classList.add('hidden');
         pauseFreeSim();
     } else {
-        freeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white transition-all flex items-center gap-1";
-        syncBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-1";
+        freeBtn.className = "ds-tab active";
+        syncBtn.className = "ds-tab";
         syncCard.classList.add('hidden');
         freeCard.classList.remove('hidden');
         resetFreeSim();
@@ -501,40 +485,43 @@ function renderBroadcastedSim(sim) {
         marker: { size: 6, color: distHeadColors }
     });
 
+    const pal = typeof getStemPlotColors === 'function'
+        ? getStemPlotColors()
+        : { text: '#14171f', grid: '#e3e7ef', sceneBg: '#f3f5f8' };
     const bg = 'rgba(0,0,0,0)';
     let trajLayout = {
         paper_bgcolor: bg, plot_bgcolor: bg,
-        font: { color: '#e2e8f0', family: 'Inter', size: 10 },
-        margin: { l: 30, r: 15, t: 30, b: 30 },
+        font: { color: pal.text, family: 'Inter', size: 10.5 },
+        margin: { l: 34, r: 15, t: 32, b: 32 },
         showlegend: false, hovermode: false
     };
 
     const maxLimit = sim.maxLimit || 10;
     if (dim === 1) {
-        trajLayout.title = 'Quỹ đạo 1D (Vị trí theo thời gian)';
-        trajLayout.xaxis = { range: [0, sim.steps], gridcolor: '#1e293b' };
-        trajLayout.yaxis = { range: [-maxLimit, maxLimit], gridcolor: '#1e293b' };
+        trajLayout.title = 'Vị trí theo số bước (1D)';
+        trajLayout.xaxis = { range: [0, sim.steps], gridcolor: pal.grid };
+        trajLayout.yaxis = { range: [-maxLimit, maxLimit], gridcolor: pal.grid };
     } else if (dim === 2) {
-        trajLayout.title = 'Quỹ đạo 2D (Quảng trường)';
-        trajLayout.xaxis = { range: [-maxLimit, maxLimit], gridcolor: '#1e293b' };
-        trajLayout.yaxis = { range: [-maxLimit, maxLimit], gridcolor: '#1e293b', scaleanchor: 'x' };
+        trajLayout.title = 'Đường đi trên mặt phẳng (2D)';
+        trajLayout.xaxis = { range: [-maxLimit, maxLimit], gridcolor: pal.grid };
+        trajLayout.yaxis = { range: [-maxLimit, maxLimit], gridcolor: pal.grid, scaleanchor: 'x' };
     } else {
         trajLayout.title = 'Không gian 3D';
         trajLayout.margin = { l: 0, r: 0, t: 30, b: 0 };
         trajLayout.scene = {
-            xaxis: { range: [-maxLimit, maxLimit], backgroundcolor: '#0f172a' },
-            yaxis: { range: [-maxLimit, maxLimit], backgroundcolor: '#0f172a' },
-            zaxis: { range: [-maxLimit, maxLimit], backgroundcolor: '#0f172a' }
+            xaxis: { range: [-maxLimit, maxLimit], gridcolor: pal.grid, backgroundcolor: pal.sceneBg },
+            yaxis: { range: [-maxLimit, maxLimit], gridcolor: pal.grid, backgroundcolor: pal.sceneBg },
+            zaxis: { range: [-maxLimit, maxLimit], gridcolor: pal.grid, backgroundcolor: pal.sceneBg }
         };
     }
 
     const distLayout = {
         paper_bgcolor: bg, plot_bgcolor: bg,
-        font: { color: '#e2e8f0', family: 'Inter', size: 10 },
-        margin: { l: 30, r: 15, t: 30, b: 30 },
-        title: 'Khoảng cách so với Gốc',
-        xaxis: { title: 'Số bước', range: [0, sim.steps], gridcolor: '#1e293b' },
-        yaxis: { title: 'Độ xa (d)', range: [0, sim.maxDist || 10], gridcolor: '#1e293b' },
+        font: { color: pal.text, family: 'Inter', size: 10.5 },
+        margin: { l: 34, r: 15, t: 32, b: 32 },
+        title: 'Khoảng cách tới điểm xuất phát',
+        xaxis: { title: 'Số bước', range: [0, sim.steps], gridcolor: pal.grid },
+        yaxis: { title: 'Khoảng cách', range: [0, sim.maxDist || 10], gridcolor: pal.grid },
         showlegend: false
     };
 
@@ -632,20 +619,24 @@ function resetFreeSim() {
     renderFreeStep();
 }
 
+let toastTimer = null;
 function showToast(msg) {
     const toast = document.getElementById('appToast');
     if (!toast) return;
     toast.innerHTML = msg;
-    toast.style.opacity = '1';
-    toast.style.transform = 'translate(-50%, 0)';
-    setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, 20px)';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
     }, 2600);
 }
 
-// Khởi động khi tải xong trang
 window.addEventListener('load', () => {
     checkSavedStudent();
     renderQuizCards();
+    window.addEventListener('stem-theme-change', () => {
+        if (studentState.simMode === 'free' && freeSim.walksData.length > 0) {
+            renderFreeStep();
+        }
+    });
 });

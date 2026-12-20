@@ -8,7 +8,7 @@ The codebase supports **three distinct runtime modes** from the same HTML/CSS/JS
 
 1. **Static Studio Portal (GitHub Pages / Static HTTP / `file:///`)**
    - Entrypoint: `index.html` (backed by `assets/css/portal.css` and `assets/js/portal.js`).
-   - Embeds any standalone simulation inside a responsive device preview (`Desktop`, `Tablet`, `Mobile`) via `<iframe id="simulation-frame">`, supports URL hash deep-linking (`#cooking`, `#drunk`, `#oil`, `#weather`, `#dust`), and works with zero backend.
+   - Embeds any standalone simulation inside a responsive device preview (`Desktop`, `Tablet`, `Mobile`) via `<iframe id="simulation-frame">`, supports URL hash deep-linking (`#cooking`, `#drunk`, `#oil`, `#weather`, `#dust`, `#fire`), and works with zero backend.
 2. **Local LAN Interactive Classroom (`python server.py`)**
    - Entrypoint: `server.py` (Starlette + Uvicorn on `0.0.0.0:8000`).
    - Teachers open `classroom/teacher_<lesson>.html`, project a LAN QR code pointing to `classroom/student_<lesson>.html`, broadcast live simulation states to student devices, lock/unlock quiz submissions and answer keys, generate 25 synthetic students for live demos, and export class results to CSV.
@@ -27,6 +27,7 @@ STEM/
 │   ├── Cooking.html                  # Heat transfer, boiling water & 3D Brownian motion
 │   ├── Drunk.html                    # 1D/2D/3D Discrete Random Walk & Gaussian diffusion
 │   ├── Dust.html                     # Ho Chi Minh City PM2.5 urban SPDE dispersion (GIS)
+│   ├── Fire.html                     # 2D & 3D wildfire ADR SPDE + firebrand spotting
 │   ├── Oil.html                      # Marine oil spill advection-diffusion SPDE (3D/2D)
 │   └── WeatherForecast.html          # 3D Globe Monte Carlo super-typhoon SPDE forecast
 ├── classroom/                        # Real-time LAN Teacher Dashboards & Student Views
@@ -36,10 +37,12 @@ STEM/
 │   └── student_drunk.html            # Student mobile quiz & synced viewer for Drunk
 ├── assets/
 │   ├── css/
+│   │   ├── design-system.css         # Shared Light/Dark theme variables & editorial UI components
 │   │   ├── portal.css                # Styles for index.html
-│   │   ├── simulations/              # Per-simulation stylesheets (cooking, drunk, dust, oil, weather)
-│   │   └── classroom/                # Teacher & student classroom stylesheets
+│   │   ├── simulations/              # Per-simulation stylesheets (cooking, drunk, dust, fire, oil, weather)
+│   │   └── classroom/                # Shared classroom.css + teacher & student stylesheets
 │   └── js/
+│       ├── theme.js                  # Light/Dark theme manager, postMessage iframe sync & plot palette helper
 │       ├── portal.js                 # Studio switcher, smart path detector, device preview, hash router
 │       ├── simulations/              # Simulation physics/SPDE engines & standalone quiz logic
 │       └── classroom/                # WebSocket sync, QR generator, Plotly analytics, CSV export
@@ -64,10 +67,11 @@ All registered modules live in `LESSON_REGISTRY` (`backend/config.py`) and `SIMU
 | Module ID | Simulation File | Rendering Stack | Core Scientific Model | Quiz & Classroom Support |
 | :--- | :--- | :--- | :--- | :--- |
 | `cooking` | `simulations/Cooking.html` | Three.js `r128` + `OrbitControls` | 10-layer bottom-up thermal conduction & convection, kinetic theory ($v \propto 1/\sqrt{m}$), elastic particle-wall/particle-particle collisions, 10 tracked Brownian trajectories | Standalone 5-Q quiz + `classroom/teacher_cooking.html` & `classroom/student_cooking.html` |
-| `drunk` | `simulations/Drunk.html` | Plotly.js `2.32.0` + Tailwind CDN | 1D/2D/3D lattice random walk, $\mathbb{E}[X]=0$, RMS distance $d \propto \sqrt{N}$, Pólya recurrence theorem (1D/2D recurrent vs. 3D transient ~34%), Gaussian limit | Standalone 5-Q quiz + `classroom/teacher_drunk.html` & `classroom/student_drunk.html` |
+| `drunk` | `simulations/Drunk.html` | Plotly.js `2.32.0` + HTML5 Canvas 2D | 1D/2D/3D lattice random walk, $\mathbb{E}[X]=0$, RMS distance $d \propto \sqrt{N}$, Pólya recurrence theorem (1D/2D recurrent vs. 3D transient ~34%), Gaussian limit | Standalone 5-Q quiz + `classroom/teacher_drunk.html` & `classroom/student_drunk.html` |
 | `oil` | `simulations/Oil.html` | Three.js `r128` + `OrbitControls` | Surface buoyancy SPDE combining ocean current + wind advection vectors, Gaussian diffusion ($r \propto \sqrt{t}$), and FBM stochastic turbulence; 3D & 2D top-down camera modes | Registry metadata (`LESSON_REGISTRY["oil"]`); interactive click-to-spill |
 | `weather` | `simulations/WeatherForecast.html` | `Globe.gl` | Spherical 3D Monte Carlo ensemble storm tracks driven by trade-wind drift, Coriolis poleward force, and atmospheric stochastic noise ($\sigma$) | Registry metadata (`LESSON_REGISTRY["weather"]`); click ocean to spawn cyclone |
-| `dust` | `simulations/Dust.html` | Leaflet `1.9.4` + HTML5 Canvas 2D/3D + Tailwind CDN | Ho Chi Minh City GIS map with 2D incompressible CFD building flow ($\nabla\cdot\mathbf{u}=0$, Venturi & wake eddies), finite-volume SPDE with Neumann/Robin walls, static + mobile traffic/ship sources (VIT & road resuspension), and extruded 3D skyscrapers | Built-in 5-Q urban air-quality prediction quiz (`assets/js/simulations/dust.js`) |
+| `dust` | `simulations/Dust.html` | Leaflet `1.9.4` + HTML5 Canvas 2D/3D | Ho Chi Minh City GIS map with 2D incompressible CFD building flow ($\nabla\cdot\mathbf{u}=0$, Venturi & wake eddies), finite-volume SPDE with Neumann/Robin walls, static + mobile traffic/ship sources (VIT & road resuspension), and extruded 3D skyscrapers | Built-in 5-Q urban air-quality prediction quiz (`assets/js/simulations/dust.js`) |
+| `fire` | `simulations/Fire.html` | HTML5 Canvas 2D + Three.js `r128` (`OrbitControls`, `InstancedMesh`) | Coupled 2D temperature/fuel ADR SPDE (Rosseland $T^3$ radiation, Arrhenius reaction, slope virtual wind, 2D Karhunen–Loève noise, MUSCL TVD-Minmod, log-normal firebrand spotting) + Byram intensity & Froude diagnostics | Registry metadata (`LESSON_REGISTRY["fire"]`); 6 report presets & interactive 2D/3D brushes |
 
 ### Key Domain Terms
 - **Prediction Quiz (`Phiếu Dự Đoán Hiện Tượng`)**: 5 multiple-choice questions (`q_id` `1..5`, 0-indexed option indices `0..3`) paired with optional free-text reasoning notes (`notes`) that students answer *before* running or observing the simulation to test scientific intuition.
@@ -103,5 +107,5 @@ Endpoint: `ws://<host>:8000/ws` (`backend/ws_handler.py`). All frames are UTF-8 
 Defined in `backend/http_routes.py`:
 - `GET /` → Redirects to `/index.html`.
 - `GET /api/info` → Returns JSON containing `local_ip`, `port`, `portal_url`, and full `teacher_url` / `student_url` entries for every lesson in `LESSON_REGISTRY`.
-- `GET /portal.html`, `/teacher*.html`, `/student*.html`, `/Cooking.html`, `/Drunk.html`, `/Dust.html`, `/Oil.html`, `/WeatherForecast.html` → `LEGACY_REDIRECTS` 307-redirects old flat root URLs (preserving query strings) to `/index.html`, `/classroom/...`, and `/simulations/...`.
+- `GET /portal.html`, `/teacher*.html`, `/student*.html`, `/Cooking.html`, `/Drunk.html`, `/Dust.html`, `/Fire.html`, `/Oil.html`, `/WeatherForecast.html` → `LEGACY_REDIRECTS` 307-redirects old flat root URLs (preserving query strings) to `/index.html`, `/classroom/...`, and `/simulations/...`.
 - `Mount /` → Serves `ROOT_DIR` (`index.html`, `simulations/`, `classroom/`, `assets/`) as static files.

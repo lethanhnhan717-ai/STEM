@@ -1,0 +1,666 @@
+/* ============================================================================
+ * Stylesheet: Mô phỏng Cháy Rừng 2D & 3D (simulations/Fire.html)
+ * Phụ thuộc: assets/css/design-system.css
+ * ============================================================================ */
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 312px 1fr;
+  grid-template-rows: 100vh;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ============================================================================
+ * 1. BẢNG ĐIỀU KHIỂN BÊN TRÁI (SIDEBAR)
+ * ============================================================================ */
+.sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.brand {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.brand p {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.sec {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sec-hint {
+  font-weight: 400;
+  text-transform: none;
+  font-size: 10.5px;
+  letter-spacing: normal;
+}
+
+.status-running {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.status-paused {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-row-spaced {
+  margin-bottom: 6px;
+}
+
+.btn {
+  flex: 1;
+  min-width: 58px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn.danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.btn.danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.preset-btn {
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.preset-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.preset-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.preset-btn .p-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.preset-btn .p-sub {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.tool-grid-spaced {
+  margin-bottom: 8px;
+}
+
+.tool-btn {
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+
+.tool-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.tool-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ctrl {
+  margin-bottom: 9px;
+}
+
+.ctrl:last-child {
+  margin-bottom: 0;
+}
+
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.ctrl-head label {
+  color: var(--text-secondary);
+}
+
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.sidebar select {
+  width: 100%;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.check-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.adv-kpi-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+}
+
+.adv-kpi-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--text-secondary);
+}
+
+.adv-kpi-item strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.derived-note {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.derived-note b {
+  color: var(--text-primary);
+}
+
+/* ============================================================================
+ * 2. KHÔNG GIAN LÀM VIỆC CHÍNH & THANH CHỈ SỐ
+ * ============================================================================ */
+.main-area {
+  display: grid;
+  grid-template-rows: auto 1fr 148px;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-app);
+}
+
+.telemetry-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kpi {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 11px;
+  min-width: 118px;
+  flex-shrink: 0;
+}
+
+.kpi .k-lbl {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  display: block;
+}
+
+.kpi .k-val {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi .k-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 3px;
+  font-weight: 500;
+}
+
+.badge-warn {
+  color: var(--warning) !important;
+}
+
+.badge-crit {
+  color: var(--danger) !important;
+}
+
+.badge-ok {
+  color: var(--success) !important;
+}
+
+/* ============================================================================
+ * 3. KHUNG HIỂN THỊ 2D CANVAS & 3D WEBGL
+ * ============================================================================ */
+.viewports {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.viewports.mode-2d,
+.viewports.mode-3d {
+  grid-template-columns: 1fr;
+}
+
+.viewports.mode-2d .vp-3d,
+.viewports.mode-3d .vp-2d {
+  display: none;
+}
+
+.vp-card {
+  position: relative;
+  background: var(--canvas-stage);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vp-header {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  gap: 6px;
+}
+
+.vp-pill {
+  pointer-events: auto;
+  background: rgba(15, 20, 28, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #e6edf3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vp-pill select {
+  width: auto;
+  padding: 2px 6px;
+  font-size: 11px;
+  background: #1c2432;
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.vp-pill button {
+  background: #1c2432;
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.vp-pill button:hover {
+  background: #2a364a;
+}
+
+.vp-footer {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.hover-readout {
+  background: rgba(15, 20, 28, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #d6deeb;
+  font-variant-numeric: tabular-nums;
+}
+
+.colorbar-box {
+  background: rgba(15, 20, 28, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 9.5px;
+  color: #b4becf;
+}
+
+.colorbar-grad {
+  width: 118px;
+  height: 7px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1b1918 0%, #8f1d14 25%, #ea580c 55%, #facc15 82%, #fef9c3 100%);
+  margin: 2px 0;
+}
+
+.colorbar-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+#canvas2d {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#container3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#container3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.webgl-fallback {
+  padding: 20px;
+  color: #fca5a5;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+ * 4. ĐỒ THỊ KHOA HỌC THỜI GIAN THỰC (BOTTOM CHARTS)
+ * ============================================================================ */
+.charts-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 8px 8px;
+  min-height: 0;
+}
+
+.chart-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.dot-tmax {
+  background: #ea580c;
+}
+
+.dot-area {
+  background: #2563eb;
+}
+
+.dot-tign {
+  background: #94a3b8;
+}
+
+.dot-temp {
+  background: #dc2626;
+}
+
+.dot-fuel {
+  background: #16a34a;
+}
+
+.chart-canvas-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.chart-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 272px 1fr;
+  }
+
+  .viewports:not(.mode-2d):not(.mode-3d) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .main-area {
+    grid-template-rows: auto minmax(440px, 70vh) 240px;
+  }
+
+  .charts-strip {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}

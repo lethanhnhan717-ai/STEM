@@ -40,68 +40,68 @@ const trackedColors = [
 const quizQuestions = [
     {
         id: 1,
-        topic: "Nhiệt độ & Vận tốc phân tử",
-        question: "Khi bật bếp đun nóng nồi nước, năng lượng nhiệt được cung cấp cho hệ thống. Theo Thuyết động học phân tử, chuyển động của các phân tử nước sẽ thay đổi như thế nào?",
+        topic: "Nhiệt độ & tốc độ hạt",
+        question: "Khi bật bếp đun nóng nồi nước, chuyển động của các hạt nước bên trong thay đổi như thế nào?",
         options: [
-            "Vận tốc chuyển động nhiệt hỗn loạn tăng lên, các cú va chạm giữa các phân tử diễn ra nhanh và dữ dội hơn.",
-            "Các phân tử chỉ nở to ra về kích thước, tốc độ di chuyển vẫn giữ nguyên không đổi.",
-            "Các phân tử bắt đầu chuyển động theo hàng lối thẳng tắp có trật tự từ đáy lên mặt nước.",
-            "Các phân tử giảm dần tốc độ và đứng yên khi nhiệt độ đạt mức cao nhất."
+            "Các hạt chuyển động hỗn loạn nhanh hơn và va chạm vào nhau mạnh hơn.",
+            "Các hạt chỉ phình to kích thước, còn tốc độ di chuyển giữ nguyên như lúc nước nguội.",
+            "Các hạt xếp thành từng hàng thẳng tắp và đi đều từ đáy lên mặt nước.",
+            "Các hạt chuyển động chậm dần rồi đứng yên khi nước bắt đầu sôi."
         ],
         correct: 0,
-        explanation: "Theo Thuyết động học phân tử, nhiệt độ là thước đo động năng chuyển động nhiệt trung bình của các phân tử (Ed = 3/2 * kB * T). Khi nhiệt độ tăng, các phân tử hấp thụ nhiệt năng chuyển hóa thành động năng, khiến chúng chuyển động hỗn loạn nhanh hơn và va đập dữ dội hơn."
+        explanation: "Nước càng nóng nghĩa là các hạt phân tử đang chuyển động càng nhanh. Khi nhận thêm nhiệt từ bếp, chúng lao đi nhanh hơn và va đập liên tục vào các hạt xung quanh; bạn có thể kéo thanh Nhiệt độ lên cao ở góc nhìn vi mô để quan sát rõ sự thay đổi này."
     },
     {
         id: 2,
-        topic: "Quá trình lan tỏa nhiệt (Dẫn nhiệt & Đối lưu)",
-        question: "Nguồn lửa đặt ở đáy nồi. Khi vừa bật bếp lên, hiện tượng tăng nhiệt độ và tăng tốc của các phân tử trong lòng chất lỏng sẽ diễn ra theo quy luật nào?",
+        topic: "Hướng lan truyền nhiệt",
+        question: "Ngọn lửa đặt ở dưới đáy nồi. Ngay khi vừa bật bếp, nước trong nồi nóng lên theo trình tự nào?",
         options: [
-            "Tất cả các phân tử từ đáy lên đến mặt thoáng lập tức tăng tốc đạt vận tốc tối đa cùng một lúc.",
-            "Nhiệt truyền từ đáy lên: Các hạt ở sát đáy nồi nóng lên và tăng tốc trước, sau đó truyền động năng dần dần lên các tầng nước phía trên thông qua va chạm và đối lưu.",
-            "Các hạt ở bề mặt trên cùng nóng lên trước rồi mới truyền nhiệt ngược xuống đáy nồi.",
-            "Chỉ có 10 hạt màu được đánh dấu là tăng tốc, các hạt còn lại không bị ảnh hưởng bởi nhiệt độ."
+            "Toàn bộ nước từ đáy tới mặt thoáng nóng lên và tăng tốc cùng một lúc.",
+            "Lớp nước sát đáy nóng và chuyển động nhanh trước, rồi truyền dần lên trên nhờ va chạm và dòng nước ấm dâng lên.",
+            "Lớp nước trên mặt thoáng nóng lên trước rồi mới lan ngược xuống đáy nồi.",
+            "Chỉ những hạt ở chính giữa nồi nóng lên, còn vùng sát đáy và thành nồi hầu như không đổi."
         ],
         correct: 1,
-        explanation: "Nhiệt lượng truyền từ mâm nhiệt đáy nồi vào chất lỏng trước tiên. Các phân tử ở đáy hấp thụ nhiệt nóng lên, chuyển động nhanh hơn, dãn nở (giảm khối lượng riêng) và nổi lên trên (đối lưu nhiệt), đồng thời va chạm truyền động năng cho các phân tử lân cận (dẫn nhiệt). Do đó nhiệt độ và vận tốc hạt lan tỏa dần từ đáy lên đỉnh nồi."
+        explanation: "Đáy nồi tiếp xúc trực tiếp với nguồn nhiệt nên lớp nước dưới cùng nóng lên trước. Các hạt nóng vừa va chạm truyền chuyển động cho lớp kế bên, vừa nhẹ đi và dâng lên trên tạo dòng đối lưu giúp cả nồi nóng đều."
     },
     {
         id: 3,
-        topic: "Khối lượng & Quán tính chuyển động nhiệt",
-        question: "Ở cùng một nhiệt độ, nếu bạn tăng thanh trượt 'Khối lượng phân tử' lên mức cao hơn (hạt nặng hơn), quỹ đạo và vận tốc của hạt nặng sẽ có đặc điểm gì so với hạt nhẹ?",
+        topic: "Hạt nặng và hạt nhẹ",
+        question: "Ở cùng một mức nhiệt độ, nếu đổi sang loại hạt có khối lượng nặng hơn thì chúng chuyển động khác hạt nhẹ ra sao?",
         options: [
-            "Hạt nặng có quán tính lớn hơn nên vận tốc trung bình nhỏ hơn (v ∝ 1/√m), chuyển động đầm hơn và ít bị đổi hướng đột ngột khi bị hạt khác va chạm.",
-            "Hạt nặng hơn sẽ chuyển động nhanh gấp đôi các hạt nhẹ vì tích tụ nhiều khối lượng hơn.",
-            "Hạt nặng lập tức rơi xuống đáy và nằm bất động hoàn toàn, không tham gia va chạm nhiệt.",
-            "Khối lượng không có bất kỳ ảnh hưởng nào đến tốc độ hay quỹ đạo chuyển động nhiệt của hạt."
+            "Hạt nặng di chuyển chậm, đầm hơn và ít bị bật ngoặt gấp mỗi khi va chạm.",
+            "Hạt nặng lao đi nhanh hơn hạt nhẹ vì có lực quán tính lớn hơn.",
+            "Hạt nặng chìm hẳn xuống đáy nồi và nằm yên, không còn chuyển động nhiệt.",
+            "Hai loại hạt nặng và nhẹ vẫn có cùng tốc độ và quỹ đạo y hệt nhau."
         ],
         correct: 0,
-        explanation: "Theo định lý cân bằng đều động năng (1/2 * m * v² = 3/2 * kB * T), ở cùng nhiệt độ, hạt có khối lượng m càng lớn thì vận tốc trung bình càng nhỏ. Đồng thời theo định luật II Newton (a = F/m), hạt có quán tính lớn khó bị gia tốc và đổi hướng đột ngột khi va chạm với các hạt nhẹ."
+        explanation: "Ở cùng nhiệt độ, hạt càng nặng thì càng có sức ỳ lớn nên di chuyển chậm hơn và khó bị hất văng đột ngột khi chạm phải hạt khác. Hãy thử kéo thanh Khối lượng hạt lên cao để thấy chuyển động đầm lại rõ rệt."
     },
     {
         id: 4,
-        topic: "Bản chất Chuyển động Brown (10 hạt theo dõi)",
-        question: "Khi bấm 'Bật Đường Đi (10 hạt)' để hiển thị vết quỹ đạo chuyển động theo thời gian, hình dạng của đường đi sẽ có đặc điểm gì?",
+        topic: "Hình dạng vết đường đi",
+        question: "Khi bật hiển thị vết đường đi của 10 hạt được đánh dấu màu, quỹ đạo của mỗi hạt có hình dạng gì?",
         options: [
-            "Là đường gấp khúc dích dắc ngẫu nhiên (Random Walk), liên tục đổi hướng sau mỗi cú va chạm đàn hồi.",
-            "Là những vòng tròn đồng tâm quay đều đặn quanh trục giữa của nồi.",
-            "Là những đường thẳng tắp nối từ thành nồi bên này sang thành nồi bên kia không đổi hướng.",
-            "Là đường xoắn ốc đều đặn thu nhỏ dần về tâm bình."
+            "Đường gấp khúc dích dắc ngẫu nhiên, đổi hướng liên tục sau mỗi lần chạm hạt khác.",
+            "Những vòng tròn đồng tâm xoay đều đặn quanh trục giữa của nồi.",
+            "Đường thẳng kéo dài từ vách nồi bên này sang vách nồi bên kia mà không bị lệch hướng.",
+            "Đường xoắn ốc thu hẹp dần rồi dừng lại ở tâm bình."
         ],
         correct: 0,
-        explanation: "Năm 1827, Robert Brown phát hiện ra chuyển động hỗn loạn không ngừng của các hạt trong chất lỏng. Quỹ đạo của chuyển động Brown là đường đi ngẫu nhiên (Random Walk) gồm vô số các đoạn bay tự do thẳng bị bẻ gãy phương hướng liên tục bởi các cú va chạm ngẫu nhiên với các phân tử xung quanh."
+        explanation: "Giữa hai lần va chạm hạt đi thẳng một đoạn ngắn, nhưng ngay khi đụng hạt bên cạnh nó lập tức bị bật sang hướng mới. Hàng trăm cú va chạm nối tiếp tạo nên vết gấp khúc ngẫu nhiên gọi là chuyển động Brown."
     },
     {
         id: 5,
-        topic: "Mật độ hạt & Tần số va chạm",
-        question: "Khi kéo thanh trượt 'Thêm hạt phụ' từ 0 lên 100+ hạt (tăng mật độ phân tử trong cùng một thể tích), hiện tượng gì sẽ xảy ra rõ rệt nhất?",
+        topic: "Mật độ hạt trong bình",
+        question: "Khi giữ nguyên kích thước nồi nhưng thêm hơn 100 hạt phụ vào bên trong, hiện tượng nào dễ nhận thấy nhất?",
         options: [
-            "Tần số va chạm giữa các hạt tăng vọt, quãng đường tự do trung bình giữa 2 lần va chạm liên tiếp ngắn lại.",
-            "Các hạt sẽ tự động dính chặt vào nhau và ngưng hoàn toàn chuyển động.",
-            "Vận tốc của từng hạt sẽ tự động tăng lên vô hạn dù không tăng thêm nhiệt độ.",
-            "Nồi nước sẽ tự động giảm nhiệt độ về 0 độ tuyệt đối."
+            "Khoảng trống giữa các hạt hẹp lại nên chúng va chạm dày đặc hơn, đoạn đi thẳng giữa hai lần chạm ngắn hẳn đi.",
+            "Các hạt dính kết lại thành một khối đặc ở giữa bình và ngừng va chạm.",
+            "Mỗi hạt tự tăng tốc nhanh gấp nhiều lần dù nhiệt độ bếp không đổi.",
+            "Các hạt tự tách thành hai lớp riêng biệt và tránh không chạm vào nhau."
         ],
         correct: 0,
-        explanation: "Khi tăng mật độ phân tử n = N/V, khoảng cách trung bình giữa các phân tử bị thu hẹp. Quãng đường tự do trung bình λ giảm xuống, làm cho thời gian giữa hai lần va chạm liên tiếp ngắn lại và tần số va chạm f = v/λ tăng lên đáng kể."
+        explanation: "Cùng một thể tích nồi nhưng có nhiều hạt hơn khiến không gian trở nên chật chội. Một hạt vừa nhích đi một đoạn ngắn đã đụng ngay hạt lân cận, làm số lần va chạm trong mỗi giây tăng lên rõ rệt."
     }
 ];
 
@@ -129,8 +129,8 @@ function renderQuizCards() {
             }
 
             optionsHtml += `
-                <div class="quiz-option-item ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
-                    <div class="opt-indicator">${optLetters[optIdx]}</div>
+                <div class="ds-quiz-opt ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
+                    <div class="ds-opt-letter">${optLetters[optIdx]}</div>
                     <div>${optText}</div>
                 </div>
             `;
@@ -142,33 +142,32 @@ function renderQuizCards() {
         let statusBadgeHtml = '';
         if (quizSubmitted) {
             if (userAnswers[q.id] === q.correct) {
-                statusBadgeHtml = `<span style="color: #4ade80; font-size: 0.8rem; font-weight: 600;">✔ Dự đoán đúng (+1)</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-success">Đúng</span>`;
             } else if (userAnswers[q.id] !== undefined) {
-                statusBadgeHtml = `<span style="color: #f87171; font-size: 0.8rem; font-weight: 600;">✘ Dự đoán chưa đúng</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-danger">Chưa đúng</span>`;
             } else {
-                statusBadgeHtml = `<span style="color: #94a3b8; font-size: 0.8rem; font-weight: 500;">⚪ Chưa trả lời</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-neutral">Chưa chọn</span>`;
             }
         }
 
         html += `
-            <div class="quiz-card" id="quiz-card-${q.id}">
-                <div class="quiz-card-top">
-                    <span class="quiz-card-badge">Câu ${q.id} • ${q.topic}</span>
+            <div class="ds-quiz-card" id="quiz-card-${q.id}">
+                <div class="ds-quiz-meta">
+                    <span class="ds-quiz-topic">Câu ${q.id} • ${q.topic}</span>
                     <span id="quiz-status-${q.id}">${statusBadgeHtml}</span>
                 </div>
-                <div class="quiz-question-text">${q.question}</div>
-                <div class="quiz-options-group">
+                <p class="ds-quiz-q">${q.question}</p>
+                <div class="ds-quiz-options">
                     ${optionsHtml}
                 </div>
-                <div class="quiz-note-box">
-                    <input type="text" class="quiz-note-input" 
-                        placeholder="✏️ Viết ghi chú ngắn / giải thích lý do dự đoán của em (tùy chọn)..." 
-                        value="${savedNote}" 
+                <div>
+                    <input type="text" class="ds-quiz-note"
+                        placeholder="Ghi chú nhanh lý do em chọn phương án này (không bắt buộc)..."
+                        value="${savedNote}"
                         oninput="updateQuizNote(${q.id}, this.value)">
                 </div>
-                <div class="quiz-explanation-box" id="quiz-exp-${q.id}" style="${explanationStyle}">
-                    <b>💡 Giải thích khoa học & Điều cần quan sát:</b><br>
-                    ${q.explanation}
+                <div class="ds-quiz-explain" id="quiz-exp-${q.id}" style="${explanationStyle}">
+                    <b>Giải thích:</b> ${q.explanation}
                 </div>
             </div>
         `;
@@ -202,7 +201,7 @@ function updateQuizProgress() {
 function submitQuiz() {
     let answeredCount = Object.keys(userAnswers).length;
     if (answeredCount === 0) {
-        showSimToast('⚠️ Em chưa chọn câu trả lời nào! Hãy chọn ít nhất 1 câu dự đoán trước khi nộp.');
+        showSimToast('Hãy chọn ít nhất 1 câu trả lời dự đoán trước khi nộp.');
         return;
     }
 
@@ -225,17 +224,17 @@ function submitQuiz() {
     if (scoreBanner) {
         scoreBanner.style.display = 'flex';
         if (correctCount >= 4) {
-            scoreIcon.innerText = '🌟';
-            scoreTitle.innerText = `Xuất sắc! Em đã dự đoán đúng ${correctCount}/5 câu!`;
-            scoreDesc.innerText = 'Dự đoán của em rất chính xác theo Thuyết động học phân tử. Hãy bấm "Bắt Đầu Mô Phỏng" để quan sát sự chuyển động thực tế!';
+            scoreIcon.innerText = `Kết quả: ${correctCount}/5`;
+            scoreTitle.innerText = `Rất tốt! Em dự đoán đúng ${correctCount}/5 câu.`;
+            scoreDesc.innerText = 'Hãy mở mô phỏng 3D và bật bếp để trực tiếp quan sát các hạt chuyển động đúng như dự đoán.';
         } else if (correctCount >= 2) {
-            scoreIcon.innerText = '👍';
-            scoreTitle.innerText = `Tốt lắm! Em đã dự đoán đúng ${correctCount}/5 câu.`;
-            scoreDesc.innerText = 'Hãy đọc kỹ phần giải thích khoa học màu xanh ở các câu hỏi, sau đó vào mô phỏng 3D để kiểm chứng lại nhé!';
+            scoreIcon.innerText = `Kết quả: ${correctCount}/5`;
+            scoreTitle.innerText = `Em dự đoán đúng ${correctCount}/5 câu.`;
+            scoreDesc.innerText = 'Xem nhanh phần giải thích bên dưới mỗi câu rồi mở mô phỏng 3D để kiểm chứng.';
         } else {
-            scoreIcon.innerText = '💡';
+            scoreIcon.innerText = `Kết quả: ${correctCount}/5`;
             scoreTitle.innerText = `Đã ghi nhận dự đoán (${correctCount}/5 câu đúng).`;
-            scoreDesc.innerText = 'Đừng lo lắng! Mô phỏng 3D sẽ giúp em nhìn thấy trực quan chuyển động và lan tỏa nhiệt để hiểu bài học sâu sắc hơn.';
+            scoreDesc.innerText = 'Hãy mở mô phỏng 3D để quan sát trực tiếp quá trình truyền nhiệt từ đáy nồi lên trên.';
         }
 
         const quizView = document.getElementById('quiz-view');
@@ -246,7 +245,7 @@ function submitQuiz() {
 
     const submitBtn = document.getElementById('btn-submit-quiz');
     if (submitBtn) {
-        submitBtn.innerHTML = '✅ Đã Nộp Dự Đoán (Bấm để cập nhật)';
+        submitBtn.innerText = 'Đã nộp dự đoán';
     }
 }
 
@@ -263,7 +262,7 @@ function resetQuiz() {
     const submitBtn = document.getElementById('btn-submit-quiz');
     if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '✅ Nộp Dự Đoán & Nhận Nhận Xét';
+        submitBtn.innerText = 'Nộp dự đoán';
     }
 
     renderQuizCards();
@@ -274,7 +273,7 @@ function resetQuiz() {
         quizView.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    showSimToast('🔄 Đã làm lại bài dự đoán! Mời em chọn lại các phương án.');
+    showSimToast('Đã làm mới phiếu dự đoán.');
 }
 
 function startSimFromQuiz() {
@@ -448,12 +447,28 @@ function syncStoveUI() {
 
     if (stoveIsOn) {
         if (fire) fire.classList.add('active');
-        if (macroBtn) { macroBtn.innerText = 'Tắt bếp lửa'; macroBtn.style.background = '#ef4444'; }
-        if (microBtn) { microBtn.innerText = 'Tắt Bếp Lửa'; microBtn.style.background = '#ef4444'; }
+        if (macroBtn) {
+            macroBtn.innerText = 'Tắt bếp đun';
+            macroBtn.classList.remove('ds-btn-primary');
+            macroBtn.classList.add('ds-btn-danger');
+        }
+        if (microBtn) {
+            microBtn.innerText = 'Tắt bếp đun';
+            microBtn.classList.remove('ds-btn-primary');
+            microBtn.classList.add('ds-btn-danger');
+        }
     } else {
         if (fire) fire.classList.remove('active');
-        if (macroBtn) { macroBtn.innerText = 'Bật bếp lửa'; macroBtn.style.background = '#0ea5e9'; }
-        if (microBtn) { microBtn.innerText = 'Bật Bếp Lửa'; microBtn.style.background = '#0ea5e9'; }
+        if (macroBtn) {
+            macroBtn.innerText = 'Bật bếp đun';
+            macroBtn.classList.remove('ds-btn-danger');
+            macroBtn.classList.add('ds-btn-primary');
+        }
+        if (microBtn) {
+            microBtn.innerText = 'Bật bếp đun';
+            microBtn.classList.remove('ds-btn-danger');
+            microBtn.classList.add('ds-btn-primary');
+        }
     }
 }
 
@@ -532,13 +547,13 @@ function togglePinControlsPanel() {
         if (btn) btn.classList.add('active');
         if (panel) panel.classList.add('pinned');
         setControlsPanelCollapsed(false);
-        if (hint) hint.innerHTML = '<span class="hint-dot" style="background:#38bdf8;box-shadow:0 0 6px #38bdf8;"></span> 📌 Đã ghim bảng cố định (không tự ẩn)';
-        showSimToast('📌 Đã ghim bảng tham số cố định.');
+        if (hint) hint.textContent = 'Đã ghim bảng cố định (không tự ẩn)';
+        showSimToast('Đã ghim bảng điều khiển cố định.');
     } else {
         if (btn) btn.classList.remove('active');
         if (panel) panel.classList.remove('pinned');
-        if (hint) hint.innerHTML = '<span class="hint-dot"></span> Bảng tự trượt ẩn khi chuột ra xa';
-        showSimToast('🔄 Đã bật chế độ tự động trượt ẩn khi chuột ra xa.');
+        if (hint) hint.textContent = 'Bảng tự thu gọn khi đưa chuột ra xa';
+        showSimToast('Đã bật tự động thu gọn bảng điều khiển.');
     }
 }
 
@@ -1134,97 +1149,12 @@ function onWindowResize() {
 let topHeaderHideTimer = null;
 let isMouseNearTopHeader = false;
 
-function setTopHeaderCollapsed(collapsed) {
-    const topHeader = document.getElementById('top-header-window');
-    if (!topHeader) return;
-    if (collapsed) {
-        topHeader.classList.add('collapsed');
-    } else {
-        topHeader.classList.remove('collapsed');
-    }
+function setTopHeaderCollapsed() {
+    // Thanh tiêu đề trên cùng được cố định gọn nên không cần ẩn tự động
 }
 
 function setupTopHeaderAutoSlide() {
-    const topHeader = document.getElementById('top-header-window');
-    if (!topHeader) return;
-
-    // Tự động trượt lên ẩn đi sau 2 giây đầu nếu chuột không ở gần cửa sổ trên cùng
-    setTimeout(() => {
-        if (!isMouseNearTopHeader) {
-            setTopHeaderCollapsed(true);
-        }
-    }, 2000);
-
-    window.addEventListener('mousemove', (e) => {
-        // Khi đang ở bên trong nồi nước (chế độ mô phỏng 3D), không tự động trượt cửa sổ trên xuống để tránh che nút "Quay lại Nồi nước"
-        if (inMicroView && currentMainTab === 'sim') {
-            if (!topHeader.classList.contains('collapsed')) {
-                setTopHeaderCollapsed(true);
-            }
-            return;
-        }
-
-        const mouseX = e.clientX;
-        const mouseY = e.clientY;
-        const isCollapsed = topHeader.classList.contains('collapsed');
-
-        if (isCollapsed) {
-            // Khi cửa sổ đang ẩn phía trên: Chuột lại gần mép trên (<= 85px) thì trượt xuống
-            if (mouseY <= 85) {
-                isMouseNearTopHeader = true;
-                clearTimeout(topHeaderHideTimer);
-                topHeaderHideTimer = null;
-                setTopHeaderCollapsed(false);
-            }
-        } else {
-            // Khi cửa sổ đang hiện: Kiểm tra xem chuột có ở trong hoặc gần cửa sổ không
-            const rect = topHeader.getBoundingClientRect();
-            const nearWindow = (
-                mouseX >= rect.left - 65 &&
-                mouseX <= rect.right + 65 &&
-                mouseY <= rect.bottom + 65
-            );
-
-            if (nearWindow) {
-                isMouseNearTopHeader = true;
-                if (topHeaderHideTimer) {
-                    clearTimeout(topHeaderHideTimer);
-                    topHeaderHideTimer = null;
-                }
-            } else {
-                isMouseNearTopHeader = false;
-                if (!topHeaderHideTimer) {
-                    topHeaderHideTimer = setTimeout(() => {
-                        if (!isMouseNearTopHeader) {
-                            setTopHeaderCollapsed(true);
-                        }
-                        topHeaderHideTimer = null;
-                    }, 320);
-                }
-            }
-        }
-    });
-
-    topHeader.addEventListener('mouseenter', () => {
-        if (inMicroView && currentMainTab === 'sim') return;
-        isMouseNearTopHeader = true;
-        if (topHeaderHideTimer) {
-            clearTimeout(topHeaderHideTimer);
-            topHeaderHideTimer = null;
-        }
-        setTopHeaderCollapsed(false);
-    });
-
-    document.addEventListener('mouseleave', () => {
-        isMouseNearTopHeader = false;
-        clearTimeout(topHeaderHideTimer);
-        topHeaderHideTimer = setTimeout(() => {
-            if (!isMouseNearTopHeader) {
-                setTopHeaderCollapsed(true);
-            }
-            topHeaderHideTimer = null;
-        }, 350);
-    });
+    // Giữ thanh tiêu đề cố định để luôn chuyển được tab & chế độ Sáng/Tối
 }
 
 // Khởi tạo phiếu câu hỏi và cơ chế tự trượt bảng khi trang tải xong

@@ -24,6 +24,7 @@ LEGACY_REDIRECTS = {
     "/Cooking.html": "/simulations/Cooking.html",
     "/Drunk.html": "/simulations/Drunk.html",
     "/Dust.html": "/simulations/Dust.html",
+    "/Fire.html": "/simulations/Fire.html",
     "/Oil.html": "/simulations/Oil.html",
     "/WeatherForecast.html": "/simulations/WeatherForecast.html",
 }

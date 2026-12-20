@@ -11,12 +11,13 @@ st.set_page_config(layout="wide", page_title="Hệ thống Mô phỏng")
 
 st.title("Tổng hợp các Mô phỏng bằng Streamlit")
 
-# Tạo 4 Tabs trong Streamlit
-tab1, tab2, tab3, tab4 = st.tabs([
+# Tạo 5 Tabs trong Streamlit
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "🍳 Mô phỏng Cooking",
     "🍺 Mô phỏng Drunk",
     "🛢️ Mô phỏng Oil",
     "🌫️ Bụi mịn TP.HCM (Dust)",
+    "🔥 Cháy rừng 2D & 3D (Fire)",
 ])
 
 with tab1:
@@ -34,3 +35,7 @@ with tab3:
 with tab4:
     st.header("Mô phỏng Phát tán Bụi mịn PM2.5 tại TP.HCM")
     load_local_html("simulations/Dust.html")
+
+with tab5:
+    st.header("Mô phỏng Cháy rừng 2D & 3D (SPDE)")
+    load_local_html("simulations/Fire.html")

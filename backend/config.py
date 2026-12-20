@@ -26,140 +26,158 @@ DEFAULT_PORT = 8000
 LESSON_REGISTRY = {
     "cooking": {
         "id": "cooking",
-        "title": "Truyền Nhiệt & Thuyết Động Học Phân Tử (Cooking)",
-        "short_title": "Mô phỏng Nấu Ăn (Cooking)",
-        "icon": "🍳",
-        "badge": "Nhiệt Học & Chuyển Động Phân Tử",
+        "title": "Truyền nhiệt & Chuyển động phân tử (Cooking)",
+        "short_title": "Đun nước & Chuyển động hạt",
+        "icon": "Cooking",
+        "badge": "Nhiệt học & Chuyển động phân tử",
         "teacher_page": "classroom/teacher_cooking.html",
         "student_page": "classroom/student_cooking.html",
         "correct_answers": {
-            1: 0,  # Tăng nhiệt độ -> Vận tốc hỗn loạn tăng, va chạm mạnh hơn
-            2: 1,  # Truyền từ đáy lên: Các hạt sát đáy nóng và tăng tốc trước rồi truyền lên trên (Đáp án B)
-            3: 0,  # Hạt nặng có quán tính lớn hơn nên vận tốc trung bình nhỏ hơn (v ~ 1/sqrt(m))
-            4: 0,  # Quỹ đạo ziczac ngẫu nhiên Random Walk do va chạm liên tục
-            5: 0   # Mật độ tăng làm quãng đường tự do trung bình giảm, tần số va chạm tăng vọt
+            1: 0,  # Tăng nhiệt độ -> Các hạt chuyển động hỗn loạn nhanh hơn, va chạm mạnh hơn
+            2: 1,  # Truyền từ đáy lên: Lớp nước sát đáy nóng và chuyển động nhanh trước (Đáp án B)
+            3: 0,  # Hạt nặng di chuyển chậm, đầm hơn và ít bị bật ngoặt gấp
+            4: 0,  # Đường gấp khúc dích dắc ngẫu nhiên do va chạm liên tục
+            5: 0   # Khoảng trống hẹp lại làm các hạt chạm nhau dày hơn
         },
         "topics": {
-            1: "Nhiệt độ & Vận tốc phân tử",
-            2: "Quá trình lan tỏa nhiệt (Dẫn nhiệt & Đối lưu)",
-            3: "Khối lượng & Quán tính chuyển động nhiệt",
-            4: "Bản chất Chuyển động Brown (10 hạt theo dõi)",
-            5: "Mật độ hạt & Tần số va chạm"
+            1: "Nhiệt độ & tốc độ hạt",
+            2: "Hướng lan truyền nhiệt",
+            3: "Hạt nặng và hạt nhẹ",
+            4: "Hình dạng vết đường đi",
+            5: "Mật độ hạt trong bình"
         },
         "sample_notes": {
             1: [
-                "Nhiệt độ là thước đo động năng trung bình nên phân tử chuyển động nhanh hơn.",
-                "Vì nhiệt năng chuyển hóa thành động năng.",
-                "Em nghĩ nhiệt độ chỉ làm nóng nở thể tích."
+                "Nước nóng lên thì các hạt nước lao nhanh và va vào nhau mạnh hơn.",
+                "Vì nhiệt từ bếp làm các hạt chuyển động nhanh hơn.",
+                "Em nghĩ các hạt chỉ nở to ra chứ không chạy nhanh hơn."
             ],
             2: [
-                "Nhiệt từ mâm nhiệt đáy truyền dần lên qua dẫn nhiệt và đối lưu chất lỏng.",
-                "Lớp nước dưới đáy nhận nhiệt trực tiếp nên sôi trước.",
-                "Tất cả cùng nóng lên một lượt."
+                "Đáy nồi gần lửa nhất nên nước dưới đáy nóng trước rồi mới dâng dần lên trên.",
+                "Lớp nước dưới đáy nhận nhiệt trực tiếp nên nóng lên trước.",
+                "Em đoán cả nồi nước nóng lên cùng một lúc."
             ],
             3: [
-                "Hạt nặng quán tính lớn hơn nên vận tốc nhỏ hơn theo định luật cân bằng động năng.",
-                "Hạt có khối lượng lớn đầm hơn ít bị văng khi va chạm."
+                "Hạt nặng có sức ỳ lớn hơn nên đi chậm và đầm hơn hạt nhẹ.",
+                "Hạt nặng khó bị hất lệch hướng gấp khi va vào hạt khác."
             ],
             4: [
-                "Chuyển động Brown là đường gấp khúc ngẫu nhiên do vô số cú va chạm bẻ hướng.",
-                "Đường đi dích dắc không thể đoán trước."
+                "Mỗi lần đụng hạt bên cạnh là bị bật sang hướng mới nên tạo đường gấp khúc.",
+                "Đường đi dích dắc không đoán trước được hướng tiếp theo."
             ],
             5: [
-                "Mật độ phân tử tăng làm quãng đường tự do trung bình giảm, va chạm xảy ra liên tục.",
-                "Nhiều hạt trong bình thì chen chúc nhau hơn."
+                "Thêm nhiều hạt vào cùng một nồi làm chỗ trống hẹp lại nên va chạm liên tục.",
+                "Đông hạt hơn thì vừa đi một đoạn ngắn đã chạm hạt khác."
             ]
         }
     },
     "drunk": {
         "id": "drunk",
-        "title": "Bước Đi Ngẫu Nhiên & Khái Niệm Khuếch Tán (Random Walk)",
-        "short_title": "Mô phỏng Gã Say Rượu (Drunk)",
-        "icon": "🍻",
-        "badge": "Xác Suất & Khuếch Tán 1D, 2D, 3D",
+        "title": "Bước đi ngẫu nhiên & Khuếch tán (Drunk)",
+        "short_title": "Bước đi ngẫu nhiên",
+        "icon": "Drunk",
+        "badge": "Xác suất & Khuếch tán 1D – 3D",
         "teacher_page": "classroom/teacher_drunk.html",
         "student_page": "classroom/student_drunk.html",
         "correct_answers": {
-            1: 0,  # Kỳ vọng = 0 (trung bình quay về gốc (0,0))
-            2: 0,  # Tỉ lệ căn bậc hai d ~ sqrt(N) (bước tăng 4 lần -> d tăng 2 lần)
-            3: 0,  # Định lý George Pólya (1D, 2D hồi quy 100%, 3D nhất thời ~34%)
-            4: 0,  # Phân bố Gauss hình chuông e^(-r^2 / 2sigma^2)
-            5: 0   # Quỹ đạo dích dắc ngẫu nhiên fractal tự cắt, không khả vi
+            1: 0,  # Tâm đám đông vẫn quanh điểm xuất phát ban đầu
+            2: 0,  # Số bước tăng 4 lần -> độ xa trung bình tăng khoảng 2 lần
+            3: 0,  # 1D, 2D sớm muộn cũng quay lại; 3D chỉ khoảng 34% quay lại
+            4: 0,  # Đông nhất quanh điểm đầu và thưa dần khi ra xa như giọt mực loang
+            5: 0   # Đường gấp khúc dích dắc tự cắt qua lối cũ nhiều lần
         },
         "topics": {
-            1: "Kỳ vọng vị trí trung bình",
-            2: "Quy luật khoảng cách theo số bước",
-            3: "Số chiều không gian & Khả năng về nhà",
-            4: "Phân bố của đám đông hạt & Khuếch tán",
-            5: "Bản chất hình học của quỹ đạo"
+            1: "Vị trí trung tâm đám đông",
+            2: "Khoảng cách khi tăng số bước",
+            3: "Khả năng tình cờ quay lại điểm đầu",
+            4: "Hình dạng đám đông",
+            5: "Hình dạng vết đường đi"
         },
         "sample_notes": {
             1: [
-                "Các hướng ngẫu nhiên triệt tiêu nhau đối xứng nên trung bình phải ở gốc 0.",
-                "Em nghĩ các hạt sẽ dạt đi khắp nơi.",
-                "Vì xác suất rẽ trái phải bằng nhau 50-50."
+                "Người rẽ trái và người rẽ phải bù trừ nhau nên tâm cả nhóm vẫn quanh chỗ xuất phát.",
+                "Em nghĩ cả đám đông sẽ dạt hẳn sang một phía.",
+                "Vì tỉ lệ rẽ các hướng là ngang nhau."
             ],
             2: [
-                "Theo định luật Einstein d tỉ lệ căn N, căn 4 bằng 2 lần.",
-                "Đi 4 lần thì em nghĩ xa gấp 4 lần chứ ạ.",
-                "Tăng chậm hơn số bước vì có bước đi lùi."
+                "Có nhiều bước đi lùi nên đi gấp 4 lần số bước chỉ xa ra khoảng gấp đôi.",
+                "Đi gấp 4 lần số bước thì em nghĩ phải xa gấp 4 lần.",
+                "Tăng chậm hơn đi thẳng vì thỉnh thoảng lại quay ngược lại."
             ],
             3: [
-                "Định lý Pólya: chim say lạc mãi trong không gian 3 chiều.",
-                "Không gian 3D nhiều hướng hơn nên khó về điểm cũ hơn.",
-                "1D và 2D chắc chắn về nhà 100%."
+                "Trong không trung 3D có quá nhiều hướng rẽ nên dễ bay lạc xa mãi.",
+                "Ở mặt phẳng 2D đi đủ lâu sẽ có lúc tạt ngang lại chỗ cũ.",
+                "Không gian 3 chiều rộng hơn nên khó gặp lại điểm đầu."
             ],
             4: [
-                "Định lý giới hạn trung tâm tạo ra phân bố Gauss hình chuông.",
-                "Càng xa gốc thì mật độ hạt càng loãng dần.",
-                "Giống hình dạng giọt mực loang trong nước."
+                "Đông người nhất ở quanh điểm đầu và thưa dần khi ra rìa ngoài.",
+                "Giống hình giọt mực loang dần trên tờ giấy.",
+                "Hiếm ai bước liên tiếp cùng một hướng để ra thật xa."
             ],
             5: [
-                "Đường gấp khúc fractal tự cắt chính mình, không có đạo hàm.",
-                "Hình dạng đường đi ziczac không thể đoán trước hướng bước tới.",
-                "Quỹ đạo chuyển động Brown hỗn loạn."
+                "Đường gấp khúc liên tục đổi hướng và cắt qua lối cũ nhiều lần.",
+                "Mỗi bước chọn ngẫu nhiên nên không đoán trước được bước kế tiếp.",
+                "Quẩn quanh một vùng rồi bất ngờ rẽ sang hướng khác."
             ]
         }
     },
     "oil": {
         "id": "oil",
-        "title": "Mô Phỏng Sự Cố Tràn Dầu (Oil Spill Diffusion)",
-        "short_title": "Mô phỏng Tràn Dầu (Oil)",
-        "icon": "🛢️",
-        "badge": "Môi Trường & Khuếch Tán Trên Biển",
+        "title": "Loang dầu trên biển & Ứng phó sự cố (Oil)",
+        "short_title": "Loang dầu trên biển",
+        "icon": "Oil",
+        "badge": "Môi trường biển",
         "teacher_page": "simulations/Oil.html",
         "student_page": "simulations/Oil.html",
         "correct_answers": {1: 0, 2: 0, 3: 0, 4: 0, 5: 0},
-        "topics": {1: "Độ nhớt", 2: "Dòng chảy", 3: "Khuếch tán váng dầu", 4: "Gió đối lưu", 5: "Thu gom"},
+        "topics": {1: "Độ nhớt dầu", 2: "Hải lưu", 3: "Vệt dầu loang", 4: "Hướng gió", 5: "Phao quây thu gom"},
         "sample_notes": {}
     },
     "weather": {
         "id": "weather",
-        "title": "Dự Báo Siêu Bão SPDE 3D (Weather Forecast)",
-        "short_title": "Dự Báo Bão (Weather)",
-        "icon": "🌪️",
-        "badge": "Khí Quyển & Phương Trình Đạo Hàm Ngẫu Nhiên",
+        "title": "Quỹ đạo bão trên địa cầu 3D (Weather)",
+        "short_title": "Dự báo quỹ đạo bão",
+        "icon": "Weather",
+        "badge": "Khí tượng & Quỹ đạo bão",
         "teacher_page": "simulations/WeatherForecast.html",
         "student_page": "simulations/WeatherForecast.html",
         "correct_answers": {1: 0, 2: 0, 3: 0, 4: 0, 5: 0},
-        "topics": {1: "Áp thấp nhiệt đới", 2: "Nhiễu ngẫu nhiên", 3: "Quỹ đạo bão", 4: "Nhiệt độ nước biển", 5: "Độ lệch chuẩn"},
+        "topics": {1: "Áp thấp nhiệt đới", 2: "Độ phân tán dự báo", 3: "Quỹ đạo bão", 4: "Nhiệt độ mặt biển", 5: "Vùng ảnh hưởng"},
         "sample_notes": {}
     },
     "dust": {
         "id": "dust",
-        "title": "Mô Phỏng Phát Tán Bụi Mịn PM2.5 Tại TP.HCM (Dust SPDE)",
-        "short_title": "Bụi Mịn TP.HCM (Dust)",
-        "icon": "🌫️",
-        "badge": "Khí Quyển Đô Thị & Bản Đồ GIS TP.HCM",
+        "title": "Phát tán bụi mịn PM2.5 tại TP.HCM (Dust)",
+        "short_title": "Bụi mịn TP.HCM",
+        "icon": "Dust",
+        "badge": "Môi trường đô thị & Bản đồ GIS",
         "teacher_page": "simulations/Dust.html",
         "student_page": "simulations/Dust.html",
         "correct_answers": {1: 0, 2: 0, 3: 0, 4: 0, 5: 0},
         "topics": {
-            1: "Đối lưu gió mùa tại TP.HCM",
-            2: "Khuếch tán xoáy rối & Nghịch nhiệt sáng sớm",
-            3: "Lắng đọng khô & Mưa rào rửa trôi",
-            4: "Nhiễu ngẫu nhiên khí quyển đô thị",
-            5: "Chồng chất đa nguồn phát thải"
+            1: "Gió mùa & luồng gió qua khe cao ốc",
+            2: "Không khí tù đọng buổi sáng sớm",
+            3: "Mưa rào & mảng cây xanh đô thị",
+            4: "Gió giật quanh nhà cao tầng & số đo cảm biến",
+            5: "Khói xe di chuyển & bụi cuốn mặt đường"
+        },
+        "sample_notes": {}
+    },
+    "fire": {
+        "id": "fire",
+        "title": "Lan truyền cháy rừng theo địa hình & gió (Fire)",
+        "short_title": "Mô phỏng cháy rừng",
+        "icon": "Fire",
+        "badge": "Địa hình 2D/3D & Phòng chống cháy rừng",
+        "teacher_page": "simulations/Fire.html",
+        "student_page": "simulations/Fire.html",
+        "correct_answers": {1: 0, 2: 0, 3: 0, 4: 0, 5: 0},
+        "topics": {
+            1: "Tốc độ cháy lan qua thảm thực vật",
+            2: "Hướng gió & tác động của sườn dốc",
+            3: "Độ ẩm thảm thực vật & ngưỡng tắt lửa",
+            4: "Đường băng cản lửa & tàn lửa bay theo gió",
+            5: "Cường độ đám cháy & công tác dập lửa"
         },
         "sample_notes": {}
     }

@@ -1,58 +1,53 @@
-// Cấu hình các mô phỏng
+// Cấu hình danh mục 6 mô phỏng STEM
 const SIMULATIONS = {
     cooking: {
         id: 'cooking',
-        title: 'Nước Sôi & Chuyển Động Brown',
-        icon: '🍳',
+        title: 'Đun Nước & Chuyển Động Hạt',
         file: 'Cooking.html',
-        badge: 'Three.js 3D & Dẫn nhiệt',
-        badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
-        tag: 'Nhiệt học & Thuyết Động học Phân tử'
+        badge: 'Vĩ mô & 3D',
+        tag: 'Nhiệt học'
     },
     drunk: {
         id: 'drunk',
-        title: 'Gã Say Rượu (Random Walk)',
-        icon: '🍻',
+        title: 'Bước Đi Ngẫu Nhiên',
         file: 'Drunk.html',
-        badge: 'Plotly & 1D/2D/3D',
-        badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-        tag: 'Toán học & Xác suất thống kê'
+        badge: '1D / 2D / 3D',
+        tag: 'Xác suất & Đô thị'
     },
     oil: {
         id: 'oil',
-        title: 'Sự Cố Tràn Dầu Trên Mặt Biển',
-        icon: '🛢️',
+        title: 'Vết Dầu Loang Trên Biển',
         file: 'Oil.html',
-        badge: 'Three.js SPDE Fluid',
-        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
-        tag: 'Môi trường & Động lực chất lưu SPDE'
+        badge: '3D & Bản đồ',
+        tag: 'Môi trường biển'
     },
     weather: {
         id: 'weather',
-        title: 'Dự Báo Siêu Bão SPDE 3D',
-        icon: '🌪️',
+        title: 'Quỹ Đạo Bão 3D',
         file: 'WeatherForecast.html',
-        badge: 'Globe.gl Sphere 3D',
-        badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
-        tag: 'Khí quyển & Xoáy bão Trái Đất 3D'
+        badge: 'Quả địa cầu 3D',
+        tag: 'Khí tượng'
     },
     dust: {
         id: 'dust',
-        title: 'Phát Tán Bụi Mịn PM2.5 Tại TP.HCM (SPDE)',
-        icon: '🌫️',
+        title: 'Bụi Mịn PM2.5 Tại TP.HCM',
         file: 'Dust.html',
-        badge: 'Bản đồ TP.HCM 2D/3D',
-        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-        tag: 'Khí quyển Đô thị TP.HCM & 5 Câu Dự Đoán'
+        badge: 'Bản đồ TP.HCM',
+        tag: 'Không khí đô thị'
+    },
+    fire: {
+        id: 'fire',
+        title: 'Cháy Rừng 2D & 3D',
+        file: 'Fire.html',
+        badge: '2D & 3D',
+        tag: 'Lâm nghiệp & Môi trường'
     }
 };
 
 let currentActiveSimId = null;
-let currentBasePath = './simulations/'; // Mặc định thư mục simulations/
+let currentBasePath = './simulations/';
 
-// Tự động nhận diện đường dẫn (Smart Path Detection)
 async function autoDetectBasePath() {
-    // 1. Kiểm tra nếu đang chạy qua HTTP/HTTPS (GitHub Pages hoặc Web Server)
     if (window.location.protocol.startsWith('http')) {
         for (const candidate of ['./simulations/', './', './Split/']) {
             try {
@@ -61,11 +56,10 @@ async function autoDetectBasePath() {
                     setBasePath(candidate);
                     return;
                 }
-            } catch(e) {}
+            } catch (e) {}
         }
     }
 
-    // 2. Dự phòng qua pathname (cho file:/// hoặc URL tĩnh)
     const pathName = window.location.pathname.toLowerCase().replace(/\\/g, '/');
     if (pathName.includes('/simulations/') || pathName.includes('/split/')) {
         setBasePath('./');
@@ -79,17 +73,15 @@ function setBasePath(path) {
     const label = document.getElementById('active-path-label');
     const ind = document.getElementById('path-indicator');
     if (label) label.innerText = path;
-    if (ind) ind.innerText = 'Đường dẫn tệp: ' + path;
+    if (ind) ind.innerText = 'Thư mục: ' + path;
 
-    // Cập nhật các thẻ liên kết mở trực tiếp (direct links)
-    Object.keys(SIMULATIONS).forEach(simId => {
+    Object.keys(SIMULATIONS).forEach((simId) => {
         const link = document.getElementById(`link-direct-${simId}`);
         if (link) {
             link.href = currentBasePath + SIMULATIONS[simId].file;
         }
     });
 
-    // Nếu đang trong Studio, cập nhật lại link mở tab riêng
     if (currentActiveSimId) {
         const ext = document.getElementById('studio-open-external');
         if (ext) ext.href = currentBasePath + SIMULATIONS[currentActiveSimId].file;
@@ -97,42 +89,33 @@ function setBasePath(path) {
 }
 
 function forceSwitchBasePath() {
-    if (currentBasePath === './simulations/') {
-        setBasePath('./');
-    } else {
-        setBasePath('./simulations/');
-    }
+    setBasePath(currentBasePath === './simulations/' ? './' : './simulations/');
     if (currentActiveSimId) {
         launchSimulation(currentActiveSimId);
     }
 }
 
-// Chuyển đổi giữa chế độ Cổng Tổng Quan (Hub) và Studio Mô Phỏng
 function switchViewMode(mode) {
     const hubView = document.getElementById('view-hub');
     const studioView = document.getElementById('view-studio');
     const navBtns = document.querySelectorAll('.nav-btn');
 
-    navBtns.forEach(btn => {
-        btn.className = 'nav-btn px-3 py-1.5 rounded-xl font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1.5';
-    });
+    navBtns.forEach((btn) => btn.classList.remove('active'));
 
     if (mode === 'hub') {
         hubView.classList.remove('hidden');
         studioView.classList.add('hidden');
-        document.getElementById('nav-hub').className = 'nav-btn px-3 py-1.5 rounded-xl font-semibold transition-all flex items-center gap-1.5 text-white bg-indigo-600 shadow-md';
+        const hubBtn = document.getElementById('nav-hub');
+        if (hubBtn) hubBtn.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
         hubView.classList.add('hidden');
         studioView.classList.remove('hidden');
         const activeNav = document.getElementById(`nav-${mode}`);
-        if (activeNav) {
-            activeNav.className = 'nav-btn px-3 py-1.5 rounded-xl font-semibold transition-all flex items-center gap-1.5 text-white bg-indigo-600 shadow-md';
-        }
+        if (activeNav) activeNav.classList.add('active');
     }
 }
 
-// Khởi chạy một mô phỏng trong Studio
 function launchSimulation(simId) {
     const sim = SIMULATIONS[simId];
     if (!sim) return;
@@ -140,35 +123,32 @@ function launchSimulation(simId) {
     currentActiveSimId = simId;
     switchViewMode(simId);
 
-    // Cập nhật thông tin trên thanh công cụ Studio
-    document.getElementById('studio-icon').innerText = sim.icon;
-    document.getElementById('studio-title').innerText = sim.title;
-    document.getElementById('studio-tag').innerText = sim.tag;
-
-    const badge = document.getElementById('studio-badge');
-    badge.innerText = sim.badge;
-    badge.className = `border text-[10px] px-2 py-0.5 rounded-full font-semibold ${sim.badgeClass}`;
-
+    const titleEl = document.getElementById('studio-title');
+    const tagEl = document.getElementById('studio-tag');
+    const badgeEl = document.getElementById('studio-badge');
     const externalLink = document.getElementById('studio-open-external');
-    externalLink.href = currentBasePath + sim.file;
 
-    // Hiện loader và nạp iframe
+    if (titleEl) titleEl.innerText = sim.title;
+    if (tagEl) tagEl.innerText = sim.tag;
+    if (badgeEl) badgeEl.innerText = sim.badge;
+    if (externalLink) externalLink.href = currentBasePath + sim.file;
+
     const loader = document.getElementById('studio-loading');
-    loader.style.opacity = '1';
-    loader.style.pointerEvents = 'auto';
+    if (loader) {
+        loader.style.opacity = '1';
+        loader.style.pointerEvents = 'auto';
+    }
 
     const frame = document.getElementById('simulation-frame');
     const targetUrl = currentBasePath + sim.file;
 
-    // Chỉ cập nhật nếu URL thay đổi để tránh tải lại không cần thiết
     if (frame.src !== targetUrl && !frame.src.endsWith(targetUrl)) {
         frame.src = targetUrl;
-    } else {
-        // Đã tải sẵn thì ẩn loader
+    } else if (loader) {
         setTimeout(() => {
             loader.style.opacity = '0';
             loader.style.pointerEvents = 'none';
-        }, 300);
+        }, 250);
     }
 }
 
@@ -178,7 +158,15 @@ function onFrameLoaded() {
         setTimeout(() => {
             loader.style.opacity = '0';
             loader.style.pointerEvents = 'none';
-        }, 400);
+        }, 250);
+    }
+
+    // Đồng bộ giao diện Sáng / Tối hiện tại xuống iframe mô phỏng
+    const frame = document.getElementById('simulation-frame');
+    if (frame && frame.contentWindow && typeof getStemTheme === 'function') {
+        try {
+            frame.contentWindow.postMessage({ type: 'stem-theme-sync', theme: getStemTheme() }, '*');
+        } catch (e) {}
     }
 }
 
@@ -194,59 +182,43 @@ function reloadActiveSimulation() {
     }
 }
 
-// Đổi chế độ thiết bị giả lập (Device Switcher)
 function setStudioDevice(dev) {
     const wrapper = document.getElementById('device-wrapper');
     const btnDesk = document.getElementById('dev-desktop');
     const btnTab = document.getElementById('dev-tablet');
     const btnMob = document.getElementById('dev-mobile');
 
-    [btnDesk, btnTab, btnMob].forEach(b => {
-        b.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+    [btnDesk, btnTab, btnMob].forEach((b) => {
+        if (b) b.classList.remove('active');
     });
 
-    wrapper.className = '';
-    if (dev === 'desktop') {
-        wrapper.className = 'device-desktop relative transition-all duration-300';
-        btnDesk.className = 'px-2.5 py-1 rounded-lg text-white bg-indigo-600 font-medium transition';
-    } else if (dev === 'tablet') {
-        wrapper.className = 'device-tablet relative transition-all duration-300';
-        btnTab.className = 'px-2.5 py-1 rounded-lg text-white bg-indigo-600 font-medium transition';
+    if (dev === 'tablet') {
+        wrapper.className = 'device-tablet';
+        if (btnTab) btnTab.classList.add('active');
     } else if (dev === 'mobile') {
-        wrapper.className = 'device-mobile relative transition-all duration-300';
-        btnMob.className = 'px-2.5 py-1 rounded-lg text-white bg-indigo-600 font-medium transition';
+        wrapper.className = 'device-mobile';
+        if (btnMob) btnMob.classList.add('active');
+    } else {
+        wrapper.className = 'device-desktop';
+        if (btnDesk) btnDesk.classList.add('active');
     }
 }
 
-// Toàn màn hình (Fullscreen API)
 function toggleStudioFullscreen() {
     const stage = document.getElementById('studio-stage');
     if (!document.fullscreenElement) {
-        if (stage.requestFullscreen) {
-            stage.requestFullscreen();
-        } else if (stage.webkitRequestFullscreen) {
-            stage.webkitRequestFullscreen();
-        }
-    } else {
-        if (document.exitFullscreen) {
-            document.exitFullscreen();
-        }
+        if (stage.requestFullscreen) stage.requestFullscreen();
+        else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+    } else if (document.exitFullscreen) {
+        document.exitFullscreen();
     }
 }
 
-// Đóng/Mở Modal
 function toggleModal(id) {
     const modal = document.getElementById(id);
-    if (!modal) return;
-    if (modal.classList.contains('hidden')) {
-        modal.classList.remove('hidden');
-    } else {
-        modal.classList.add('hidden');
-    }
+    if (modal) modal.classList.toggle('hidden');
 }
 
-// Tự động kiểm tra URL hash để nhảy vào mô phỏng tương ứng
-// Ví dụ: #cooking hoặc #drunk hoặc #oil
 function checkUrlHash() {
     const hash = window.location.hash.replace('#', '').toLowerCase();
     if (SIMULATIONS[hash]) {
@@ -254,7 +226,6 @@ function checkUrlHash() {
     }
 }
 
-// Khởi động khi tải xong trang
 window.addEventListener('DOMContentLoaded', async () => {
     await autoDetectBasePath();
     checkUrlHash();

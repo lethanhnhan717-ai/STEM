@@ -3,68 +3,68 @@ const LESSON_ID = 'cooking';
 const quizQuestions = [
     {
         id: 1,
-        topic: "Nhiệt độ & Vận tốc phân tử",
-        question: "Khi bật bếp đun nóng nồi nước, năng lượng nhiệt được cung cấp cho hệ thống. Theo Thuyết động học phân tử, chuyển động của các phân tử nước sẽ thay đổi như thế nào?",
+        topic: "Nhiệt độ & tốc độ hạt",
+        question: "Khi bật bếp đun nóng nồi nước, chuyển động của các hạt nước bên trong thay đổi như thế nào?",
         options: [
-            "A. Vận tốc chuyển động nhiệt hỗn loạn tăng lên, các cú va chạm giữa các phân tử diễn ra nhanh và dữ dội hơn.",
-            "B. Các phân tử chỉ nở to ra về kích thước, tốc độ di chuyển vẫn giữ nguyên không đổi.",
-            "C. Các phân tử bắt đầu chuyển động theo hàng lối thẳng tắp có trật tự từ đáy lên mặt nước.",
-            "D. Các phân tử giảm dần tốc độ và đứng yên khi nhiệt độ đạt mức cao nhất."
+            "Các hạt chuyển động hỗn loạn nhanh hơn và va chạm vào nhau mạnh hơn.",
+            "Các hạt chỉ phình to kích thước, còn tốc độ di chuyển giữ nguyên như lúc nước nguội.",
+            "Các hạt xếp thành từng hàng thẳng tắp và đi đều từ đáy lên mặt nước.",
+            "Các hạt chuyển động chậm dần rồi đứng yên khi nước bắt đầu sôi."
         ],
         correct: 0,
-        explanation: "Theo Thuyết động học phân tử, nhiệt độ là thước đo động năng chuyển động nhiệt trung bình của các phân tử (Ed = 3/2 * kB * T). Khi nhiệt độ tăng, các phân tử hấp thụ nhiệt năng chuyển hóa thành động năng, khiến chúng chuyển động hỗn loạn nhanh hơn và va đập dữ dội hơn."
+        explanation: "Nước càng nóng nghĩa là các hạt phân tử đang chuyển động càng nhanh. Khi nhận thêm nhiệt từ bếp, chúng lao đi nhanh hơn và va đập liên tục vào các hạt xung quanh; bạn có thể kéo thanh Nhiệt độ lên cao ở góc nhìn vi mô để quan sát rõ sự thay đổi này."
     },
     {
         id: 2,
-        topic: "Quá trình lan tỏa nhiệt (Dẫn nhiệt & Đối lưu)",
-        question: "Nguồn lửa đặt ở đáy nồi. Khi vừa bật bếp lên, hiện tượng tăng nhiệt độ và tăng tốc của các phân tử trong lòng chất lỏng sẽ diễn ra theo quy luật nào?",
+        topic: "Hướng lan truyền nhiệt",
+        question: "Ngọn lửa đặt ở dưới đáy nồi. Ngay khi vừa bật bếp, nước trong nồi nóng lên theo trình tự nào?",
         options: [
-            "A. Tất cả các phân tử từ đáy lên đến mặt thoáng lập tức tăng tốc đạt vận tốc tối đa cùng một lúc.",
-            "B. Nhiệt truyền từ đáy lên: Các hạt ở sát đáy nồi nóng lên và tăng tốc trước, sau đó truyền động năng dần dần lên các tầng nước phía trên thông qua va chạm và đối lưu.",
-            "C. Các hạt ở bề mặt trên cùng nóng lên trước rồi mới truyền nhiệt ngược xuống đáy nồi.",
-            "D. Chỉ có 10 hạt màu được đánh dấu là tăng tốc, các hạt còn lại không bị ảnh hưởng bởi nhiệt độ."
+            "Toàn bộ nước từ đáy tới mặt thoáng nóng lên và tăng tốc cùng một lúc.",
+            "Lớp nước sát đáy nóng và chuyển động nhanh trước, rồi truyền dần lên trên nhờ va chạm và dòng nước ấm dâng lên.",
+            "Lớp nước trên mặt thoáng nóng lên trước rồi mới lan ngược xuống đáy nồi.",
+            "Chỉ những hạt ở chính giữa nồi nóng lên, còn vùng sát đáy và thành nồi hầu như không đổi."
         ],
-        correct: 1, // Đáp án B
-        explanation: "Nhiệt lượng truyền từ mâm nhiệt đáy nồi vào chất lỏng trước tiên. Các phân tử ở đáy hấp thụ nhiệt nóng lên, chuyển động nhanh hơn, dãn nở (giảm khối lượng riêng) và nổi lên trên (đối lưu nhiệt), đồng thời va chạm truyền động năng cho các phân tử lân cận (dẫn nhiệt). Do đó nhiệt độ và vận tốc hạt lan tỏa dần từ đáy lên đỉnh nồi."
+        correct: 1,
+        explanation: "Đáy nồi tiếp xúc trực tiếp với nguồn nhiệt nên lớp nước dưới cùng nóng lên trước. Các hạt nóng vừa va chạm truyền chuyển động cho lớp kế bên, vừa nhẹ đi và dâng lên trên tạo dòng đối lưu giúp cả nồi nóng đều."
     },
     {
         id: 3,
-        topic: "Khối lượng & Quán tính chuyển động nhiệt",
-        question: "Ở cùng một nhiệt độ, nếu bạn tăng thanh trượt 'Khối lượng phân tử' lên mức cao hơn (hạt nặng hơn), quỹ đạo và vận tốc của hạt nặng sẽ có đặc điểm gì so với hạt nhẹ?",
+        topic: "Hạt nặng và hạt nhẹ",
+        question: "Ở cùng một mức nhiệt độ, nếu đổi sang loại hạt có khối lượng nặng hơn thì chúng chuyển động khác hạt nhẹ ra sao?",
         options: [
-            "A. Hạt nặng có quán tính lớn hơn nên vận tốc trung bình nhỏ hơn (v ∝ 1/√m), chuyển động đầm hơn và ít bị đổi hướng đột ngột khi bị hạt khác va chạm.",
-            "B. Hạt nặng hơn sẽ chuyển động nhanh gấp đôi các hạt nhẹ vì tích tụ nhiều khối lượng hơn.",
-            "C. Hạt nặng lập tức rơi xuống đáy và nằm bất động hoàn toàn, không tham gia va chạm nhiệt.",
-            "D. Khối lượng không có bất kỳ ảnh hưởng nào đến tốc độ hay quỹ đạo chuyển động nhiệt của hạt."
+            "Hạt nặng di chuyển chậm, đầm hơn và ít bị bật ngoặt gấp mỗi khi va chạm.",
+            "Hạt nặng lao đi nhanh hơn hạt nhẹ vì có lực quán tính lớn hơn.",
+            "Hạt nặng chìm hẳn xuống đáy nồi và nằm yên, không còn chuyển động nhiệt.",
+            "Hai loại hạt nặng và nhẹ vẫn có cùng tốc độ và quỹ đạo y hệt nhau."
         ],
         correct: 0,
-        explanation: "Theo định lý cân bằng đều động năng (1/2 * m * v² = 3/2 * kB * T), ở cùng nhiệt độ, hạt có khối lượng m càng lớn thì vận tốc trung bình càng nhỏ. Đồng thời theo định luật II Newton (a = F/m), hạt có quán tính lớn khó bị gia tốc và đổi hướng đột ngột khi va chạm với các hạt nhẹ."
+        explanation: "Ở cùng nhiệt độ, hạt càng nặng thì càng có sức ỳ lớn nên di chuyển chậm hơn và khó bị hất văng đột ngột khi chạm phải hạt khác. Hãy thử kéo thanh Khối lượng hạt lên cao để thấy chuyển động đầm lại rõ rệt."
     },
     {
         id: 4,
-        topic: "Bản chất Chuyển động Brown (10 hạt theo dõi)",
-        question: "Khi bấm 'Bật Đường Đi (10 hạt)' để hiển thị vết quỹ đạo chuyển động theo thời gian, hình dạng của đường đi sẽ có đặc điểm gì?",
+        topic: "Hình dạng vết đường đi",
+        question: "Khi bật hiển thị vết đường đi của 10 hạt được đánh dấu màu, quỹ đạo của mỗi hạt có hình dạng gì?",
         options: [
-            "A. Là đường gấp khúc dích dắc ngẫu nhiên (Random Walk), liên tục đổi hướng sau mỗi cú va chạm đàn hồi.",
-            "B. Là những vòng tròn đồng tâm quay đều đặn quanh trục giữa của nồi.",
-            "C. Là những đường thẳng tắp nối từ thành nồi bên này sang thành nồi bên kia không đổi hướng.",
-            "D. Là đường xoắn ốc đều đặn thu nhỏ dần về tâm bình."
+            "Đường gấp khúc dích dắc ngẫu nhiên, đổi hướng liên tục sau mỗi lần chạm hạt khác.",
+            "Những vòng tròn đồng tâm xoay đều đặn quanh trục giữa của nồi.",
+            "Đường thẳng kéo dài từ vách nồi bên này sang vách nồi bên kia mà không bị lệch hướng.",
+            "Đường xoắn ốc thu hẹp dần rồi dừng lại ở tâm bình."
         ],
         correct: 0,
-        explanation: "Năm 1827, Robert Brown phát hiện ra chuyển động hỗn loạn không ngừng của các hạt trong chất lỏng. Quỹ đạo của chuyển động Brown là đường đi ngẫu nhiên (Random Walk) gồm vô số các đoạn bay tự do thẳng bị bẻ gãy phương hướng liên tục bởi các cú va chạm ngẫu nhiên với các phân tử xung quanh."
+        explanation: "Giữa hai lần va chạm hạt đi thẳng một đoạn ngắn, nhưng ngay khi đụng hạt bên cạnh nó lập tức bị bật sang hướng mới. Hàng trăm cú va chạm nối tiếp tạo nên vết gấp khúc ngẫu nhiên gọi là chuyển động Brown."
     },
     {
         id: 5,
-        topic: "Mật độ hạt & Tần số va chạm",
-        question: "Khi kéo thanh trượt 'Thêm hạt phụ' từ 0 lên 100+ hạt (tăng mật độ phân tử trong cùng một thể tích), hiện tượng gì sẽ xảy ra rõ rệt nhất?",
+        topic: "Mật độ hạt trong bình",
+        question: "Khi giữ nguyên kích thước nồi nhưng thêm hơn 100 hạt phụ vào bên trong, hiện tượng nào dễ nhận thấy nhất?",
         options: [
-            "A. Tần số va chạm giữa các hạt tăng vọt, quãng đường tự do trung bình giữa 2 lần va chạm liên tiếp ngắn lại.",
-            "B. Các hạt sẽ tự động dính chặt vào nhau và ngưng hoàn toàn chuyển động.",
-            "C. Vận tốc của từng hạt sẽ tự động tăng lên vô hạn dù không tăng thêm nhiệt độ.",
-            "D. Nồi nước sẽ tự động giảm nhiệt độ về 0 độ tuyệt đối."
+            "Khoảng trống giữa các hạt hẹp lại nên chúng va chạm dày đặc hơn, đoạn đi thẳng giữa hai lần chạm ngắn hẳn đi.",
+            "Các hạt dính kết lại thành một khối đặc ở giữa bình và ngừng va chạm.",
+            "Mỗi hạt tự tăng tốc nhanh gấp nhiều lần dù nhiệt độ bếp không đổi.",
+            "Các hạt tự tách thành hai lớp riêng biệt và tránh không chạm vào nhau."
         ],
         correct: 0,
-        explanation: "Khi tăng mật độ phân tử n = N/V, khoảng cách trung bình giữa các phân tử bị thu hẹp. Quãng đường tự do trung bình λ giảm xuống, làm cho thời gian giữa hai lần va chạm liên tiếp ngắn lại và tần số va chạm f = v/λ tăng lên đáng kể."
+        explanation: "Cùng một thể tích nồi nhưng có nhiều hạt hơn khiến không gian trở nên chật chội. Một hạt vừa nhích đi một đoạn ngắn đã đụng ngay hạt lân cận, làm số lần va chạm trong mỗi giây tăng lên rõ rệt."
     }
 ];
 
@@ -116,14 +116,14 @@ function initWebSocket() {
 
     ws.onopen = () => {
         document.getElementById('studentConnText').innerText = "Đã kết nối";
-        document.getElementById('studentConnBadge').className = "flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30";
+        document.getElementById('studentConnBadge').className = "ds-badge ds-badge-success";
 
         ws.send(JSON.stringify({
             type: "student_join",
             lesson: LESSON_ID,
             name: studentState.name
         }));
-        showToast("👋 Đã kết nối với Thầy/Cô (Bài Cooking)!");
+        showToast("Đã kết nối lớp học.");
     };
 
     ws.onmessage = (event) => {
@@ -141,7 +141,7 @@ function initWebSocket() {
                     studentState.quizUnlocked = data.quiz_unlocked;
                     updateSubmissionStatusUI();
                     renderQuizCards();
-                    showToast("🎉 Nộp bài thành công! Thầy/Cô đã nhận được câu trả lời.");
+                    showToast("Đã nộp bài thành công. Thầy/Cô đã nhận được câu trả lời.");
                 } else {
                     alert(data.message || "Không thể nộp bài lúc này.");
                 }
@@ -149,7 +149,7 @@ function initWebSocket() {
                 studentState.quizUnlocked = data.quiz_unlocked;
                 updateSubmissionStatusUI();
                 renderQuizCards();
-                if (data.quiz_unlocked) showToast("🔓 Thầy/Cô đã mở khóa đáp án & giải thích!");
+                if (data.quiz_unlocked) showToast("Thầy/Cô đã mở đáp án và lời giải thích.");
             } else if (data.type === "quiz_accepting_change") {
                 studentState.quizAccepting = data.quiz_accepting;
             } else if (data.type === "sim_broadcast") {
@@ -164,7 +164,7 @@ function initWebSocket() {
                 studentState.quizUnlocked = false;
                 updateSubmissionStatusUI();
                 renderQuizCards();
-                showToast("🔄 Thầy/Cô đã làm mới phiên học Cooking.");
+                showToast("Thầy/Cô đã làm mới phiên học.");
             }
         } catch (e) {
             console.error("Lỗi WS:", e);
@@ -173,7 +173,7 @@ function initWebSocket() {
 
     ws.onclose = () => {
         document.getElementById('studentConnText').innerText = "Mất kết nối";
-        document.getElementById('studentConnBadge').className = "flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-rose-950/60 text-rose-400 border border-rose-500/30";
+        document.getElementById('studentConnBadge').className = "ds-badge ds-badge-danger";
         setTimeout(initWebSocket, 2500);
     };
 }
@@ -200,10 +200,11 @@ function renderQuizCards() {
                 extraClass = 'selected';
             }
 
+            const cleanOpt = optText.replace(/^[A-D]\.\s*/, '');
             optionsHtml += `
-                <div class="quiz-opt-btn ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
-                    <div class="opt-circle">${optLetters[optIdx]}</div>
-                    <div class="flex-grow">${optText}</div>
+                <div class="ds-quiz-opt ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
+                    <div class="ds-opt-letter">${optLetters[optIdx]}</div>
+                    <div>${cleanOpt}</div>
                 </div>
             `;
         });
@@ -214,38 +215,33 @@ function renderQuizCards() {
         let statusBadgeHtml = '';
         if (studentState.quizUnlocked) {
             if (studentState.answers[q.id] === q.correct) {
-                statusBadgeHtml = `<span class="text-emerald-400 text-xs font-semibold">✔ Đúng (+1 điểm)</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-success">Đúng</span>`;
             } else if (studentState.answers[q.id] !== undefined) {
-                statusBadgeHtml = `<span class="text-rose-400 text-xs font-semibold">✘ Chưa chính xác</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-danger">Chưa đúng</span>`;
             } else {
-                statusBadgeHtml = `<span class="text-slate-500 text-xs font-medium">⚪ Chưa chọn</span>`;
+                statusBadgeHtml = `<span class="ds-badge ds-badge-neutral">Chưa chọn</span>`;
             }
         }
 
         html += `
-            <div class="glass-card p-4 md:p-5 flex flex-col gap-3.5" id="quiz-card-${q.id}">
-                <div class="flex justify-between items-center">
-                    <span class="bg-orange-500/20 text-orange-300 border border-orange-400/30 px-2.5 py-0.5 rounded-full text-xs font-semibold">
-                        Câu ${q.id} • ${q.topic}
-                    </span>
+            <div class="ds-quiz-card" id="quiz-card-${q.id}">
+                <div class="ds-quiz-meta">
+                    <span class="ds-quiz-topic">Câu ${q.id} • ${q.topic}</span>
                     <span>${statusBadgeHtml}</span>
                 </div>
-                <div class="text-white font-medium text-sm md:text-base leading-relaxed">
-                    ${q.question}
-                </div>
-                <div class="flex flex-col gap-2">
+                <p class="ds-quiz-q">${q.question}</p>
+                <div class="ds-quiz-options">
                     ${optionsHtml}
                 </div>
                 <div>
-                    <input type="text" class="w-full bg-slate-900/70 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-orange-500 transition-colors"
-                        placeholder="✏️ Viết ghi chú ngắn / giải thích lý do dự đoán của em..."
+                    <input type="text" class="ds-quiz-note"
+                        placeholder="Ghi chú nhanh lý do em chọn phương án này (không bắt buộc)..."
                         value="${savedNote}"
                         oninput="updateQuizNote(${q.id}, this.value)"
                         ${studentState.submitted && !studentState.quizUnlocked ? 'disabled' : ''}>
                 </div>
-                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs text-slate-300 leading-relaxed" style="${explanationStyle}">
-                    <b class="text-emerald-400 flex items-center gap-1 mb-1">💡 Giải thích khoa học:</b>
-                    <span>${q.explanation}</span>
+                <div class="ds-quiz-explain" style="${explanationStyle}">
+                    <b>Giải thích:</b> ${q.explanation}
                 </div>
             </div>
         `;
@@ -318,34 +314,26 @@ function updateSubmissionStatusUI() {
     const submitBtn = document.getElementById('btnSubmitQuiz');
 
     if (studentState.submitted) {
-        badge.innerText = "✅ Đã nộp bài";
-        badge.className = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2.5 py-1 rounded-xl text-[11px] font-semibold";
+        badge.innerText = "Đã nộp";
+        badge.className = "ds-badge ds-badge-success";
         notice.classList.remove('hidden');
-        submitBtn.innerText = "✔ Em Đã Nộp Bài";
-        submitBtn.className = "w-full sm:w-auto bg-slate-800 text-slate-400 font-bold py-3 px-8 rounded-xl text-xs md:text-sm cursor-not-allowed";
+        submitBtn.innerText = "Đã gửi bài";
+        submitBtn.className = "ds-btn";
     } else {
-        badge.innerText = "⚪ Chưa nộp bài";
-        badge.className = "bg-slate-800 text-slate-400 border border-slate-700 px-2.5 py-1 rounded-xl text-[11px] font-semibold";
+        badge.innerText = "Chưa nộp";
+        badge.className = "ds-badge ds-badge-neutral";
         notice.classList.add('hidden');
-        submitBtn.innerText = "📤 Nộp Bài Cho Thầy / Cô";
-        submitBtn.className = "w-full sm:w-auto bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold py-3 px-8 rounded-xl text-xs md:text-sm shadow-lg shadow-orange-600/30 transition-all";
+        submitBtn.innerText = "Gửi bài cho giáo viên";
+        submitBtn.className = "ds-btn ds-btn-primary";
     }
 
     if (studentState.quizUnlocked) {
         resultBanner.classList.remove('hidden');
         notice.classList.add('hidden');
         const score = studentState.score !== null ? studentState.score : 0;
-        document.getElementById('quizScoreTitle').innerText = `Điểm số của em: ${score} / 5 câu chính xác!`;
-        if (score === 5) {
-            document.getElementById('quizScoreEmoji').innerText = "🌟";
-            document.getElementById('quizScoreDesc').innerText = "Xuất sắc! Em đã dự đoán chính xác tất cả quy luật nhiệt học và chuyển động phân tử!";
-        } else if (score >= 3) {
-            document.getElementById('quizScoreEmoji').innerText = "🎉";
-            document.getElementById('quizScoreDesc').innerText = "Rất tốt! Hãy xem lại các ô giải thích chi tiết để nắm vững cơ chế lan tỏa nhiệt.";
-        } else {
-            document.getElementById('quizScoreEmoji').innerText = "💡";
-            document.getElementById('quizScoreDesc').innerText = "Hãy xem kỹ lời giải thích khoa học ở câu sai để đối chứng với mô phỏng nhé!";
-        }
+        document.getElementById('quizScoreEmoji').innerText = `Điểm: ${score}/5`;
+        document.getElementById('quizScoreTitle').innerText = `Em trả lời đúng ${score} / 5 câu dự đoán`;
+        document.getElementById('quizScoreDesc').innerText = "Xem phần giải thích bên dưới mỗi câu hỏi và đối chiếu với mô phỏng của giáo viên.";
     } else {
         resultBanner.classList.add('hidden');
     }
@@ -356,8 +344,8 @@ function switchStudentTab(tab) {
     document.getElementById('sectionQuiz').style.display = tab === 'quiz' ? 'flex' : 'none';
     document.getElementById('sectionSim').style.display = tab === 'sim' ? 'flex' : 'none';
 
-    document.getElementById('navBtnQuiz').className = `tab-btn flex-1 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 ${tab === 'quiz' ? 'active' : ''}`;
-    document.getElementById('navBtnSim').className = `tab-btn flex-1 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 ${tab === 'sim' ? 'active' : ''}`;
+    document.getElementById('navBtnQuiz').className = `ds-tab ${tab === 'quiz' ? 'active' : ''}`;
+    document.getElementById('navBtnSim').className = `ds-tab ${tab === 'sim' ? 'active' : ''}`;
 }
 
 function setSimMode(mode) {
@@ -368,13 +356,13 @@ function setSimMode(mode) {
     const freeCard = document.getElementById('freeControlsCard');
 
     if (mode === 'sync') {
-        syncBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-orange-600 text-white transition-all flex items-center gap-1";
-        freeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-1";
+        syncBtn.className = "ds-tab active";
+        freeBtn.className = "ds-tab";
         syncCard.classList.remove('hidden');
         freeCard.classList.add('hidden');
     } else {
-        freeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-orange-600 text-white transition-all flex items-center gap-1";
-        syncBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-1";
+        freeBtn.className = "ds-tab active";
+        syncBtn.className = "ds-tab";
         syncCard.classList.add('hidden');
         freeCard.classList.remove('hidden');
     }
@@ -414,14 +402,14 @@ function toggleFreeStove() {
     const fire = document.getElementById('studentFire');
     const status = document.getElementById('studentStoveStatus');
     if (freeStoveOn) {
-        btn.innerText = "Tắt Bếp Lửa";
-        btn.className = "bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-4 rounded-xl text-xs transition-colors";
+        btn.innerText = "Tắt bếp đun";
+        btn.className = "ds-btn ds-btn-danger";
         fire.classList.add('active');
-        status.innerText = "🔥 Bếp đang bật • Nước nóng dần từ đáy";
-        showToast("🔥 Em đã bật bếp lửa!");
+        status.innerText = "Bếp đang bật • Nước nóng dần từ đáy";
+        showToast("Đã bật bếp đun nước.");
     } else {
-        btn.innerText = "🔥 Bật Bếp Lửa";
-        btn.className = "bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 px-4 rounded-xl text-xs transition-colors";
+        btn.innerText = "Bật bếp đun";
+        btn.className = "ds-btn ds-btn-primary";
         fire.classList.remove('active');
         status.innerText = "Bếp đang tắt • Nhiệt độ phòng";
         showToast("Đã tắt bếp.");
@@ -435,23 +423,23 @@ function toggleFreeViewMode() {
     if (freeViewMode === 'micro') {
         macroView.classList.add('hidden');
         microView.classList.remove('hidden');
-        showToast("🔬 Đã chuyển sang góc nhìn phân tử 3D!");
+        showToast("Đã chuyển sang góc nhìn các hạt 3D.");
     } else {
         macroView.classList.remove('hidden');
         microView.classList.add('hidden');
-        showToast("🍲 Đã chuyển sang góc nhìn nồi nước vĩ mô.");
+        showToast("Đã chuyển sang góc nhìn nồi nước.");
     }
 }
 
+let toastTimer = null;
 function showToast(msg) {
     const toast = document.getElementById('appToast');
     if (!toast) return;
     toast.innerHTML = msg;
-    toast.style.opacity = '1';
-    toast.style.transform = 'translate(-50%, 0)';
-    setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, 20px)';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
     }, 2600);
 }
 

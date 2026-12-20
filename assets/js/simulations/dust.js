@@ -19,68 +19,68 @@
     const dustQuizQuestions = [
         {
             id: 1,
-            topic: "Đối lưu gió mùa (∇·(uC)) & Tách dòng quanh tòa nhà tại TP.HCM",
-            question: "Vào mùa khô tại TP.HCM, gió mùa Đông - Đông Nam thổi từ cụm Cảng Cát Lái (TP. Thủ Đức) và KCN Hiệp Phước về phía trung tâm Quận 1, Bình Thạnh. Khi vận tốc gió |u| tăng mạnh hoặc chui qua khe hẹp giữa hai dãy cao ốc (hiệu ứng Venturi), vệt bụi mịn PM2.5 thay đổi như thế nào?",
+            topic: "Gió mùa & luồng gió qua khe cao ốc",
+            question: "Vào mùa khô tại TP.HCM, gió Đông – Đông Nam thổi từ khu vực cảng Cát Lái về phía trung tâm. Khi luồng gió thổi mạnh lên và lùa qua khe hẹp giữa hai dãy cao ốc, vệt bụi mịn PM2.5 thay đổi thế nào?",
             options: [
-                "Đám mây bụi bị kéo dài thành vệt hẹp, tách dòng vòng quanh mặt đón gió cao ốc, tăng tốc nhanh qua khe hẹp Venturi về phía hạ lưu, đồng thời nồng độ ngay tại miệng nguồn thoáng gió giảm xuống.",
-                "Bụi mịn đứng yên tại chỗ quanh Cảng Cát Lái và chỉ tăng chiều cao thẳng đứng chứ không trôi sang các quận lân cận.",
-                "Bụi mịn lập tức đi ngược lại chiều gió về phía biển Cần Giờ.",
-                "Vận tốc gió và các tòa nhà không có bất kỳ ảnh hưởng nào đến phương hướng hay tốc độ lan truyền của bụi mịn PM2.5."
+                "Vệt bụi kéo dài theo chiều gió, lùa nhanh qua khe hẹp giữa các tòa nhà nhưng lại quẩn xoáy lâu hơn ở khoảng khuất gió phía sau cao ốc.",
+                "Đám bụi chỉ bốc thẳng lên cao ngay tại khu vực cảng chứ không trôi sang các quận lân cận.",
+                "Luồng bụi bị dội ngược hoàn toàn về phía biển ngược với chiều gió thổi.",
+                "Nhà cao tầng và tốc độ gió không làm thay đổi hình dạng hay hướng trôi của đám bụi."
             ],
             correct: 0,
-            explanation: "Số hạng đối lưu bảo toàn ∇·(u(x)C) vận chuyển chất ô nhiễm theo trường dòng chảy không nén (∇·u = 0). Khi gió tăng hoặc bị ép qua khe hẹp giữa các cao ốc, vận tốc cục bộ tăng vọt (hiệu ứng Venturi) cuốn bụi thành dải hẹp vươn xa, trong khi vùng khuất gió phía sau cao ốc lại tạo xoáy giữ bụi lâu hơn."
+            explanation: "Gió vừa đẩy bụi trôi về cuối gió vừa bị các khối nhà cao tầng chặn và bẻ hướng. Ở khe hẹp giữa hai tòa nhà gió lùa mạnh cuốn bụi đi nhanh hơn, còn vùng khuất gió sau lưng tòa nhà lại sinh xoáy nhẹ khiến bụi nán lại lâu hơn."
         },
         {
             id: 2,
-            topic: "Khuếch tán xoáy rối (∇·(K∇C)) & Nghịch nhiệt sáng sớm ở TP.HCM",
-            question: "Vào sáng sớm mùa khô (tháng 11 – tháng 2), TP.HCM thường xuất hiện lớp 'nghịch nhiệt bức xạ' khiến không khí tù đọng và hệ số khuếch tán rối nền K_bg giảm rất thấp, kết hợp với nguồn xe cộ di chuyển dày đặc trong các hẻm phố cao ốc. Hiện tượng gì xảy ra?",
+            topic: "Không khí tù đọng buổi sáng sớm",
+            question: "Nhiều buổi sáng sớm mùa khô ở TP.HCM trời lặng gió, lớp không khí mát sát mặt đất ít xáo trộn lên cao đúng vào giờ cao điểm xe cộ đông đúc. Điều gì thường xảy ra với nồng độ bụi mịn?",
             options: [
-                "Do K_bg nhỏ, gió yếu và tòa nhà chắn ngang, bụi PM2.5 từ dòng xe di động và bụi cuốn mặt đường bị bẫy đặc quánh trong các hẻm phố (Street Canyon), làm chỉ số AQI vọt lên ngưỡng Xấu – Rất xấu (Đỏ/Tím).",
-                "Bụi mịn tự động biến mất hoàn toàn ngay khi vừa thoát ra khỏi ống xả xe máy.",
-                "Hệ số khuếch tán K càng nhỏ thì bụi mịn càng loang ra toàn thành phố nhanh gấp 10 lần.",
-                "Nghịch nhiệt làm bụi mịn tự động chuyển hóa thành khí oxy tinh khiết."
+                "Khói bụi từ dòng xe và mặt đường khó thoát lên cao, bị giữ lại giữa các dãy nhà làm chỉ số chất lượng không khí nhanh chóng chuyển sang mức xấu.",
+                "Không khí càng đứng gió thì khói bụi càng tự loãng ra khắp thành phố nhanh hơn lúc có gió mạnh.",
+                "Bụi mịn lập tức lắng sạch xuống mặt đường ngay khi vừa thoát ra khỏi ống xả.",
+                "Nồng độ bụi buổi sáng đứng gió luôn thấp hơn buổi trưa nắng và có gió thoáng."
             ],
             correct: 0,
-            explanation: "Toán tử khuếch tán ∇·(K(x,t)∇C) làm loãng nồng độ từ nơi cao sang nơi thấp. Khi nghịch nhiệt (K_bg nhỏ, |u| nhỏ) cộng thêm hiệu ứng chắn gió của hẻm phố đô thị (Street Canyon), tốc độ trao đổi khí giảm mạnh khiến phát thải từ dòng xe di động bị tích tụ ngay ở tầng thở."
+            explanation: "Khi gió yếu và không khí ít đối lưu lên cao, các tuyến phố có nhà cao tầng hai bên giống như một lòng máng giữ khói xe ngay ở tầm hít thở. Bạn có thể chọn kịch bản Sáng nghịch nhiệt trong mô phỏng để quan sát bụi tích tụ quanh các trục đường lớn."
         },
         {
             id: 3,
-            topic: "Lắng đọng khô, Mưa rào (−λC) & Tường cây xanh hấp thụ (Robin BC)",
-            question: "Bên cạnh mưa rào nhiệt đới làm tăng mạnh hệ số rửa trôi λ, các giải pháp kiến trúc xanh tại TP.HCM (phủ cây xanh mặt dựng tòa nhà theo điều kiện biên hấp thụ Robin −K∇C·n = v_d·C) tác động thế nào đến trường nồng độ bụi C(x,y,t)?",
+            topic: "Mưa rào & mảng cây xanh đô thị",
+            question: "Một cơn mưa rào buổi chiều kết hợp với các mảng tường phủ cây xanh trên tòa nhà giúp cải thiện bụi mịn PM2.5 trong thành phố theo cách nào?",
             options: [
-                "Mưa rào cuốn trôi bụi toàn miền theo hàm mũ e^(−λt), còn bề mặt tường cây xanh (v_d > 0) đóng vai trò bể hấp thụ cục bộ thu giữ các hạt PM2.5 va chạm vào mặt tường so với tường bê tông không thấm (Neumann ∂C/∂n = 0).",
-                "Cơn mưa và tường cây xanh làm các hạt bụi mịn nhân đôi khối lượng và lơ lửng vĩnh viễn.",
-                "Hệ số λ và v_d chỉ làm đổi màu bản đồ chứ không làm giảm lượng bụi trong không khí.",
-                "Tường không thấm Neumann tự động hút sạch 100% bụi mịn từ khoảng cách 10 km."
+                "Mưa rào rửa trôi bụi trên diện rộng làm không khí sạch nhanh, còn tán lá và tường cây xanh giữ lại một phần hạt bụi bay tạt qua bề mặt công trình.",
+                "Mưa rào chỉ làm ướt mặt đường chứ không ảnh hưởng đến lượng bụi đang lơ lửng trong không khí.",
+                "Tường bê tông trơn nhẵn giữ bụi tốt hơn nhiều lần so với bề mặt phủ cây xanh.",
+                "Cơn mưa làm bụi mịn tập trung đặc hơn ở tầng thấp suốt nhiều giờ sau đó."
             ],
             correct: 0,
-            explanation: "Trong phương trình bảo toàn thông lượng, −λC mô tả rửa trôi thể tích trên toàn miền, còn điều kiện biên Robin (−K∇C·n = v_d^wall·C > 0 trên ∂B_b) mô tả thông lượng bụi lắng đọng khô trực tiếp lên tán lá/vật liệu lọc trên bề mặt công trình."
+            explanation: "Hạt mưa rơi xuống cuốn theo bụi lơ lửng trên toàn khu vực nên nồng độ PM2.5 giảm rất nhanh. Trong khi đó, bề mặt lá cây có độ nhám giúp giữ lại một phần bụi va vào mặt tường thay vì để bụi bật ngược trở lại dòng gió như tường bê tông nhẵn."
         },
         {
             id: 4,
-            topic: "Nhiễu ngẫu nhiên Khí quyển (σ(C)dW) & Xoáy đuôi xe (VIT)",
-            question: "Tại các trục đường nhiều nhà cao tầng như Quận 1 và Bình Thạnh, dòng gió bị cắt xé tạo ra các xoáy rối ngẫu nhiên. Khi bạn tăng hệ số nhiễu σ > 0, đồ thị nồng độ PM2.5 theo thời gian tại Trạm quan trắc sẽ thay đổi thế nào?",
+            topic: "Gió giật quanh nhà cao tầng & số đo cảm biến",
+            question: "Ở các tuyến phố nhiều nhà cao tầng và xe lớn chạy qua, gió thường giật và đổi nhịp liên tục. Khi đó đường biểu diễn PM2.5 theo thời gian tại trạm đo có đặc điểm gì?",
             options: [
-                "Khi σ = 0, đồ thị nồng độ trơn nhẵn tất định (PDE); khi σ > 0, đường nồng độ xuất hiện các dao động thăng giáng ngẫu nhiên liên tục quanh đường trung bình trượt, phản ánh đúng tín hiệu cảm biến AQI ngoài thực tế.",
-                "Đồ thị biến thành một đường thẳng nằm ngang cố định ở mức 0 µg/m³.",
-                "Khi tăng σ, toàn bộ các nguồn phát thải và tòa nhà tự động bị xóa khỏi bản đồ.",
-                "Nhiễu ngẫu nhiên σ chỉ có tác dụng khi tắt hoàn toàn nguồn phát thải."
+                "Đường đo nhấp nhô lên xuống liên tục quanh mức trung bình, giống tín hiệu cảm biến chất lượng không khí ngoài thực tế.",
+                "Luôn là một đường thẳng nằm ngang hoàn toàn cố định từ đầu đến cuối.",
+                "Giảm ngay về mức 0 ngay khi xuất hiện gió xoáy quanh tòa nhà.",
+                "Chỉ thay đổi một lần duy nhất lúc bắt đầu rồi giữ nguyên không dao động."
             ],
             correct: 0,
-            explanation: "Số hạng ngẫu nhiên nhân tính σ(C)dW(x,t) trong SPDE mô hình hóa sự thăng giáng xoáy rối quy mô dưới lưới (sub-grid urban turbulence) do ma sát địa hình nhà cao tầng và dòng giao thông, giải thích vì sao số đo cảm biến PM2.5 thực tế luôn dao động từng giây."
+            explanation: "Các luồng gió xoáy nhỏ quanh góc nhà và đuôi xe làm từng đợt khí giàu bụi rồi ít bụi lần lượt lướt qua đầu thu cảm biến. Bạn có thể mở mục Tùy chọn nâng cao và tăng thanh Nhiễu gió giật để thấy đường đồ thị chuyển từ mượt sang nhấp nhô thực tế."
         },
         {
             id: 5,
-            topic: "Nguồn Di động Giao thông, Cuốn bụi mặt đường & Chồng chất Đa nguồn",
-            question: "Khi các đoàn xe tải/tàu hàng di chuyển liên tục dọc hành lang gió (Xa lộ Hà Nội, Võ Văn Kiệt, Sông Sài Gòn) kèm hiện tượng cuốn bụi mặt đường Q_m(t) = Q_0(1 + β|v_m|), trường bụi PM2.5 biểu hiện như thế nào?",
+            topic: "Khói xe di chuyển & bụi cuốn mặt đường",
+            question: "Khi đoàn xe tải và tàu hàng chạy liên tục dọc các trục đường lớn và tuyến sông, đồng thời cuốn thêm bụi khô trên mặt đường, bản đồ bụi mịn thay đổi ra sao?",
             options: [
-                "Mỗi nguồn di động để lại một dải vệt khói liên tục trôi dạt theo chiều gió (tựa khói tàu/xe), cường độ phát thải tăng khi xe chạy nhanh cuốn bụi mặt đường và chồng chất với nguồn tĩnh tạo điểm nóng ô nhiễm cuối gió.",
-                "Nguồn di động không bao giờ phát thải bụi khi đang di chuyển.",
-                "Hai nguồn ô nhiễm gặp nhau sẽ tự động triệt tiêu nhau làm không khí sạch hoàn toàn.",
-                "Bụi mịn từ xe cộ chỉ đứng yên cố định bên trong động cơ xe."
+                "Mỗi xe và tàu để lại một dải khói kéo dài trôi theo gió; xe chạy càng nhanh càng cuốn thêm bụi đường và cộng dồn với các ống khói cố định ở phía cuối gió.",
+                "Xe đang chạy nhanh thì khói bụi bị triệt tiêu ngay sau xe nên không tạo thành vệt bụi.",
+                "Khi hai luồng khói bụi từ xe cộ và nhà máy gặp nhau, chúng tự khử nhau làm không khí sạch hơn.",
+                "Bụi từ phương tiện giao thông chỉ nằm cố định tại bến xuất phát chứ không đi theo hành trình của xe."
             ],
             correct: 0,
-            explanation: "Nguồn di động S_m(x,t) = Q_m(t)δ_ε(x − x_m(t)) dịch chuyển tâm phát thải theo quỹ đạo x_m(t). Khi xe chạy nhanh, ma sát lốp và luồng xoáy gầm xe làm tái lơ lửng bụi mặt đường (β|v_m|) đồng thời tăng khuếch tán xoáy đuôi xe (K_VIT), tạo thành hành lang bụi giao thông đặc trưng của đô thị lớn."
+            explanation: "Nguồn thải từ giao thông vừa di chuyển dọc tuyến đường vừa khuấy tung lớp bụi mịn nằm sẵn trên mặt nhựa khô. Khi các dải bụi này trôi về cuối gió và nhập vào luồng khói từ khu công nghiệp hoặc cảng, khu vực hạ lưu sẽ xuất hiện điểm nóng ô nhiễm rõ rệt."
         }
     ];
 
@@ -108,8 +108,8 @@
                 }
 
                 optsHtml += `
-                    <div class="quiz-option-item ${cls}" onclick="window.selectDustQuizOption(${q.id}, ${idx})">
-                        <div class="opt-indicator">${letters[idx]}</div>
+                    <div class="ds-quiz-opt ${cls}" onclick="window.selectDustQuizOption(${q.id}, ${idx})">
+                        <div class="ds-opt-letter">${letters[idx]}</div>
                         <div>${optText}</div>
                     </div>
                 `;
@@ -118,11 +118,11 @@
             let statusHtml = '';
             if (quizSubmitted) {
                 if (userQuizAnswers[q.id] === q.correct) {
-                    statusHtml = `<span class="text-xs font-bold text-emerald-400">✔ Dự đoán chính xác (+1)</span>`;
+                    statusHtml = `<span class="ds-badge ds-badge-success">Đúng</span>`;
                 } else if (userQuizAnswers[q.id] !== undefined) {
-                    statusHtml = `<span class="text-xs font-bold text-rose-400">✘ Chưa chính xác</span>`;
+                    statusHtml = `<span class="ds-badge ds-badge-danger">Chưa đúng</span>`;
                 } else {
-                    statusHtml = `<span class="text-xs font-medium text-slate-400">⚪ Chưa chọn</span>`;
+                    statusHtml = `<span class="ds-badge ds-badge-neutral">Chưa chọn</span>`;
                 }
             }
 
@@ -130,24 +130,21 @@
             const expStyle = quizSubmitted ? 'display:block;' : 'display:none;';
 
             html += `
-                <div class="quiz-card">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                            Câu ${q.id} • ${q.topic}
-                        </span>
+                <div class="ds-quiz-card">
+                    <div class="ds-quiz-meta">
+                        <span class="ds-quiz-topic">Câu ${q.id} • ${q.topic}</span>
                         ${statusHtml}
                     </div>
-                    <p class="text-sm sm:text-base font-bold text-white mb-3.5 leading-relaxed">${q.question}</p>
-                    <div class="flex flex-col gap-2.5 mb-3">
+                    <p class="ds-quiz-q">${q.question}</p>
+                    <div class="ds-quiz-options">
                         ${optsHtml}
                     </div>
                     <input type="text" value="${noteVal.replace(/"/g, '&quot;')}"
                         oninput="window.updateDustQuizNote(${q.id}, this.value)"
-                        placeholder="✏️ Ghi chú / Giải thích nhanh suy nghĩ dự đoán của bạn (tùy chọn)..."
-                        class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 outline-none focus:border-sky-500 transition">
-                    <div class="quiz-explanation-box" style="${expStyle}">
-                        <b class="text-sky-300">💡 Giải thích khoa học &amp; Cách kiểm chứng trên bản đồ TP.HCM:</b><br>
-                        ${q.explanation}
+                        placeholder="Ghi chú nhanh lý do bạn chọn phương án này (không bắt buộc)..."
+                        class="ds-quiz-note">
+                    <div class="ds-quiz-explain" style="${expStyle}">
+                        <b>Giải thích:</b> ${q.explanation}
                     </div>
                 </div>
             `;
@@ -180,7 +177,7 @@
     window.submitDustQuiz = function () {
         const count = Object.keys(userQuizAnswers).length;
         if (count === 0) {
-            showToast('⚠️ Bạn hãy chọn ít nhất 1 câu trả lời dự đoán trước khi nộp nhé!');
+            showToast('Hãy chọn ít nhất 1 câu trả lời dự đoán trước khi nộp.');
             return;
         }
         quizSubmitted = true;
@@ -196,23 +193,20 @@
         const desc = document.getElementById('quizScoreDesc');
         if (banner) {
             banner.classList.remove('hidden');
-            banner.classList.add('flex');
+            icon.textContent = `Kết quả: ${score}/5`;
             if (score >= 4) {
-                icon.textContent = '🌟';
-                title.textContent = `Xuất sắc! Bạn đã dự đoán đúng ${score}/5 câu hỏi!`;
-                desc.textContent = 'Bạn nắm rất vững bản chất phương trình SPDE & CFD đô thị. Hãy chuyển sang Bản đồ TP.HCM để vẽ tòa nhà, thả đoàn xe di động và kiểm chứng thực tế!';
+                title.textContent = `Rất tốt! Bạn dự đoán đúng ${score}/5 câu.`;
+                desc.textContent = 'Hãy chuyển sang Bản đồ TP.HCM để thử vẽ tòa nhà, thả tuyến xe và quan sát thực tế.';
             } else if (score >= 2) {
-                icon.textContent = '👍';
-                title.textContent = `Tốt lắm! Bạn đã dự đoán đúng ${score}/5 câu hỏi.`;
-                desc.textContent = 'Hãy xem phần giải thích khoa học bên dưới mỗi câu, sau đó mở Bản đồ TP.HCM để trực tiếp quan sát dòng gió u(x,y) và vệt khói bụi mịn!';
+                title.textContent = `Bạn dự đoán đúng ${score}/5 câu.`;
+                desc.textContent = 'Xem nhanh phần giải thích bên dưới mỗi câu, sau đó mở Bản đồ TP.HCM để quan sát vệt bụi mịn.';
             } else {
-                icon.textContent = '💡';
                 title.textContent = `Đã ghi nhận dự đoán (${score}/5 câu đúng).`;
-                desc.textContent = 'Đừng lo! Hãy đọc lời giải thích ở dưới và chuyển sang Bản đồ mô phỏng TP.HCM để trực tiếp kéo các thanh trượt kiểm nghiệm nhé.';
+                desc.textContent = 'Hãy đọc phần giải thích bên dưới và mở Bản đồ mô phỏng TP.HCM để trực tiếp kéo các thanh trượt kiểm chứng.';
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        showToast(`🎉 Đã chấm điểm phiếu dự đoán: ${score}/5 câu đúng!`);
+        showToast(`Đã chấm phiếu dự đoán: ${score}/5 câu đúng.`);
     };
 
     window.resetDustQuiz = function () {
@@ -225,7 +219,7 @@
             banner.classList.remove('flex');
         }
         renderDustQuiz();
-        showToast('🔄 Đã làm mới phiếu câu hỏi dự đoán.');
+        showToast('Đã làm mới phiếu câu hỏi dự đoán.');
     };
 
     let hcmMap = null;
@@ -568,39 +562,39 @@
     function getAqiInfo(pm25) {
         if (pm25 <= 25) {
             return {
-                label: 'TỐT (An toàn)',
-                badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-                advice: 'Không khí TP.HCM tại khu vực này trong lành (đạt chuẩn tốt). Người dân có thể thoải mái tập thể dục và hoạt động ngoài trời.'
+                label: 'Tốt',
+                badgeClass: 'aqi-good',
+                advice: 'Không khí khu vực này trong lành, thuận lợi cho mọi hoạt động ngoài trời.'
             };
         } else if (pm25 <= 50) {
             return {
-                label: 'TRUNG BÌNH (Đạt QCVN)',
-                badgeClass: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40',
-                advice: 'Nồng độ PM2.5 nằm trong giới hạn cho phép của QCVN 05:2023/BTNMT (≤ 50 µg/m³). Nhóm rất nhạy cảm nên lưu ý khi ra đường giờ cao điểm.'
+                label: 'Trung bình (Đạt chuẩn)',
+                badgeClass: 'aqi-mod',
+                advice: 'Nồng độ PM2.5 nằm trong ngưỡng cho phép của QCVN 05:2023 (≤ 50 µg/m³).'
             };
         } else if (pm25 <= 100) {
             return {
-                label: 'KÉM (Vượt chuẩn QCVN)',
-                badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
-                advice: 'Vượt ngưỡng QCVN 05:2023! Người dân tại TP.HCM khi lưu thông qua hẻm phố/trục đường này cần đeo khẩu trang chống bụi mịn PM2.5.'
+                label: 'Kém (Vượt chuẩn)',
+                badgeClass: 'aqi-poor',
+                advice: 'Vượt ngưỡng khuyến nghị. Khi đi qua khu vực này nên đeo khẩu trang lọc bụi mịn.'
             };
         } else if (pm25 <= 150) {
             return {
-                label: 'XẤU (Có hại sức khỏe)',
-                badgeClass: 'bg-red-500/20 text-red-300 border-red-500/40',
-                advice: 'Cảnh báo ô nhiễm bụi mịn cao (thường gặp ở vùng xoáy bẫy bụi sau cao ốc hoặc giờ cao điểm)! Hạn chế vận động ngoài trời và đóng cửa sổ đón gió.'
+                label: 'Xấu',
+                badgeClass: 'aqi-bad',
+                advice: 'Ô nhiễm bụi mịn cao (thường gặp ở hẻm cao ốc kín gió hoặc giờ cao điểm). Hạn chế vận động mạnh ngoài trời.'
             };
         } else if (pm25 <= 250) {
             return {
-                label: 'RẤT XẤU (Cảnh báo Đỏ)',
-                badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-                advice: 'Ô nhiễm bụi mịn nghiêm trọng! Tránh các hoạt động thể chất ngoài trời, bắt buộc sử dụng khẩu trang tiêu chuẩn N95/KN95.'
+                label: 'Rất xấu',
+                badgeClass: 'aqi-vbad',
+                advice: 'Ô nhiễm nghiêm trọng. Tránh hoạt động ngoài trời lâu và sử dụng khẩu trang chống bụi mịn đạt chuẩn.'
             };
         } else {
             return {
-                label: 'NGUY HẠI (Khẩn cấp)',
-                badgeClass: 'bg-rose-900/70 text-rose-200 border-rose-500/50',
-                advice: 'Báo động khẩn cấp về bụi mịn PM2.5! Toàn bộ học sinh và người dân trong vùng vệt khói cần ở trong nhà kín có lọc không khí.'
+                label: 'Nguy hại',
+                badgeClass: 'aqi-haz',
+                advice: 'Mức bụi mịn đặc biệt cao. Cần hạn chế ra ngoài và đóng cửa sổ phía đón luồng khói.'
             };
         }
     }
@@ -2805,6 +2799,9 @@
     }
 
     function renderCompass() {
+        const pal = typeof getStemPlotColors === 'function'
+            ? getStemPlotColors()
+            : { border: '#dfe3eb', muted: '#6c7587', accent: '#1d4ed8' };
         const w = compassCanvas.width;
         const h = compassCanvas.height;
         const cx = w / 2;
@@ -2815,12 +2812,12 @@
 
         compassCtx.beginPath();
         compassCtx.arc(cx, cy, r, 0, Math.PI * 2);
-        compassCtx.strokeStyle = '#334155';
-        compassCtx.lineWidth = 1.5;
+        compassCtx.strokeStyle = pal.muted;
+        compassCtx.lineWidth = 1.2;
         compassCtx.stroke();
 
-        compassCtx.font = '700 9px Inter, sans-serif';
-        compassCtx.fillStyle = '#94a3b8';
+        compassCtx.font = '600 9px Inter, sans-serif';
+        compassCtx.fillStyle = pal.muted;
         compassCtx.textAlign = 'center';
         compassCtx.textBaseline = 'middle';
         compassCtx.fillText('B', cx, 8);
@@ -2837,8 +2834,8 @@
         compassCtx.beginPath();
         compassCtx.moveTo(bx, by);
         compassCtx.lineTo(ax, ay);
-        compassCtx.strokeStyle = '#38bdf8';
-        compassCtx.lineWidth = 2.5;
+        compassCtx.strokeStyle = pal.accent;
+        compassCtx.lineWidth = 2.2;
         compassCtx.stroke();
 
         const headLen = 7;
@@ -2847,11 +2844,14 @@
         compassCtx.lineTo(ax - headLen * Math.cos(rad - 0.45), ay + headLen * Math.sin(rad - 0.45));
         compassCtx.lineTo(ax - headLen * Math.cos(rad + 0.45), ay + headLen * Math.sin(rad + 0.45));
         compassCtx.closePath();
-        compassCtx.fillStyle = '#38bdf8';
+        compassCtx.fillStyle = pal.accent;
         compassCtx.fill();
     }
 
     function renderLineChart() {
+        const pal = typeof getStemPlotColors === 'function'
+            ? getStemPlotColors()
+            : { grid: '#e3e7ef', muted: '#6c7587', accent: '#1d4ed8' };
         const rect = chartCanvas.getBoundingClientRect();
         if (chartCanvas.width !== Math.floor(rect.width) || chartCanvas.height !== Math.floor(rect.height)) {
             chartCanvas.width = Math.floor(rect.width);
@@ -2873,10 +2873,10 @@
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
 
-        chartCtx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
+        chartCtx.strokeStyle = pal.grid;
         chartCtx.lineWidth = 1;
         chartCtx.font = '10px JetBrains Mono, monospace';
-        chartCtx.fillStyle = '#64748b';
+        chartCtx.fillStyle = pal.muted;
         chartCtx.textAlign = 'right';
 
         for (let g = 0; g <= 3; g++) {
@@ -2902,8 +2902,8 @@
         chartCtx.closePath();
 
         const areaGrad = chartCtx.createLinearGradient(0, padT, 0, padT + plotH);
-        areaGrad.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
-        areaGrad.addColorStop(1, 'rgba(56, 189, 248, 0.02)');
+        areaGrad.addColorStop(0, 'rgba(37, 99, 235, 0.20)');
+        areaGrad.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
         chartCtx.fillStyle = areaGrad;
         chartCtx.fill();
 
@@ -2914,7 +2914,7 @@
             if (i === 0) chartCtx.moveTo(x, y);
             else chartCtx.lineTo(x, y);
         }
-        chartCtx.strokeStyle = 'rgba(251, 191, 36, 0.88)';
+        chartCtx.strokeStyle = '#d97706';
         chartCtx.lineWidth = 1.6;
         chartCtx.setLineDash([4, 3]);
         chartCtx.stroke();
@@ -2927,7 +2927,7 @@
             if (i === 0) chartCtx.moveTo(x, y);
             else chartCtx.lineTo(x, y);
         }
-        chartCtx.strokeStyle = '#38bdf8';
+        chartCtx.strokeStyle = pal.accent;
         chartCtx.lineWidth = 2.0;
         chartCtx.stroke();
     }
@@ -2944,7 +2944,7 @@
     function syncSlidersFromParams() {
         document.getElementById('sliderK').value = params.K;
         const eddyReal = Math.round(params.K * 100);
-        document.getElementById('valK').textContent = `${eddyReal} m²/s (K=${params.K.toFixed(2)})`;
+        document.getElementById('valK').textContent = `${eddyReal} m²/s`;
 
         document.getElementById('sliderU').value = params.windSpeed;
         document.getElementById('valU').textContent = `${params.windSpeed.toFixed(1)} m/s`;
@@ -2954,8 +2954,8 @@
         document.getElementById('valWindDirText').textContent = getVietnameseCompassName(params.windAngle);
 
         document.getElementById('sliderLambda').value = params.lambda;
-        const lamState = params.lambda >= 0.15 ? 'Mưa rửa trôi' : 'Khô ráo';
-        document.getElementById('valLambda').textContent = `${params.lambda.toFixed(3)} (${lamState})`;
+        const lamState = params.lambda >= 0.15 ? 'Mưa rửa bụi' : (params.lambda >= 0.07 ? 'Ẩm nhẹ' : 'Khô ráo');
+        document.getElementById('valLambda').textContent = lamState;
 
         document.getElementById('sliderSigma').value = params.sigma;
         document.getElementById('valSigma').textContent = params.sigma.toFixed(2);
@@ -2978,12 +2978,10 @@
 
         if (robinBox) robinBox.style.opacity = isRobin ? '1' : '0.5';
         if (valEl) {
-            valEl.textContent = isRobin
-                ? `v_d = ${params.vWall.toFixed(2)} (Hấp thụ)`
-                : `${params.vWall.toFixed(2)} (Đang tắt - Neumann)`;
+            valEl.textContent = isRobin ? `${params.vWall.toFixed(2)} (Đang bật)` : 'Đang tắt';
         }
         if (headerBadge) {
-            headerBadge.textContent = isRobin ? `∂B: Robin (v_d=${params.vWall.toFixed(2)})` : '∂B: Neumann (∂C/∂n=0)';
+            headerBadge.textContent = isRobin ? 'Tường cây xanh' : 'Tường bê tông';
         }
     }
 
@@ -3033,33 +3031,27 @@
         if (!listEl) return;
 
         if (sources.length === 0) {
-            listEl.innerHTML = `<span class="text-[11px] text-slate-500 italic px-1">Chưa có nguồn phát thải nào. Chọn chế độ "Nguồn đứng yên" hoặc "Nguồn di động" để thêm!</span>`;
+            listEl.innerHTML = `<span style="font-size:11.5px;color:var(--text-muted);">Chưa có nguồn thải. Chọn "Nguồn cố định" hoặc "Xe / Tàu chạy" để thêm.</span>`;
             return;
         }
 
         listEl.innerHTML = sources.map((s, idx) => {
             if (s.type === 'mobile') {
-                const iconCls = s.vehicleKind === 'ship' ? 'fa-ship text-purple-300' : 'fa-truck-fast text-cyan-300';
-                const pillCls = s.vehicleKind === 'ship'
-                    ? 'bg-purple-500/15 text-purple-200 border-purple-500/35'
-                    : 'bg-cyan-500/15 text-cyan-200 border-cyan-500/35';
-                const pauseIcon = s.paused ? '▶' : '⏸';
-                const spdTxt = s.paused ? 'Dừng' : `${s.speed.toFixed(1)}ô/s`;
+                const pauseTxt = s.paused ? 'Chạy' : 'Dừng';
+                const spdTxt = s.paused ? 'đã dừng' : `${s.speed.toFixed(1)} ô/s`;
                 return `
-                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium border ${pillCls}">
-                        <i class="fa-solid ${iconCls} text-[10px]"></i>
-                        <span class="truncate max-w-[135px]" title="${s.label}">${s.label}</span>
-                        <span class="text-[9px] font-mono opacity-80">(${spdTxt})</span>
-                        <button type="button" onclick="window.toggleMobileSourcePause(${idx})" class="hover:text-white font-bold px-0.5" title="Tạm dừng / Chạy nguồn di động này">${pauseIcon}</button>
-                        <button type="button" onclick="window.removeSourceAtIndex(${idx})" class="text-slate-400 hover:text-rose-400 font-bold" title="Xóa nguồn này">×</button>
+                    <span class="source-pill">
+                        <span title="${s.label}">${s.label}</span>
+                        <span class="source-pill-meta">(${spdTxt})</span>
+                        <button type="button" onclick="window.toggleMobileSourcePause(${idx})" title="Dừng hoặc tiếp tục">${pauseTxt}</button>
+                        <button type="button" onclick="window.removeSourceAtIndex(${idx})" title="Xóa nguồn này">×</button>
                     </span>
                 `;
             }
             return `
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30">
-                    <i class="fa-solid fa-industry text-amber-400 text-[10px]"></i>
-                    <span class="truncate max-w-[155px]" title="${s.label}">${s.label}</span>
-                    <button type="button" onclick="window.removeSourceAtIndex(${idx})" class="text-amber-400 hover:text-rose-400 font-bold ml-0.5" title="Xóa nguồn này">×</button>
+                <span class="source-pill">
+                    <span title="${s.label}">${s.label}</span>
+                    <button type="button" onclick="window.removeSourceAtIndex(${idx})" title="Xóa nguồn này">×</button>
                 </span>
             `;
         }).join('');
@@ -3098,35 +3090,35 @@
         bldgPanel.classList.toggle('hidden', newMode !== 'building');
 
         if (newMode === 'station') {
-            hint.innerHTML = '<i class="fa-solid fa-tower-broadcast text-sky-400 mr-1"></i><b>Chế độ Trạm đo AQI:</b> Click lên vùng không khí TP.HCM để dời Trạm quan trắc (hoặc kéo chuột xoay góc nhìn 3D). Không đặt được trong khối nhà.';
-            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
+            hint.textContent = 'Nhấp lên vùng thoáng trên bản đồ TP.HCM để dời Trạm đo AQI (hoặc kéo chuột để xoay khi ở chế độ 3D).';
+            bannerDot.className = 'overlay-dot';
             bannerText.textContent = viewMode === '3D'
-                ? 'Chế độ 3D • Trạm AQI: Kéo chuột xoay 3D hoặc click vùng thoáng để dời Trạm đo'
-                : 'Chế độ Trạm đo AQI: Click vùng không khí trên bản đồ TP.HCM để đo PM2.5';
+                ? 'Chế độ 3D • Kéo chuột để xoay góc nhìn hoặc nhấp chọn vị trí Trạm đo'
+                : 'Trạm đo AQI: Nhấp vào quận/huyện bất kỳ trên bản đồ để đo bụi mịn PM2.5';
             simCanvas.style.cursor = viewMode === '3D' ? 'grab' : 'crosshair';
         } else if (newMode === 'static_source') {
-            hint.innerHTML = '<i class="fa-solid fa-industry text-amber-400 mr-1"></i><b>Chế độ Nguồn đứng yên:</b> Click 1 điểm không khí trên bản đồ TP.HCM để đặt ống khói nhà máy hoặc điểm đốt sinh khối cố định.';
-            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0';
-            bannerText.textContent = 'Chế độ Nguồn đứng yên: Click vào điểm không khí trên bản đồ để đặt ống khói cố định';
+            hint.textContent = 'Nhấp vào một vị trí trên bản đồ để đặt thêm ống khói nhà máy hoặc điểm phát thải cố định.';
+            bannerDot.className = 'overlay-dot';
+            bannerText.textContent = 'Nguồn cố định: Nhấp lên bản đồ để đặt điểm phát thải mới';
             simCanvas.style.cursor = 'copy';
         } else if (newMode === 'mobile_source') {
             const modeDesc = mobileConfig.trajType === 'random'
-                ? 'Click 1 điểm không khí trên bản đồ để thả phương tiện chạy ngẫu nhiên SDE (tự tránh tòa nhà).'
-                : 'Click lần lượt nhiều điểm để vẽ tuyến đường xe chạy; nhấn <b>Hoàn tất tuyến</b>, <b>Enter</b> hoặc <b>Click đúp</b> để chạy (<b>Esc</b> để hủy).';
-            hint.innerHTML = `<i class="fa-solid fa-truck-fast text-cyan-400 mr-1"></i><b>Chế độ Nguồn di động:</b> ${modeDesc}`;
-            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0';
+                ? 'Nhấp 1 điểm trên bản đồ để thả xe chạy ngẫu nhiên quanh các tuyến đường.'
+                : 'Nhấp lần lượt các điểm để vẽ lộ trình xe chạy, sau đó bấm "Hoàn tất tuyến" (hoặc Enter / nhấp đúp).';
+            hint.textContent = modeDesc;
+            bannerDot.className = 'overlay-dot';
             bannerText.textContent = mobileConfig.trajType === 'random'
-                ? 'Nguồn di động (SDE): Click 1 điểm trên bản đồ để thả xe chuyển động ngẫu nhiên'
-                : 'Nguồn di động (Vẽ tuyến): Click các điểm tạo đường đi • Đúp chuột hoặc Enter để thả xe';
+                ? 'Xe / Tàu đi ngẫu nhiên: Nhấp 1 điểm trên bản đồ để thả phương tiện'
+                : 'Vẽ lộ trình xe / tàu: Nhấp chọn các điểm trên bản đồ rồi nhấn Enter để chạy';
             simCanvas.style.cursor = 'crosshair';
             updateWaypointDraftUI();
         } else if (newMode === 'building') {
             const toolText = buildingTool === 'rect'
                 ? 'Kéo thả hình chữ nhật trên bản đồ 2D để dựng khối cao ốc chắn gió.'
-                : (buildingTool === 'brush' ? 'Nhấn giữ và quét chuột để vẽ cụm nhà đô thị.' : 'Nhấn giữ và quét chuột để tẩy xóa vật cản, mở lại hành lang gió.');
-            hint.innerHTML = `<i class="fa-solid fa-city text-teal-400 mr-1"></i><b>Chế độ Địa hình Tòa nhà:</b> ${toolText}`;
-            bannerDot.className = 'w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0';
-            bannerText.textContent = `Vẽ Tòa nhà (${buildingTool === 'rect' ? 'Kéo khối chữ nhật' : (buildingTool === 'brush' ? 'Cọ vẽ cụm nhà' : 'Tẩy vật cản')}): Trường gió CFD u(x,y) tự cập nhật`;
+                : (buildingTool === 'brush' ? 'Nhấn giữ và quét chuột để vẽ cụm nhà đô thị.' : 'Nhấn giữ và quét chuột để tẩy xóa tòa nhà, mở lại hành lang gió.');
+            hint.textContent = toolText;
+            bannerDot.className = 'overlay-dot';
+            bannerText.textContent = `Vẽ tòa nhà (${buildingTool === 'rect' ? 'Khối chữ nhật' : (buildingTool === 'brush' ? 'Cọ vẽ nhà' : 'Tẩy xóa')}): Luồng gió quanh nhà tự cập nhật`;
             simCanvas.style.cursor = 'cell';
         }
     }
@@ -3299,17 +3291,14 @@
 
     document.getElementById('pauseResumeBtn').addEventListener('click', () => {
         isRunning = !isRunning;
-        const icon = document.getElementById('pauseResumeIcon');
         const txt = document.getElementById('pauseResumeText');
         const btn = document.getElementById('pauseResumeBtn');
         if (isRunning) {
-            icon.className = 'fa-solid fa-pause';
-            txt.textContent = 'Đang chạy';
-            btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition flex items-center gap-1.5';
-        } else {
-            icon.className = 'fa-solid fa-play';
             txt.textContent = 'Tạm dừng';
-            btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition flex items-center gap-1.5';
+            btn.classList.remove('active');
+        } else {
+            txt.textContent = 'Tiếp tục';
+            btn.classList.add('active');
         }
     });
 
@@ -3382,8 +3371,8 @@
 
     view2DBtn.addEventListener('click', () => {
         viewMode = '2D';
-        view2DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow';
-        view3DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200';
+        view2DBtn.className = 'ds-tab active';
+        view3DBtn.className = 'ds-tab';
         resetCamBtn.classList.add('hidden');
         setInteractionMode(interactionMode);
         if (hcmMap) setTimeout(() => hcmMap.invalidateSize(), 50);
@@ -3391,8 +3380,8 @@
 
     view3DBtn.addEventListener('click', () => {
         viewMode = '3D';
-        view3DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow';
-        view2DBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200';
+        view3DBtn.className = 'ds-tab active';
+        view2DBtn.className = 'ds-tab';
         resetCamBtn.classList.remove('hidden');
         setInteractionMode(interactionMode);
     });
@@ -3660,12 +3649,12 @@
 
         document.getElementById('stationPmValue').textContent = stVal.toFixed(1);
         const noiseDiff = Math.abs(stVal - smoothedStationVal);
-        document.getElementById('stationNoiseDelta').textContent = `Dao động σdW: ±${noiseDiff.toFixed(1)}`;
+        document.getElementById('stationNoiseDelta').textContent = `±${noiseDiff.toFixed(1)} µg/m³`;
 
         const aqi = getAqiInfo(stVal);
         const aqiBadge = document.getElementById('stationAqiBadge');
         aqiBadge.textContent = aqi.label;
-        aqiBadge.className = `inline-block px-3 py-1 rounded-lg text-xs font-bold border ${aqi.badgeClass}`;
+        aqiBadge.className = `aqi-status ${aqi.badgeClass}`;
         document.getElementById('stationHealthAdvice').textContent = aqi.advice;
 
         renderLineChart();
@@ -3702,6 +3691,11 @@
 
         requestAnimationFrame(animate);
     }
+
+    window.addEventListener('stem-theme-change', () => {
+        renderCompass();
+        renderLineChart();
+    });
 
     window.onload = function () {
         initLeafletMap();

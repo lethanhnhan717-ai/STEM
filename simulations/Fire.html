@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Cháy Rừng 2D &amp; 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="stylesheet" href="../assets/css/simulations/fire.css" />
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BẢNG ĐIỀU KHIỂN BÊN TRÁI -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-row">
+          <h1>Cháy Rừng 2D &amp; 3D</h1>
+          <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Tối</button>
+        </div>
+        <p>Quan sát lửa lan theo gió, sườn dốc và tàn lửa bay</p>
+      </div>
+
+      <!-- Điều khiển chạy & Chế độ khung nhìn -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>Điều khiển</span>
+          <span id="statusBadge" class="status-running">Đang chạy</span>
+        </div>
+        <div class="btn-row btn-row-spaced">
+          <button class="btn primary" id="btnPlay" type="button">Tạm dừng</button>
+          <button class="btn" id="btnStep" type="button" title="Chạy 1 bước thời gian">Bước tiếp</button>
+          <button class="btn danger" id="btnReset" type="button">Đặt lại</button>
+        </div>
+        <div class="btn-row btn-row-spaced">
+          <button class="btn active" type="button" data-view="split">2D + 3D</button>
+          <button class="btn" type="button" data-view="2d">Chỉ 2D</button>
+          <button class="btn" type="button" data-view="3d">Chỉ 3D</button>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="slSpeed">Tốc độ tua</label>
+            <span class="ctrl-val" id="valSpeed">8× (8 s/s)</span>
+          </div>
+          <input type="range" id="slSpeed" min="1" max="20" step="1" value="8" />
+        </div>
+      </div>
+
+      <!-- Kịch bản thực tế -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>Tình huống mẫu</span>
+        </div>
+        <div class="preset-grid" id="presetGrid">
+          <button class="preset-btn" type="button" data-preset="kb1">
+            <span class="p-name">Lặng gió</span>
+            <span class="p-sub">Đất phẳng · Lan tròn đều</span>
+          </button>
+          <button class="preset-btn active" type="button" data-preset="kb2">
+            <span class="p-name">Gió &amp; Đồi dốc</span>
+            <span class="p-sub">Lửa leo nhanh lên đỉnh đồi</span>
+          </button>
+          <button class="preset-btn" type="button" data-preset="kb3">
+            <span class="p-name">Băng cản lửa 9 m</span>
+            <span class="p-sub">Tàn lửa bay vượt băng</span>
+          </button>
+          <button class="preset-btn" type="button" data-preset="kb4a">
+            <span class="p-name">Rừng ẩm khó cháy</span>
+            <span class="p-sub">Độ ẩm cao · Tự tắt dần</span>
+          </button>
+          <button class="preset-btn" type="button" data-preset="kb4b">
+            <span class="p-name">Thoát nhiệt nhanh</span>
+            <span class="p-sub">Không đủ nhiệt duy trì</span>
+          </button>
+          <button class="preset-btn" type="button" data-preset="kb5">
+            <span class="p-name">Hẻm núi gió mạnh</span>
+            <span class="p-sub">Hút gió khe núi · Cháy lớn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Công cụ tương tác trực tiếp trên bản đồ -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>Công cụ tác động</span>
+          <span class="sec-hint">3D: giữ Shift + Kéo</span>
+        </div>
+        <div class="tool-grid tool-grid-spaced" id="toolGrid">
+          <button class="tool-btn active" type="button" data-tool="ignite">Châm lửa</button>
+          <button class="tool-btn" type="button" data-tool="firebreak">Băng cản</button>
+          <button class="tool-btn" type="button" data-tool="water">Phun nước</button>
+          <button class="tool-btn" type="button" data-tool="forest">Trồng cây</button>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="slBrush">Bán kính vùng tác động</label>
+            <span class="ctrl-val" id="valBrush">6 m</span>
+          </div>
+          <input type="range" id="slBrush" min="2" max="14" step="1" value="6" />
+        </div>
+      </div>
+
+      <!-- Điều kiện địa hình & thời tiết chính -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>Địa hình &amp; Thời tiết</span>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="selTerrain">Địa hình khu rừng</label>
+          </div>
+          <select id="selTerrain">
+            <option value="flat">Đất bằng phẳng</option>
+            <option value="slope20">Sườn dốc thoải (20%)</option>
+            <option value="slope40">Sườn dốc đứng (40%)</option>
+            <option value="hill" selected>Đồi &amp; Thung lũng (cao 24 m)</option>
+            <option value="canyon">Hẻm núi chữ V</option>
+          </select>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="slWind">Tốc độ gió</label>
+            <span class="ctrl-val" id="valWind">6,0 m/s</span>
+          </div>
+          <input type="range" id="slWind" min="0" max="12" step="0.5" value="6" />
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="slWindDir">Hướng gió thổi tới</label>
+            <span class="ctrl-val" id="valWindDir">0° (Đông +x)</span>
+          </div>
+          <input type="range" id="slWindDir" min="0" max="355" step="5" value="0" />
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="slMf">Độ ẩm lá khô &amp; cành củi</label>
+            <span class="ctrl-val" id="valMf">8,0%</span>
+          </div>
+          <input type="range" id="slMf" min="0" max="30" step="0.5" value="8" />
+        </div>
+
+        <div class="check-row">
+          <label><input type="checkbox" id="chkSpot" checked /> Có tàn lửa bay theo gió</label>
+        </div>
+      </div>
+
+      <!-- Tùy chọn hiển thị 2D & 3D + Ngăn Nâng cao -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>Lớp hiển thị</span>
+        </div>
+        <div class="check-row">
+          <label><input type="checkbox" id="chkTrees" checked /> Hiện rừng cây 3D</label>
+        </div>
+        <div class="check-row">
+          <label><input type="checkbox" id="chkParticles" checked /> Hiện ngọn lửa &amp; khói 3D</label>
+        </div>
+        <div class="check-row">
+          <label><input type="checkbox" id="chkContours" checked /> Hiện đường cao độ &amp; mũi tên gió 2D</label>
+        </div>
+
+        <!-- TÙY CHỌN NÂNG CAO (Mặc định đóng theo Lựa chọn 1) -->
+        <details class="ds-advanced">
+          <summary>Tùy chọn &amp; thông số nâng cao</summary>
+          <div class="ds-advanced-body">
+            <div class="ctrl">
+              <div class="ctrl-head">
+                <label for="slH">Mức tản nhiệt ra không khí</label>
+                <span class="ctrl-val" id="valH">4,0 kW/(m³·K)</span>
+              </div>
+              <input type="range" id="slH" min="1.0" max="10.0" step="0.2" value="4.0" />
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head">
+                <label for="slEta">Độ nhiễu gió giật</label>
+                <span class="ctrl-val" id="valEta">1,00</span>
+              </div>
+              <input type="range" id="slEta" min="0" max="1.5" step="0.05" value="1.0" />
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head">
+                <label for="slSpotRate">Tần suất phát sinh tàn lửa</label>
+                <span class="ctrl-val" id="valSpotRate">0,012 s⁻¹</span>
+              </div>
+              <input type="range" id="slSpotRate" min="0.002" max="0.040" step="0.002" value="0.012" />
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head">
+                <label for="selScheme">Phương pháp tính truyền gió</label>
+              </div>
+              <select id="selScheme">
+                <option value="tvd" selected>Độ chính xác cao (TVD bậc 2)</option>
+                <option value="upwind">Cơ bản (Upwind bậc 1)</option>
+              </select>
+            </div>
+
+            <div class="adv-kpi-grid">
+              <div class="adv-kpi-item">
+                <span>Cường độ tuyến lửa</span>
+                <strong id="kpiByram">0<span class="k-sub">kW/m</span></strong>
+              </div>
+              <div class="adv-kpi-item">
+                <span>Chế độ gió / đẩy nổi</span>
+                <strong id="kpiFroude">0,00<span class="k-sub">Đẩy nổi</span></strong>
+              </div>
+              <div class="adv-kpi-item">
+                <span>Chỉ số ổn định lưới</span>
+                <strong id="kpiStab" class="badge-ok">0,04 / 0,04</strong>
+              </div>
+            </div>
+
+            <div class="derived-note" id="derivedPhys"></div>
+            <div class="derived-note" id="derivedStoch"></div>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <!-- KHÔNG GIAN LÀM VIỆC CHÍNH BÊN PHẢI -->
+    <main class="main-area">
+      <!-- THANH 5 CHỈ SỐ TRỰC QUAN -->
+      <header class="telemetry-bar">
+        <div class="kpi">
+          <span class="k-lbl">Thời gian</span>
+          <span class="k-val" id="kpiTime">0,0<span class="k-sub">s</span></span>
+        </div>
+        <div class="kpi">
+          <span class="k-lbl">Nhiệt độ cao nhất</span>
+          <span class="k-val" id="kpiTmax">750,0<span class="k-sub">K</span></span>
+        </div>
+        <div class="kpi">
+          <span class="k-lbl">Diện tích đã cháy</span>
+          <span class="k-val" id="kpiArea">0<span class="k-sub">m²</span></span>
+        </div>
+        <div class="kpi">
+          <span class="k-lbl">Tốc độ lan</span>
+          <span class="k-val" id="kpiRos">0,000<span class="k-sub">m/s</span></span>
+        </div>
+        <div class="kpi">
+          <span class="k-lbl">Tàn lửa / Đốm cháy mới</span>
+          <span class="k-val" id="kpiEmbers">0 / 0</span>
+        </div>
+      </header>
+
+      <!-- KHUNG HIỂN THỊ ĐỒNG BỘ 2D & 3D -->
+      <section class="viewports" id="viewports">
+        <!-- Bản đồ 2D HTML5 Canvas -->
+        <div class="vp-card vp-2d">
+          <div class="vp-header">
+            <div class="vp-pill">
+              <span>Bản đồ 2D (180 × 120 m)</span>
+              <select id="selLayer2d">
+                <option value="realistic" selected>Thực tế</option>
+                <option value="temp">Nhiệt độ</option>
+                <option value="fuel">Thảm cây còn lại</option>
+                <option value="topo">Địa hình &amp; Gió</option>
+              </select>
+            </div>
+            <div class="vp-pill" id="pillTool2d">Công cụ: Châm lửa</div>
+          </div>
+          <canvas id="canvas2d"></canvas>
+          <div class="vp-footer">
+            <div class="hover-readout" id="hover2d">Di chuột lên bản đồ 2D để xem thông số tại từng vị trí</div>
+            <div class="colorbar-box">
+              <div>Nhiệt độ (K)</div>
+              <div class="colorbar-grad"></div>
+              <div class="colorbar-ticks">
+                <span>300</span>
+                <span>400</span>
+                <span>800</span>
+                <span>1400+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cảnh quan 3D WebGL Three.js -->
+        <div class="vp-card vp-3d">
+          <div class="vp-header">
+            <div class="vp-pill">
+              <span>Khung cảnh 3D</span>
+            </div>
+            <div class="vp-pill">
+              <button id="btnCamReset" type="button">Góc mặc định</button>
+              <button id="btnCamTop" type="button">Nhìn từ trên</button>
+            </div>
+          </div>
+          <div id="container3d"></div>
+          <div class="vp-footer">
+            <div class="hover-readout">Kéo chuột trái: xoay · Chuột phải: dịch · Cuộn: phóng · Shift + Kéo: dùng công cụ</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỒ THỊ THEO THỜI GIAN & MẶT CẮT NGANG -->
+      <section class="charts-strip">
+        <div class="chart-box">
+          <div class="chart-head">
+            <span>Diễn biến nhiệt độ &amp; diện tích cháy</span>
+            <div class="chart-legend">
+              <span><i class="dot dot-tmax"></i>Nhiệt độ (K)</span>
+              <span><i class="dot dot-area"></i>Diện tích (m²)</span>
+              <span><i class="dot dot-tign"></i>Ngưỡng bén lửa</span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartTime"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head">
+            <span>Mặt cắt ngang giữa khu rừng (Đông – Tây)</span>
+            <div class="chart-legend">
+              <span><i class="dot dot-temp"></i>Nhiệt độ</span>
+              <span><i class="dot dot-fuel"></i>Cây rừng còn lại</span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartTransect"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../assets/js/simulations/fire.js"></script>
+</body>
+</html>
