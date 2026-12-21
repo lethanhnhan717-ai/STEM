@@ -1,51 +1,89 @@
-// Cấu hình danh mục 6 mô phỏng STEM
+// Cấu hình danh mục 6 mô phỏng STEM (kèm màu nhận diện)
 const SIMULATIONS = {
     cooking: {
         id: 'cooking',
         title: 'Đun Nước & Chuyển Động Hạt',
         file: 'Cooking.html',
         badge: 'Vĩ mô & 3D',
-        tag: 'Nhiệt học'
+        tag: 'Nhiệt học',
+        accent: '#d9480f'
     },
     drunk: {
         id: 'drunk',
         title: 'Bước Đi Ngẫu Nhiên',
         file: 'Drunk.html',
         badge: '1D / 2D / 3D',
-        tag: 'Xác suất & Đô thị'
+        tag: 'Xác suất & Đô thị',
+        accent: '#4f46e5'
     },
     oil: {
         id: 'oil',
         title: 'Vết Dầu Loang Trên Biển',
         file: 'Oil.html',
         badge: '3D & Bản đồ',
-        tag: 'Môi trường biển'
+        tag: 'Môi trường biển',
+        accent: '#0e7490'
     },
     weather: {
         id: 'weather',
         title: 'Quỹ Đạo Bão 3D',
         file: 'WeatherForecast.html',
         badge: 'Quả địa cầu 3D',
-        tag: 'Khí tượng'
+        tag: 'Khí tượng',
+        accent: '#0369a1'
     },
     dust: {
         id: 'dust',
         title: 'Bụi Mịn PM2.5 Tại TP.HCM',
         file: 'Dust.html',
         badge: 'Bản đồ TP.HCM',
-        tag: 'Không khí đô thị'
+        tag: 'Không khí đô thị',
+        accent: '#15803d'
     },
     fire: {
         id: 'fire',
         title: 'Cháy Rừng 2D & 3D',
         file: 'Fire.html',
         badge: '2D & 3D',
-        tag: 'Lâm nghiệp & Môi trường'
+        tag: 'Lâm nghiệp & Môi trường',
+        accent: '#c2410c'
     }
 };
 
 let currentActiveSimId = null;
 let currentBasePath = './simulations/';
+
+function filterCatalog(category) {
+    const grid = document.getElementById('sim-grid');
+    const cards = document.querySelectorAll('#sim-grid .sim-card');
+    const pills = document.querySelectorAll('.filter-pill');
+    const countLabel = document.getElementById('catalog-count-label');
+
+    pills.forEach((pill) => {
+        pill.classList.toggle('active', pill.getAttribute('data-filter') === category);
+    });
+
+    if (grid) {
+        grid.classList.toggle('is-filtered', category !== 'all');
+    }
+
+    let visibleCount = 0;
+    cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        const hasQuiz = card.getAttribute('data-quiz') === 'true';
+        const show =
+            category === 'all' ||
+            (category === 'quiz' && hasQuiz) ||
+            cardCat === category;
+
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+    });
+
+    if (countLabel) {
+        countLabel.innerText = `Hiển thị ${visibleCount} / ${cards.length} bài`;
+    }
+}
 
 async function autoDetectBasePath() {
     if (window.location.protocol.startsWith('http')) {
@@ -126,11 +164,13 @@ function launchSimulation(simId) {
     const titleEl = document.getElementById('studio-title');
     const tagEl = document.getElementById('studio-tag');
     const badgeEl = document.getElementById('studio-badge');
+    const dotEl = document.getElementById('studio-dot');
     const externalLink = document.getElementById('studio-open-external');
 
     if (titleEl) titleEl.innerText = sim.title;
     if (tagEl) tagEl.innerText = sim.tag;
     if (badgeEl) badgeEl.innerText = sim.badge;
+    if (dotEl && sim.accent) dotEl.style.background = sim.accent;
     if (externalLink) externalLink.href = currentBasePath + sim.file;
 
     const loader = document.getElementById('studio-loading');
@@ -161,7 +201,6 @@ function onFrameLoaded() {
         }, 250);
     }
 
-    // Đồng bộ giao diện Sáng / Tối hiện tại xuống iframe mô phỏng
     const frame = document.getElementById('simulation-frame');
     if (frame && frame.contentWindow && typeof getStemTheme === 'function') {
         try {

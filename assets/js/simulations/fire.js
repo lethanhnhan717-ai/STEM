@@ -2222,6 +2222,16 @@ function animate(now) {
   }
 }
 
+function toggleFireSidebar() {
+  const shell = document.getElementById('fireAppShell');
+  const btn = document.getElementById('btnToggleFireSidebar');
+  if (!shell) return;
+  const collapsed = shell.classList.toggle('sidebar-collapsed');
+  if (btn) btn.classList.toggle('active', collapsed);
+  resizeCanvases();
+  setTimeout(resizeCanvases, 100);
+}
+
 // Khởi chạy toàn bộ ứng dụng
 initKL2D();
 bindUI();

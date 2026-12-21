@@ -48,10 +48,11 @@
 }
 
 .context-card {
-  padding: 11px 13px;
+  padding: 13px 14px;
   border-radius: var(--radius-md);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  border-left: 3.5px solid var(--accent);
 }
 
 .context-card h3 {
@@ -199,11 +200,18 @@
   background: var(--bg-surface);
   color: var(--text-primary);
   border-radius: var(--radius-sm);
-  padding: 7px 9px;
+  padding: 8px 10px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.14s, border-color 0.14s, color 0.14s;
+  box-shadow: var(--shadow-xs);
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.preset-chip:active,
+.urban-tool-btn:active,
+.phi-switch-btn:active {
+  transform: translateY(1px);
 }
 
 .preset-chip {
@@ -213,14 +221,14 @@
 .preset-chip strong {
   display: block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .preset-chip span {
   display: block;
   font-size: 10.5px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -237,11 +245,12 @@
 .phi-switch-btn.active {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: none;
 }
 
 .preset-chip.active strong {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .urban-tool-btn.danger:hover {
@@ -331,7 +340,8 @@
 }
 
 .urban-kpi-card {
-  padding: 12px 15px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
 }
 
 .kpi-label {
@@ -342,10 +352,10 @@
 
 .kpi-value {
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 3px 0 2px;
+  margin: 4px 0 2px;
   font-variant-numeric: tabular-nums;
 }
 

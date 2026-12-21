@@ -6,16 +6,17 @@
   <title>Mô phỏng Vết Dầu Loang Trên Biển</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/design-system.css" />
   <link rel="stylesheet" href="../assets/css/simulations/oil.css" />
   <script src="../assets/js/theme.js"></script>
 </head>
-<body>
+<body data-accent="oil">
   <div id="loading">Đang khởi tạo mặt biển 3D...</div>
 
   <header class="ds-topbar">
     <div class="ds-brand">
+      <span class="ds-brand-dot"></span>
       <h1 class="ds-brand-title">Vết Dầu Loang Trên Biển</h1>
       <p id="status-text" class="ds-brand-sub">Nhấp nút "Đặt điểm tràn dầu" rồi chạm lên mặt nước để tạo nguồn rò rỉ</p>
     </div>
@@ -24,11 +25,15 @@
         <button type="button" class="ds-tab active" id="btn-mode-3d" onclick="setCameraView(false)">Góc nhìn 3D</button>
         <button type="button" class="ds-tab" id="btn-mode-2d" onclick="setCameraView(true)">Bản đồ 2D</button>
       </div>
-      <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Giao diện tối</button>
+      <button type="button" id="btn-toggle-oil-panel" class="ds-sidebar-toggle" onclick="toggleOilSidebar()" title="Thu gọn hoặc mở bảng điều khiển">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+        <span>Bảng điều khiển</span>
+      </button>
+      <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Tối</button>
     </div>
   </header>
 
-  <div class="oil-workspace">
+  <div class="oil-workspace" id="oilWorkspace">
     <div class="oil-stage">
       <div id="instruction">Đang bật chế độ đặt nguồn: nhấp chuột lên mặt biển để thả vết dầu.</div>
       <div id="canvas-container"></div>

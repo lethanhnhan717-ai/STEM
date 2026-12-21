@@ -6,17 +6,18 @@
   <title>Mô phỏng Đun Nước &amp; Chuyển Động Hạt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/design-system.css" />
   <link rel="stylesheet" href="../assets/css/simulations/cooking.css" />
   <script src="../assets/js/theme.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
-<body>
+<body data-accent="cooking">
   <!-- THANH TIÊU ĐỀ CỐ ĐỊNH GỌN -->
   <header id="top-header-window" class="ds-topbar">
     <div class="ds-brand">
+      <span class="ds-brand-dot"></span>
       <h1 class="ds-brand-title">Đun Nước &amp; Chuyển Động Hạt</h1>
       <p id="status-text" class="ds-brand-sub">Góc nhìn vĩ mô: Nồi nước trên bếp</p>
     </div>
@@ -37,31 +38,42 @@
     <!-- GIAO DIỆN NỒI NƯỚC (MACRO VIEW) -->
     <div id="macro-view">
       <div class="macro-card">
-        <p class="macro-instruction">Bật bếp để đun nước, hoặc nhấp trực tiếp vào lòng nồi để phóng to xem các hạt bên trong.</p>
+        <div class="macro-head">
+          <span class="macro-pill">Thí nghiệm vĩ mô · Chuyển sang 3D bất cứ lúc nào</span>
+          <h2>Đun nóng nồi nước &amp; quan sát bên trong</h2>
+          <p class="macro-instruction">Bật bếp để cấp nhiệt cho đáy nồi, hoặc nhấp trực tiếp vào lòng nước để phóng to vào buồng phân tử 3D.</p>
+        </div>
 
-        <div class="stove-container" onclick="enterMicroView()">
-          <div class="pot">
-            <div class="pot-handle-left"></div>
-            <div class="pot-handle-right"></div>
-            <div class="water">
-              <div class="water-text">
-                Nhấp vào nước để xem bên trong (3D)
-                <span>Quan sát các hạt va chạm &amp; lan truyền nhiệt</span>
+        <div class="macro-stage">
+          <div class="stove-container" onclick="enterMicroView()">
+            <div class="pot">
+              <div class="pot-rim"></div>
+              <div class="pot-handle-left"></div>
+              <div class="pot-handle-right"></div>
+              <div class="water">
+                <div class="water-surface-line"></div>
+                <div class="water-text">
+                  Nhấp vào nước để xem bên trong (3D)
+                  <span>Quan sát các hạt va chạm &amp; lan truyền nhiệt</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="stove">
-            <div class="fire" id="macro-fire">
-              <div class="flame"></div>
-              <div class="flame"></div>
-              <div class="flame"></div>
+            <div class="stove">
+              <div class="stove-knob"></div>
+              <div class="stove-knob"></div>
+              <div class="fire" id="macro-fire">
+                <div class="flame"></div>
+                <div class="flame"></div>
+                <div class="flame"></div>
+                <div class="flame"></div>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="macro-controls">
-          <button type="button" class="ds-btn ds-btn-primary" id="toggle-stove-btn" onclick="toggleStove(event)">Bật bếp đun</button>
-          <button type="button" class="ds-btn" onclick="enterMicroView()">Phóng to 3D →</button>
+          <button type="button" class="ds-btn ds-btn-primary macro-btn-lg" id="toggle-stove-btn" onclick="toggleStove(event)">Bật bếp đun</button>
+          <button type="button" class="ds-btn macro-btn-lg" onclick="enterMicroView()">Phóng to buồng hạt 3D →</button>
         </div>
       </div>
     </div>

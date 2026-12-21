@@ -6,18 +6,21 @@
   <title>Mô phỏng Cháy Rừng 2D &amp; 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/design-system.css" />
   <link rel="stylesheet" href="../assets/css/simulations/fire.css" />
   <script src="../assets/js/theme.js"></script>
 </head>
-<body>
-  <div class="app-shell">
+<body data-accent="fire">
+  <div class="app-shell" id="fireAppShell">
     <!-- BẢNG ĐIỀU KHIỂN BÊN TRÁI -->
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-row">
-          <h1>Cháy Rừng 2D &amp; 3D</h1>
+          <div class="brand-title-wrap">
+            <span class="ds-brand-dot"></span>
+            <h1>Cháy Rừng 2D &amp; 3D</h1>
+          </div>
           <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Tối</button>
         </div>
         <p>Quan sát lửa lan theo gió, sườn dốc và tàn lửa bay</p>
@@ -88,10 +91,10 @@
           <span class="sec-hint">3D: giữ Shift + Kéo</span>
         </div>
         <div class="tool-grid tool-grid-spaced" id="toolGrid">
-          <button class="tool-btn active" type="button" data-tool="ignite">Châm lửa</button>
-          <button class="tool-btn" type="button" data-tool="firebreak">Băng cản</button>
-          <button class="tool-btn" type="button" data-tool="water">Phun nước</button>
-          <button class="tool-btn" type="button" data-tool="forest">Trồng cây</button>
+          <button class="tool-btn active" type="button" data-tool="ignite"><span class="tool-dot dot-ignite"></span>Châm lửa</button>
+          <button class="tool-btn" type="button" data-tool="firebreak"><span class="tool-dot dot-break"></span>Băng cản</button>
+          <button class="tool-btn" type="button" data-tool="water"><span class="tool-dot dot-water"></span>Phun nước</button>
+          <button class="tool-btn" type="button" data-tool="forest"><span class="tool-dot dot-forest"></span>Trồng cây</button>
         </div>
         <div class="ctrl">
           <div class="ctrl-head">
@@ -227,8 +230,11 @@
 
     <!-- KHÔNG GIAN LÀM VIỆC CHÍNH BÊN PHẢI -->
     <main class="main-area">
-      <!-- THANH 5 CHỈ SỐ TRỰC QUAN -->
+      <!-- THANH 5 CHỈ SỐ TRỰC QUAN + NÚT THU GỌN SIDEBAR -->
       <header class="telemetry-bar">
+        <button type="button" id="btnToggleFireSidebar" class="ds-sidebar-toggle fire-sidebar-btn" onclick="toggleFireSidebar()" title="Thu gọn hoặc mở bảng điều khiển bên trái">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
         <div class="kpi">
           <span class="k-lbl">Thời gian</span>
           <span class="k-val" id="kpiTime">0,0<span class="k-sub">s</span></span>

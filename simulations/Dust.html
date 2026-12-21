@@ -6,17 +6,18 @@
   <title>Mô phỏng Bụi Mịn PM2.5 Tại TP.HCM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <link rel="stylesheet" href="../assets/css/design-system.css" />
   <link rel="stylesheet" href="../assets/css/simulations/dust.css" />
   <script src="../assets/js/theme.js"></script>
 </head>
-<body>
+<body data-accent="dust">
   <!-- THANH TIÊU ĐỀ TRÊN CÙNG (GỌN, KHÔNG CHỨA PHƯƠNG TRÌNH) -->
   <header class="ds-topbar">
     <div class="ds-brand">
+      <span class="ds-brand-dot"></span>
       <h1 class="ds-brand-title">Bụi Mịn PM2.5 Tại TP.HCM</h1>
       <p class="ds-brand-sub">Khảo sát phát tán khói bụi theo hướng gió, xe cộ, cao ốc và mưa rào</p>
     </div>
@@ -29,13 +30,17 @@
           <span id="quizBadgeCounter" class="ds-badge">0/5</span>
         </button>
       </div>
-      <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Giao diện tối</button>
+      <button type="button" id="btnToggleDustSidebar" class="ds-sidebar-toggle" onclick="window.toggleDustSidebar()" title="Thu gọn hoặc mở cột công cụ bên trái">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span>Bảng điều khiển</span>
+      </button>
+      <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Tối</button>
     </div>
   </header>
 
   <!-- ==================== VIEW 1: BẢN ĐỒ MÔ PHỎNG ==================== -->
   <div id="simViewContainer" class="dust-page">
-    <main class="dust-grid">
+    <main class="dust-grid" id="dustGrid">
       <!-- CỘT TRÁI: CÔNG CỤ BẢN ĐỒ & THỜI TIẾT -->
       <aside class="dust-sidebar">
         <!-- THẺ 1: CÔNG CỤ TƯƠNG TÁC & KỊCH BẢN -->
@@ -50,10 +55,22 @@
 
           <!-- 4 Chế độ tương tác trên bản đồ -->
           <div class="mode-grid" role="group" aria-label="Chế độ tương tác bản đồ">
-            <button type="button" data-mode="station" class="mode-select-btn active-station">Trạm đo AQI</button>
-            <button type="button" data-mode="static_source" class="mode-select-btn">Nguồn cố định</button>
-            <button type="button" data-mode="mobile_source" class="mode-select-btn">Xe / Tàu chạy</button>
-            <button type="button" data-mode="building" class="mode-select-btn">Vẽ tòa nhà</button>
+            <button type="button" data-mode="station" class="mode-select-btn active-station">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Trạm đo AQI</span>
+            </button>
+            <button type="button" data-mode="static_source" class="mode-select-btn">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"></path><path d="M4 20V10l6 4V10l6 4V6h4v14"></path></svg>
+              <span>Nguồn cố định</span>
+            </button>
+            <button type="button" data-mode="mobile_source" class="mode-select-btn">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              <span>Xe / Tàu chạy</span>
+            </button>
+            <button type="button" data-mode="building" class="mode-select-btn">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"></path></svg>
+              <span>Vẽ tòa nhà</span>
+            </button>
           </div>
 
           <p id="interactionHintText" class="hint-box">
@@ -327,6 +344,21 @@
                 </div>
               </div>
               <span id="stationAqiBadge" class="aqi-status aqi-mod">Trung bình</span>
+            </div>
+
+            <div class="aqi-meter-wrap" aria-label="Thang đo mức độ bụi mịn PM2.5">
+              <div class="aqi-meter-bar">
+                <span class="aqi-seg-good"></span>
+                <span class="aqi-seg-mod"></span>
+                <span class="aqi-seg-poor"></span>
+                <span class="aqi-seg-bad"></span>
+                <span class="aqi-seg-vbad"></span>
+                <span class="aqi-seg-haz"></span>
+                <div id="aqiMeterMarker" class="aqi-meter-marker" style="left: 16%;"></div>
+              </div>
+              <div class="aqi-meter-ticks">
+                <span>0</span><span>25</span><span>50</span><span>100</span><span>150</span><span>250+</span>
+              </div>
             </div>
 
             <p id="stationHealthAdvice" class="station-advice">

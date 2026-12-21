@@ -659,4 +659,14 @@ function animate() {
     renderer.render(scene, camera);
 }
 
+window.toggleOilSidebar = function() {
+    const ws = document.getElementById('oilWorkspace');
+    const btn = document.getElementById('btn-toggle-oil-panel');
+    if (!ws) return;
+    const collapsed = ws.classList.toggle('sidebar-collapsed');
+    if (btn) btn.classList.toggle('active', collapsed);
+    onWindowResize();
+    setTimeout(onWindowResize, 120);
+};
+
 window.onload = init;

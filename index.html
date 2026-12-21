@@ -7,7 +7,7 @@
   <meta name="description" content="Tập hợp 6 mô phỏng trực quan phục vụ giảng dạy STEM: Đun nước, Bước đi ngẫu nhiên, Vết dầu loang, Quỹ đạo bão, Bụi mịn TP.HCM và Cháy rừng." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/design-system.css" />
   <link rel="stylesheet" href="./assets/css/portal.css" />
   <script src="./assets/js/theme.js"></script>
@@ -18,18 +18,26 @@
     <header class="portal-header">
       <div class="portal-header-inner">
         <div class="portal-logo" onclick="switchViewMode('hub')">
-          <span class="portal-logo-mark">ST</span>
-          <span class="portal-logo-title">Mô phỏng STEM</span>
+          <span class="portal-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+            </svg>
+          </span>
+          <div class="portal-logo-text">
+            <span class="portal-logo-title">STEM Studio</span>
+            <span class="portal-logo-sub">Mô phỏng tương tác</span>
+          </div>
         </div>
 
         <nav class="portal-nav" aria-label="Danh mục mô phỏng">
           <button id="nav-hub" type="button" onclick="switchViewMode('hub')" class="nav-btn active">Tổng quan</button>
+          <button id="nav-dust" type="button" onclick="launchSimulation('dust')" class="nav-btn">Bụi mịn TP.HCM</button>
+          <button id="nav-fire" type="button" onclick="launchSimulation('fire')" class="nav-btn">Cháy rừng</button>
           <button id="nav-cooking" type="button" onclick="launchSimulation('cooking')" class="nav-btn">Đun nước</button>
           <button id="nav-drunk" type="button" onclick="launchSimulation('drunk')" class="nav-btn">Bước đi ngẫu nhiên</button>
           <button id="nav-oil" type="button" onclick="launchSimulation('oil')" class="nav-btn">Vết dầu loang</button>
           <button id="nav-weather" type="button" onclick="launchSimulation('weather')" class="nav-btn">Quỹ đạo bão</button>
-          <button id="nav-dust" type="button" onclick="launchSimulation('dust')" class="nav-btn">Bụi mịn TP.HCM</button>
-          <button id="nav-fire" type="button" onclick="launchSimulation('fire')" class="nav-btn">Cháy rừng</button>
         </nav>
 
         <div class="portal-actions">
@@ -37,160 +45,340 @@
             <span class="status-dot"></span>
             <span>Lớp học LAN</span>
           </button>
-          <button type="button" onclick="toggleModal('githubModal')" class="ds-btn ds-btn-sm">Hướng dẫn cài đặt</button>
-          <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Giao diện tối</button>
+          <button type="button" onclick="toggleModal('githubModal')" class="ds-btn ds-btn-sm">Hướng dẫn</button>
+          <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Tối</button>
         </div>
       </div>
     </header>
 
-    <!-- ==================== VIEW 1: TRANG TỔNG QUAN ==================== -->
+    <!-- ==================== VIEW 1: TRANG TỔNG QUAN (BENTO STUDIO) ==================== -->
     <main id="view-hub" class="portal-hub">
-      <section class="portal-hero">
-        <div class="portal-eyebrow">Tài liệu thực hành trực quan</div>
-        <h1>Quan sát các hiện tượng tự nhiên qua mô phỏng tương tác</h1>
-        <p>
-          Chọn một bài thực hành bên dưới để thử thay đổi các yếu tố như nhiệt độ, hướng gió, địa hình hay mật độ xe cộ và quan sát trực tiếp hiện tượng diễn ra theo thời gian thực.
-        </p>
+      <section class="portal-hero-wrap">
+        <div class="portal-hero-grid">
+          <div class="portal-hero-copy">
+            <div class="portal-eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Phòng thí nghiệm STEM trực quan</span>
+            </div>
+            <h1>Quan sát các hiện tượng tự nhiên qua mô phỏng tương tác</h1>
+            <p>
+              Trực tiếp điều chỉnh nhiệt độ, hướng gió, địa hình hay mật độ xe cộ để quan sát hiện tượng diễn ra theo thời gian thực ngay trên trình duyệt — dùng cho tự học và trình chiếu lớp học.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" onclick="launchSimulation('dust')" class="ds-btn ds-btn-primary hero-btn-lg">
+                <span>Mở bài nổi bật: Bụi mịn TP.HCM</span>
+                <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+              <button type="button" onclick="toggleModal('lanModal')" class="ds-btn hero-btn-lg">
+                <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                <span>Chế độ lớp học LAN</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-summary-card" aria-label="Tóm tắt nền tảng">
+            <div class="hero-stats-row">
+              <div class="hero-stat">
+                <span class="hero-stat-num tabular-nums">06</span>
+                <span class="hero-stat-label">Mô phỏng 2D &amp; 3D</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num tabular-nums">03</span>
+                <span class="hero-stat-label">Phiếu dự đoán bài học</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num">LAN</span>
+                <span class="hero-stat-label">Đồng bộ điện thoại HS</span>
+              </div>
+            </div>
+
+            <div class="hero-quick-list">
+              <div class="hero-quick-head">Mở nhanh bài thí nghiệm</div>
+              <div class="hero-quick-chips">
+                <button type="button" class="quick-chip" data-accent="dust" onclick="launchSimulation('dust')"><span class="q-dot"></span>Bụi mịn TP.HCM</button>
+                <button type="button" class="quick-chip" data-accent="fire" onclick="launchSimulation('fire')"><span class="q-dot"></span>Cháy rừng</button>
+                <button type="button" class="quick-chip" data-accent="cooking" onclick="launchSimulation('cooking')"><span class="q-dot"></span>Đun nước</button>
+                <button type="button" class="quick-chip" data-accent="drunk" onclick="launchSimulation('drunk')"><span class="q-dot"></span>Bước đi ngẫu nhiên</button>
+                <button type="button" class="quick-chip" data-accent="oil" onclick="launchSimulation('oil')"><span class="q-dot"></span>Vết dầu loang</button>
+                <button type="button" class="quick-chip" data-accent="weather" onclick="launchSimulation('weather')"><span class="q-dot"></span>Quỹ đạo bão</button>
+              </div>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <section>
-        <div class="catalog-head">
-          <h2>Danh sách bài thí nghiệm (6 bài)</h2>
-          <span class="catalog-meta" id="path-indicator">Thư mục: ./simulations/</span>
+      <!-- DANH MỤC BENTO GRID + BỘ LỌC -->
+      <section class="catalog-section">
+        <div class="catalog-toolbar">
+          <div class="catalog-title-group">
+            <h2>Thư viện mô phỏng</h2>
+            <span class="catalog-count" id="catalog-count-label">Hiển thị 6 / 6 bài</span>
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Lọc theo chủ đề">
+            <button type="button" class="filter-pill active" data-filter="all" onclick="filterCatalog('all')">Tất cả (6)</button>
+            <button type="button" class="filter-pill" data-filter="environment" onclick="filterCatalog('environment')">Môi trường &amp; Khí tượng</button>
+            <button type="button" class="filter-pill" data-filter="physics" onclick="filterCatalog('physics')">Vật lý &amp; Nhiệt</button>
+            <button type="button" class="filter-pill" data-filter="probability" onclick="filterCatalog('probability')">Xác suất</button>
+            <button type="button" class="filter-pill" data-filter="quiz" onclick="filterCatalog('quiz')">Có phiếu dự đoán</button>
+          </div>
         </div>
 
-        <div class="sim-grid">
-          <!-- BÀI 1: COOKING -->
-          <article class="sim-card">
-            <div>
+        <div id="sim-grid" class="bento-grid">
+          <!-- ===== NỔI BẬT 1: BỤI MỊN PM2.5 TP.HCM (SPAN 6) ===== -->
+          <article class="sim-card sim-card-featured" data-accent="dust" data-category="environment" data-quiz="true">
+            <div class="sim-thumb" onclick="launchSimulation('dust')" role="button" tabindex="0" aria-label="Mở mô phỏng Bụi Mịn PM2.5 Tại TP.HCM">
+              <svg class="sim-svg" viewBox="0 0 460 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Nền bản đồ lưới tinh tế -->
+                <path class="svg-grid" d="M20 40H440M20 80H440M20 120H440M20 160H440M90 15V175M170 15V175M250 15V175M330 15V175M410 15V175" stroke-width="1"/>
+                <!-- Dòng sông Sài Gòn uốn lượn -->
+                <path class="svg-water" d="M-10 154 C 70 142, 130 174, 215 150 C 295 128, 365 156, 470 132" stroke-width="18" stroke-linecap="round"/>
+                <!-- Đám mây bụi mịn lan tỏa theo chiều gió -->
+                <ellipse class="svg-plume-soft" cx="255" cy="94" rx="145" ry="44" transform="rotate(-7 255 94)"/>
+                <ellipse class="svg-plume-mid" cx="195" cy="100" rx="86" ry="27" transform="rotate(-7 195 100)"/>
+                <ellipse class="svg-plume-core" cx="136" cy="106" rx="34" ry="14" transform="rotate(-7 136 106)"/>
+                <!-- Luồng gió lùa qua khe cao ốc -->
+                <path class="svg-flow" d="M52 108 C 115 102, 162 96, 210 72 C 254 50, 320 56, 405 48" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+                <path class="svg-flow" d="M62 126 C 140 120, 198 118, 260 112 C 318 106, 366 94, 418 88" stroke-width="2" stroke-linecap="round"/>
+                <polyline class="svg-flow" points="396,42 408,48 397,55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Các khối tòa nhà cao ốc tối giản -->
+                <rect class="svg-building" x="206" y="76" width="24" height="58" rx="4"/>
+                <rect class="svg-building-top" x="210" y="84" width="6" height="4" rx="1"/><rect class="svg-building-top" x="220" y="84" width="6" height="4" rx="1"/>
+                <rect class="svg-building-top" x="210" y="94" width="6" height="4" rx="1"/><rect class="svg-building-top" x="220" y="94" width="6" height="4" rx="1"/>
+                <rect class="svg-building" x="242" y="54" width="28" height="80" rx="4"/>
+                <rect class="svg-building-top" x="247" y="64" width="7" height="4" rx="1"/><rect class="svg-building-top" x="258" y="64" width="7" height="4" rx="1"/>
+                <rect class="svg-building-top" x="247" y="75" width="7" height="4" rx="1"/><rect class="svg-building-top" x="258" y="75" width="7" height="4" rx="1"/>
+                <rect class="svg-building" x="282" y="86" width="22" height="48" rx="4"/>
+                <!-- Điểm nguồn thải & Trạm đo AQI -->
+                <circle class="svg-accent-fill" cx="122" cy="108" r="7"/>
+                <circle class="svg-accent-ring" cx="122" cy="108" r="14" stroke-width="1.5"/>
+                <g transform="translate(342, 62)">
+                  <rect class="svg-pill" x="0" y="0" width="78" height="26" rx="13"/>
+                  <circle class="svg-accent-fill" cx="14" cy="13" r="4"/>
+                  <text class="svg-label" x="24" y="17">AQI 68</text>
+                </g>
+              </svg>
+              <span class="thumb-pill">Nổi bật · Bản đồ GIS</span>
+            </div>
+
+            <div class="sim-body">
+              <div class="sim-card-top">
+                <span class="sim-category">Không khí đô thị</span>
+                <span class="sim-mode-tag">Bản đồ TP.HCM · 5 câu hỏi</span>
+              </div>
+              <h3>Bụi Mịn PM2.5 Tại TP.HCM</h3>
+              <p class="sim-desc">
+                Khảo sát khói bụi từ cảng, nhà máy và dòng xe di chuyển qua các quận TP.HCM — bị giữ lại giữa hẻm cao ốc hoặc được mưa rào rửa trôi.
+              </p>
+              <ul class="sim-points">
+                <li>Đặt trạm đo AQI, vẽ cao ốc chắn gió và thả tuyến xe chạy</li>
+                <li>Kèm 5 câu hỏi dự đoán chất lượng không khí đô thị</li>
+              </ul>
+              <div class="sim-card-actions">
+                <button type="button" onclick="launchSimulation('dust')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
+                <a id="link-direct-dust" href="./simulations/Dust.html" target="_blank" class="ds-btn">Tab mới ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== NỔI BẬT 2: CHÁY RỪNG 2D & 3D (SPAN 6) ===== -->
+          <article class="sim-card sim-card-featured" data-accent="fire" data-category="environment" data-quiz="false">
+            <div class="sim-thumb" onclick="launchSimulation('fire')" role="button" tabindex="0" aria-label="Mở mô phỏng Cháy Rừng 2D và 3D">
+              <svg class="sim-svg" viewBox="0 0 460 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Đường đồng mức địa hình đồi núi -->
+                <path class="svg-contour" d="M-10 160 C 90 120, 170 40, 265 44 C 350 48, 405 110, 470 135" stroke-width="1.5"/>
+                <path class="svg-contour" d="M25 178 C 115 135, 182 68, 262 72 C 332 76, 382 126, 445 154" stroke-width="1.5"/>
+                <path class="svg-contour" d="M85 186 C 155 148, 200 98, 260 100 C 315 102, 354 140, 405 166" stroke-width="1.4"/>
+                <!-- Đường băng cản lửa cắt ngang sườn đồi -->
+                <path class="svg-firebreak" d="M276 26 L 308 168" stroke-width="9" stroke-linecap="round"/>
+                <!-- Vùng cháy & Tuyến lửa tiến lên đỉnh dốc -->
+                <path class="svg-plume-soft" d="M78 138 C 92 84, 154 56, 218 68 C 254 75, 264 114, 240 144 C 212 174, 108 176, 78 138 Z"/>
+                <path class="svg-plume-mid" d="M126 130 C 142 88, 188 72, 232 82 C 258 88, 264 118, 242 138 C 216 160, 140 158, 126 130 Z"/>
+                <path class="svg-accent-stroke" d="M214 66 C 246 72, 265 98, 256 128 C 248 150, 224 162, 198 164" stroke-width="4" stroke-linecap="round"/>
+                <!-- Tàn lửa bay vượt băng cản theo chiều gió -->
+                <path class="svg-flow" d="M252 84 C 288 68, 326 68, 356 80" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <circle class="svg-accent-fill" cx="348" cy="78" r="4"/>
+                <circle class="svg-accent-fill" cx="372" cy="96" r="3"/>
+                <circle class="svg-accent-fill" cx="326" cy="60" r="2.8"/>
+                <!-- Cây rừng phía trước chưa cháy -->
+                <g class="svg-tree">
+                  <polygon points="366,120 356,142 376,142"/>
+                  <polygon points="392,110 380,136 404,136"/>
+                  <polygon points="418,124 408,146 428,146"/>
+                </g>
+                <g transform="translate(328, 24)">
+                  <rect class="svg-pill" x="0" y="0" width="96" height="26" rx="13"/>
+                  <circle class="svg-accent-fill" cx="14" cy="13" r="4"/>
+                  <text class="svg-label" x="24" y="17">Gió 9 m/s</text>
+                </g>
+              </svg>
+              <span class="thumb-pill">Nổi bật · 2D + 3D</span>
+            </div>
+
+            <div class="sim-body">
+              <div class="sim-card-top">
+                <span class="sim-category">Lâm nghiệp &amp; Môi trường</span>
+                <span class="sim-mode-tag">2D &amp; 3D · 6 kịch bản</span>
+              </div>
+              <h3>Cháy Rừng 2D &amp; 3D</h3>
+              <p class="sim-desc">
+                Quan sát lửa lan nhanh lên sườn dốc theo chiều gió, tàn lửa bay vượt qua đường băng cản lửa và tác động của độ ẩm thảm thực vật.
+              </p>
+              <ul class="sim-points">
+                <li>Đồng bộ bản đồ nhiệt 2D với rừng cây địa hình 3D trực tiếp</li>
+                <li>Cọ châm lửa, ủi đường băng cản lửa, phun nước và trồng cây</li>
+              </ul>
+              <div class="sim-card-actions">
+                <button type="button" onclick="launchSimulation('fire')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
+                <a id="link-direct-fire" href="./simulations/Fire.html" target="_blank" class="ds-btn">Tab mới ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== BÀI 3: ĐUN NƯỚC & CHUYỂN ĐỘNG HẠT (SPAN 3) ===== -->
+          <article class="sim-card" data-accent="cooking" data-category="physics" data-quiz="true">
+            <div class="sim-thumb sim-thumb-compact" onclick="launchSimulation('cooking')" role="button" tabindex="0" aria-label="Mở mô phỏng Đun Nước và Chuyển Động Hạt">
+              <svg class="sim-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Khung buồng nước tối giản -->
+                <rect class="svg-container-box" x="62" y="24" width="156" height="86" rx="12" stroke-width="2"/>
+                <rect class="svg-plume-soft" x="66" y="72" width="148" height="34" rx="8"/>
+                <!-- Vệt chuyển động Brown ziczac -->
+                <polyline class="svg-accent-stroke" points="94,86 116,66 108,46 138,52 152,38 176,58 166,78 192,68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Các hạt phân tử -->
+                <circle class="svg-accent-fill" cx="94" cy="86" r="5"/>
+                <circle class="svg-accent-fill" cx="152" cy="38" r="5.5"/>
+                <circle class="svg-accent-fill" cx="192" cy="68" r="4.5"/>
+                <circle class="svg-dot-muted" cx="122" cy="84" r="4"/>
+                <circle class="svg-dot-muted" cx="144" cy="76" r="4"/>
+                <circle class="svg-dot-muted" cx="88" cy="52" r="3.5"/>
+                <circle class="svg-dot-muted" cx="188" cy="42" r="3.5"/>
+                <!-- Thanh nhiệt dưới đáy nồi -->
+                <rect class="svg-accent-fill" x="92" y="118" width="96" height="6" rx="3"/>
+              </svg>
+            </div>
+
+            <div class="sim-body">
               <div class="sim-card-top">
                 <span class="sim-category">Nhiệt học</span>
-                <span class="sim-mode-tag">Vĩ mô &amp; 3D</span>
+                <span class="sim-mode-tag">3D · 5 câu hỏi</span>
               </div>
               <h3>Đun Nước &amp; Chuyển Động Hạt</h3>
               <p class="sim-desc">
-                Bật bếp đun nồi nước và phóng to vào bên trong để xem nhiệt lan từ đáy lên mặt nước làm các hạt chuyển động nhanh và va chạm mạnh hơn như thế nào.
+                Bật bếp đun nồi nước và phóng to vào bên trong xem các hạt tăng tốc, va chạm và truyền nhiệt từ đáy lên mặt thoáng.
               </p>
-              <ul class="sim-points">
-                <li>Chuyển đổi giữa góc nhìn nồi nước và buồng hạt 3D</li>
-                <li>Kèm 5 câu hỏi dự đoán trước khi làm thí nghiệm</li>
-              </ul>
-            </div>
-            <div class="sim-card-actions">
-              <button type="button" onclick="launchSimulation('cooking')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
-              <a id="link-direct-cooking" href="./simulations/Cooking.html" target="_blank" class="ds-btn">Tab mới ↗</a>
+              <div class="sim-card-actions">
+                <button type="button" onclick="launchSimulation('cooking')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
+                <a id="link-direct-cooking" href="./simulations/Cooking.html" target="_blank" class="ds-btn">↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- BÀI 2: DRUNK -->
-          <article class="sim-card">
-            <div>
+          <!-- ===== BÀI 4: BƯỚC ĐI NGẪU NHIÊN (SPAN 3) ===== -->
+          <article class="sim-card" data-accent="drunk" data-category="probability" data-quiz="true">
+            <div class="sim-thumb sim-thumb-compact" onclick="launchSimulation('drunk')" role="button" tabindex="0" aria-label="Mở mô phỏng Bước Đi Ngẫu Nhiên">
+              <svg class="sim-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Lưới tọa độ & vòng bán kính khuếch tán -->
+                <path class="svg-grid" d="M40 70H240M140 16V124" stroke-width="1.2"/>
+                <circle class="svg-contour" cx="140" cy="70" r="24" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle class="svg-contour" cx="140" cy="70" r="48" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Quỹ đạo ziczac phụ -->
+                <polyline class="svg-flow" points="140,70 126,70 126,56 112,56 112,84 96,84 96,66 84,66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Quỹ đạo ziczac chính -->
+                <polyline class="svg-accent-stroke" points="140,70 156,70 156,52 174,52 174,78 192,78 192,46 212,46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Điểm gốc & điểm dừng -->
+                <circle class="svg-ink-fill" cx="140" cy="70" r="4.5"/>
+                <circle class="svg-accent-fill" cx="212" cy="46" r="5"/>
+                <circle class="svg-accent-ring" cx="212" cy="46" r="10" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+            <div class="sim-body">
               <div class="sim-card-top">
                 <span class="sim-category">Xác suất &amp; Đô thị</span>
-                <span class="sim-mode-tag">1D / 2D / 3D</span>
+                <span class="sim-mode-tag">1D–3D · 5 câu hỏi</span>
               </div>
               <h3>Bước Đi Ngẫu Nhiên</h3>
               <p class="sim-desc">
-                Theo dõi đường đi ngẫu nhiên trong hẻm hẹp, quảng trường, không gian 3 chiều và bài toán tìm đường về nhà qua các dãy phố có vật cản.
+                Theo dõi chuyển động ngẫu nhiên trong hẻm 1D, quảng trường 2D, không trung 3D và đường phố có tường chắn.
               </p>
-              <ul class="sim-points">
-                <li>Tự vẽ tường chắn, đặt điểm xuất phát và đích đến</li>
-                <li>Kèm 5 câu hỏi dự đoán quy luật di chuyển</li>
-              </ul>
-            </div>
-            <div class="sim-card-actions">
-              <button type="button" onclick="launchSimulation('drunk')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
-              <a id="link-direct-drunk" href="./simulations/Drunk.html" target="_blank" class="ds-btn">Tab mới ↗</a>
+              <div class="sim-card-actions">
+                <button type="button" onclick="launchSimulation('drunk')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
+                <a id="link-direct-drunk" href="./simulations/Drunk.html" target="_blank" class="ds-btn">↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- BÀI 3: OIL -->
-          <article class="sim-card">
-            <div>
+          <!-- ===== BÀI 5: VẾT DẦU LOANG TRÊN BIỂN (SPAN 3) ===== -->
+          <article class="sim-card" data-accent="oil" data-category="environment" data-quiz="false">
+            <div class="sim-thumb sim-thumb-compact" onclick="launchSimulation('oil')" role="button" tabindex="0" aria-label="Mở mô phỏng Vết Dầu Loang Trên Biển">
+              <svg class="sim-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Sóng mặt biển tối giản -->
+                <path class="svg-contour" d="M26 42 Q 52 34, 78 42 T 130 42 T 182 42 T 234 42" stroke-width="1.5" stroke-linecap="round"/>
+                <path class="svg-contour" d="M38 106 Q 64 98, 90 106 T 142 106 T 194 106 T 246 106" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Váng dầu loang theo dòng hải lưu -->
+                <path class="svg-plume-soft" d="M62 78 C 68 52, 118 44, 174 54 C 216 62, 236 74, 224 88 C 210 102, 148 104, 102 96 C 72 91, 58 88, 62 78 Z"/>
+                <path class="svg-plume-mid" d="M76 76 C 84 60, 118 56, 152 62 C 180 68, 190 78, 176 86 C 158 94, 114 92, 90 86 C 76 82, 72 82, 76 76 Z"/>
+                <!-- Mũi tên hướng dòng chảy -->
+                <path class="svg-accent-stroke" d="M84 74 C 122 68, 168 70, 214 78" stroke-width="2.2" stroke-linecap="round"/>
+                <polyline class="svg-accent-stroke" points="205,71 216,78 204,84" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="svg-accent-fill" cx="84" cy="74" r="5"/>
+              </svg>
+            </div>
+
+            <div class="sim-body">
               <div class="sim-card-top">
                 <span class="sim-category">Môi trường biển</span>
                 <span class="sim-mode-tag">3D &amp; Bản đồ</span>
               </div>
               <h3>Vết Dầu Loang Trên Biển</h3>
               <p class="sim-desc">
-                Chạm lên mặt biển để tạo điểm rò rỉ dầu và quan sát váng dầu vừa trôi theo dòng hải lưu và gió, vừa loang rộng dần trên mặt nước.
+                Chạm lên mặt biển để thả nguồn rò rỉ dầu và quan sát váng dầu trôi theo dòng hải lưu, gió và sóng cuộn rối.
               </p>
-              <ul class="sim-points">
-                <li>Chuyển nhanh góc nhìn mặt biển 3D và bản đồ từ trên cao</li>
-                <li>Điều chỉnh dòng chảy, sức gió và mức độ xáo trộn</li>
-              </ul>
-            </div>
-            <div class="sim-card-actions">
-              <button type="button" onclick="launchSimulation('oil')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
-              <a id="link-direct-oil" href="./simulations/Oil.html" target="_blank" class="ds-btn">Tab mới ↗</a>
+              <div class="sim-card-actions">
+                <button type="button" onclick="launchSimulation('oil')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
+                <a id="link-direct-oil" href="./simulations/Oil.html" target="_blank" class="ds-btn">↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- BÀI 4: WEATHER -->
-          <article class="sim-card">
-            <div>
+          <!-- ===== BÀI 6: QUỸ ĐẠO BÃO 3D (SPAN 3) ===== -->
+          <article class="sim-card" data-accent="weather" data-category="environment" data-quiz="false">
+            <div class="sim-thumb sim-thumb-compact" onclick="launchSimulation('weather')" role="button" tabindex="0" aria-label="Mở mô phỏng Quỹ Đạo Bão 3D">
+              <svg class="sim-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Quả địa cầu tối giản -->
+                <circle class="svg-container-box" cx="140" cy="72" r="50" stroke-width="1.8"/>
+                <ellipse class="svg-grid" cx="140" cy="72" rx="26" ry="50" stroke-width="1.2"/>
+                <path class="svg-grid" d="M92 56 H188 M92 88 H188" stroke-width="1.2"/>
+                <!-- Hình nón bất định & chùm đường dự báo bão -->
+                <path class="svg-plume-soft" d="M174 90 C 154 76, 134 54, 114 34 L 96 52 C 122 68, 150 82, 174 90 Z"/>
+                <path class="svg-flow" d="M174 90 C 152 72, 134 56, 116 36" stroke-width="1.5" stroke-linecap="round"/>
+                <path class="svg-flow" d="M174 90 C 148 80, 126 68, 102 52" stroke-width="1.5" stroke-linecap="round"/>
+                <path class="svg-accent-stroke" d="M174 90 C 150 76, 130 62, 108 44" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Tâm bão xoáy -->
+                <circle class="svg-accent-fill" cx="174" cy="90" r="5.5"/>
+                <circle class="svg-accent-ring" cx="174" cy="90" r="11" stroke-width="1.6" stroke-dasharray="5 3"/>
+              </svg>
+            </div>
+
+            <div class="sim-body">
               <div class="sim-card-top">
                 <span class="sim-category">Khí tượng</span>
                 <span class="sim-mode-tag">Quả địa cầu 3D</span>
               </div>
               <h3>Quỹ Đạo Bão 3D</h3>
               <p class="sim-desc">
-                Nhấp vào đại dương trên quả địa cầu để tạo tâm bão và xem chùm đường đi dự báo tỏa rộng theo thời gian khi thời tiết có độ bất định.
+                Nhấp vào đại dương trên quả địa cầu để tạo tâm bão và xem chùm đường dự báo tỏa rộng theo thời gian.
               </p>
-              <ul class="sim-points">
-                <li>Xoay và phóng to quả địa cầu 3D tự do</li>
-                <li>Thay đổi gió dẫn hướng, độ lệch cực và số ngày dự báo</li>
-              </ul>
-            </div>
-            <div class="sim-card-actions">
-              <button type="button" onclick="launchSimulation('weather')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
-              <a id="link-direct-weather" href="./simulations/WeatherForecast.html" target="_blank" class="ds-btn">Tab mới ↗</a>
-            </div>
-          </article>
-
-          <!-- BÀI 5: DUST -->
-          <article class="sim-card">
-            <div>
-              <div class="sim-card-top">
-                <span class="sim-category">Không khí đô thị</span>
-                <span class="sim-mode-tag">Bản đồ TP.HCM</span>
+              <div class="sim-card-actions">
+                <button type="button" onclick="launchSimulation('weather')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
+                <a id="link-direct-weather" href="./simulations/WeatherForecast.html" target="_blank" class="ds-btn">↗</a>
               </div>
-              <h3>Bụi Mịn PM2.5 Tại TP.HCM</h3>
-              <p class="sim-desc">
-                Khảo sát khói bụi từ cảng, nhà máy và xe cộ phát tán qua các quận của TP.HCM, bị giữ lại giữa các dãy nhà cao tầng hoặc được mưa rửa trôi.
-              </p>
-              <ul class="sim-points">
-                <li>Đặt trạm đo AQI, vẽ tòa nhà và thả tuyến xe/tàu di chuyển</li>
-                <li>Kèm 5 câu hỏi dự đoán chất lượng không khí đô thị</li>
-              </ul>
-            </div>
-            <div class="sim-card-actions">
-              <button type="button" onclick="launchSimulation('dust')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
-              <a id="link-direct-dust" href="./simulations/Dust.html" target="_blank" class="ds-btn">Tab mới ↗</a>
             </div>
           </article>
+        </div>
 
-          <!-- BÀI 6: FIRE -->
-          <article class="sim-card">
-            <div>
-              <div class="sim-card-top">
-                <span class="sim-category">Lâm nghiệp &amp; Môi trường</span>
-                <span class="sim-mode-tag">2D &amp; 3D</span>
-              </div>
-              <h3>Cháy Rừng 2D &amp; 3D</h3>
-              <p class="sim-desc">
-                Quan sát đám cháy rừng lan nhanh lên sườn dốc theo chiều gió, hiện tượng tàn lửa bay vượt qua đường băng cản lửa và tác động của độ ẩm rừng.
-              </p>
-              <ul class="sim-points">
-                <li>Đồng bộ bản đồ 2D và rừng cây 3D với 6 kịch bản thực tế</li>
-                <li>Dùng cọ châm lửa, ủi băng cản lửa, phun nước, trồng rừng</li>
-              </ul>
-            </div>
-            <div class="sim-card-actions">
-              <button type="button" onclick="launchSimulation('fire')" class="ds-btn ds-btn-primary">Mở mô phỏng</button>
-              <a id="link-direct-fire" href="./simulations/Fire.html" target="_blank" class="ds-btn">Tab mới ↗</a>
-            </div>
-          </article>
+        <div class="catalog-foot-meta">
+          <span id="path-indicator">Thư mục: ./simulations/</span>
         </div>
       </section>
     </main>
@@ -199,25 +387,43 @@
     <div id="view-studio" class="studio-view hidden">
       <div class="studio-toolbar">
         <div class="studio-left">
-          <button type="button" onclick="switchViewMode('hub')" class="ds-btn ds-btn-sm">← Danh mục</button>
+          <button type="button" onclick="switchViewMode('hub')" class="ds-btn ds-btn-sm">
+            <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Danh mục</span>
+          </button>
           <div class="studio-divider"></div>
-          <div>
-            <div class="studio-meta-title">
-              <h2 id="studio-title">Đun Nước &amp; Chuyển Động Hạt</h2>
-              <span id="studio-badge" class="ds-badge ds-badge-neutral">Vĩ mô &amp; 3D</span>
+          <div class="studio-meta-wrap">
+            <span id="studio-dot" class="studio-accent-dot"></span>
+            <div>
+              <div class="studio-meta-title">
+                <h2 id="studio-title">Đun Nước &amp; Chuyển Động Hạt</h2>
+                <span id="studio-badge" class="ds-badge ds-badge-neutral">Vĩ mô &amp; 3D</span>
+              </div>
+              <p id="studio-tag" class="studio-meta-tag">Nhiệt học</p>
             </div>
-            <p id="studio-tag" class="studio-meta-tag">Nhiệt học</p>
           </div>
         </div>
 
         <div class="studio-right">
-          <div class="device-switcher">
-            <button type="button" onclick="setStudioDevice('desktop')" id="dev-desktop" class="dev-btn active">Máy tính</button>
-            <button type="button" onclick="setStudioDevice('tablet')" id="dev-tablet" class="dev-btn">Máy tính bảng</button>
-            <button type="button" onclick="setStudioDevice('mobile')" id="dev-mobile" class="dev-btn">Điện thoại</button>
+          <div class="device-switcher" role="group" aria-label="Kích thước khung xem trước">
+            <button type="button" onclick="setStudioDevice('desktop')" id="dev-desktop" class="dev-btn active" title="Khung máy tính">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span>Máy tính</span>
+            </button>
+            <button type="button" onclick="setStudioDevice('tablet')" id="dev-tablet" class="dev-btn" title="Khung máy tính bảng">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              <span>Tablet</span>
+            </button>
+            <button type="button" onclick="setStudioDevice('mobile')" id="dev-mobile" class="dev-btn" title="Khung điện thoại">
+              <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              <span>Di động</span>
+            </button>
           </div>
-          <button type="button" onclick="reloadActiveSimulation()" class="ds-btn ds-btn-sm">Tải lại</button>
-          <a id="studio-open-external" href="#" target="_blank" class="ds-btn ds-btn-sm">Mở tab riêng ↗</a>
+          <button type="button" onclick="reloadActiveSimulation()" class="ds-btn ds-btn-sm" title="Tải lại mô phỏng">
+            <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <span>Tải lại</span>
+          </button>
+          <a id="studio-open-external" href="#" target="_blank" class="ds-btn ds-btn-sm">Tab riêng ↗</a>
           <button type="button" onclick="toggleStudioFullscreen()" class="ds-btn ds-btn-primary ds-btn-sm">Toàn màn hình</button>
         </div>
       </div>

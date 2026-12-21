@@ -1,5 +1,5 @@
 /* ============================================================================
- * Quản lý Giao diện Sáng / Tối đồng bộ toàn nền tảng (Phương án C)
+ * Quản lý Giao diện Sáng / Tối, Thanh trượt tô tiến độ & Bảng màu biểu đồ V2
  * Mặc định: 'light'. Lưu trong localStorage và đồng bộ qua iframe Studio.
  * ============================================================================ */
 
@@ -30,6 +30,22 @@ function updateStemThemeButtons(theme) {
       btn.title = 'Chuyển sang giao diện tối';
     }
   });
+}
+
+function syncStemRangeInput(el) {
+  if (!el || el.type !== 'range') return;
+  const min = parseFloat(el.min);
+  const max = parseFloat(el.max);
+  const val = parseFloat(el.value);
+  const safeMin = Number.isFinite(min) ? min : 0;
+  const safeMax = Number.isFinite(max) ? max : 100;
+  const safeVal = Number.isFinite(val) ? val : safeMin;
+  const pct = safeMax > safeMin ? ((safeVal - safeMin) / (safeMax - safeMin)) * 100 : 0;
+  el.style.setProperty('--range-pct', `${Math.max(0, Math.min(100, pct)).toFixed(2)}%`);
+}
+
+function syncAllStemRanges() {
+  document.querySelectorAll('input[type="range"]').forEach(syncStemRangeInput);
 }
 
 function applyStemTheme(theme, persist = true) {
@@ -63,29 +79,36 @@ function toggleStemTheme() {
 
 function getStemPlotColors() {
   const isDark = getStemTheme() === 'dark';
+  let resolvedAccent = isDark ? '#3b82f6' : '#2563eb';
+  try {
+    const target = document.body || document.documentElement;
+    const cssAccent = getComputedStyle(target).getPropertyValue('--accent').trim();
+    if (cssAccent) resolvedAccent = cssAccent;
+  } catch (e) {}
+
   return isDark
     ? {
         isDark: true,
-        text: '#eceff4',
-        muted: '#80899b',
-        grid: '#282d39',
+        text: '#f1f5f9',
+        muted: '#7f8ea6',
+        grid: 'rgba(255, 255, 255, 0.08)',
         zero: '#4b5568',
-        sceneBg: '#171a21',
-        tooltipBg: 'rgba(23, 26, 33, 0.94)',
-        accent: '#3b82f6',
+        sceneBg: '#161b24',
+        tooltipBg: 'rgba(22, 27, 36, 0.95)',
+        accent: resolvedAccent,
         success: '#22c55e',
         warning: '#f59e0b',
         danger: '#ef4444'
       }
     : {
         isDark: false,
-        text: '#14171f',
-        muted: '#6c7587',
-        grid: '#e3e7ef',
-        zero: '#9aa3b5',
-        sceneBg: '#f3f5f8',
-        tooltipBg: 'rgba(255, 255, 255, 0.95)',
-        accent: '#1d4ed8',
+        text: '#111827',
+        muted: '#64748b',
+        grid: 'rgba(15, 23, 42, 0.09)',
+        zero: '#94a3b8',
+        sceneBg: '#f3f5fa',
+        tooltipBg: 'rgba(255, 255, 255, 0.96)',
+        accent: resolvedAccent,
         success: '#15803d',
         warning: '#b45309',
         danger: '#b91c1c'
@@ -104,12 +127,26 @@ function getStemPlotColors() {
 
   window.addEventListener('DOMContentLoaded', () => {
     updateStemThemeButtons(getStemTheme());
+    syncAllStemRanges();
+
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       if (!btn._stemBound) {
         btn._stemBound = true;
         btn.addEventListener('click', toggleStemTheme);
       }
     });
+
+    // Tự động cập nhật thanh tiến độ cho mọi input[type="range"] khi kéo hoặc bấm nút kịch bản
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.type === 'range') syncStemRangeInput(e.target);
+    }, true);
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.type === 'range') syncStemRangeInput(e.target);
+    }, true);
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (btn) setTimeout(syncAllStemRanges, 30);
+    }, true);
   });
 
   window.addEventListener('storage', (e) => {

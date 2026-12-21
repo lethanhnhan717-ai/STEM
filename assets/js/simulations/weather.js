@@ -124,4 +124,14 @@ function clearStorms() {
 }
 
 // Tự động điều chỉnh kích thước khi thay đổi màn hình
+function toggleWeatherSidebar() {
+  const ws = document.getElementById('weatherWorkspace');
+  const btn = document.getElementById('btn-toggle-weather-panel');
+  if (!ws) return;
+  const collapsed = ws.classList.toggle('sidebar-collapsed');
+  if (btn) btn.classList.toggle('active', collapsed);
+  syncGlobeSize();
+  setTimeout(syncGlobeSize, 120);
+}
+
 window.addEventListener('resize', syncGlobeSize);

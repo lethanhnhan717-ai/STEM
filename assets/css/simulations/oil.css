@@ -17,9 +17,17 @@ body {
 .oil-workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 310px;
+  grid-template-columns: 1fr 324px;
   min-height: 0;
   min-width: 0;
+}
+
+.oil-workspace.sidebar-collapsed {
+  grid-template-columns: 1fr 0px;
+}
+
+.oil-workspace.sidebar-collapsed .controls-panel {
+  display: none;
 }
 
 .oil-stage {
@@ -40,16 +48,21 @@ body {
 }
 
 .controls-panel {
-  background: var(--bg-surface);
+  background: var(--bg-app);
   border-left: 1px solid var(--border);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  padding: 14px;
 }
 
 .panel-sec {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
+  padding: 14px 15px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
 }
 
 .panel-sec-title {

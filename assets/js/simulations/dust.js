@@ -3657,6 +3657,18 @@
         aqiBadge.className = `aqi-status ${aqi.badgeClass}`;
         document.getElementById('stationHealthAdvice').textContent = aqi.advice;
 
+        const meterMarker = document.getElementById('aqiMeterMarker');
+        if (meterMarker) {
+            let pct = 0;
+            if (stVal <= 25) pct = (stVal / 25) * 14;
+            else if (stVal <= 50) pct = 14 + ((stVal - 25) / 25) * 14;
+            else if (stVal <= 100) pct = 28 + ((stVal - 50) / 50) * 18;
+            else if (stVal <= 150) pct = 46 + ((stVal - 100) / 50) * 18;
+            else if (stVal <= 250) pct = 64 + ((stVal - 150) / 100) * 18;
+            else pct = 82 + Math.min(18, ((stVal - 250) / 150) * 18);
+            meterMarker.style.left = `${Math.max(2, Math.min(98, pct)).toFixed(1)}%`;
+        }
+
         renderLineChart();
     }
 
@@ -3691,6 +3703,21 @@
 
         requestAnimationFrame(animate);
     }
+
+    window.toggleDustSidebar = function () {
+        const grid = document.getElementById('dustGrid');
+        const btn = document.getElementById('btnToggleDustSidebar');
+        if (!grid) return;
+        const collapsed = grid.classList.toggle('sidebar-collapsed');
+        if (btn) btn.classList.toggle('active', collapsed);
+        setTimeout(() => {
+            if (hcmMap) {
+                hcmMap.invalidateSize();
+                hcmMap.fitBounds([[LAT_MIN, LON_MIN], [LAT_MAX, LON_MAX]], { animate: false, padding: [0, 0] });
+            }
+            renderLineChart();
+        }, 60);
+    };
 
     window.addEventListener('stem-theme-change', () => {
         renderCompass();
