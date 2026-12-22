@@ -134,6 +134,7 @@ function forceSwitchBasePath() {
 }
 
 function switchViewMode(mode) {
+    const shell = document.querySelector('.portal-shell');
     const hubView = document.getElementById('view-hub');
     const studioView = document.getElementById('view-studio');
     const navBtns = document.querySelectorAll('.nav-btn');
@@ -141,12 +142,14 @@ function switchViewMode(mode) {
     navBtns.forEach((btn) => btn.classList.remove('active'));
 
     if (mode === 'hub') {
+        if (shell) shell.classList.remove('in-studio');
         hubView.classList.remove('hidden');
         studioView.classList.add('hidden');
         const hubBtn = document.getElementById('nav-hub');
         if (hubBtn) hubBtn.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
+        if (shell) shell.classList.add('in-studio');
         hubView.classList.add('hidden');
         studioView.classList.remove('hidden');
         const activeNav = document.getElementById(`nav-${mode}`);
