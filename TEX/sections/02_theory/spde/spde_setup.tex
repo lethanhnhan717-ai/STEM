@@ -1,0 +1,112 @@
+Cho $\mathcal D\subseteq\mathbb R^n$ là miền không gian và $t\in[0,T]$. Ký hiệu $u(t)=u(\cdot,t,\omega)$ là trạng thái của hệ tại thời điểm $t$, với $\omega$ là một kết quả trong không gian xác suất. Sự tiến hóa của hệ khi chưa xét tác động ngẫu nhiên được mô tả bởi
+\[
+    \frac{\partial u}{\partial t}
+    =\mathcal A(t,u),
+\]
+trong đó $\mathcal A$ là toán tử chứa các đạo hàm theo biến không gian.
+
+Khi tác động ngẫu nhiên được mô hình hóa bằng nguồn nhiễu Wiener $\mathcal W_t$, phương trình được mở rộng thành \emph{phương trình đạo hàm riêng ngẫu nhiên dạng Itô}:
+\[
+    \boxed{
+    \begin{aligned}
+        du(t)
+        &=\mathcal A(t,u(t))\,dt
+          +\mathcal B(t,u(t))\,d\mathcal W_t,\\
+        u(0)&=u_0.
+    \end{aligned}
+    }
+\]
+Đây là dạng tiến hóa tổng quát thường dùng cho các SPDE
+được dẫn động bởi nhiễu Wiener.\footnote{
+W.~Liu và M.~Röckner (2010),
+\emph{SPDE in Hilbert Space with Locally Monotone Coefficients},
+Journal of Functional Analysis, 259, 2902--2922.
+\href{https://arxiv.org/abs/1005.0632}{Bản tác giả}.
+}
+
+Các đại lượng trong phương trình được xác định như sau:
+\begin{center}
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{
+    |>{\raggedright\arraybackslash}p{3.1cm}
+    |>{\raggedright\arraybackslash}X|
+}
+\hline
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\
+\hline
+
+$u(x,t,\omega)$
+&
+Trường ngẫu nhiên cần xác định, phụ thuộc vị trí $x$,
+thời gian $t$ và kết quả ngẫu nhiên $\omega$.
+\\
+\hline
+
+$\mathcal A(t,u)$
+&
+Toán tử mô tả cơ chế tiến hóa của hệ, như khuếch tán,
+đối lưu hoặc phản ứng; có thể tuyến tính hoặc phi tuyến.
+\\
+\hline
+
+$\mathcal B(t,u)$
+&
+Toán tử hệ số nhiễu, xác định cường độ và cách nguồn
+nhiễu tác động lên trạng thái $u$.
+\\
+\hline
+
+$\mathcal W_t$
+&
+Nguồn nhiễu Wiener, thường được xét trong không gian hàm
+hoặc dưới dạng quá trình Wiener trụ.
+\\
+\hline
+
+$u_0$
+&
+Trạng thái ban đầu của hệ.
+\\
+\hline
+\end{tabularx}
+\endgroup
+\end{center}
+
+Ký hiệu vi phân trên được hiểu thông qua phương trình
+tích phân
+\[
+    u(t)
+    =u_0
+    +\int_0^t \mathcal A(s,u(s))\,ds
+    +\int_0^t \mathcal B(s,u(s))\,d\mathcal W_s,
+\]
+với các tích phân được xác định trong không gian hàm
+thích hợp. Tích phân thứ hai là tích phân Itô, biểu diễn
+tác động tích lũy của nhiễu.
+
+Một lớp thường gặp là các phương trình
+\emph{bán tuyến tính}, trong đó
+\[
+    \mathcal A(t,u)=\mathcal L u+F(t,u).
+\]
+Khi đó, phương trình có dạng
+\[
+    \boxed{
+    du(t)
+    =\bigl[\mathcal L u(t)+F(t,u(t))\bigr]\,dt
+    +\mathcal B(t,u(t))\,d\mathcal W_t.
+    }
+\]
+Ở đây, $\mathcal L$ là toán tử vi phân tuyến tính theo
+không gian; $F$ biểu diễn thành phần phi tuyến hoặc nguồn
+tác động. Nếu $\mathcal B$ không phụ thuộc vào $u$, nhiễu
+được gọi là \emph{nhiễu cộng}; nếu $\mathcal B$ phụ thuộc
+vào $u$, nhiễu được gọi là \emph{nhiễu nhân}.
+
+Bài toán SPDE được xác định cùng với điều kiện đầu và
+điều kiện biên phù hợp. Khi nghiệm không đủ trơn để các
+đạo hàm tồn tại theo nghĩa cổ điển, phương trình được
+xét theo nghĩa yếu hoặc dưới dạng nghiệm tích phân
+thích hợp.
+\footnote{M.~Hairer (2025), \emph{An Introduction to Stochastic PDEs}, bài giảng (cập nhật năm 2025; tiền ấn \href{https://arxiv.org/abs/0907.4178}{arXiv:0907.4178}), \url{https://www.hairer.org/notes.html}.}

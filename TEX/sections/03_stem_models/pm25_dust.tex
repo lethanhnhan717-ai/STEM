@@ -1,0 +1,398 @@
+\subsubsection{Mô hình sự phát tán bụi mịn \texorpdfstring{$\mathrm{PM}_{2.5}$}{PM2.5}}
+\label{subsec:pm25_spde}
+
+Ô nhiễm không khí đô thị do bụi mịn $\mathrm{PM}_{2.5}$ (các hạt lơ lửng có đường kính nhỏ hơn hoặc bằng $2{,}5\,\mu\mathrm{m}$) là vấn đề môi trường bức thiết tại các đô thị lớn như Hà Nội và TP.~Hồ Chí Minh. Khi bụi mịn được phát thải từ các nguồn tĩnh hoặc nguồn động (như ống khói khu công nghiệp, trục giao thông giờ cao điểm hay khu vực đốt rơm rạ ...), đám mây bụi không chỉ trôi theo hướng gió mà còn khuếch tán ra xung quanh, chịu sự lắng đọng hoặc rửa trôi khi có mưa, đồng thời thay đổi liên tục dưới tác động của các yếu tố ngẫu nhiên như luồng gió giật và xoáy rối khí quyển.
+
+Kế thừa cơ sở lý thuyết về phương trình đối lưu -- khuếch tán (Mục~\ref{sec:ade}) và phương trình đạo hàm riêng ngẫu nhiên (Mục~\ref{sec:spde_intro}), cũng như các nghiên cứu tiêu biểu trong vật lý khí quyển và thống kê không -- thời gian (Seinfeld \& Pandis, 2016; Liu et al., 2022), sự tiến hóa của trường nồng độ bụi mịn $C(x,y,t)$ trong không gian hai chiều và thời gian thực được mô hình hóa bởi \textbf{phương trình đối lưu -- khuếch tán -- phản ứng ngẫu nhiên (Stochastic Advection--Diffusion--Reaction SPDE)} dưới dạng vi phân Itô:
+\begin{equation}
+    dC(x,y,t) = \Big( K\nabla^2 C - \mathbf{u}\cdot\nabla C - \lambda C + S(x,y,t) \Big)\,dt + \sigma(C)\,dW(x,y,t)
+    \label{eq:pm25_spde}
+\end{equation}
+trong đó:
+\begin{itemize}[label = --]
+    \item $C(x,y,t) \ge 0$ là nồng độ bụi mịn $\mathrm{PM}_{2.5}$ ($\mu\mathrm{g/m}^3$) tại tọa độ không gian $(x,y)$ vào thời điểm $t$.
+    \item $\mathbf{u} = (u_x, u_y)$ là vector vận tốc gió trung bình (xác định qua tốc độ gió $|\mathbf{u}|$ và góc hướng gió $\theta$); số hạng đối lưu $-\mathbf{u}\cdot\nabla C$ mô tả quá trình gió cuốn chùm bụi trôi xuôi dòng.
+    \item $K\nabla^2 C$ là thành phần khuếch tán xoáy (với $K > 0$ là hệ số khuếch tán rối), đặc trưng cho cơ chế loang rộng và pha loãng đám mây bụi theo mọi hướng.
+    \item $-\lambda C$ là thành phần đại diện cho lượng bụi lắng xuống mặt đất do trọng lực hoặc bị mưa rào hấp thụ, làm sạch khỏi không khí ($\lambda \ge 0$ là tốc độ lắng đọng và rửa trôi).
+    \item $S(x,y,t)$ là hàm nguồn phát thải cục bộ, biểu diễn lưu lượng bụi mịn được bơm vào khí quyển từ các điểm nguồn đặt trên bản đồ.
+    \item $\sigma(C)\,dW(x,y,t)$ là thành phần nhiễu ngẫu nhiên nhân tính theo không -- thời gian (với $dW$ là gia số của quá trình Wiener và $\sigma(C)$ là cường độ nhiễu phụ thuộc vào nồng độ cục bộ).
+\end{itemize}
+
+\subsubsection*{Phương trình nồng độ và trường gió}
+Gọi $\Omega$ là miền tính trên mặt phẳng ngang và $\mathcal B=\bigcup_b B_b$ là phần diện tích các công trình chiếm chỗ. Nồng độ $C(\PMdustVect x,t)$ có đơn vị \PMdustConcunit, được xác định trên miền không khí $\Omega_{\mathrm{air}}=\Omega\setminus\mathcal B$. Mô hình mở rộng phương trình đối lưu--khuếch tán trên miền trống bằng cách cho trường gió $\PMdustVel$ và hệ số khuếch tán $K$ thay đổi theo vị trí. Phương trình vi phân đạo hàm riêng ngẫu nhiên (SPDE) theo nghĩa Itô có dạng
+\begin{equation}
+\begin{aligned}
+ \underbrace{\mathrm dC}_{\PMdustRole{số gia nồng độ}}
+   &= \Bigl[
+       \underbrace{-\nabla\!\cdot(\PMdustVel C)}_{\PMdustRole{đối lưu theo gió}}
+       +\underbrace{\nabla\!\cdot(K\nabla C)}_{\PMdustRole{khuếch tán bụi}}
+       \;\underbrace{-\lambda(C-\PMdustBg)}_{\PMdustRole{hồi về nồng độ nền}}
+       +\underbrace{S}_{\PMdustRole{phát thải}}
+       \Bigr]\,\mathrm dt \\[2pt]
+   &\quad +\underbrace{\sigma(C)}_{\PMdustRole{biên độ nhiễu}}\,
+            \underbrace{\mathrm dW(\PMdustVect x,t)}_{\PMdustRole{số gia Wiener}} .
+\end{aligned}
+\label{eq:pm25_spde_ext}
+\end{equation}
+Thông lượng $\PMdustVel C-K\nabla C$ mô tả lượng bụi được gió vận chuyển và lượng bụi khuếch tán do chênh lệch nồng độ. Đại lượng $-\lambda(C-\PMdustBg)$ làm phần nồng độ chênh so với nền suy giảm với tốc độ $\lambda$. Số gia Wiener $\mathrm dW$ biểu diễn biến động ngẫu nhiên, còn $\sigma(C)$ xác định biên độ của biến động ở nồng độ hiện thời.
+
+Trong các kịch bản, $\PMdustBg=15\,\PMdustConcunit$ khi $\lambda<0{,}15$ và $\PMdustBg=8\,\PMdustConcunit$ khi $\lambda\geq0{,}15$ để biểu diễn điều kiện mưa. Hai mức này là đầu vào của mô phỏng. Chuỗi quan trắc 2013--2017 tại Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM, có trung bình $28{,}0\pm18{,}1\,\PMdustConcunit$ và ghi nhận nồng độ thấp hơn vào mùa mưa.\footnote{Dương Hữu Huy và cộng sự, nghiên cứu về biến động \PMdustPmfine\ tại TP.HCM giai đoạn 2013--2017, \href{https://doi.org/10.32508/stdjns.v2i5.788}{Tạp chí Phát triển Khoa học và Công nghệ -- Khoa học Tự nhiên}, tập 2, số 5, tr.~130--137.}
+
+Trong lớp không khí gần mặt đất, $\PMdustVel=(u_x,u_y)$ thỏa hệ Navier--Stokes hai chiều không nén. Đặt $p$ là áp suất đã chia cho mật độ không khí và $\PMdustVel_\infty=u_\infty(\cos\theta,\sin\theta)$ là gió nền đến từ biên vào. Hệ phương trình dùng trong mô hình là
+\begin{equation}
+\begin{gathered}
+ \begin{aligned}
+  \underbrace{\partial_t\PMdustVel}_{\PMdustRole{gia tốc cục bộ}}
+   +\underbrace{(\PMdustVel\!\cdot\!\nabla)\PMdustVel}_{\PMdustRole{gia tốc đối lưu}}
+    &= \underbrace{-\nabla p}_{\PMdustRole{gia tốc do áp suất}}
+       +\underbrace{\nu\Delta\PMdustVel}_{\PMdustRole{khuếch tán động lượng}}\\[2pt]
+    &\quad +\underbrace{\kappa_{\rm can}(\PMdustVel_\infty-\PMdustVel)}_{\PMdustRole{hồi phục về gió nền}}
+       +\underbrace{\PMdustVect f_{\rm vort}}_{\PMdustRole{duy trì xoáy}} ,
+ \end{aligned}\\[3pt]
+ \underbrace{\nabla\!\cdot\PMdustVel=0}_{\PMdustRole{dòng không nén}},
+ \qquad
+ \underbrace{\PMdustVel|_{\partial\mathcal B}=\PMdustVect 0}_{\PMdustRole{không trượt tại tường}} .
+\end{gathered}
+\label{eq:pm25_cfd_ns}
+\end{equation}
+Điều kiện không trượt trên mặt tường chặn dòng khí xuyên qua công trình. Trường vận tốc sau khi giải được đưa vào phương trình~\eqref{eq:pm25_spde_ext}. Như vậy, đây là phép ghép một chiều từ vận tốc gió sang nồng độ bụi.
+
+\subsubsection*{Cơ chế khuếch tán, phát thải và lắng đọng}
+Độ nhớt rối hiệu dụng $\nu=0{,}14$ quyết định mức san bằng chênh lệch vận tốc. Với nhà rộng bốn ô và $u_\infty$ từ $1{,}0$ đến $3{,}2$ theo đơn vị lưới, số Reynolds $u_\infty L/\nu$ nằm trong khoảng $28{,}6$--$91{,}4$. Hạng hồi phục với $\kappa_{\rm can}=0{,}11$ mô tả trao đổi động lượng giữa lớp không khí trong phố và gió phía trên mái, với thời gian đặc trưng $1/\kappa_{\rm can}\simeq9{,}1$ giây mô phỏng. Cách mô tả này dựa trên ý tưởng mô hình hóa tầng tán đô thị của \href{https://doi.org/10.1256/qj.03.40}{Coceal và Belcher (2004)}.
+
+Phép nội suy vận tốc trên lưới làm suy yếu các xoáy nhỏ. Mô hình bù một phần hao tán đó bằng lực 
+\[
+ \PMdustVect f_{\rm vort}
+  =\underbrace{0{,}36}_{\PMdustRole{hệ số duy trì xoáy}}\,\Bigl(
+   \underbrace{\PMdustVect N}_{\PMdustRole{hướng tăng độ lớn xoáy}}
+   \times\underbrace{(\omega\hat{\PMdustVect k})}_{\PMdustRole{vectơ độ xoáy}}\Bigr),
+\]
+với $\omega=\partial_xu_y-\partial_yu_x$ và $\PMdustVect N=\nabla|\omega|/(\|\nabla|\omega|\|_2+10^{-5})$. Vectơ $\hat{\PMdustVect k}$ vuông góc với mặt phẳng lưới. Cơ chế này giúp duy trì xoáy ở phía khuất gió sau nhà.\footnote{R.~Fedkiw, J.~Stam và H.~W.~Jensen, \href{https://graphics.stanford.edu/papers/smoke/}{\emph{Visual Simulation of Smoke}}, SIGGRAPH, 2001.}
+
+Khi đã biết trường gió, hệ số khuếch tán hiệu dụng trong một ô không khí được tính bằng tổng
+\begin{equation}
+ K(\PMdustVect x,t)=
+   \underbrace{K_{\rm bg}}_{\PMdustRole{khuếch tán nền}}
+   +\underbrace{K_{\rm corner}(\PMdustVect x,t)}_{\PMdustRole{tăng trộn gần công trình}}
+   +\underbrace{K_{\rm VIT}(\PMdustVect x,t)}_{\PMdustRole{tăng trộn do rối sau xe}} .
+ \label{eq:pm25_diff_total}
+\end{equation}
+$K_{\rm bg}$ biểu diễn mức trộn nền theo cách đóng khuếch tán của Seinfeld và Pandis (2016). Gọi $N_o$ và $N_d$ lần lượt là số ô công trình kề cạnh và kề chéo. Phần tăng cục bộ gần tường được xác định bởi
+\begin{equation}
+ K_{\rm corner}=
+ \begin{cases}
+  0, & \underbrace{N_o=N_d=0}_{\PMdustRole{ô không kề nhà}},\\[2pt]
+  \underbrace{0{,}32K_{\rm bg}}_{\PMdustRole{tăng trộn ở góc}}
+    +\underbrace{0{,}09|\omega|}_{\PMdustRole{tăng theo độ lớn xoáy}},
+       & N_o=0,\ N_d>0,\\[2pt]
+  \underbrace{0{,}16K_{\rm bg}}_{\PMdustRole{tăng trộn sát mặt tường}}
+    +0{,}09|\omega|, & N_o>0 .
+ \end{cases}
+ \label{eq:pm25_diff_corner}
+\end{equation}
+Ô chỉ tiếp xúc với góc nhà nhận phần tăng theo $K_{\rm bg}$ gấp đôi ô kề mặt tường. Hệ số $0{,}09$ trong công thức là tham số của mô hình lưới. Trong lòng công trình, bộ giải đặt $K=0$.
+
+Chuyển động của phương tiện còn tạo rối ngay phía sau xe (\emph{vehicle-induced turbulence}, VIT). Với xe $m$ đang chuyển động, tâm hậu lưu là $\PMdustVect x_m^{\rm wake}=\PMdustVect x_m-0{,}85\,\PMdustVect v_m/|\PMdustVect v_m|$. Đóng góp của những xe có bật VIT được cộng theo
+\begin{equation}
+\begin{aligned}
+ \PMdustVect x_m^{\rm wake}
+   &= \PMdustVect x_m\;
+      \underbrace{-0{,}85\,\frac{\PMdustVect v_m}{|\PMdustVect v_m|}}_{\PMdustRole{dịch lùi sau xe 0,85 ô}},\\[2pt]
+ K_{\rm VIT}(\PMdustVect x,t)
+   &= \sum_{m\in\mathcal I_{\rm mob}^{\rm VIT}}
+      \underbrace{0{,}22\,|\PMdustVect v_m(t)|}_{\PMdustRole{cường độ trộn theo tốc độ}}\,
+      \underbrace{\exp\!\left(-\frac{\|\PMdustVect x-\PMdustVect x_m^{\rm wake}(t)\|_2^2}{3{,}2}\right)}
+                 _{\PMdustRole{suy giảm ra xa tâm hậu lưu}} .
+\end{aligned}
+ \label{eq:pm25_diff_vit}
+\end{equation}
+Nhân Gaussian có độ rộng chuẩn $\sqrt{3{,}2/2}\simeq1{,}265$ ô theo mỗi phương. Xe chạy nhanh tạo vùng trộn mạnh hơn. Khi xe đứng yên, đóng góp bằng không và bộ giải có thể bỏ qua việc xác định hướng hậu lưu. Cách tham số hóa dựa trên cơ chế rối do giao thông mà Di Sabatino và cộng sự (2003) và Kastner-Klein và cộng sự (2003) khảo sát.
+
+\subsubsection*{Nguồn phát thải và tái lơ lửng}
+Gọi $\mathcal I_{\rm stat}$ và $\mathcal I_{\rm mob}$ là các tập nguồn cố định và di động. Mỗi nguồn được rải lên các ô lân cận bằng nhân Gaussian $\delta_\varepsilon$ với độ rộng chuẩn $\varepsilon=\sqrt{1{,}55/2}\simeq0{,}880$ ô. Tổng nguồn là
+\begin{equation}
+ S(\PMdustVect x,t)=\sum_{k\in\mathcal I_{\rm stat}}Q_k\,\delta_\varepsilon(\PMdustVect x-\PMdustVect x_k)
+   +\sum_{m\in\mathcal I_{\rm mob}}Q_m(t)\,\delta_\varepsilon(\PMdustVect x-\PMdustVect x_m(t)).
+ \label{eq:pm25_source_total}
+\end{equation}
+Khi mô hình có xét tái lơ lửng, suất phát thải $Q_m(t)$ phụ thuộc vào loại phương tiện và tốc độ của nó.
+\begin{equation}
+ Q_m(t)=
+ \begin{cases}
+  \underbrace{Q_{0,m}}_{\PMdustRole{suất phát thải cơ sở}}\,
+   \Bigl(1+\underbrace{\beta |\PMdustVect v_m(t)|}_{\PMdustRole{tỉ lệ tăng do tái lơ lửng}}\Bigr),
+       & \text{xe đường bộ đang chạy},\\[2pt]
+  Q_{0,m}, & \text{tàu thủy hoặc xe tạm dừng}.
+ \end{cases}
+ \label{eq:pm25_resuspension}
+\end{equation}
+
+Phần tăng thêm trong~\eqref{eq:pm25_resuspension} biểu thị bụi mặt đường bị xe cuốn trở lại không khí. Trên dải tốc độ thử $0{,}5$--$6{,}5$ ô/s, hệ số $1+0{,}24v$ xấp xỉ dạng tham chiếu $1+0{,}1052v^{1{,}5}$ với sai khác tương đối khoảng $14\%$ ở mức lớn nhất. Hai cơ chế do xe gây ra đi vào hai vị trí khác nhau của phương trình nồng độ. Tái lơ lửng làm tăng $S$, còn rối sau xe làm tăng $K$.\footnote{Về cơ chế bụi phi ống xả và tái lơ lửng, xem Nicholson và Branson (1990) và OECD (2020), \href{https://doi.org/10.1787/4a4dc6ca-en}{\emph{Non-exhaust Particulate Emissions from Road Transport}}.}
+
+Với xe chạy tự do, góc hướng tuân theo $\mathrm d\psi=1{,}65\,\mathrm dB_t$, trong đó $B_t$ là chuyển động Brown chuẩn. Phương sai của số gia góc trong khoảng $\Delta t$ bằng $1{,}65^2\Delta t$. Theo quy~ước $\operatorname{Var}(\Delta\psi)=2D_\psi\Delta t$, ta có $D_\psi=1{,}36125\,\mathrm{rad}^2/\mathrm{s}$ và thời gian tương quan hướng $\tau_p=1/D_\psi\simeq0{,}735$ giây mô phỏng. Ở tốc độ $2{,}6$ ô/s, chiều dài đặc trưng $v\tau_p$ xấp xỉ $1{,}91$ ô. Việc quy đổi độ dài này sang bản đồ được trình bày ở mục~\ref{sec:pm25_implementation}.
+
+\subsubsection*{Lắng đọng trên tường và biến động ngẫu nhiên}
+Gọi $\PMdustVect n$ là pháp tuyến đơn vị hướng từ miền không khí vào tường. Vì $\PMdustVel\cdot\PMdustVect n=0$, lượng bụi đi qua mặt tiếp xúc do thông lượng khuếch tán quyết định. Mô hình xét hai điều kiện biên
+\begin{equation}
+\begin{aligned}
+ \underbrace{\nabla C\cdot\PMdustVect n}_{\PMdustRole{đạo hàm theo pháp tuyến}}
+    &= 0 &&\text{trên tường trơ (Neumann)},\\[2pt]
+ \underbrace{-K\nabla C\cdot\PMdustVect n}_{\PMdustRole{thông lượng từ khí vào tường}}
+    &= \underbrace{\PMdustVdw C}_{\PMdustRole{thông lượng lắng đọng}}
+        &&\text{trên tường cây xanh (Robin)} .
+\end{aligned}
+ \label{eq:pm25_wall_bc}
+\end{equation}
+Ở biên Robin, vận tốc lắng đọng $\PMdustVdw$ càng lớn thì cùng một nồng độ sát tường sẽ cho thông lượng bụi tới bề mặt càng cao. Dải khảo sát $0{,}02$--$0{,}80$ cho phép đánh giá độ nhạy của hẻm phố đối với khả năng giữ bụi của bề mặt. Cơ chế lắng đọng trên hạ tầng xanh được thảo luận trong nghiên cứu của \href{https://doi.org/10.1021/es300826w}{Pugh và cộng sự (2012)}.
+
+Trong~\eqref{eq:pm25_spde_ext}, ký hiệu $a_+=\max(a,0)$. Với hệ số cường độ nhiễu $\sigma$, biên độ địa phương được chọn là
+\begin{equation}
+ \sigma(C)=
+ \underbrace{\mathbf 1_{\{C>1\}}}_{\PMdustRole{chỉ báo bật nhiễu}}\cdot
+ \underbrace{\sigma}_{\PMdustRole{cường độ nhiễu}}\,
+ \Bigl[
+   0{,}28(C-0{,}6\PMdustBg)_++\underbrace{1{,}5\sqrt C}_{\PMdustRole{tăng theo căn nồng độ}}
+ \Bigr] .
+ \label{eq:pm25_noise_amp}
+\end{equation}
+Hạng căn bậc hai tạo dao động ở nồng độ thấp, trong khi hạng tuyến tính làm biên độ tăng gần tỉ lệ với $C$ ở nồng độ cao. Ngưỡng $C>1$ ngắt nhiễu trong ô rất sạch. Giới hạn nồng độ của lược đồ rời rạc được nêu trong~\eqref{eq:code_em}.
+
+\begin{PMdustReporttable}
+\caption{Các tham số điều khiển trường gió, nguồn bụi và trao đổi với bề mặt.}\label{tab:pm25_constants}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tham số} & \textbf{Giá trị trong mô hình} & \textbf{Ý nghĩa trong phép tính}\\
+\midrule
+$\PMdustBg$ & $15$ hoặc $8\,\PMdustConcunit$ & Nồng độ mà hệ tiến về khi không còn nguồn và vận chuyển.\\
+$\nu,\ \kappa_{\rm can},\ \varepsilon_{\rm vort}$ & $0{,}14$\enspace $0{,}11$\enspace $0{,}36$ & Độ nhớt hiệu dụng, hệ số phục hồi gió nền và hệ số duy trì xoáy.\\
+$K_{\rm bg},\ c_w,\ c_\omega$ & $0{,}05$--$1{,}50$\newline $0{,}32$ hoặc $0{,}16$ và $0{,}09$ & Mức trộn nền, phần tăng gần tường và phần phụ thuộc độ xoáy.\\
+Hậu lưu của xe & $0{,}22|\PMdustVect v_m|$, lùi $0{,}85$ ô & Cường độ và vị trí tâm Gaussian của vùng rối do phương tiện.\\
+$\beta,\ \sigma_\psi$ & $0{,}24$ và $1{,}65$ & Độ nhạy của phát thải với tốc độ và biên độ dao động góc hướng.\\
+$\PMdustVdw$ & $0{,}02$--$0{,}80$ & Vận tốc lắng đọng ở biên Robin. Giá trị mặc định là $0{,}25$.\\
+\bottomrule
+\end{tabularx}
+\end{PMdustReporttable}
+\subsubsection*{Đối chiếu năm kịch bản tại TP. Hồ Chí Minh}
+Các kịch bản thay đổi đồng thời hình học đô thị, nguồn phát, gió và điều kiện thời tiết. Bảng~\ref{tab:pm25_scenarios} ghi riêng nồng độ trên toàn miền và tại trạm của mỗi kịch bản. Số Péclet nền $Pe_{\rm bg}=u_\infty\Delta x/K_{\rm bg}$ so sánh cường độ đối lưu với khuếch tán trên một ô. Đại lượng $U_{\max}$ là tốc độ gió lớn nhất trên lưới, còn $N_{\rm sub}$ là số bước con của mỗi bước thời gian.
+
+\begin{PMdustReporttable}
+\caption{Cấu hình và kết quả mô phỏng của năm kịch bản.}\label{tab:pm25_scenarios}
+\PMdustBandtitle{(a) Cấu hình và đặc trưng dòng khí}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrlrrr@{}}
+\toprule
+\textbf{Kịch bản} & $K_{\rm bg}$ & $u_\infty$ & $\lambda$ & $\sigma$ & \textbf{Tường} & $U_{\max}/u_\infty$ & $Pe_{\rm bg}$ & $N_{\rm sub}$ \\
+\midrule
+\PMdustPreset{Cảng Cát Lái}{industrial} & $0{,}28$ & $2{,}3$ & $0{,}025$ & $0{,}24$ & Trơ & $1{,}48$ & $8{,}21$ & $5$ \\
+\PMdustPreset{Cao điểm, nghịch nhiệt}{traffic} & $0{,}16$ & $1{,}0$ & $0{,}015$ & $0{,}30$ & Trơ & $1{,}67$ & $6{,}25$ & $4$--$30$ \\
+\PMdustPreset{Hẻm phố Quận 1}{canyon\_q1} & $0{,}18$ & $3{,}2$ & $0{,}018$ & $0{,}22$ & Trơ & $1{,}52$ & $17{,}78$ & $6$ \\
+\PMdustPreset{Đốt sinh khối}{straw} & $0{,}42$ & $2{,}8$ & $0{,}020$ & $0{,}30$ & Miền trống & $1{,}00$ & $6{,}67$ & $3$ \\
+\PMdustPreset{Mưa rào chiều}{rain} & $0{,}38$ & $3{,}0$ & $0{,}280$ & $0{,}18$ & Robin $0{,}35$ & $1{,}50$ & $7{,}89$ & $7$--$51$ \\
+\bottomrule
+\end{tabular*}
+
+\vspace{9pt}
+\PMdustBandtitle{(b) Nồng độ và tần suất vượt mốc trong cửa sổ 20--32 giây}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr*{3}{>{\raggedleft\arraybackslash}p{.066\linewidth}}@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Miền không khí}} & \multicolumn{2}{c}{\textbf{Tại trạm}} & \multicolumn{3}{c}{\textbf{Vượt mốc tại trạm (\%)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+\textbf{Kịch bản} & TB & Đỉnh & Tất định & MC (TB $\pm$ ĐLC) & $45$ & $50$ & $150$ \\
+\midrule
+Cảng Cát Lái & $22{,}97$ & $171{,}8$ & $30{,}94$ & $31{,}00\pm14{,}31$ & $21{,}4$ & $17{,}0$ & $0$ \\
+Cao điểm, nghịch nhiệt & $26{,}03$ & $339{,}9$ & $24{,}97$ & $25{,}14\pm7{,}47$ & $0{,}2$ & $0$ & $0$ \\
+Hẻm phố Quận 1 & $21{,}71$ & $475{,}7$ & $199{,}92$ & $200{,}12\pm52{,}53$ & $100$ & $100$ & $76{,}4$ \\
+Đốt sinh khối & $22{,}10$ & $114{,}2$ & $35{,}58$ & $35{,}76\pm2{,}40$ & $0$ & $0$ & $0$ \\
+Mưa rào chiều & $9{,}11$ & $72{,}2$ & $15{,}31$ & $15{,}32\pm3{,}15$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular*}
+
+\vspace{9pt}
+\PMdustBandtitle{(c) Hai trạm có kết quả được báo cáo riêng tại thời điểm 32 giây}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Trạm của kịch bản} & MC (TB $\pm$ ĐLC) & $C>45$ (\%) & $C>50$ (\%) & $C>150$ (\%) \\
+\midrule
+Cảng Cát Lái & $58{,}88\pm3{,}99$ & $100$ & $98{,}8$ & $0$ \\
+Hẻm phố Quận 1 & $212{,}95\pm12{,}09$ & $100$ & $100$ & $100$ \\
+\bottomrule
+\end{tabular*}
+\PMdustTabnote{Mỗi kịch bản có 80 quỹ đạo Monte Carlo (MC). TB và ĐLC lần lượt là trung bình và độ lệch chuẩn. Các nồng độ và các mốc so sánh trong (b), (c) tính bằng \PMdustConcunit.}
+\end{PMdustReporttable}
+
+Hẻm phố Quận~1 có trung bình toàn miền $21{,}71\,\PMdustConcunit$, nhưng trung bình Monte Carlo tại trạm đạt $200{,}12\,\PMdustConcunit$. Chênh lệch này cho thấy một vùng tích tụ cục bộ có thể bị che khuất khi lấy trung bình trên cả bản đồ. Trong kịch bản mưa rào, trung bình toàn miền còn $9{,}11\,\PMdustConcunit$. Khi so hai kịch bản, cần xét cả mức nền, hệ số rửa trôi và điều kiện tường vì các tham số này cùng thay đổi.
+
+Thời điểm lấy mẫu cũng ảnh hưởng đến cách đọc kết quả. Ở Cát Lái, tần suất vượt $45\,\PMdustConcunit$ trong cửa sổ 20--32 giây là $21{,}4\%$. Riêng ở giây thứ 32, cả 80 quỹ đạo đều vượt mốc này. Các mốc trên hình và bảng phục vụ so sánh nồng độ mô phỏng. Quy chuẩn quy định mức $45\,\mu\mathrm g/\mathrm{Nm}^3$ cho \emph{trung bình 24 giờ} từ ngày 1/1/2026. Việc đánh giá theo quy chuẩn đòi hỏi đúng khoảng lấy trung bình và điều kiện thể tích chuẩn.\footnote{Bộ Tài nguyên và Môi trường, \href{https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/3/01-btnmt-qc05.pdf}{QCVN 05:2023/BTNMT}, mục 1.3.10 và Bảng 1.}
+
+\subsubsection*{Trường gió và vùng tích tụ trong hẻm phố Quận 1}
+Hai mặt cắt ở Hình~\ref{fig:pm25_canyon_transect} đi qua hai vị trí khác nhau của cùng cụm nhà. Mặt cắt $j=45$ đi theo khe thông gió. Mặt cắt $j=48$ đi qua hai khối nhà và hẻm ở giữa, cắt vị trí trạm tại $\Delta i=i-47=0$. Gió nền thổi từ phải sang trái. Dải xám đánh dấu phần công trình trên mặt cắt $j=48$, vì vậy đường biểu diễn ở $j=45$ vẫn có giá trị tại các hoành độ này.
+
+\begin{PMdustReportfigure}
+\PMdustPanelhead{(a) Tốc độ gió trên hai mặt cắt}{Tỉ số giữa tốc độ gió tại ô và tốc độ gió nền, $|\PMdustVel|/u_\infty$}
+\PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustWideplot,height=40mm,xmin=-11.5,xmax=12.5,ymin=0,ymax=1.1,
+  xtick={-10,-8,...,12},ytick={0,.25,.5,.75,1},xlabel={Vị trí tương đối $\Delta i$ (ô lưới)}]
+ \path[fill=bldgFill] (axis cs:-5.4,0) rectangle (axis cs:-1.6,1.1);
+ \path[fill=bldgFill] (axis cs:2.6,0) rectangle (axis cs:6.4,1.1);
+ \draw[PMdustRefstation] (axis cs:0,0)--(axis cs:0,1.1);
+ \addplot[PMdustAirgap] table[x=x,y=gap]{\PMdustTransectData};
+ \addplot[PMdustCanyon] table[x=x,y=canyon]{\PMdustTransectData};
+\end{axis}\end{tikzpicture}}
+\PMdustLegendrow{\PMdustKeyline{PMdustAirgap}{Khe thông gió ($j=45$)}\PMdustKeysep
+  \PMdustKeyline{PMdustCanyon}{Hẻm phố ($j=48$)}\PMdustKeysep\PMdustKeyarea{bldgFill}{Công trình ở $j=48$}}
+\vspace{9pt}
+\PMdustPanelhead{(b) Nồng độ dọc mặt cắt hẻm phố}{Nồng độ trung bình trong khoảng 12--24 giây (\PMdustConcunit)}
+\PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustWideplot,height=44mm,xmin=-11.5,xmax=12.5,ymin=0,ymax=240,
+  xtick={-10,-8,...,12},ytick={0,50,100,150,200},xlabel={Vị trí tương đối $\Delta i$ (ô lưới)}]
+ \path[fill=bldgFill] (axis cs:-5.4,0) rectangle (axis cs:-1.6,240);
+ \path[fill=bldgFill] (axis cs:2.6,0) rectangle (axis cs:6.4,240);
+ \draw[PMdustRefstation] (axis cs:0,0)--(axis cs:0,240);
+ \draw[PMdustReflimit,line width=.55pt] (axis cs:-11.5,45)--(axis cs:12.5,45);
+ \addplot[PMdustNeumann] table[x=x,y=neu]{\PMdustTransectData};
+ \addplot[PMdustRobinmid] table[x=x,y=robinmid]{\PMdustTransectData};
+ \addplot[PMdustRobinhigh] table[x=x,y=robinhigh]{\PMdustTransectData};
+\end{axis}\end{tikzpicture}}
+\PMdustLegendrow{\PMdustKeyline{PMdustNeumann}{Neumann}\PMdustKeysep\PMdustKeyline{PMdustRobinmid}{Robin $0{,}25$}\PMdustKeysep
+ \PMdustKeyline{PMdustRobinhigh}{Robin $0{,}80$}\PMdustKeysep\PMdustKeyline{PMdustReflimit}{Mốc 45}\PMdustKeysep\PMdustKeyline{PMdustRefstation}{Trạm}}
+\caption{Mặt cắt qua cụm nhà Quận~1 khi $u_\infty=3{,}2$ và $\sigma=0$. Các đường ở $j=48$ được ngắt tại ô công trình. Nét chấm đứng ở cả hai biểu đồ xác định hoành độ của trạm.}
+\label{fig:pm25_canyon_transect}
+\end{PMdustReportfigure}
+
+Ở phần thông thoáng của khe $j=45$, tốc độ đạt khoảng $0{,}95$--$0{,}98$ lần gió nền. Trong vùng khuất gió $46\le i\le49$, $47\le j\le52$, tốc độ đặc trưng chỉ còn $0{,}557$, xấp xỉ $0{,}17u_\infty$. Thành phần $u_x=+0{,}309$ hướng ngược với gió nền. Ở góc ngoài công trình, phép khảo sát cục bộ ghi nhận tốc độ tới $1{,}54$--$1{,}60$ lần gió nền. Các giá trị theo vùng này bổ sung cho hai đường mặt cắt trong hình.
+
+Trên mặt cắt $j=48$, nồng độ sát tường đạt $220{,}05\,\PMdustConcunit$ tại $\Delta i=-1$ khi tường trơ. Tại trạm, nồng độ giảm từ $187{,}72$ xuống $121{,}75\,\PMdustConcunit$ khi thay bằng tường Robin có $\PMdustVdw=0{,}25$. Ở những ô xa hẻm về bên phải, ba đường nồng độ tiến gần nhau.
+
+\paragraph*{Độ nhạy đối với khả năng lắng đọng của tường}
+Để khảo sát riêng tác động của tường, thí nghiệm giữ nguyên hình học hẻm phố, nguồn phát và trường gió, đặt $\sigma=0$ rồi tăng dần $\PMdustVdw$. Bảng~\ref{tab:pm25_robin} phân biệt trung bình tại một ô trạm ($C_{\rm st}$) và trung bình trên vùng hẻm ($C_{\rm canyon}$). Mức giảm được tính so với trường hợp tường trơ trong cùng khoảng 12--24 giây.
+
+\begin{PMdustReporttable}
+\caption{Nồng độ tại trạm và trong hẻm theo vận tốc lắng đọng ở tường.}\label{tab:pm25_robin}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Điều kiện tường} & $\PMdustVdw$ & $N_{\rm sub}$ & $C_{\rm st}$ & $C_{\rm canyon}$ & \textbf{Giảm (\%)} & \textbf{Bụi tường giữ}\\
+\midrule
+Neumann & $0{,}00$ & 6 & $187{,}72$ & $227{,}72$ & $0{,}0$ & $0{,}0$ \\
+Robin & $0{,}05$ & 6 & $168{,}41$ & $189{,}93$ & $16{,}6$ & $7\,232{,}5$ \\
+Robin & $0{,}10$ & 6 & $153{,}02$ & $161{,}52$ & $29{,}1$ & $12\,087{,}3$ \\
+Robin & $0{,}20$ & 6 & $130{,}32$ & $124{,}24$ & $45{,}4$ & $18\,051{,}4$ \\
+\textbf{Robin mặc định} & $\mathbf{0{,}25}$ & 6 & $121{,}75$ & $111{,}69$ & $\mathbf{51{,}0}$ & $20\,000{,}0$ \\
+Robin & $0{,}40$ & 7 & $102{,}95$ & $86{,}56$ & $62{,}0$ & $23\,802{,}8$ \\
+Robin & $0{,}60$ & 7 & $87{,}18$ & $67{,}77$ & $70{,}2$ & $26\,520{,}7$ \\
+Robin & $0{,}80$ & 7 & $77{,}02$ & $56{,}60$ & $75{,}1$ & $28\,083{,}5$ \\
+\bottomrule
+\end{tabular*}
+\PMdustTabnote{$C_{\rm st}$ và $C_{\rm canyon}$ tính bằng \PMdustConcunit. Cột cuối là lượng bụi tích lũy qua biên tường theo đơn vị của mô hình.}
+\end{PMdustReporttable}
+
+\begin{PMdustReportfigure}
+\PMdustPanelpair{
+ \PMdustPanelhead{(a) Độ nhạy theo vận tốc lắng đọng}{Nồng độ trung bình (\PMdustConcunit)}
+ \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=-.025,xmax=.83,ymin=0,ymax=245,
+   xtick={0,.2,.4,.6,.8},ytick={0,50,100,150,200},xlabel={Vận tốc lắng đọng $v_d^{\rm wall}$}]
+  \draw[PMdustRefstation] (axis cs:.25,0)--(axis cs:.25,245);
+  \addplot[PMdustFitcurve,domain=0:.8,samples=80]{227.72/(1+4.0539*x)};
+  \addplot[PMdustStation] table[x=v,y=station]{\PMdustRobinData};
+  \addplot[PMdustMeansample] table[x=v,y=mean]{\PMdustRobinData};
+ \end{axis}\end{tikzpicture}}
+ \PMdustLegendrow{\PMdustKeymark{Hẻm phố}\PMdustKeysep\PMdustKeyline{PMdustStation}{Trạm Quận 1}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustFitcurve}{Đường khớp của hẻm phố}}
+}{
+ \PMdustPanelhead{(b) Diễn biến trong hẻm theo thời gian}{Nồng độ trung bình hẻm phố (\PMdustConcunit)}
+ \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=0,xmax=24,ymin=0,ymax=265,
+    xtick={0,4,...,24},ytick={0,50,...,250},xlabel={Thời gian mô phỏng $t$ (s)}]
+  \addplot[PMdustNeumann,mark=none] table[x=t,y=neu]{\PMdustRobinTime};
+  \addplot[PMdustRobinmid,mark=none] table[x=t,y=mid]{\PMdustRobinTime};
+  \addplot[PMdustRobinhigh,mark=none] table[x=t,y=high]{\PMdustRobinTime};
+ \end{axis}\end{tikzpicture}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustNeumann,mark=none}{Neumann}\PMdustKeysep\PMdustKeyline{PMdustRobinmid,mark=none}{Robin $0{,}25$}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustRobinhigh,mark=none}{Robin $0{,}80$}}
+}
+\caption{Ảnh hưởng của tường có lắng đọng ở Quận~1. Trong (a), các vòng tròn là số liệu trung bình hẻm phố và đường đứt là hàm khớp. Nét chấm đứng đánh dấu $v_d^{\mathrm{wall}}=0{,}25$.}
+\label{fig:pm25_robin_sens}
+\end{PMdustReportfigure}
+
+Ở giá trị mặc định $\PMdustVdw=0{,}25$, trung bình hẻm phố giảm $51{,}0\%$, còn nồng độ tại trạm giảm $35{,}1\%$. Khi tăng $\PMdustVdw$ lên $0{,}80$, mức giảm trong hẻm đạt $75{,}1\%$, thêm $24{,}1$ điểm phần trăm so với cấu hình mặc định. Hình~\ref{fig:pm25_robin_sens}(b) cho thấy sự khác biệt xuất hiện ngay trong quá trình bụi tích tụ, trước khi lấy trung bình theo thời gian.
+
+Với tám cấu hình đã khảo sát, quan hệ $C_{\rm canyon}(v_d)=227{,}72/(1+4{,}054v_d)$ mô tả tốt các giá trị trong bảng ($R^2=0{,}9994$). Hàm này cho $v_{d,50}=1/4{,}054\simeq0{,}247$ tại mức giảm một nửa. Hình dạng đường cong phản ánh hiệu quả tăng thêm giảm dần khi vận chuyển bụi từ lòng hẻm tới mặt tường trở thành yếu tố hạn chế.
+\subsubsection*{Tách ảnh hưởng của tái lơ lửng và rối sau xe}
+Trên một hành lang thẳng, cùng một nguồn di động được khảo sát với bốn tổ hợp bật và tắt hai cơ chế. Trường hợp cơ sở tắt cả hai. Tái lơ lửng (TLL) tăng lượng bụi phát ra theo~\eqref{eq:pm25_resuspension}. Rối do phương tiện (VIT) tăng khả năng trộn theo~\eqref{eq:pm25_diff_vit}. Các thí nghiệm kết thúc tại $T=6{,}4$ giây, với $Q_0=165$, $K_{\rm bg}=0{,}20$ và $\sigma=0$.
+
+\begin{PMdustReporttable}
+\caption{Khối lượng vượt nền, nồng độ đỉnh và bề rộng vệt bụi ở bảy tốc độ xe.}\label{tab:pm25_mobile}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Khối lượng vượt nền}} & \multicolumn{4}{c}{\textbf{Nồng độ đỉnh (\PMdustConcunit)}} & \multicolumn{2}{c}{\textbf{Bề rộng $\sigma_y$}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}
+$v$ & Cơ sở & VIT & TLL & Cả hai & Cơ sở & VIT & TLL & Cả hai & Cơ sở & VIT \\
+\midrule
+$0{,}5$ & $4\,875$ & $4\,875$ & $5\,460$ & $5\,460$ & $215{,}0$ & $208{,}8$ & $239{,}0$ & $232{,}0$ & $2{,}92$ & $2{,}96$ \\
+$1{,}5$ & $4\,875$ & $4\,875$ & $6\,630$ & $6\,631$ & $142{,}4$ & $131{,}0$ & $188{,}2$ & $172{,}7$ & $2{,}02$ & $2{,}12$ \\
+$2{,}5$ & $4\,875$ & $4\,875$ & $7\,799$ & $7\,801$ & $107{,}9$ & $98{,}9$ & $163{,}7$ & $149{,}2$ & $1{,}65$ & $1{,}77$ \\
+$3{,}5$ & $4\,875$ & $4\,876$ & $8\,971$ & $8\,971$ & $89{,}0$ & $79{,}3$ & $151{,}2$ & $133{,}3$ & $1{,}50$ & $1{,}64$ \\
+$4{,}5$ & $4\,875$ & $4\,876$ & $10\,141$ & $10\,142$ & $75{,}1$ & $67{,}7$ & $140{,}1$ & $124{,}7$ & $1{,}31$ & $1{,}46$ \\
+$5{,}5$ & $4\,876$ & $4\,876$ & $11\,312$ & $11\,312$ & $67{,}1$ & $60{,}3$ & $135{,}8$ & $120{,}1$ & $1{,}28$ & $1{,}44$ \\
+$6{,}5$ & $4\,876$ & $4\,876$ & $12\,482$ & $12\,483$ & $60{,}8$ & $53{,}5$ & $132{,}3$ & $113{,}6$ & $1{,}17$ & $1{,}33$ \\
+\bottomrule
+\end{tabular*}
+\PMdustTabnote{$v$ tính bằng ô/s. Khối lượng vượt nền $M_{\rm excess}$ là tổng lượng bụi cao hơn nền theo đơn vị của mô hình. Bề rộng ngang $\sigma_y$ tính bằng ô lưới.}
+\end{PMdustReporttable}
+
+\begin{PMdustReportfigure}
+\PMdustPanelpair{
+ \PMdustPanelhead{(a) Lượng bụi cao hơn nền}{Tổng khối lượng vượt nền, $M_{\rm excess}$}
+ \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=.25,xmax=6.75,ymin=4000,ymax=13200,
+   xtick={.5,2.5,4.5,6.5},ytick={5000,7500,10000,12500},xlabel={Tốc độ xe $v$ (ô/s)}]
+  \addplot[PMdustBothcase] table[x=v,y=massboth]{\PMdustVehicleData};
+  \addplot[PMdustVitcase] table[x=v,y=massvit]{\PMdustVehicleData};
+ \end{axis}\end{tikzpicture}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustVitcase}{Chỉ VIT}\PMdustKeysep\PMdustKeyline{PMdustBothcase}{VIT và TLL}}
+}{
+ \PMdustPanelhead{(b) Đỉnh nồng độ của vệt bụi}{Nồng độ đỉnh (\PMdustConcunit)}
+ \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=.25,xmax=6.75,ymin=40,ymax=250,
+    xtick={.5,2.5,4.5,6.5},ytick={50,100,150,200,250},xlabel={Tốc độ xe $v$ (ô/s)}]
+  \addplot[PMdustBasecase] table[x=v,y=peakbase]{\PMdustVehicleData};
+  \addplot[PMdustVitcase] table[x=v,y=peakvit]{\PMdustVehicleData};
+  \addplot[PMdustDustcase] table[x=v,y=peakdust]{\PMdustVehicleData};
+  \addplot[PMdustBothcase] table[x=v,y=peakboth]{\PMdustVehicleData};
+ \end{axis}\end{tikzpicture}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustBasecase}{Cơ sở}\PMdustKeysep\PMdustKeyline{PMdustVitcase}{Chỉ VIT}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustDustcase}{Chỉ TLL}\PMdustKeysep\PMdustKeyline{PMdustBothcase}{VIT và TLL}}
+}
+\caption{Thí nghiệm hai nhân tố đối với nguồn di động. Biểu đồ (a) giữ VIT hoạt động ở cả hai đường để so sánh tác động của tái lơ lửng. Biểu đồ (b) thể hiện đủ bốn tổ hợp.}
+\label{fig:pm25_mobile_fact}
+\end{PMdustReportfigure}
+
+Khi VIT đã hoạt động, bật thêm TLL ở $6{,}5$ ô/s làm khối lượng vượt nền tăng từ $4\,876$ lên $12\,483$, tức $2{,}56$ lần. Tỉ số này phù hợp với hệ số nguồn $1+0{,}24\times6{,}5=2{,}56$. Khi chỉ bật VIT, tổng khối lượng gần như trùng với trường hợp cơ sở ở cùng tốc độ. Khác biệt thể hiện rõ trên hình dạng vệt bụi. Ở $6{,}5$ ô/s, đỉnh nồng độ hạ từ $60{,}8$ xuống $53{,}5\,\PMdustConcunit$ và bề rộng tăng từ $1{,}17$ lên $1{,}33$ ô, tương ứng mức tăng khoảng $13{,}7\%$.
+
+Khi xe chạy ở $1{,}5$ ô/s, riêng VIT hạ đỉnh từ $142{,}4$ xuống $131{,}0\,\PMdustConcunit$, tương ứng $8{,}0\%$. Nếu TLL đã hoạt động và xe chạy ở $6{,}5$ ô/s, VIT hạ đỉnh từ $132{,}3$ xuống $113{,}6\,\PMdustConcunit$, tức $14{,}1\%$. Mỗi tỉ lệ vì thế gắn với một tốc độ và một cấu hình phát thải cụ thể.
+
+\subsubsection*{Bất định của nồng độ và xác suất vượt mốc}
+Tại một trạm, một quỹ đạo ngẫu nhiên chỉ cho biết nồng độ của một lần chạy. Để mô tả độ phân tán giữa các lần chạy, kịch bản đốt sinh khối ghi nhận các phân vị $5\%$ và $95\%$ của 150 quỹ đạo tại từng thời điểm. Dải màu trong Hình~\ref{fig:pm25_spde_risk}(a) chứa khoảng $90\%$ giá trị mô phỏng ở mỗi thời điểm. Đường tất định được tính từ cùng cấu hình khi đặt $\sigma=0$.
+
+\begin{PMdustReportfigure}
+\PMdustPanelhead{(a) Dải phân vị tại trạm Quận 7 trong kịch bản đốt sinh khối}{Nồng độ tại trạm (\PMdustConcunit) \enspace$\cdot$\enspace $M=150$, $\sigma=0{,}30$}
+\PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustWideplot,height=42mm,xmin=0,xmax=24,ymin=10,ymax=44,
+   xtick={0,4,...,24},ytick={10,20,30,40},xlabel={Thời gian mô phỏng $t$ (s)}]
+ \addplot[name path=PMdustUpperEdge,draw=none,forget plot] table[x=t,y=upper]{\PMdustQuantileData};
+ \addplot[name path=PMdustLowerEdge,draw=none,forget plot] table[x=t,y=lower]{\PMdustQuantileData};
+ \addplot[draw=none,fill=fanBlue,forget plot] fill between[of=PMdustUpperEdge and PMdustLowerEdge];
+ \addplot[PMdustOnepath] table[x=t,y=path]{\PMdustQuantileData};
+ \addplot[PMdustDetcurve,line width=1.05pt] table[x=t,y=det]{\PMdustQuantileData};
+\end{axis}\end{tikzpicture}}
+\PMdustLegendrow{\PMdustKeyarea{fanBlue}{Phân vị 5--95\%}\PMdustKeysep
+ \PMdustKeyline{PMdustDetcurve}{Nghiệm tất định}\PMdustKeysep\PMdustKeyline{PMdustOnepath}{Một quỹ đạo ngẫu nhiên}}
+\vspace{10pt}
+\PMdustPanelhead{(b) Tần suất vượt ba mốc nồng độ tại trạm Quận 1}{Tần suất thực nghiệm (\%) \enspace$\cdot$\enspace $M=200$, $T=12$ s}
+\PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustWideplot,height=42mm,xmin=-.015,xmax=.82,ymin=-1.7,ymax=48,
+   xtick={0,.1,...,.8},ytick={0,10,...,40},xlabel={Cường độ nhiễu $\sigma$}]
+ \addplot[PMdustRiskA] table[x=noise,y=a]{\PMdustRiskData};
+ \addplot[PMdustRiskB] table[x=noise,y=b]{\PMdustRiskData};
+ \addplot[PMdustRiskC] table[x=noise,y=c]{\PMdustRiskData};
+\end{axis}\end{tikzpicture}}
+\PMdustLegendrow{\PMdustKeyline{PMdustRiskA}{$C>150$}\PMdustKeysep\PMdustKeyline{PMdustRiskB}{$C>165$}\PMdustKeysep\PMdustKeyline{PMdustRiskC}{$C>180$}}
+\caption{Hai phép thử Monte Carlo. Dải phân vị ở Quận~7 mô tả biến động theo thời gian. Ba đường ở Quận~1 biểu diễn tần suất vượt từng mốc nồng độ (\ensuremath{\mu\mathrm{g}/\mathrm{m}^3}) khi thay đổi cường độ nhiễu.}
+\label{fig:pm25_spde_risk}
+\end{PMdustReportfigure}
+
+Ở giây thứ 24 tại Quận~7, hai biên của dải phân vị là $32{,}45$ và $39{,}20\,\PMdustConcunit$. Nghiệm tất định $35{,}58\,\PMdustConcunit$ nằm trong dải này, còn quỹ đạo được chọn kết thúc ở $33{,}74\,\PMdustConcunit$. Khoảng cách giữa hai biên cho biết mức dao động giữa các lần chạy ngay cả khi nghiệm tất định đã gần ổn định.
+
+Ở Quận~1, xác suất vượt mốc $c$ tại thời điểm $T$ được ước lượng bằng tỉ lệ số quỹ đạo thỏa $C(T)>c$. Tại $T=12$ giây, nghiệm tất định là $146{,}99\,\PMdustConcunit$, thấp hơn mốc $150$. Khi $\sigma=0{,}10$, có $49/200$ lần chạy vượt mốc, tương ứng $24{,}5\%$. Ở $\sigma=0{,}50$, số lần vượt tăng lên $86/200$, tức $43{,}0\%$. Các điểm ở giữa dao động theo mẫu Monte Carlo. Với cùng một cường độ nhiễu, mốc càng cao thì tập quỹ đạo vượt mốc càng nhỏ.

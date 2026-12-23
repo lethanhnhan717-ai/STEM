@@ -1,0 +1,70 @@
+\subsubsection{Phương trình vi phân}
+Phương trình vi phân (ODE) là một phương trình chứa biến độc lập $x$ có dạng ẩn: 
+\[
+F(x,y,y^{(1)},\dots,y^{(n)}) = 0
+\]
+
+hoặc dạng hiện là:
+\[
+y^{(n)} = f(x,y,y^{(1)},\dots,y^{(n-1)})
+\]
+
+trong đó: $y^{(n)}$ là đạo hàm bậc $n$ của $y$ theo biến $x$ với $n$ là bậc của phương trình vi phân. Phương trình vi phân đi kèm với điều kiện đầu 
+\[
+y^{(i-1)}(x_0) = y_{i-1} \quad (i = 1,\dots,n)
+\]
+
+thì được gọi là bài toán giá trị đầu. Nếu hàm $f$ ban đầu có tính liên tục và thỏa mãn điều kiện Lipschitz đối với tất cả các biến, thì bằng Định lý Picard--Lindelöf, bài toán IVP tồn tại và có duy nhất nghiệm trong một lân cận của $x_0$. Trong thực tế, phương trình vi phân (ODE) được sử dụng để mô tả bất kỳ hiện tượng nào có sự thay đổi theo thời gian hoặc không gian.
+
+\subsubsection{Phương trình đạo hàm riêng}
+Phương trình đạo hàm riêng (PDE) là phương trình biểu diễn mối quan hệ giữa một hàm số chưa biết $u(x_1,x_2,\dots,x_n)$ phụ thuộc vào nhiều biến độc lập và các đạo hàm riêng của hàm số đó.
+
+Một phương trình PDE tổng quát bậc $k$ với hàm số 
+\[
+u : \Omega \subset \mathbb{R}^n \to   \mathbb{R}
+\]
+
+được viết dưới dạng ẩn có cấu trúc như sau:
+
+\[
+F(x,u(x),Du(x),D^2u(x),\dots,D^ku(x)) = 0
+\]
+
+trong đó:
+
+\begin{itemize}[label = \null]
+    \item $x = (x_1,x_2,\dots,x_n) \in \mathbb{R}^n$: là các biến độc lập (thường đại diện cho không gian và thời gian)
+    \item $u(x)$: là nghiệm của phương trình và là hàm số cần tìm
+    \item $D^ku(x)$: là tập hợp các đạo hàm riêng bậc $k$ của $u$ theo các biến $x_i$
+\end{itemize}
+
+Trong thực tế, phương trình đạo hàm riêng được áp dụng để mô hình hóa sự thay đổi các đại lượng theo cả thời gian và không gian.
+\subsubsection{Định luật Fick}
+
+Phương trình đạo hàm riêng (PDE) không chỉ là một phương trình toán học khô khan, mà còn là ngôn ngữ toán học cơ bản nhất để mô tả các hiện tượng trong tự nhiên. Bất cứ hiện tượng hay hệ thống có sự thay đổi liên tục phụ thuộc vào cả không gian và thời gian, thì PDE sẽ xuất hiện. Một trong những hiện tượng gần gũi nhất được mô tả bởi PDE là hiện tượng khuếch tán được phát biểu bởi bộ hai định luật Fick.
+
+\textbf{Định luật Fick I:} Xét không gian $3$ chiều, gradient nồng độ là một vector có $3$ thành phần. Định luật Fick I phát biểu rằng \textit{vector mật độ dòng khuếch tán $\mathbf{J}$ tỉ lệ thuận và ngược hướng với vector gradient của nồng độ $u(x,t)$}, tức là:
+
+\[
+J = -D \nabla u 
+\]
+
+trong đó:
+
+\begin{itemize}[label =\null]
+    \item $J$ là mật độ thông lượng khuếch tán
+    \item $D$ là hệ số khuếch tán
+    \item $u$ là nồng độ chất khuếch tán
+    \item $\nabla u$ là gradient nồng độ
+\end{itemize}
+
+\textbf{Định luật Fick II:} Xét không gian 3 chiều, định luật Fick II phát biểu rằng \textit{Nồng độ của chất tại một điểm biến thiên phụ thuộc vào sự biến thiên của sự khuếch tán vào ra của chất}. Từ định luật thứ nhất và định luật bảo toàn khối lượng với những phép biến đổi ta có được phương trình:
+\[
+\frac{\partial u}{\partial t}  = \nabla \cdot (D\nabla u)
+\]
+trong đó:
+\begin{itemize}[label = \null]
+    \item $\frac{\partial u}{\partial t}$ là tốc độ biến thiên nồng độ tại một điểm theo thời gian
+    \item $\nabla \cdot$ là toán tử \textit{Divergence} và $\nabla u$ là gradient nồng độ
+    
+\end{itemize}

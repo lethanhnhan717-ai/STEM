@@ -1,0 +1,24 @@
+Xét một hạt đang nằm trên lưới nguyên $\mathbb{Z}^n$, mỗi điểm trên lưới được biểu diễn bằng một vector:
+\[
+k = (k_1,k_2,...,k_n) \qquad k_i \in \mathbb{Z}
+\]
+
+Tại mỗi bước thời gian rời rạc, hạt đứng ở điểm hiện tại sẽ dịch chuyển đến một trong những điểm lân cận (Cách đúng 1 đơn vị khoảng cách theo chuẩn Manhattan). Hạt có thể di chuyển theo $2n$ hướng lân cận với xác suất mỗi hướng đều bằng nhau là $\frac{1}{2n}$. Ta gọi $X_t \in \mathbb{Z}^n$ là vị trí của hạt tại thời điểm $t$, thì có công thức truy hồi:
+\[
+X_t = X_{t-1}  + \xi_t
+\]
+Trong đó $\xi_t$ là vector bước nhảy ngẫu nhiên tại bước thứ $t$, nhận giá trị là một trong $2n$ vector đơn vị cơ sở $\pm e_1, \pm e_2, \ldots,\pm e_n$ hay được viết dưới dạng tường minh:
+\[
+X_t = X_0 + \sum_{k=1}^{t} \xi_k
+\]
+với $X_0$ là vector thể hiện vị trí ban đầu của hạt đang xét.
+
+Trong không gian 1 chiều mô hình bước đi ngẫu nhiên trở thành:
+\[
+    X_t = X_0 + \sum_{k=1}^{t} \xi_k \qquad \text{với} \qquad \xi_k = \pm 1
+\]
+    
+Về mặt thống kê, kỳ vọng độ dời trung bình bằng 0, nhưng phương sai lại tăng tuyến tính theo số bước. Tức là,
+    \[
+    \mathbb{E}(X_n) = 0 \qquad \text{và} \qquad \operatorname{Var}(X_n) = n
+    \]

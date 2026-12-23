@@ -1,0 +1,63 @@
+\subsubsection{Các khái niệm cơ sở}
+\paragraph{Biến ngẫu nhiên và Vector ngẫu nhiên:}
+Một \textit{biến ngẫu nhiên} $X$ là một hàm số gán mỗi kết quả của một phép thử ngẫu nhiên với một giá trị thực. Trong các bài toán dịch chuyển trong không gian $n$ chiều, vị trí hoặc bước nhảy của hạt được biểu diễn bởi một \textit{vector ngẫu nhiên} $X = (X_1, X_2, \dots, X_n)^T \in \mathbb{R}^n$.
+\begin{itemize}[label = \null]
+    \item \textbf{Trường hợp rời rạc:} Nếu $X$ nhận giá trị trên một tập rời rạc (chẳng hạn lưới nguyên $\mathbb{Z}^n$), quy luật phân phối của nó được đặc trưng bởi hàm khối xác suất (PMF): $p(k) = \mathbb{P}(X = k)$, với $\sum_{k} p(k) = 1$.
+    \item \textbf{Trường hợp liên tục:} Nếu $X$ nhận giá trị liên tục trong không gian $\mathbb{R}^n$, quy luật phân phối được mô tả qua hàm mật độ xác suất (PDF) $f(x) \ge 0$, sao cho xác suất để hạt nằm trong miền $\Omega \subset \mathbb{R}^n$ là:
+    \[
+        \mathbb{P}(X \in \Omega) = \int_{\Omega} f(x)\,dx \quad \text{với} \quad \int_{\mathbb{R}^n} f(x)\,dx = 1
+    \]
+\end{itemize}
+
+\paragraph{Kỳ vọng (Expectation):}
+Kỳ vọng của biến ngẫu nhiên $X$, ký hiệu là $\mathbb{E}(X)$ (hoặc $\langle X \rangle$ trong vật lý thống kê), đại diện cho giá trị trung bình lý thuyết hay ``tâm'' của phân phối xác suất:
+\[
+    \mathbb{E}(X) = \sum_{k} k\,\mathbb{P}(X = k) \quad \text{(rời rạc)}, \qquad 
+    \mathbb{E}(X) = \int_{-\infty}^{+\infty} x f(x)\,dx \quad \text{(liên tục)}
+\]
+Kỳ vọng có tính chất tuyến tính: với mọi hằng số $a, b$ và hai biến ngẫu nhiên $X, Y$ bất kỳ, ta luôn có $\mathbb{E}(aX + bY) = a\mathbb{E}(X) + b\mathbb{E}(Y)$. Trong mô hình bước đi ngẫu nhiên, kỳ vọng của một bước nhảy phản ánh \textit{xu hướng trôi} (drift) trung bình của hạt.
+
+\paragraph{Phương sai (Variance) và hiệp phương sai (Covariance):}
+Nếu kỳ vọng cho biết xu hướng trung tâm, thì \textit{phương sai} là đại lượng cốt lõi đo lường \textbf{tính biến thiên} (mức độ phân tán hay độ bất định) của biến ngẫu nhiên $X$ xung quanh kỳ vọng của nó:
+\[
+    \operatorname{Var}(X) = \mathbb{E}\big[(X - \mathbb{E}(X))^2\big] = \mathbb{E}(X^2) - \big[\mathbb{E}(X)\big]^2
+\]
+Căn bậc hai của phương sai, $\sigma = \sqrt{\operatorname{Var}(X)}$, được gọi là độ lệch chuẩn. Trong bài toán khuếch tán, phương sai của vị trí hạt tỉ lệ thuận với diện tích vùng lan tỏa của đám mây hạt theo thời gian.
+
+Khi xét chuyển động trong không gian nhiều chiều với vector bước nhảy $s = (s_1, s_2, \dots,\allowbreak s_n)$, mối liên hệ tương quan giữa sự dịch chuyển trên hai trục tọa độ $i$ và $j$ được đo bằng \textit{hiệp phương sai}:
+\[
+    \operatorname{Cov}(s_i, s_j) = \mathbb{E}\big[(s_i - \mathbb{E}(s_i))(s_j - \mathbb{E}(s_j))\big]
+\]
+Khi kỳ vọng bước nhảy bằng $0$, hiệp phương sai $\operatorname{Cov}(s_i, s_j) = \mathbb{E}(s_i s_j) = \langle s_i, s_j \rangle$ chính là cơ sở để định nghĩa tensor khuếch tán $D_{ij}$ ở các phần sau.
+
+\paragraph{Tính độc lập (Independence):}
+Các biến ngẫu nhiên $\xi_1, \xi_2, \dots, \xi_n$ được gọi là độc lập nếu kết quả xảy ra của biến này không làm thay đổi phân phối xác suất của các biến còn lại. Trong bước đi ngẫu nhiên chuẩn, các bước nhảy liên tiếp $\xi_1, \xi_2, \dots, \xi_n$ được giả sử là độc lập và có cùng phân phối (i.i.d.). Nhờ tính độc lập này, phương sai của tổng các bước nhảy bằng tổng các phương sai thành phần:
+\[
+    \operatorname{Var}\left(\sum_{k=1}^{n} \xi_k\right) = \sum_{k=1}^{n} \operatorname{Var}(\xi_k)
+\]
+\subsubsection{Định lý giới hạn trung tâm}
+Định lý giới hạn trung tâm (Central Limit Theorem -- CLT) là chiếc cầu nối toán học quan trọng nhất giải thích vì sao sự tích lũy của vô số bước nhảy rời rạc, hỗn loạn ở cấp độ vi mô lại tạo nên quy luật phân bố hình chuông trơn tru ở cấp độ vĩ mô.
+
+\paragraph{Phát biểu định lý:}
+Giả sử $\xi_1, \xi_2, \dots, \xi_n$ là dãy các biến ngẫu nhiên độc lập, có cùng phân phối (i.i.d.) với kỳ vọng hữu hạn $\mathbb{E}(\xi_k) = \mu$ và phương sai hữu hạn $\operatorname{Var}(\xi_k) = \sigma^2 > 0$. Xét biến ngẫu nhiên tổng $S_n = \sum_{k=1}^{n} \xi_k$. Khi số bước $n \to \infty$, biến ngẫu nhiên chuẩn hóa sẽ hội tụ theo phân phối về phân phối chuẩn tắc $\mathcal{N}(0, 1)$:
+\[
+    Z_n = \frac{S_n - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} \mathcal{N}(0, 1) \quad \text{khi } n \to \infty
+\]
+Điều này có nghĩa là khi $n$ đủ lớn, bất kể phân phối của từng bước nhảy đơn lẻ $\xi_k$ có hình dạng rời rạc như thế nào (ví dụ: chỉ nhận hai giá trị $\pm 1$ như tung đồng xu), tổng độ dời $S_n$ vẫn có thể được xấp xỉ bởi phân phối chuẩn $\mathcal{N}(n\mu, n\sigma^2)$ với hàm mật độ xác suất có dạng hình chuông Gauss:
+\[
+    p(x) \approx \frac{1}{\sqrt{2\pi n \sigma^2}} \exp\left( -\frac{(x - n\mu)^2}{2n\sigma^2} \right)
+\]
+
+\subsubsection{Luật số lớn}
+
+Nếu Định lý giới hạn trung tâm mô tả hình dáng của toàn bộ phân phối xác suất theo thời gian, thì Luật số lớn (Law of Large Numbers -- LLN) giải thích sự ổn định của các đại lượng thống kê khi quy mô quần thể (số lượng hạt hoặc số lần thử nghiệm) tăng lên.
+
+\paragraph{Phát biểu định lý:}
+Cho $X^{(1)}, X^{(2)}, \dots, X^{(N)}$ là một mẫu gồm $N$ biến ngẫu nhiên độc lập, có cùng phân phối với kỳ vọng $\mathbb{E}(X^{(i)}) = \mu$. Khi kích thước mẫu $N \to \infty$, trung bình mẫu $\overline{X}_N$ sẽ hội tụ theo xác suất về kỳ vọng lý thuyết $\mu$:
+\[
+    \overline{X}_N = \frac{1}{N} \sum_{i=1}^{N} X^{(i)} \xrightarrow{\mathbb{P}} \mu \quad \text{khi } N \to \infty
+\]
+Một hệ quả trực tiếp của Luật số lớn là sự hội tụ của \textit{tần suất tương đối}: nếu gọi $N_A$ là số lượng hạt rơi vào một miền không gian $A$ trong tổng số $N$ hạt được thả độc lập, thì tỉ lệ thực nghiệm $\frac{N_A}{N}$ sẽ tiến dần về xác suất lý thuyết $\mathbb{P}(X \in A)$ khi $N$ đủ lớn.
+
+
+

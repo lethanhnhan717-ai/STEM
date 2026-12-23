@@ -1,0 +1,16 @@
+Trong thực tế, môi trường luôn có thêm một lực tác động có hướng (như lực cản, sức gió hay dòng chảy), khi này sự di chuyển của các hạt không còn mang tính ngẫu nhiên mà là có xu hướng. Xu hướng này được quyết định bởi thành phần trôi tác động vào bước đi ngẫu nhiên, sự tác động này tạo nên phương trình \textit{đối lưu - khuếch tán}. Từ phương trình \eqref{eq:2.5.4}, ta chuyển đổi các đại lượng:
+\begin{itemize}[label = \null]
+    \item Hàm mật độ xác suất $P$ trở thành hàm nồng độ chất $u$
+    \item Vector $v$ chính là thành phần trôi, trong trường hợp này được gọi là thành phần đối lưu
+    \item Tensor $D$ trở thành hệ số khuếch tán khối lượng
+\end{itemize}
+Phương trình \eqref{eq:2.5.4} sau khi rút gọn sẽ thành phương trình \textit{đối lưu - khuếch tán}
+\[
+\frac{\partial u}{\partial t} + v\cdot \nabla u = D \nabla^2u \tag{2.6.1}
+\]
+
+Trong thực tế, ADE là nền tảng cốt lõi được áp dụng rộng rãi trong các lĩnh vực môi trường, khí tượng, thủy văn, kỹ thuật y sinh... Một số ứng dụng thực tế tiêu biểu có thể nhắc đến là:
+
+Trong thủy văn, nghiên cứu đăng trên \textit{Applied Mathematics} (2022) với tiêu đề \textit{Application of Advection Diffusion Equation for Determination of Contaminants in Aqueous Solution}. Trong nghiên cứu nhóm tác giả đã sử dụng ADE kết hợp phương pháp sai phân hữu hạn để mô phỏng chính xác sự dịch chuyển của chất ô nhiễm hòa tan trong nước.
+
+Trong khí tượng học, nghiên cứu xuất bản trên ResearchSquare có tên \textit{Analytical solution of Advection diffusion equation in three dimensions through different Stabilities}. Đã tập trung giải phương trình ADE 3 chiều để đánh giá nồng độ các loại khí độc $(CO_2, CO, NH_3)$ phân tán trong khí quyển dựa vào vận tốc gió thay đổi theo độ cao.

@@ -1,0 +1,145 @@
+\subsubsection{Mô hình sự khuếch tán dầu trên bề mặt chất lỏng}
+ Xét một tình huống thực tế, khi một sự cố tràn dầu xảy ra trên biển, vệt dầu không chỉ trôi dạt theo một hướng nhất định do dòng chảy mà còn lan rộng và biến dạng phức tạp. Sự biến dạng này là kết quả của sự tương tác hỗn loạn giữa sóng biển, sức gió và các luồng cuộn rối ngầm. Việc dự đoán chính xác quỹ đạo loang của vết dầu đòi hỏi một mô hình toán học kết hợp giữa động lực học chất lưu vĩ mô và các yếu tố ngẫu nhiên vi mô.
+
+Dưới sự phát triển của giải tích ngẫu nhiên và động lực học chất lưu tính toán (CFD), ta có thể mô phỏng hiện tượng này thông qua các phương trình đạo hàm riêng ngẫu nhiên (SPDE). Bằng các kiến thức đã được nhắc lại bên trên, ta xét một bối cảnh thực tế: “Giả sử có một sự cố tràn dầu lan ra trên mặt biển”. Sự phân bố mật độ của vết dầu $u$ trong không gian và thời gian tuân theo phương trình đối lưu - khuếch tán ngẫu nhiên :
+
+\[
+     \frac{\partial u}{\partial t} + \nabla \cdot (vu) = D \nabla^2 u - \lambda u
+\]
+trong đó:
+\begin{itemize}[label = \null]
+    \item $u = u(x, t)$ là mật độ dầu tại vị trí $x$ ở thời điểm $t$.
+    \item $v$ là vector trường vận tốc trôi dạt tổng hợp, bao gồm vận tốc định hướng của dòng hải lưu, sức gió và cả lực nhiễu loạn cuộn rối ngẫu nhiên.
+    \item $D \nabla^2 u$ là thành phần khuếch tán, đại diện cho sự loang rộng tự nhiên của vết dầu.
+    \item $-\lambda u$ là hệ số tiêu tán, đại diện cho lượng dầu bị hao hụt theo thời gian do chìm xuống đáy hoặc bay hơi.
+\end{itemize}
+\subsubsection*{Mô hình khuếch tán ngẫu nhiên cho bài toán có vật cản biển}
+
+Khi một sự cố tràn dầu xảy ra trên biển, vệt dầu không dịch chuyển như một khối rắn theo vận tốc trung bình mà đồng thời trải rộng, xoắn cuộn và suy giảm khối lượng dưới tác động phối hợp của dòng hải lưu, ứng suất gió mặt nước, xoáy rối đại dương và quá trình phong hóa hóa lý. Ở cấp độ vi mô, quỹ đạo $\mathbf{X}_t \in \mathbb{R}^2$ của từng phần tử dầu nổi trên mặt thoáng tuân theo phương trình vi phân ngẫu nhiên Itô (bước đi ngẫu nhiên có xu hướng trôi):
+\begin{equation}
+d\mathbf{X}_t = \big(\mathbf{v}_{\mathrm{eff}}(\mathbf{X}_t, t) + \nabla D_{\mathrm{eff}}(\mathbf{X}_t, t)\big)\,dt + \sqrt{2 D_{\mathrm{eff}}(\mathbf{X}_t, t)}\,d\mathbf{B}_t,
+\label{eq:oil_sde}
+\end{equation}
+trong đó $\mathbf{B}_t$ là chuyển động Brown hai chiều chuẩn. Khi tổng hợp mật độ của quần thể lớn các phần tử theo định lý giới hạn trung tâm và phương trình Fokker--Planck (Mục~\ref{sec:rw_to_pde}--\ref{sec:spde_intro}), sự tiến hóa vĩ mô của mật độ khối lượng dầu trên đơn vị diện tích mặt biển $u(\mathbf{x}, t) \ge 0$ ($\mathrm{kg/m^2}$, liên hệ với độ dày màng dầu $h = u/\rho_{\mathrm{oil}}$) trên biển thoáng tuân theo phương trình đối lưu -- khuếch tán -- tiêu tán cơ sở $\partial_t u + \nabla\cdot(\mathbf{v}u) = D_0\nabla^2 u - \lambda_0 u$. Trên miền phẳng không vật cản với $D_0$ hằng số, phương sai vị trí tăng tuyến tính theo thời gian khiến bán kính loang hiệu dụng tuân theo quy luật căn bậc hai đặc trưng của bước đi ngẫu nhiên, $r_{\mathrm{RMS}}(t) = \sqrt{r_0^2 + 4 D_0 t}$.
+
+Tuy nhiên, trong bối cảnh hàng hải thực tế, vết dầu hiếm khi trôi trên biển mở vô hạn mà thường xuyên va chạm với những vật cản (quần đảo, băng trôi, tàu thuyền,...). Nếu chỉ gán $u = 0$ bên trong vật cản mà giữ nguyên trường vận tốc nền, mô hình sẽ vi phạm điều kiện không nén $\nabla\cdot\mathbf{v} = 0$ và làm phát sinh tích tụ khối lượng giả ở mặt đón dòng. Do đó, bài toán được mở rộng sang dạng \emph{phương trình đạo hàm riêng ngẫu nhiên (SPDE) bảo toàn thông lượng} trên miền mặt nước biến thiên theo thời gian $\Omega_{\mathrm{sea}}(t) = \Omega \setminus \big(\bigcup_k \mathcal{I}_k \cup \mathcal{H}(t)\big)$ (với $\mathcal{I}_k$ là các hòn đảo cố định và $\mathcal{H}(t)$ là miền chiếm chỗ của tàu đang chạy):
+\begin{equation}
+\begin{aligned}
+du(\mathbf{x},t) = \Bigl[
+  &-\nabla\!\cdot\!\big(\mathbf{v}_{\mathrm{eff}}(\mathbf{x},t)\,u\big)
+  + \nabla\!\cdot\!\big(D_{\mathrm{eff}}(\mathbf{x},t)\,\nabla u\big) \\
+  &- \lambda_{\mathrm{eff}}(\mathbf{x},t)\,u
+  - \rho_p(\mathbf{x})\frac{\partial q}{\partial t}
+  + S(\mathbf{x},t)
+\Bigr]dt + \sigma(u)\,dW(\mathbf{x},t).
+\end{aligned}
+\label{eq:oil_spde_general}
+\end{equation}
+Trên vùng nước thoáng, vận tốc trôi mặt biển tổng hợp được xác định bởi:
+\[\mathbf{v}_{\mathrm{open}} = \mathbf{v}_c + \alpha_w \mathbf{R}(\theta_w)\mathbf{U}_{10} + \mathbf{v}_{\mathrm{turb}}
+\]
+Ở đây $\mathbf{v}_c$ là trường hải lưu bề mặt không nén, $\mathbf{U}_{10}$ là vận tốc gió ở độ cao $10\;\mathrm{m}$ tác động lên màng dầu qua hệ số đẩy gió chuẩn $\alpha_w \approx 0{,}03$ (3\%, dải thực nghiệm $2{,}5\%$--$4{,}4\%$ trong mô hình NOAA GNOME) kèm ma trận quay Coriolis $\mathbf{R}(\theta_w)$ lệch phải ở Bắc bán cầu theo quy luật Samuels và cộng sự (1982), với công thức: 
+\[
+\theta_w(U_{10}) = 25^\circ\exp(-U_{10}^3/1184{,}75)
+\]
+Để mô phỏng cuộn rối ngẫu nhiên mà vẫn bảo toàn tuyệt đối khối lượng dầu, thành phần vận tốc nhiễu loạn 
+\[
+\mathbf{v}_{\mathrm{turb}} = \nabla^\perp \psi_{\mathrm{FBM}} = (\partial_y\psi, -\partial_x\psi)
+\]
+được sinh bằng kỹ thuật \emph{Curl-Noise} từ hàm dòng nhiễu phân dạng (FBM) $\psi(\mathbf{x},t)$ suy giảm trơn về $0$ tại biên rắn, bảo đảm chặt chẽ: 
+\[
+\begin{cases}
+    \nabla\cdot\mathbf{v}_{\mathrm{turb}} \equiv 0 \\
+    \mathbf{v}_{\mathrm{turb}}\cdot\mathbf{n} = 0
+\end{cases}
+\]
+Cuối cùng, số hạng nhiễu nhân tính Itô $\sigma(u)\,dW$ (tỉ lệ với $\sqrt{u}$) biểu diễn thăng giáng rối dưới lưới và giữ tính không âm của nghiệm tại vùng biển sạch ($u = 0$), trong khi hệ số $\lambda_0$ tổng hợp sự hao hụt bậc nhất do bay hơi và phân tán sóng tự nhiên (khoảng $1{,}23\times 10^{-5}\;\mathrm{s}^{-1}$ với dầu nhẹ diesel, $2{,}49\times 10^{-6}\;\mathrm{s}^{-1}$ với dầu thô trung bình và $4{,}07\times 10^{-7}\;\mathrm{s}^{-1}$ với dầu nặng HFO). Bốn nhóm vật cản điển hình tương tác với vết dầu thông qua việc biến đổi có hệ thống các toán tử và điều kiện biên của phương trình \eqref{eq:oil_spde_general}.
+
+\paragraph{1. Hòn đảo và bờ biển cố định.}
+Sự hiện diện của các khối đảo $\mathcal{I}_k$ trước hết làm tái cấu trúc trường hải lưu trên $\Omega_{\mathrm{sea}}$ theo bài toán dòng thế không nén $\nabla^2\phi = 0$ kết hợp điều kiện không xuyên thấu $\partial\phi/\partial n = 0$ trên đường bờ $\partial\mathcal{I}_k$, từ đó thu được vận tốc $\mathbf{v}_c = \nabla\phi$. Cơ chế bảo toàn lưu lượng này tự nhiên tái hiện hiện tượng tách dòng ở mũi đảo, vùng nước lặng khuất dòng phía sau đảo và hiệu ứng Venturi làm dòng chảy tăng tốc mạnh qua eo biển hẹp (đạt tới $2{,}79$ lần vận tốc nền trong cấu hình hai đảo tạo eo $320\;\mathrm{m}$), kéo vết dầu thành dải mảnh trôi nhanh qua eo. Tại ranh giới bờ đảo $\partial\mathcal{I}_k$, sự tương tác dầu -- bờ biển được phân hóa thành hai chế độ biên tùy theo địa mạo. Đối với vách đá dốc hoặc kè bê tông trơn chịu sóng lớn, dầu bị phản xạ trượt dọc bờ theo điều kiện Neumann thuần nhất $-D_{\mathrm{eff}}\nabla u\cdot\mathbf{n} = 0$. Ngược lại, đối với bãi cát, bãi sỏi cuội, bãi triều hoặc rừng ngập mặn, hiện tượng dầu tấp bờ (beaching), bị giới hạn bởi sức chứa tuyến tính cực đại $M_{\max} = \rho_{\mathrm{oil}}h_m W_{\mathrm{type}}$ ($\mathrm{kg/m}$), tái nổi theo sóng triều (refloating) và ngấm sâu vĩnh viễn vào trầm tích (seepage) được mô tả bằng điều kiện biên Robin phi tuyến ghép nối với mật độ dầu mắc cạn theo chiều dài bờ $M_s(\mathbf{x},t)$ ($\mathrm{kg/m}$, kế thừa khung mô hình Gundlach 1987, Shen--Yapa 1988 và MEDSLIK-II):
+\begin{equation}
+-D_{\mathrm{eff}}\nabla u\cdot\mathbf{n} = k_b\!\left(1 - \frac{M_s}{M_{\max}}\right)_+ u - k_r M_s, \qquad \frac{\partial M_s}{\partial t} = k_b\!\left(1 - \frac{M_s}{M_{\max}}\right)_+ u - (k_r + k_{\mathrm{seep}})\,M_s,
+\label{eq:oil_shore_robin}
+\end{equation}
+trong đó $(z)_+ = \max(z,0)$, $k_b$ ($\mathrm{m/s}$) là vận tốc lắng đọng lên bờ, còn tốc độ tái nổi $k_r = \ln 2/T_w$ và tốc độ ngấm trầm tích $k_{\mathrm{seep}} = \ln 2/T_s$ được xác định từ chu kỳ bán rã thực nghiệm. Khi bờ đạt bão hòa ($M_s \to M_{\max}$), dòng bám bờ ngừng lại và lượng dầu dư tiếp tục bị dòng ven bờ đẩy lan dọc theo đường bờ. Dữ liệu thực địa cho thấy đá gốc chỉ giữ độ dày dầu thô trung bình $h_m \approx 5\;\mathrm{mm}$ ($W_{\mathrm{type}} = 5\;\mathrm{m}$, $M_{\max} \approx 21{,}8\;\mathrm{kg/m}$) và nhanh chóng tái nổi ($T_w = 18\;\mathrm{h}$, $T_s = 96\;\mathrm{h}$), bãi sỏi giữ $h_m \approx 9\;\mathrm{mm}$ ($M_{\max} \approx 156{,}6\;\mathrm{kg/m}$) và ngấm mạnh ($T_w = 36\;\mathrm{h}$, $T_s = 24\;\mathrm{h}$), bãi triều có $M_{\max} \approx 261\;\mathrm{kg/m}$ ($T_w = 24\;\mathrm{h}$, $T_s = 48\;\mathrm{h}$), còn đầm lầy và rừng ngập mặn có thể tích tụ dày tới $30\;\mathrm{mm}$ với thời gian lưu tồn kéo dài từ nhiều tuần đến hàng thập kỷ.
+
+\paragraph{2. Tàu thuyền đang di chuyển.}
+Một con tàu chiều dài $L_s$, bề rộng $B_s$ chuyển động dọc quỹ đạo $\mathbf{x}_s(t)$ với vận tốc $\mathbf{V}_s(t) = \dot{\mathbf{x}}_s(t)$ áp đặt biên không thấm di động $(\mathbf{v} - \mathbf{V}_s)\cdot\mathbf{n} = 0$ trên thân tàu $\partial\mathcal{H}(t)$. Trường nhiễu loạn lưỡng cực thế quanh mũi và mạn tàu $\mathbf{v}_{\mathrm{hull}}$ kết hợp dịch chuyển bảo toàn khối lượng rẽ vệt dầu sang hai bên thành hai sống dầu song song dọc theo rãnh chạy tàu. Phía sau lái, trong hệ tọa độ gắn thân tàu với khoảng cách sau lái $s > 0$ và độ lệch ngang $n$, luồng xoáy thân tàu và chân vịt khuấy trộn mạnh mẽ cột nước mặt: đo đạc ADCP thực địa của Nylund và cộng sự (2021, 2023) ghi nhận tốc độ tiêu tán động năng rối sóng đuôi $\varepsilon \sim 10^{-4}$--$10^{-3}\;\mathrm{m^2/s^3}$ (cao hơn $10^2$--$10^4$ lần nền biển mở) với bề rộng sóng đuôi bằng $2$--$7\,B_s$ và thời gian tồn tại $10$--$34$ phút. Do đó, hệ số khuếch tán hiệu dụng tăng cục bộ theo dạng $D_{\mathrm{eff}} = D_0 + D_{\mathrm{wake}}$, đồng thời luồng rửa chân vịt đánh vỡ màng dầu thành các giọt nhỏ cuốn chìm xuống nước (tạo số hạng tiêu tán cục bộ $\lambda_{\mathrm{eff}} = \lambda_0 + \lambda_{\mathrm{prop}}$ theo cơ chế Delvigne--Sweeney):
+\begin{equation}
+D_{\mathrm{wake}}(s,n) = \gamma_w V_s B_s \exp\!\left(-\frac{s}{L_w}\right)\exp\!\left(-\frac{n^2}{2\sigma_w(s)^2}\right),
+\end{equation}
+\begin{equation}
+\lambda_{\mathrm{prop}}(s,n) = \lambda_{p0}\left(\frac{V_s}{V_{\mathrm{ref}}}\right)^2\exp\!\left(-\frac{s}{L_p}\right)\exp\!\left(-\frac{n^2}{2\sigma_p^2}\right)
+\label{eq:oil_ship_wake}
+\end{equation}
+
+với bề rộng chuẩn sóng đuôi mở rộng theo căn bậc hai khoảng cách $\sigma_w(s) =\allowbreak \sigma_{w0}\allowbreak\sqrt{1 + s/L_0}$. Đối với tàu hàng cỡ trung ($L_s \approx 200\;\mathrm{m}$, $B_s \approx 25\;\mathrm{m}$, $V_s \approx 6$--$10\;\mathrm{m/s}$), các ước lượng từ luật sóng đuôi tự đồng dạng, công thức pha loãng Chou (1996) và tỷ lệ Kolmogorov đặt khuếch tán rối ngang thực tế trong vùng sóng đuôi khoảng $4$--$8\;\mathrm{m^2/s}$ (và được phóng đại có kiểm soát lên mức đỉnh mô phỏng $\sim 29\;\mathrm{m^2/s}$ cho tàu rộng $50\;\mathrm{m}$ trên lưới $40\;\mathrm{m}$ để học sinh quan sát rõ quá trình mở rộng vệt dầu sau lái). Trong trường hợp tàu bị tai nạn rò rỉ dầu khi đang chạy, hàm nguồn di động $S_{\mathrm{ship}}(\mathbf{x},t) = Q_{\mathrm{leak}}(t)\,\delta_\epsilon(\mathbf{x} - \mathbf{x}_{\mathrm{stern}}(t))$ được phân bổ liên tục dọc đoạn dịch chuyển giữa hai bước thời gian con nhằm triệt tiêu sai số đứt đoạn không gian (spatial aliasing).
+
+\paragraph{3. Bãi rác thải biển quy mô lớn.}
+Cần phân biệt rằng các mảng rác ngoài khơi đại dương như Đảo rác Thái Bình Dương có cấu trúc phân tán loãng (trung bình chỉ khoảng $49$--$63\;\mathrm{kg/km^2}$ theo khảo sát Lebreton và cộng sự, 2018 và ước tính cập nhật của The Ocean Cleanup) nên hầu như không cản trở dòng chảy vĩ mô; trái lại, các thảm rác nhựa, lưới đánh cá ma và sinh khối nổi tích tụ dày đặc tại cửa sông, vùng vịnh hoặc dải hội tụ ven bờ vận hành như một \emph{môi trường xốp nổi ưa dầu} đặc trưng bởi độ rỗng mặt thoáng $\phi(\mathbf{x}) \in (0,1)$ và mật độ khối lượng nhựa $\rho_p(\mathbf{x})$ ($\mathrm{kg/m^2}$). Dưới tác dụng của lực cản thủy động lực Darcy--Brinkman do khung rác tạo ra, vận tốc trôi hiệu dụng bên trong thảm rác bị suy giảm thành $\mathbf{v}_{\mathrm{eff}} = \mathbf{v}_{\mathrm{amb}} / \big(1 + \beta_d(1-\phi)\big)$ (với $\beta_d = \alpha_d\tau_f = 5{,}0$, vận tốc giảm $3$ lần tại $\phi = 0{,}60$), gây hiệu ứng dồn ứ dầu tại rìa đón dòng. Đồng thời, các phần tử dầu phải len lỏi qua mạng lưới khe rác ngoằn ngoèo có độ khúc khuỷu $\tau(\phi) = \phi^{-1/2}$ theo quan hệ Bruggeman, làm giảm hệ số khuếch tán hiệu dụng xuống còn $D_{\mathrm{eff}} = (\phi/\tau)D_0 = \phi^{3/2}D_0$ (chỉ còn $46{,}5\%$ tại $\phi = 0{,}60$ và $30{,}2\%$ tại $\phi = 0{,}45$). Quan trọng hơn, các hạt nhựa polyolefin phổ biến trên biển (PP, PE) có ái lực mạnh với hydrocarbon (dung lượng hấp phụ phòng thí nghiệm đạt $0{,}7$--$12{,}4\;\mathrm{g}\;\text{dầu}/\mathrm{g}\;\text{nhựa}$ tùy cấu trúc xốp), kéo theo cơ chế trao đổi khối lượng thuận nghịch giữa dầu tự do $u$ và tỷ phần dầu bám nhựa $q(\mathbf{x},t)$ ($\mathrm{kg}\;\text{dầu}/\mathrm{kg}\;\text{nhựa}$) theo động học bão hòa kiểu Lagergren:
+\begin{equation}
+\frac{\partial q}{\partial t} = k_{\mathrm{ads}}\,u\!\left(1 - \frac{q}{q_{\max}}\right)_+ - k_{\mathrm{des}}\,q, \qquad \mathrm{Da}_{\mathrm{sorp}} = \frac{\rho_p k_{\mathrm{ads}} L_{\mathrm{char}}}{v_{\mathrm{ref}}}.
+\label{eq:oil_debris_sorp}
+\end{equation}
+Khi số Damköhler hấp phụ $\mathrm{Da}_{\mathrm{sorp}} \sim \mathcal{O}(1)$ ($\mathrm{Da}_{\mathrm{sorp}} = 0{,}80$ trong cấu hình chuẩn), thảm rác khóa giữ một phần đáng kể dầu tràn thành các kết tụ nhựa -- dầu dai dẳng, sau đó giải hấp chậm qua số hạng $-k_{\mathrm{des}}q$ như một nguồn ô nhiễm thứ cấp ngay cả khi vệt dầu chính đã trôi qua.
+
+\paragraph{4. Băng trôi và vùng băng biển MIZ.}
+Trong vùng rìa băng trôi gãy vụn (Marginal Ice Zone -- MIZ) đặc trưng bởi trường tỷ lệ che phủ băng $A(\mathbf{x},t) \in [0,1]$, chuyển động tự do của các tảng băng (khi $A < 0{,}8$) tuân theo định luật Nansen: $\mathbf{v}_i = \mathbf{v}_c + \alpha_i\mathbf{R}(\theta_i)\mathbf{U}_{10}$ với $\alpha_i \approx 0{,}02$ (2\% vận tốc gió) và góc lệch phải Coriolis $\theta_i \approx 20^\circ$--$30^\circ$ ở Bắc bán cầu. Vận tốc trôi của dầu bị chi phối bởi \emph{quy luật chuyển tiếp 80/30} (Venkatesh và cộng sự, 1990; Nordam và cộng sự, 2019):
+\begin{equation}
+\mathbf{v}_{\mathrm{eff}} = k_i(A)\,\mathbf{v}_i + \big(1 - k_i(A)\big)\big(\mathbf{v}_c + \alpha_w\mathbf{R}(\theta_w)\mathbf{U}_{10}\big), \qquad k_i(A) = \begin{cases} 0, & A < 0{,}3, \\ \dfrac{A - 0{,}3}{0{,}5}, & 0{,}3 \le A < 0{,}8, \\ 1, & A \ge 0{,}8. \end{cases}
+\label{eq:oil_ice_8030}
+\end{equation}
+Bên cạnh sự chuyển hướng trôi từ nước sang băng, môi trường nước lạnh gần điểm đóng băng ($T_{\mathrm{ice}} \approx -1{,}8^\circ\mathrm{C}$) làm độ nhớt của dầu tăng vọt gấp $3{,}94$ lần so với nước $20^\circ\mathrm{C}$ theo tương quan Andrade của mô hình ADIOS2, $\mu(T)/\mu(T_0) = \exp\big[C_T(T^{-1} - T_0^{-1})\big]$ với $C_T = 5000\;\mathrm{K}$. Kết hợp với hiệu ứng thu hẹp khe nước và dập tắt sóng của các mảng băng, cả hệ số khuếch tán lẫn tốc độ phong hóa đều suy giảm mạnh (dựa trên dữ liệu thực địa SINTEF JIP và mô hình OSMT-Ice):
+\begin{equation}
+D_{\mathrm{ice}}(A,T) = D_0\,(1 - A)^{3/2}\left(\frac{\mu(T_0)}{\mu(T)}\right)^{\gamma_\mu}, \qquad \lambda_{\mathrm{ice}}(A) = \lambda_{\mathrm{evap}}(1 - \eta_e A) + \lambda_{\mathrm{disp}}(1 - A)^2,
+\label{eq:oil_ice_diff_decay}
+\end{equation}
+với $\gamma_\mu \approx 0{,}5$ và hệ số che chắn bay hơi $\eta_e \approx 0{,}85$ (bảo toàn một phần bay hơi tồn dư qua các khe nước hở ngay cả khi $A = 0{,}90$). Tại $A = 70\%$ và $-1{,}8^\circ\mathrm{C}$, hệ số khuếch tán chỉ còn $8{,}3\%$ so với biển ấm; hệ quả là vết dầu không loang mỏng ra mức $0{,}1\;\mathrm{mm}$ như ở biển thoáng mà bị nén dày tới $1$--$8\;\mathrm{mm}$ (thậm chí $2$--$3\;\mathrm{cm}$ dọc mép tảng băng lớn), làm chậm đáng kể tốc độ bay hơi tự nhiên và mở rộng phạm vi phát tán xa theo hành trình trôi của băng.
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp các biến số và tham số vật lý của mô hình SPDE tràn dầu mở rộng (hệ SI và giá trị chuẩn hóa trên lưới mô phỏng $\Delta x = 40\;\mathrm{m}$).}
+\label{tab:oil_params}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm} L{3.0cm} L{3.8cm} Y@{}}
+\toprule
+\textbf{Phân hệ} & \textbf{Ký hiệu} & \textbf{Dải thực tế / Giá trị chuẩn} & \textbf{Ý nghĩa vật lý và vai trò trong mô hình} \\
+\midrule
+Biển thoáng & $u(\mathbf{x},t)$, $\rho_{\mathrm{oil}}$ & $u \ge 0\;\mathrm{kg/m^2}$; $\rho_{\mathrm{oil}} = 870\;\mathrm{kg/m^3}$ & Mật độ khối lượng dầu mặt biển; độ dày $h = u/\rho_{\mathrm{oil}}$ ánh xạ sang 5 cấp quang học BAOAC ($0{,}04$ đến $>200\;\mu\mathrm{m}$). \\
+Biển thoáng & $D_0$, $\alpha_w$, $\lambda_0$ & $D_0 = 2$--$10\;\mathrm{m^2/s}$; $\alpha_w = 0{,}03$; $\lambda_0 = 2{,}5\times 10^{-6}\;\mathrm{s}^{-1}$ & Khuếch tán xoáy ngang (GNOME mặc định $10\;\mathrm{m^2/s}$), hệ số đẩy gió 3\% kèm góc lệch Coriolis Samuels và tiêu tán phong hóa dầu thô TB. \\
+Hòn đảo & $M_{\max}$, $k_b$, $T_w$, $T_s$ & $M_{\max} = 22$--$261\;\mathrm{kg/m}$; $k_b = 2{,}8\times 10^{-3}\;\mathrm{m/s}$; $T_w = 18$--$36\;\mathrm{h}$ & Sức chứa tuyến tính đường bờ $M_{\max} = \rho_{\mathrm{oil}}h_m W_{\mathrm{type}}$, vận tốc bám bờ, bán rã tái nổi và ngấm sâu (đá gốc: $T_s=96\;\mathrm{h}$; sỏi: $24\;\mathrm{h}$). \\
+Tàu di chuyển & $L_s, B_s, V_s, \gamma_w, \lambda_{p0}$ & $L_s = 210\;\mathrm{m}$, $B_s = 50\;\mathrm{m}$, $V_s = 6{,}2\;\mathrm{m/s}$; thực địa $\Delta D_{\mathrm{wake}} \approx 4$--$8\;\mathrm{m^2/s}$ & Hình học thân tàu, cường độ khuếch tán sóng đuôi (đỉnh mô phỏng $\sim 29\;\mathrm{m^2/s}$ trên lưới $40\;\mathrm{m}$, $L_w = 520\;\mathrm{m}$) và chân vịt đánh chìm $\lambda_{p0} = 3{,}2\times 10^{-3}\;\mathrm{s}^{-1}$. \\
+Bãi rác biển & $\phi, \beta_d, \rho_p, q_{\max}, k_{\mathrm{ads}}$ & $\phi = 0{,}60$; $\beta_d = 5{,}0$; $\rho_p = 1{,}2\;\mathrm{kg/m^2}$; $q_{\max} = 2{,}0\;\mathrm{kg/kg}$ & Độ rỗng Bruggeman ($D_{\mathrm{eff}} = \phi^{3/2}D_0$), lực cản giảm tốc $3\times$ và hấp phụ nhựa ưa dầu với $k_{\mathrm{ads}} = 8\times 10^{-4}\;\mathrm{m^2/(kg\cdot s)}$. \\
+Băng trôi MIZ & $A, \alpha_i, \theta_i, T, C_T, \eta_e$ & $A \in [0,1]$; $\alpha_i = 0{,}02$; $\theta_i = 28^\circ$; $T = -1{,}8^\circ\mathrm{C}$; $C_T = 5000\;\mathrm{K}$ & Độ phủ băng chi phối quy luật 80/30, trôi Nansen, tăng độ nhớt lạnh ($3{,}94\times$) và che chắn bay hơi ($\eta_e = 0{,}85$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu hình năm kịch bản thí nghiệm STEM tích hợp trong ứng dụng mô phỏng SPDE tràn dầu mở rộng.}
+\label{tab:oil_scenarios}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{4.2cm} Y@{}}
+\toprule
+\textbf{Kịch bản mẫu} & \textbf{Cấu hình vật cản \& Tham số chính} & \textbf{Hiện tượng vật lý trọng tâm cần kiểm chứng} \\
+\midrule
+1. Biển thoáng chuẩn & Không vật cản; $D_0 = 10\;\mathrm{m^2/s}$, $|\mathbf{v}_c| = 0{,}46\;\mathrm{m/s}$, $U_{10} = 4{,}0\;\mathrm{m/s}$ & Kiểm chứng trực tiếp quy luật khuếch tán bước đi ngẫu nhiên $r_{\mathrm{RMS}}(t) \approx \sqrt{r_0^2 + 4 D_0 t}$ và tác động làm lệch hướng của Coriolis. \\
+2. Eo biển hai đảo & Hai đảo tạo eo hẹp $\approx 320\;\mathrm{m}$; so sánh biên Neumann (đá) với Robin (cát/bãi triều) & Quan sát tách dòng, tăng tốc Venturi qua eo biển ($\sim 2{,}8\times$), vùng xoáy khuất đảo và sự tích tụ -- tái nổi dọc bờ cát. \\
+3. Tàu cắt vệt dầu & Tàu $210\times 50\;\mathrm{m}$ chạy $6{,}2\;\mathrm{m/s}$ xuyên qua vệt dầu (có chế độ tàu rò rỉ di động) & Quan sát mũi tàu tách vệt dầu thành hai sống biên, sóng đuôi mở rộng khuếch tán và chân vịt đánh chìm cục bộ dọc tâm rãnh. \\
+4. Thảm rác ven bờ & Bãi rác xốp $\phi = 0{,}55$--$0{,}62$, $\rho_p = 1{,}2\;\mathrm{kg/m^2}$, $q_{\max} = 2{,}0\;\mathrm{kg/kg}$ chắn xuôi dòng & Dòng chảy chậm lại gây dồn dầu ở rìa trước, vết dầu len chậm qua bãi rác và bị khóa giữ trong pha bám nhựa $q(\mathbf{x},t)$. \\
+5. Vùng băng MIZ & Mảng băng trôi $A = 0{,}52$--$0{,}92$, $T = -1{,}8^\circ\mathrm{C}$, trôi Nansen lệch phải $28^\circ$ & Đối chiếu đổi hướng trôi theo quy luật 80/30, vết dầu cô đặc dày dọc mép băng và suy giảm mạnh tốc độ bay hơi tự nhiên. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Cơ chế triển khai số học, giới hạn mô hình và nhiệm vụ học sinh STEM.}
+Để giải phương trình \eqref{eq:oil_spde_general} chính xác và mượt mà trên trình duyệt phổ thông mà không làm nhòe nghiệm bởi khuếch tán số của lược đồ ngược gió bậc nhất ($D_{\mathrm{num}} = \frac{1}{2}|v|\Delta x \approx 9\;\mathrm{m^2/s}$ gần bằng $D_0$), ứng dụng rời rạc hóa theo phương pháp Thể tích hữu hạn bảo toàn thông lượng trên lưới $120\times 80$ ($\Delta x = 40\;\mathrm{m}$, miền $4{,}8\times 3{,}2\;\mathrm{km}$), sử dụng bộ giới hạn thông lượng bậc hai TVD van Leer cho đối lưu, trung bình điều hòa hệ số khuếch tán qua cạnh ô cho khuếch tán không đồng nhất, bước cập nhật Euler--Maruyama cùng kỹ thuật chia bước thời gian thích nghi theo điều kiện CFL toàn miền. Kiểm chứng giải tích trên biển thoáng cho thấy sai số tương đối của bán kính loang $r_{\mathrm{RMS}}$ chỉ đạt $0{,}42\%$ sau $30$ phút mô phỏng, trong khi sai số cân bằng tổng khối lượng dầu (mặt biển, tấp bờ, bám nhựa, phong hóa và trôi ra biên) giữ ở mức sai số làm tròn máy ($\sim 10^{-16}$). Khi thảo luận phản biện khoa học, giáo viên cần định hướng học sinh nhận diện rõ giới hạn của xấp xỉ 2D: mô hình chưa giải trực tiếp sự phân tầng nhiệt -- muối theo chiều sâu, sự nổi trở lại của các giọt dầu nhỏ sau khi bị chân vịt cuốn xuống hay sự đẩy ép lưu biến phi tuyến của băng dày trên $80\%$.
+
+Trên nền tảng công cụ tương tác tích hợp góc nhìn bản đồ 2D, địa hình nổi 2.5D, bảng màu chuẩn quang học BAOAC và phao quan trắc thời gian thực, học sinh triển khai ba nhiệm vụ khám phá định lượng. Trước hết, học sinh chạy Kịch bản 1 với nhiễu $\sigma = 0$ rồi tăng dần $\sigma > 0$ để đối chiếu bán kính $r_{\mathrm{RMS}}(t)$ đo được với đường lý thuyết $\sqrt{r_0^2 + 4 D_0 t}$, qua đó nhận diện bản chất thống kê của tính biến thiên và sự bất định. Tiếp theo, tại Kịch bản 2 và Kịch bản 3, học sinh đặt phao quan trắc trong eo biển, phía sau đảo và trên đường tàu chạy để đo đồng thời tốc độ tăng vọt Venturi, tỷ lệ dầu tấp bờ khi đổi biên tường từ Neumann sang Robin, cũng như lượng dầu bị chân vịt phân tán khi thay đổi tốc độ tàu $V_s$. Cuối cùng, thông qua việc điều chỉnh độ rỗng bãi rác $\phi$ (Kịch bản 4) và nhiệt độ nước $T$ cùng độ phủ băng $A$ (Kịch bản 5), học sinh đọc biểu đồ cân bằng khối lượng theo thời gian thực để giải thích nghịch lý môi trường: vì sao cả bãi rác nhựa lẫn băng trôi đều làm vết dầu trông gọn và loang chậm hơn trên bề mặt, nhưng lại kéo dài thời gian tồn lưu độc hại và làm gia tăng chi phí ứng phó sự cố hàng hải.
+
+
+
+\vspace{0.5cm}

@@ -1,0 +1,48 @@
+% Ngôn ngữ và bảng mã tiếng Việt (pdfLaTeX)
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+
+% Toán học
+\usepackage{amsmath,amssymb,amsfonts}
+
+% Bố cục trang, đầu/chân trang, tiêu đề và vi chỉnh typography
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\SetProtrusion[name=T5-none]{encoding=T5,family={cmtt,cmss}}{}
+
+% Màu sắc, bảng biểu, danh sách, khung hộp và chú thích
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{mdframed}
+\usepackage{pdflscape}
+
+% Đồ họa vector TikZ & đồ thị PGFPlots (pgfplots tự nạp tikz)
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\usepgfplotslibrary{groupplots,fillbetween}
+\pgfplotsset{compat=1.18}
+
+% hyperref luôn nạp sau cùng để tránh xung đột neo liên kết
+\usepackage{hyperref}
+
+% Cấu hình đầu/chân trang và chú thích hình/bảng
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Báo cáo Chi tiết}
+\rhead{\small Dàn bài Seminar STEM - Random Walk \& Diffusion}
+\cfoot{\thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+% Kiểu cột tùy chỉnh cho tabularx
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}

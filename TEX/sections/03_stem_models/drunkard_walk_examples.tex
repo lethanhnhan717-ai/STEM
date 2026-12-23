@@ -1,0 +1,230 @@
+\paragraph{Ví dụ tính ma trận chuyển, xác suất và thời gian về nhà.}
+Trong các ví dụ sau, chỉ xét các trạng thái có thể đạt tới từ điểm
+xuất phát và xếp trạng thái hấp thụ $s_H$ ở cuối. Hàng $i$ cho biết
+xác suất chuyển từ $s_i$ đến từng trạng thái ở bước kế tiếp. Bỏ hàng
+và cột của $s_H$ trong $P$ thu được $Q$. Khi đó
+\[
+P=\begin{pmatrix}Q&\mathbf r\\ \mathbf 0^\top&1\end{pmatrix},
+\qquad Q_{ij}=P(s_i,s_j),\qquad
+r_i=P(s_i,s_H)=1-\sum_j Q_{ij},
+\]
+trong đó $i,j$ chỉ các trạng thái trước hấp thụ. Gọi $\mathbf e_{s_0}$
+là vectơ cột có phần tử bằng $1$ tại $s_0$ và bằng $0$ ở các vị trí
+còn lại, còn $\mathbf 1$ là vectơ cột toàn số $1$ cùng kích thước.
+Với $t$ là số bước và $S_0=s_0$, ta có
+\[
+\begin{aligned}
+P_{\mathrm{home}}(t)
+ &=\mathbb P_{s_0}(\tau_H\le t)
+   =1-\mathbf e_{s_0}^{\top}Q^t\mathbf 1, && t\ge 0,\\
+\mathbb P_{s_0}(\tau_H=t)
+ &=\mathbf e_{s_0}^{\top}Q^{t-1}\mathbf r, && t\ge 1.
+\end{aligned}
+\]
+
+\medskip\noindent
+\textbf{Ví dụ 1. Chọn đều trên hành lang ba ô.}
+Xét ba ô liên tiếp $B=(0,0)$, $A=(1,0)$ và $H=(2,0)$.
+Người đi xuất phát tại $A$ và chỉ chọn trong các ô kề hợp lệ.
+Với $\beta=\gamma=0$, có thể dùng vị trí làm trạng thái. Từ $A$,
+hai ô $B,H$ có cùng trọng số $1$, nên mỗi ô được chọn với xác suất
+$1/2$. Từ $B$, lối duy nhất dẫn về $A$. Theo thứ tự $(A,B,s_H)$,
+\[
+P=\left(\begin{array}{cc|c}
+0&1/2&1/2\\
+1&0&0\\ \hline
+0&0&1
+\end{array}\right),
+\qquad
+Q=\begin{pmatrix}0&1/2\\1&0\end{pmatrix}.
+\]
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[pq title] at (0,1.05) {Hành lang ba ô};
+  \fill[pqHome!12] (.5,-.4) rectangle (1.5,.4);
+  \draw[pqInk,line width=.65pt] (-1.5,-.4) rectangle (1.5,.4)
+    (-.5,-.4) -- (-.5,.4) (.5,-.4) -- (.5,.4);
+  \foreach \x/\ten in {-1/B,0/A,1/H}
+    \node at (\x,0) {$\ten$};
+  \node[font=\footnotesize,below] at (0,-.42) {Xuất phát};
+
+  \node[pq title] at (5.55,1.05) {Chuyển trạng thái};
+  \node[pq state] (b) at (3.25,0) {$B$};
+  \node[pq state] (a) at (5.35,0) {$A$};
+  \node[pq home]  (h) at (7.55,0) {$s_H$};
+  \draw[pq move] (b) to[bend left=25] node[pq prob,above] {$1$} (a);
+  \draw[pq move] (a) to[bend left=25] node[pq prob,below] {$1/2$} (b);
+  \draw[pq hit]  (a) -- node[pq prob,above] {$1/2$} (h);
+  \path[pq hit]  (h) edge[loop right,min distance=8mm]
+                     node[pq prob,right] {$1$} (h);
+\end{tikzpicture}
+\caption{Hai mũi tên giữa $A$ và $B$ ứng với hai phần tử khác $0$
+của $Q$. Vòng kép đánh dấu trạng thái hấp thụ $s_H$.}
+\label{fig:pq-hanh-lang-deu}
+\end{figure}
+\noindent
+Với $\mathbf e_A^\top=(1,0)$, hai thành phần của
+$\mathbf e_A^\top Q^t$ lần lượt là xác suất người đi còn ở $A$ và $B$
+sau $t$ bước. Cụ thể,
+\[
+\mathbf e_A^\top Q^2=(1/2,0),\qquad
+\mathbf e_A^\top Q^3=(0,1/4).
+\]
+Do đó $P_{\mathrm{home}}(2)=1-1/2=1/2$ và
+$P_{\mathrm{home}}(3)=1-1/4=3/4$. Xác suất về nhà lần đầu
+\emph{đúng bước thứ ba} bằng
+\[
+\mathbb P_A(\tau_H=3)
+=P_{\mathrm{home}}(3)-P_{\mathrm{home}}(2)
+=\frac34-\frac12=\frac14.
+\]
+Đặt $m_v=\mathbb E_v[\tau_H]$. Viết hệ
+$(I-Q)\mathbf m=\mathbf 1$ theo từng hàng, ta được
+\[
+m_A=1+\tfrac12 m_B,\qquad m_B=1+m_A
+\quad\Longrightarrow\quad m_A=3,\quad m_B=4.
+\]
+Vậy người xuất phát từ $A$ mất trung bình $3$ bước để về nhà.
+
+\medskip\noindent
+\textbf{Ví dụ 2. Kết hợp hướng đích và giữ hướng trên cùng hành lang.}
+Giữ bản đồ và quy tắc biên của Ví dụ~1, chọn
+$\Phi=\Phi_{\mathrm{Geo}}$ và $\beta=\gamma=1{,}2$ như kịch bản~4.
+Đặt $d=(1,0)$. Ba trạng thái trước hấp thụ có thể đạt tới là
+\[
+s_0=(A,\mathbf 0),\qquad s_1=(B,-d),\qquad s_2=(A,d).
+\]
+Từ $A$, độ giảm thế bằng $1$ khi đi tới $H$ và bằng $-1$ khi đi
+tới $B$. Lúc xuất phát, hướng trước bằng $\mathbf 0$, nên xác suất
+chọn $H$ là
+\[
+p=P(s_0,s_H)
+=\frac{\exp(\beta)}{\exp(\beta)+\exp(-\beta)}
+\approx 0{,}91683.
+\]
+Nếu vừa từ $B$ trở lại $A$, đi tới $H$ là đi thẳng, còn đi tới $B$
+là quay đầu. Tích vô hướng với hướng trước lần lượt bằng $1$ và
+$-1$, nên tại cùng ô $A$, xác suất chọn $H$ lúc này là
+\[
+q=P(s_2,s_H)
+=\frac{\exp(\beta+\gamma)}
+       {\exp(\beta+\gamma)+\exp(-\beta-\gamma)}
+\approx 0{,}99184.
+\]
+Từ $s_1$ người đi chắc chắn chuyển sang $s_2$. Theo thứ tự
+$(s_0,s_1,s_2,s_H)$, hai ma trận là
+\[
+P=\left(\begin{array}{ccc|c}
+0&1-p&0&p\\
+0&0&1&0\\
+0&1-q&0&q\\ \hline
+0&0&0&1
+\end{array}\right),
+\qquad
+Q=\begin{pmatrix}
+0&1-p&0\\
+0&0&1\\
+0&1-q&0
+\end{pmatrix}.
+\]
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[pq memory,fill=pqInk!6] (s0) at (0,1.9) {$s_0=(A,\mathbf 0)$};
+  \node[pq memory]               (s1) at (0,0)   {$s_1=(B,-d)$};
+  \node[pq memory,fill=pqInk!6] (s2) at (4.9,0) {$s_2=(A,d)$};
+  \node[pq home]                 (h)  at (4.9,1.9) {$s_H$};
+  \draw[pq hit]  (s0) -- node[pq prob,above] {$p$} (h);
+  \draw[pq move] (s0) -- node[pq prob,left] {$1-p$} (s1);
+  \draw[pq move] (s1) to[bend left=17] node[pq prob,above] {$1$} (s2);
+  \draw[pq move] (s2) to[bend left=17] node[pq prob,below] {$1-q$} (s1);
+  \draw[pq hit]  (s2) -- node[pq prob,right] {$q$} (h);
+  \path[pq hit]  (h) edge[loop right,min distance=8mm]
+                      node[pq prob,right] {$1$} (h);
+\end{tikzpicture}
+\caption{Từ $s_0$, xác suất về nhà ngay là $p$. Để về đúng bước
+thứ ba, người đi qua $s_1$ rồi $s_2$. Xác suất của đường đi này
+bằng $(1-p)\cdot 1\cdot q$.}
+\label{fig:pq-trang-thai-huong}
+\end{figure}
+\noindent
+Hai lần đứng tại $A$ ứng với hai hàng $s_0$ và $s_2$ của cùng ma trận
+$P$. Vì $\mathbf e_{s_0}^{\top}Q^3=(0,(1-p)(1-q),0)$, xác suất
+về nhà trong ba bước đầu bằng
+\[
+P_{\mathrm{home}}(3)=1-(1-p)(1-q)=p+(1-p)q\approx 0{,}99932.
+\]
+Số hạng $p$ ứng với đường đi $A\to H$, còn $(1-p)q$ ứng với
+đường đi $A\to B\to A\to H$.
+
+\medskip\noindent
+\textbf{Ví dụ 3. Va tường đứng yên và kỳ vọng có điều kiện.}
+Xét bản đồ chỉ có hai ô kề nhau $A,H$ và chọn $\beta=\gamma=0$.
+Tại $A$, mỗi hướng trong bốn hướng được thử với xác suất $1/4$.
+Một hướng dẫn tới $H$, ba hướng còn lại đều khiến người đi đứng yên.
+Vì ba hướng này cùng dẫn về trạng thái $A$, ta có $P(A,A)=3/4$.
+Theo thứ tự
+$(A,s_H)$,
+\[
+P=\left(\begin{array}{c|c}3/4&1/4\\ \hline 0&1\end{array}\right),
+\qquad Q=\begin{pmatrix}3/4\end{pmatrix},\qquad
+P_{\mathrm{home}}(t)=1-\left(\tfrac34\right)^t.
+\]
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[pq title] at (1.05,1.8) {Chuyển trong một bước};
+  \node[pq state] (a) at (0,0) {$A$};
+  \node[pq home]  (h) at (2.1,0) {$s_H$};
+  \path[pq move] (a) edge[loop above,min distance=8mm]
+                     node[pq prob,above] {$3/4$} (a);
+  \draw[pq hit] (a) -- node[pq prob,above] {$1/4$} (h);
+  \path[pq hit] (h) edge[loop above,min distance=8mm]
+                    node[pq prob,above] {$1$} (h);
+
+  \node[pq title] at (7.15,1.8) {Cây xác suất trong hai bước};
+  \node[pq state] (a0) at (3.9,0) {$A$};
+  \node[pq home]  (h1) at (5.85,.88) {$s_H$};
+  \node[pq state] (a1) at (5.85,-.67) {$A$};
+  \node[pq home]  (h2) at (8.0,-.05) {$s_H$};
+  \node[pq state] (a2) at (8.0,-1.4) {$A$};
+  \draw[pq hit]  (a0) -- node[pq prob,above=1mm] {$1/4$} (h1);
+  \draw[pq move] (a0) -- node[pq prob,below=1mm] {$3/4$} (a1);
+  \draw[pq hit]  (a1) -- node[pq prob,above=1mm] {$1/4$} (h2);
+  \draw[pq move] (a1) -- node[pq prob,below=1mm] {$3/4$} (a2);
+  \node[right=2mm,font=\small] at (h1.east)
+    {$\mathbb P_A(\tau_H=1)=1/4$};
+  \node[right=2mm,font=\small] at (h2.east)
+    {$\mathbb P_A(\tau_H=2)=3/16$};
+  \node[right=2mm,font=\small] at (a2.east)
+    {$\mathbb P_A(\tau_H>2)=9/16$};
+\end{tikzpicture}
+\caption{Vòng lặp tại $A$ gộp ba hướng bị chặn. Trên cây, nhánh
+$A\to A$ ở bước đầu cho $\mathbb P_A(\tau_H\ge 2)=3/4$.
+Đường đi $A\to A\to A$ cho $\mathbb P_A(\tau_H>2)=(3/4)^2$.}
+\label{fig:pq-va-tuong}
+\end{figure}
+\noindent
+Vì $\tau_H$ nhận giá trị nguyên, các xác suất ở mốc hai bước là
+\[
+\begin{aligned}
+\mathbb P_A(\tau_H\ge 2)
+ &=1-P_{\mathrm{home}}(1)=\tfrac34,\\
+\mathbb P_A(\tau_H>2)
+ &=1-P_{\mathrm{home}}(2)=\tfrac9{16},\\
+\mathbb P_A(\tau_H=2)
+ &=P_{\mathrm{home}}(2)-P_{\mathrm{home}}(1)=\tfrac3{16}.
+\end{aligned}
+\]
+Trên toàn bộ quỹ đạo, thời gian về nhà trung bình bằng
+$\mathbb E_A[\tau_H]=(1-3/4)^{-1}=4$ bước. Nếu chỉ xét các quỹ đạo
+đã về nhà trong hai bước đầu, xác suất của biến cố này là
+$P_{\mathrm{home}}(2)=7/16$. Khi đó
+\[
+\mathbb E_A[\tau_H\mid\tau_H\le 2]
+=\frac{1\,\mathbb P_A(\tau_H=1)+2\,\mathbb P_A(\tau_H=2)}
+       {P_{\mathrm{home}}(2)}
+=\frac{1\cdot(1/4)+2\cdot(3/16)}{7/16}
+=\frac{10}{7}\ \text{bước}.
+\]

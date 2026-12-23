@@ -1,0 +1,502 @@
+\subsubsection{Bước đi ngẫu nhiên của gã say rượu}
+
+Xét một người rời quán rượu tại $A$ và tìm đường về nhà $H$.
+Quá trình di chuyển được khảo sát qua hai chế độ. Trong chế độ cơ bản,
+người đi chọn đều một trong các hướng tọa độ trên lưới vô hạn.
+Trong chế độ đô thị, việc chọn hướng còn phụ thuộc vào vị trí của nhà,
+cấu trúc đường đi và hướng di chuyển liền trước. Ở chế độ này, một bước
+trên lưới được hiểu là một lần lựa chọn di chuyển. Cách diễn giải đó cho
+phép khảo sát hành vi tìm đường ở quy mô khu phố mà không cần mô tả
+chuyển động của từng bước chân.
+
+\subsubsection*{Bước đi ngẫu nhiên đơn giản trên $\mathbb{Z}^d$.}
+Xét $d\in\{1,2,3\}$, tương ứng với chuyển động dọc một con hẻm,
+trên mặt phẳng và trong không gian ba chiều. Gọi $X_t\in\mathbb{Z}^d$
+là vị trí của người đi sau $t$ bước, với $X_0=\mathbf{0}$.
+Nếu $\xi_t$ là véc-tơ dịch chuyển ở bước thứ $t$ thì
+\begin{equation}
+    X_t=X_{t-1}+\xi_t=\sum_{k=1}^{t}\xi_k,
+    \qquad t=1,2,\ldots .
+    \label{eq:rw311-update}
+\end{equation}
+Các véc-tơ $\xi_1,\xi_2,\ldots$ độc lập và cùng phân phối đều trên tập
+$\mathcal{D}_d=\{\pm e_1,\ldots,\pm e_d\}$, trong đó $e_j$ là véc-tơ
+đơn vị theo trục tọa độ thứ $j$. Do đó,
+\begin{equation}
+    \mathbb{P}(\xi_t=e)=\frac{1}{2d},
+    \qquad e\in\mathcal{D}_d .
+    \label{eq:rw311-uniform}
+\end{equation}
+Trong một, hai và ba chiều, mỗi hướng có xác suất lần lượt là
+$1/2$, $1/4$ và $1/6$. Do tính đối xứng, 
+\[
+\mathbb{E}[\xi_t]=\mathbf{0} \qquad
+\operatorname{Cov}(\xi_t)=I_d/d
+\]
+
+với $I_d$ là ma trận đơn vị cấp $d$.
+Mỗi bước có độ dài bằng $1$. Khi khai triển bình phương chuẩn của tổng
+trong \eqref{eq:rw311-update}, các tích chéo có kỳ vọng bằng $0$ do
+các bước độc lập và có trung bình bằng $0$. Vì vậy,
+\begin{equation}
+    \mathbb{E}[X_t]=\mathbf{0},\qquad
+    \mathbb{E}\!\left[\|X_t\|_2^2\right]=t,\qquad
+    d_{\mathrm{RMS}}(t)
+    :=\sqrt{\mathbb{E}\!\left[\|X_t\|_2^2\right]}=\sqrt{t}.
+    \label{eq:rw311-msd}
+\end{equation}
+Như vậy, độ dịch chuyển trung bình bình phương tăng tuyến tính theo $t$,
+còn khoảng cách căn quân phương tăng theo $\sqrt{t}$.
+Theo định lý giới hạn trung tâm nhiều chiều,
+\begin{equation}
+    \frac{X_n}{\sqrt{n}}
+    \xrightarrow[n\to\infty]{\mathrm{d}}
+    \mathcal{N}\!\left(\mathbf{0},\frac{1}{d}I_d\right).
+    \label{eq:rw311-clt}
+\end{equation}
+
+Đặt $\tau_0^+=\inf\{t\geq1:X_t=\mathbf{0}\}$ là thời điểm lần đầu
+quay lại gốc sau khi xuất phát, với quy ước $\inf\varnothing=+\infty$.
+Theo định lý Pólya, xác suất quay lại gốc
+\[
+p_d=\mathbb{P}(\tau_0^+<\infty)
+\]
+thỏa mãn $p_1=p_2=1$, dù
+$\mathbb{E}[\tau_0^+]=\infty$ trong cả hai trường hợp. Trong ba chiều,
+$p_3\approx0{,}3405$. Khi mô phỏng đến bước $N$, tỉ lệ quỹ đạo đã
+quay lại gốc ước lượng $\mathbb{P}(\tau_0^+\leq N)$. Đại lượng này
+tăng dần đến $p_d$ khi $N$ tăng.%
+\footnote{R.~E. Gaunt, S. Nadarajah và T.~K. Pogány,
+\emph{On Pólya's random walk constants},
+Proceedings of the American Mathematical Society,
+DOI \texttt{10.1090/proc/16854}.}
+
+\subsubsection*{Mô hình bước đi có đồ thị đô thị, vật cản và đích hấp thụ.}
+Khu phố được biểu diễn bằng lưới vuông $\Omega=\{0,1,\ldots,20\}^2$ gồm $21\times21$ ô.
+Gọi $\mathcal{O}\subset\Omega$ là tập các ô vật cản và $V=\Omega\setminus\mathcal{O}$ là tập các ô đi được. Trên đồ thị vô hướng $G=(V,E)$, hai ô nối với nhau khi chúng có chung
+một cạnh. Tập cạnh và tập láng giềng của ô $v$ được xác định bởi
+\begin{equation}
+    E=\bigl\{\{v,u\}:v,u\in V,\ \|u-v\|_1=1\bigr\},
+    \qquad
+    N(v)=\{u\in V:\|u-v\|_1=1\}.
+    \label{eq:rw311-graph}
+\end{equation}
+Chọn hai ô phân biệt $A,H\in V$ và đặt $X_0=A$. Thuật toán tìm kiếm theo chiều rộng (BFS) được dùng để kiểm tra sự tồn tại của đường đi từ $A$ đến $H$. Gọi $C$ là thành phần liên thông chứa $A$ và giả sử $H\in C$. Các hàm thế và phép tính dưới đây được xét trên $C$. Thời điểm lần đầu chạm đích được định nghĩa bởi
+\begin{equation}
+    \tau_H=\inf\{t\geq0:X_t=H\}.
+    \label{eq:rw311-hitting}
+\end{equation}
+Nhà $H$ là một đích hấp thụ. Sau lần đầu về nhà,
+$X_t=H$ với mọi $t\geq\tau_H$. Quy ước này phù hợp với mục tiêu
+đo thời gian của hành trình từ quán về nhà.
+
+\subsubsection*{Hàm thế mô tả thông tin về đích.}
+Với mỗi $v\in C$, xét hai cách đo khoảng cách đến $H$. Khoảng cách đường chim bay là
+\begin{equation}
+    \Phi_{\mathrm{Euc}}(v)=\|v-H\|_2
+    =\sqrt{(x_v-x_H)^2+(y_v-y_H)^2}.
+    \label{eq:rw311-euc}
+\end{equation}
+Khoảng cách trắc địa trên đồ thị là
+\begin{equation}
+    \Phi_{\mathrm{Geo}}(v)=d_G(v,H),
+    \label{eq:rw311-geo}
+\end{equation}
+trong đó $d_G(v,H)$ là số cạnh trên một đường đi ngắn nhất từ $v$
+đến $H$, được tính bằng BFS xuất phát từ $H$. Hai hàm thế tương ứng
+với hai giả thiết về thông tin của người đi. Thế $\Phi_{\mathrm{Euc}}$
+mô tả khả năng ước lượng vị trí tương đối của nhà. Thế
+$\Phi_{\mathrm{Geo}}$ cung cấp thêm thông tin về lối đi vòng qua vật
+cản, phù hợp với trường hợp người đi quen khu phố hoặc có chỉ dẫn. Với một trong hai hàm thế, độ tiến gần đích khi chuyển từ $v$ sang $u$
+được xác định bởi
+\begin{equation}
+    \Delta\Phi_{v\to u}=\Phi(v)-\Phi(u),
+    \qquad u\in N(v).
+    \label{eq:rw311-drop}
+\end{equation}
+Giá trị $\Delta\Phi_{v\to u}>0$ biểu thị bước tiến gần đích theo tiêu
+chí đang xét. Một bước làm tăng khoảng cách đường chim bay vẫn có thể
+làm giảm khoảng cách trắc địa nếu bước đó đưa người đi vòng qua tường.
+
+\subsubsection*{Trạng thái vị trí--hướng và luật chọn bước.}
+Để ghi nhận đúng hướng của bước vừa đưa người đi tới $X_t$, đặt
+\begin{equation}
+    D_0=\mathbf{0},\qquad
+    D_t=X_t-X_{t-1}\quad(t\geq1),\qquad
+    S_t=(X_t,D_t)\quad(t<\tau_H).
+    \label{eq:rw311-state}
+\end{equation}
+Ta có $D_t\in\mathcal{D}_2\cup\{\mathbf{0}\}$. Hướng $\mathbf{0}$
+ứng với lúc xuất phát hoặc một bước đứng yên. Từ thời điểm về nhà,
+gộp mọi hướng đến vào một trạng thái hấp thụ $s_H$ và đặt $S_t=s_H$
+với $t\geq\tau_H$. Khi việc chọn bước phụ thuộc vào hướng vừa đi,
+hai lần đứng tại cùng một ô có thể cho hai phân phối bước kế tiếp
+khác nhau. Với trạng thái mở rộng $S_t$, quá trình là một xích Markov
+bậc nhất. Ký hiệu
+$P(s,s')=\mathbb{P}(S_{t+1}=s'\mid S_t=s)$ là xác suất chuyển một bước.
+
+Tại trạng thái $(v,\delta)$ với $v\ne H$, xét bước đến ô $u\in N(v)$
+theo hướng $e=u-v$. Nếu $\delta\ne\mathbf{0}$, tích $e\cdot\delta$
+bằng $1$ khi đi thẳng, $0$ khi rẽ vuông góc và $-1$ khi quay đầu.
+Nếu $\delta=\mathbf{0}$, mọi hướng đều có tích vô hướng bằng $0$.
+Tham số $\beta\in[0,4]$ điều chỉnh mức ưu tiên tiến về đích, còn
+$\gamma\in[0,3]$ điều chỉnh mức ưu tiên giữ hướng. Đây là hai khoảng
+tham số khảo sát của ứng dụng. Các khoảng cách được biểu diễn theo
+đơn vị lưới.
+
+\emph{Chuẩn hóa trên các ô kề hợp lệ.}
+Trong chế độ biên mặc định, xác suất chọn ô $u$ là
+\begin{equation}
+    p_{v,\delta}(u)=
+    \frac{\exp\!\left[\beta\Delta\Phi_{v\to u}
+                      +\gamma (u-v)\cdot\delta\right]}
+         {Z(v,\delta)},
+    \qquad u\in N(v),
+    \label{eq:rw311-local}
+\end{equation}
+với hệ số chuẩn hóa địa phương
+\begin{equation}
+    Z(v,\delta)=
+    \sum_{w\in N(v)}
+    \exp\!\left[\beta\Delta\Phi_{v\to w}
+               +\gamma (w-v)\cdot\delta\right].
+    \label{eq:rw311-z}
+\end{equation}
+Nếu $u\ne H$, trạng thái kế tiếp là $(u,u-v)$ với xác suất
+$p_{v,\delta}(u)$. Nếu $u=H$, quá trình chuyển đến $s_H$ với cùng
+xác suất đó. Tại ô chỉ có một láng giềng, người đi chọn lối ra
+duy nhất với xác suất bằng $1$.
+
+Công thức \eqref{eq:rw311-local} là luật chọn bước địa phương dạng
+Gibbs--Boltzmann, cũng có dạng logit đa thức. Trong phân phối Boltzmann
+chính tắc, 
+\[
+\pi_i=e^{-E_i/(k_BT)}/\sum_j e^{-E_j/(k_BT)}
+\]
+là xác suất chiếm vi trạng thái $i$ ở cân bằng nhiệt, với $E_i$ là năng lượng,
+$T$ là nhiệt độ tuyệt đối và $k_B$ là hằng số Boltzmann. Trong mô hình
+người đi, $Z(v,\delta)$ chỉ lấy tổng trên các lựa chọn từ trạng thái
+hiện tại. Đặc biệt, khi $\gamma=0$, thừa số $e^{\beta\Phi(v)}$ chung
+cho cả hàng triệt tiêu và
+\[
+    p_v(u)=
+    \frac{e^{-\beta\Phi(u)}}
+         {\sum_{w\in N(v)}e^{-\beta\Phi(w)}}.
+\]
+Do đó, trọng số Boltzmann ở đây xác định xác suất của \emph{một bước
+kế tiếp}. Phân bố vị trí sau nhiều bước còn phụ thuộc vào cấu trúc
+đồ thị và điều kiện hấp thụ tại nhà.%
+\footnote{D. Tong, \emph{Statistical Physics}, University of Cambridge,
+mục~1.3. K.~E. Train, \emph{Discrete Choice Methods with Simulation},
+ấn bản~2, Cambridge University Press, 2009, chương~3.}
+
+\emph{Va tường thì đứng yên.}
+Trong chế độ biên thứ hai, người đi có thể thử cả bốn hướng
+$e\in\mathcal{D}_2$. Để xác định được trọng số ngay cả khi hướng thử
+đi vào tường hoặc ra ngoài lưới, ta quy ước vị trí sau lần thử là
+\[
+    y(v,e)=
+    \begin{cases}
+        v+e, & v+e\in C,\\
+        v,   & v+e\notin C.
+    \end{cases}
+\]
+Theo quy ước này, hướng bị chặn có độ giảm thế bằng $0$, nên không
+cần tính khoảng cách BFS từ một ô tường đến nhà. Xu hướng giữ hướng
+vẫn tác động lên hướng định thử. Sau va chạm, độ dịch chuyển thực tế
+bằng $\mathbf{0}$. Đặt
+\[
+    b_{v,\delta}(e)
+    =\beta\bigl[\Phi(v)-\Phi(y(v,e))\bigr]+\gamma e\cdot\delta,
+    \qquad
+    q_{v,\delta}(e)
+    =\frac{\exp(b_{v,\delta}(e))}
+           {\sum_{f\in\mathcal{D}_2}\exp(b_{v,\delta}(f))}.
+\]
+Với hướng hợp lệ, xác suất đi đến $v+e$ là $q_{v,\delta}(e)$.
+Các hướng bị chặn cùng dẫn đến trạng thái $(v,\mathbf{0})$, nên
+\begin{equation}
+    P\bigl((v,\delta),(v,\mathbf{0})\bigr)
+    =\sum_{\substack{e\in\mathcal{D}_2\\v+e\notin C}}
+      q_{v,\delta}(e).
+    \label{eq:rw311-wall}
+\end{equation}
+Đây là quy tắc phản xạ rời rạc. Một va chạm luôn giữ nguyên vị trí,
+nhưng chỉ là tự lặp của toàn bộ trạng thái khi $\delta=\mathbf{0}$.
+
+\subsubsection*{Ma trận chuyển và thời gian chạm đích.}
+Lấy $s_0=(A,\mathbf{0})$ làm trạng thái xuất phát. Gọi $\mathcal{S}_{\mathrm{tr}}$ là tập các trạng thái có thể đạt được từ $s_0$ với xác suất dương trước lần đầu chạm $H$. Xếp các trạng thái này trước, rồi đặt $s_H$ ở cuối. Ma trận chuyển có dạng
+\[
+    P=\begin{pmatrix}
+        Q & \mathbf{r}\\
+        \mathbf{0}^{\mathsf T} & 1
+    \end{pmatrix},\qquad
+    Q=(P(s,s'))_{s,s'\in\mathcal{S}_{\mathrm{tr}}},
+    \qquad
+    \mathbf{r}=\mathbf{1}-Q\mathbf{1},
+\]
+trong đó $\mathbf{1}$ là véc-tơ cột toàn số $1$ có
+$|\mathcal{S}_{\mathrm{tr}}|$ thành phần. Mỗi hàng của $P$ được lập
+bằng cách ghi xác suất của từng bước vào cột trạng thái đến theo quy
+tắc biên đã chọn. Để lấy $Q$, bỏ hàng và cột của $s_H$ và giữ nguyên
+các phần tử còn lại. Phần thiếu để tổng hàng $s$ của $Q$ bằng $1$
+là $r_s=P(s,s_H)$, tức xác suất về nhà ngay ở bước kế tiếp.
+Khi $\gamma=0$, có thể lập $P,Q$ chỉ theo vị trí. Khi $\gamma>0$,
+các hàng được lập theo từng cặp vị trí và hướng đi vào có thể đạt được.
+
+Gọi $\mathbf{e}_{s_0}$ là véc-tơ cột đơn vị ứng với trạng thái
+xuất phát. Tổng các phần tử của $\mathbf{e}_{s_0}^{\mathsf T}Q^t$
+là xác suất quá trình vẫn ở ngoài nhà sau $t$ bước. Do đó, xác suất
+về nhà \emph{chậm nhất ở bước $t$} là
+\begin{equation}
+    P_{\mathrm{home}}(t)
+    :=\mathbb{P}_{s_0}(\tau_H\leq t)
+    =1-\mathbf{e}_{s_0}^{\mathsf T}Q^t\mathbf{1}.
+    \label{eq:rw311-cdf}
+\end{equation}
+Xác suất về nhà \emph{đúng ở bước $t$}, với $t\geq1$, bằng
+$P_{\mathrm{home}}(t)-P_{\mathrm{home}}(t-1)$.
+
+Đặt $U=\mathcal{S}_{\mathrm{tr}}$. Với mỗi $j\in U$, gọi
+$a_t(j)=\mathbb{P}_{s_0}(S_t=j)$ và viết
+$\pi_t=(a_t(j))_{j\in U}$ dưới dạng véc-tơ hàng.
+Do quá trình xuất phát từ $s_0$, ta có
+$\pi_0=\mathbf{e}_{s_0}^{\mathsf T}$.
+
+Vì $s_H$ là trạng thái hấp thụ nên $P(s_H,j)=0$ với mọi $j\in U$.
+Theo công thức xác suất toàn phần và tính chất Markov,
+\[
+    a_{t+1}(j)
+    =\sum_{i\in U}
+      \mathbb{P}_{s_0}(S_t=i)\,
+      \mathbb{P}(S_{t+1}=j\mid S_t=i)
+    =\sum_{i\in U}a_t(i)Q_{ij}.
+\]
+Do đó $\pi_{t+1}=\mathbf{a}_tQ$. Bằng quy nạp,
+$\pi_t=\mathbf{e}_{s_0}^{\mathsf T}Q^t$ với mọi $t\geq0$.
+
+Do người đi ở lại nhà sau lần đầu chạm đích, ta có
+$\{\tau_H>t\}=\{S_t\in U\}$. Cộng xác suất trên các trạng thái
+thuộc $U$ rồi lấy xác suất của biến cố đối, suy ra
+\[
+    \mathbb{P}_{s_0}(\tau_H\leq t)
+    =1-\sum_{j\in U}a_t(j)
+    =1-\pi_t\mathbf{1}
+    =1-\mathbf{e}_{s_0}^{\mathsf T}Q^t\mathbf{1}.
+\]
+Đây chính là công thức~\eqref{eq:rw311-cdf}. \hfill$\square$
+
+Do $C$ hữu hạn, $H\in C$ và mỗi bước sang một ô kề hợp lệ có xác suất
+dương, từ mọi trạng thái trước hấp thụ đều tồn tại một đường đi có xác
+suất dương đến $s_H$. Vì vậy, $\mathbb{P}_{s_0}(\tau_H<\infty)=1$,
+$Q^t\to0$ và $I-Q$ khả nghịch. Phân bố vị trí hội tụ về khối lượng
+điểm tại $H$ khi $t\to\infty$.%
+\footnote{C.~M. Grinstead và J.~L. Snell, \emph{Introduction to
+Probability}, ấn bản~2, American Mathematical Society, mục~11.2
+về xích Markov hấp thụ.}
+Thời gian chạm đích trung bình trên mọi quỹ đạo và thời gian trung bình
+trên các quỹ đạo đã về trong $N$ bước lần lượt là
+\begin{equation}
+    \begin{aligned}
+        \mathbb{E}_{s_0}[\tau_H]
+          &=\mathbf{e}_{s_0}^{\mathsf T}(I-Q)^{-1}\mathbf{1},\\
+        \mathbb{E}_{s_0}[\tau_H\mid\tau_H\leq N]
+          &=\frac{\displaystyle\sum_{t=1}^{N}
+                    t\,[P_{\mathrm{home}}(t)-P_{\mathrm{home}}(t-1)]}
+                  {P_{\mathrm{home}}(N)} .
+    \end{aligned}
+    \label{eq:rw311-means}
+\end{equation}
+Dòng thứ hai áp dụng khi $P_{\mathrm{home}}(N)>0$. Trên máy tính,
+có thể tính đại lượng ở dòng đầu bằng cách giải hệ
+$(I-Q)\mathbf{m}=\mathbf{1}$ và lấy thành phần $m_{s_0}$.
+
+\subsubsection*{Ước lượng Monte Carlo.}
+Mô phỏng $M$ quỹ đạo độc lập xuất phát từ $s_0$. Mỗi quỹ đạo được
+quan sát đến khi chạm $H$ hoặc đến hạn $N$. Gọi $\tau_H^{(i)}$ là
+thời điểm chạm đích của quỹ đạo thứ $i$,
+$\mathcal{I}_N=\{i:\tau_H^{(i)}\leq N\}$ và $K_N=|\mathcal{I}_N|$.
+Các ước lượng thực nghiệm là
+\begin{equation}
+    \begin{aligned}
+        \widehat P_{\mathrm{home}}(t)
+          &=\frac{1}{M}\sum_{i=1}^{M}
+              \mathbf{1}_{\{\tau_H^{(i)}\leq t\}},
+              \qquad 0\leq t\leq N,\\
+        \overline{\tau}_{H,N}
+          &=\frac{1}{K_N}\sum_{i\in\mathcal{I}_N}\tau_H^{(i)},
+              \qquad K_N>0 .
+    \end{aligned}
+    \label{eq:rw311-mc}
+\end{equation}
+Các quỹ đạo chưa về đến hết bước $N$ có chỉ báo bằng $0$ ở mọi
+thời điểm quan sát. Nếu $K_N=0$, trung bình có điều kiện của mẫu
+chưa xác định.
+
+Ứng dụng sử dụng $M=60$ ở chế độ mặc định hoặc $M=1000$ ở chế độ chạy
+nhanh. Theo luật số lớn, với mỗi $t$ cố định,
+$\widehat P_{\mathrm{home}}(t)$ hội tụ về $P_{\mathrm{home}}(t)$
+khi $M$ tăng. Khi đối chiếu thời gian, đại lượng thực nghiệm
+$\overline{\tau}_{H,N}$ được so sánh với dòng thứ hai của
+\eqref{eq:rw311-means}, vì cả hai cùng xét những quỹ đạo về nhà
+trong hạn $N$.
+
+\paragraph*{Bốn kịch bản hành vi.}
+Các công thức dưới đây sử dụng quy tắc chuẩn hóa trên $N(v)$ tại
+$v\ne H$.
+
+\smallskip\noindent
+\textbf{Kịch bản 1. Chọn đều} ($\beta=0$, $\gamma=0$).
+Mọi hướng hợp lệ có cùng trọng số. Quá trình vị trí là bước đi ngẫu
+nhiên đơn giản trên đồ thị có đích hấp thụ $H$, với xác suất chuyển
+\begin{equation}
+    p_v(u)=\frac{1}{|N(v)|}=\frac{1}{\deg(v)},
+    \qquad u\in N(v).
+    \label{eq:rw311-case1}
+\end{equation}
+Ở ô tận cùng của một nhánh cụt, người đi rời ô ngay ở bước sau,
+nhưng có thể nhiều lần quay lại nhánh đó. Nếu chuyển sang quy tắc
+va tường thì đứng yên, mỗi hướng được thử với xác suất $1/4$ và xác
+suất đứng yên bằng $(4-\deg(v))/4$. Tại ô tận cùng, xác suất đứng
+yên là $3/4$.
+
+\smallskip\noindent
+\textbf{Kịch bản 2. Giữ hướng} ($\beta=0$, $\gamma=1{,}6$).
+Khi thành phần hướng đích triệt tiêu, mô hình trở thành bước đi ngẫu
+nhiên có tương quan hướng giữa hai bước liên tiếp, với luật chuyển
+\begin{equation}
+    p_{v,\delta}(u)=
+    \frac{\exp\!\left[1{,}6\,(u-v)\cdot\delta\right]}
+         {\sum_{w\in N(v)}\exp\!\left[1{,}6\,(w-v)\cdot\delta\right]} .
+    \label{eq:rw311-case2}
+\end{equation}
+Tại ô có đủ bốn lối và $\delta\ne\mathbf{0}$, trọng số của đi thẳng,
+rẽ trái, rẽ phải và quay đầu lần lượt là $e^{1{,}6},1,1,e^{-1{,}6}$.
+Xác suất đi thẳng bằng
+\[
+    \frac{e^{1{,}6}}{e^{1{,}6}+2+e^{-1{,}6}}
+    \approx 69{,}23\%.
+\]
+Quỹ đạo vì vậy có xu hướng xuất hiện các đoạn thẳng dài ở nơi thông
+thoáng. Ảnh hưởng của việc giữ hướng đến thời gian thoát một nhánh cụt
+còn phụ thuộc vào hình dạng nhánh và quy tắc biên.
+
+\smallskip\noindent
+\textbf{Kịch bản 3. Hướng về đích theo đường chim bay}
+($\beta=2{,}2$, $\gamma=0$).
+Với $\Phi=\Phi_{\mathrm{Euc}}$, luật chuyển rút gọn thành
+\begin{equation}
+    p_v(u)=
+    \frac{\exp(-2{,}2\,\|u-H\|_2)}
+         {\sum_{w\in N(v)}\exp(-2{,}2\,\|w-H\|_2)} .
+    \label{eq:rw311-case3}
+\end{equation}
+Trên bản đồ có tường chữ U, một số bước cần thiết để vòng qua tường
+có thể làm tăng khoảng cách đường chim bay. Theo
+\eqref{eq:rw311-local}, một bước như vậy có trọng số
+$\exp(-\beta|\Delta\Phi_{v\to u}|)$. Xác suất thoát khỏi cả vùng bẫy
+còn phụ thuộc vào việc chuẩn hóa ở từng ô và toàn bộ lộ trình thoát.
+Với $\beta$ hữu hạn, mọi lối ra hợp lệ vẫn có xác suất dương và việc
+lưu lại trong bẫy là tạm thời.
+
+Nếu thay bằng $\Phi_{\mathrm{Geo}}$, mỗi $v\ne H$ trong $C$ đều có
+ít nhất một láng giềng $u$ với $d_G(u,H)=d_G(v,H)-1$. Do đó, thế
+trắc địa không có cực tiểu địa phương ngoài $H$. Tuy nhiên, vì luật
+chọn bước có tính xác suất, người đi vẫn có thể chọn một bước làm
+tăng khoảng cách.
+
+\smallskip\noindent
+\textbf{Kịch bản 4. Kết hợp hướng đích và giữ hướng}
+($\beta=1{,}2$, $\gamma=1{,}2$).
+Dùng $\Phi_{\mathrm{Euc}}$ hoặc $\Phi_{\mathrm{Geo}}$ tùy mức thông
+tin giả định. Xác suất chọn ô $u$ là
+\begin{equation}
+    p_{v,\delta}(u)=
+    \frac{\exp\!\left[1{,}2\,\Delta\Phi_{v\to u}
+                     +1{,}2\,(u-v)\cdot\delta\right]}
+         {\sum_{w\in N(v)}
+           \exp\!\left[1{,}2\,\Delta\Phi_{v\to w}
+                     +1{,}2\,(w-v)\cdot\delta\right]} .
+    \label{eq:rw311-case4}
+\end{equation}
+Trên một đoạn đường thẳng hướng về nhà, hai thành phần cùng ưu tiên
+một lựa chọn. Ở giao lộ mà lối về nhà đòi hỏi phải rẽ trong khi vẫn
+có thể đi thẳng, hai thành phần có thể ưu tiên hai hướng khác nhau.
+Hiệu quả của kịch bản kết hợp vì vậy được đánh giá trên từng bản đồ,
+với cùng điều kiện biên và hạn quan sát.
+
+\paragraph*{Đối chiếu định lượng.}
+Xét lưới trống $21\times21$, $A=(10,10)$, $H=(14,10)$,
+$D_0=\mathbf{0}$, biên chuẩn hóa trên $N(v)$ và $N=10$.
+Trong kịch bản 3 và 4, cùng sử dụng $\Phi_{\mathrm{Euc}}$.
+Bảng~\ref{tab:rw311-cases} được tính trực tiếp từ ma trận $Q$ theo
+\eqref{eq:rw311-cdf}--\eqref{eq:rw311-means}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{So sánh bốn kịch bản trên cùng một lưới trống.
+    Thời gian trung bình được tính trên toàn bộ quỹ đạo.}
+    \label{tab:rw311-cases}
+    \begin{tabular}{@{}lcccc@{}}
+        \hline
+        Kịch bản & $\beta$ & $\gamma$
+          & $P_{\mathrm{home}}(10)$ & $\mathbb{E}_{s_0}[\tau_H]$ (bước) \\
+        \hline
+        1. Chọn đều       & $0$     & $0$     & $3{,}11\%$  & $852{,}23$ \\
+        2. Giữ hướng      & $0$     & $1{,}6$ & $10{,}93\%$ & $494{,}37$ \\
+        3. Hướng về đích  & $2{,}2$ & $0$     & $99{,}43\%$ & $5{,}14$   \\
+        4. Kết hợp        & $1{,}2$ & $1{,}2$ & $76{,}88\%$ & $8{,}41$   \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Trên cấu hình này, kịch bản 3 có xác suất về nhà trong 10 bước cao
+hơn và thời gian chạm đích trung bình ngắn hơn kịch bản 4. Hai kịch
+bản khác nhau ở cả $\beta$ và $\gamma$, nên kết quả trên so sánh
+\emph{hai bộ tham số}. Để khảo sát riêng tác động của việc giữ hướng,
+cần giữ cố định $\beta$, hàm thế và địa hình, rồi thay đổi $\gamma$.
+
+\paragraph*{Triển khai trên ứng dụng và nhiệm vụ học sinh.}
+Ứng dụng cho phép chuyển giữa chế độ lưới tự do và chế độ đô thị
+với bốn bản đồ mẫu gồm quảng trường trống, tường chữ U, khu phố ngõ
+cụt và bàn cờ đô thị. Người học có thể vẽ thêm vật cản, quan sát
+quỹ đạo, trường thế, bản đồ nhiệt số lượt ghé thăm và phân bố thời
+gian chạm đích. Hai đường $P_{\mathrm{home}}(t)$ và
+$\widehat P_{\mathrm{home}}(t)$ được hiển thị trên cùng hệ trục.
+Các nhiệm vụ khảo sát gồm
+\begin{enumerate}
+    \item Trên mỗi bản đồ có đường đi từ $A$ đến $H$, so sánh bốn
+    kịch bản theo $P_{\mathrm{home}}(N)$ và thời gian chạm đích.
+    Chạy với $M=60$ và $M=1000$ để khảo sát dao động của ước lượng
+    Monte Carlo quanh kết quả tính từ $Q$.
+
+    \item Trên cùng bản đồ tường chữ U, giữ cố định $\beta,\gamma,A,H$
+    và quy tắc biên. Lần lượt dùng $\Phi_{\mathrm{Euc}}$ và
+    $\Phi_{\mathrm{Geo}}$ để xác định những vị trí mà hai loại thông
+    tin về đích dẫn đến các hướng ưu tiên khác nhau.
+
+    \item Trên bản đồ có nhánh cụt, giữ cố định bộ tham số và thay đổi
+    quy tắc biên. So sánh số bước đứng yên tại ô tận cùng, số lần quay
+    lại nhánh và xác suất về nhà trước hạn.
+\end{enumerate}
+
+Các nghiên cứu quan sát về người đi bộ cho thấy hướng đến đích và
+mức độ đổi hướng đều có liên hệ với lựa chọn tuyến phố.%
+\footnote{C. Bongiorno và cộng sự, \emph{Vector-based pedestrian
+navigation in cities}, Nature Computational Science, 2021,
+DOI \texttt{10.1038/s43588-021-00130-y}.
+F. Shatu, T. Yigitcanlar và J. Bunker,
+\emph{Shortest path distance vs.\ least directional change},
+Journal of Transport Geography, 2019,
+DOI \texttt{10.1016/j.jtrangeo.2018.11.005}.}
+Trong phạm vi bài học, $\beta$ và $\gamma$ được dùng để khảo sát hai
+cơ chế này. Sự phù hợp giữa Monte Carlo và ma trận $Q$ kiểm tra tính
+nhất quán của phép mô phỏng. Để dự báo hành vi thực tế, cần ước lượng
+các tham số từ quỹ đạo quan sát và đánh giá dự báo trên những quỹ đạo
+độc lập. Việc gắn một bộ tham số với mức độ say cụ thể còn cần dữ liệu
+thực nghiệm về mối liên hệ đó. Các kết quả thời gian trong mô hình có
+đơn vị bước lưới. Việc quy đổi sang phút cần thêm thông tin về độ dài
+đoạn đường và tốc độ di chuyển.
+
+\input{sections/03_stem_models/drunkard_walk_examples}

@@ -1,0 +1,32 @@
+Cho $(\Omega,\mathcal F,\mathbb P)$ là một không gian xác suất.
+Một \emph{quá trình ngẫu nhiên} $\{X_t\}_{t\geq0}$ là họ các biến ngẫu
+nhiên xác định trên không gian này. Với mỗi $\omega\in\Omega$, ánh xạ
+$t\mapsto X_t(\omega)$ được gọi là một quỹ đạo của quá trình.
+
+\noindent\textbf{Định nghĩa (Quá trình Wiener).}
+Quá trình thực $\{W_t\}_{t\geq0}$ được gọi là \emph{quá trình Wiener
+chuẩn} nếu $W_0=0$ hầu chắc chắn, các quỹ đạo liên tục hầu chắc chắn,
+các gia số trên những khoảng thời gian rời nhau độc lập và
+\[
+ W_t-W_s\sim\mathcal N(0,t-s),\qquad 0\leq s<t.
+\]
+Quá trình Wiener có kỳ vọng và hiệp phương sai
+\[
+ \mathbb E[W_t]=0,\qquad
+ \operatorname{Cov}(W_t,W_s)=\min(t,s).
+\]
+
+Đạo hàm theo nghĩa phân phối của quá trình Wiener được gọi là
+\emph{nhiễu trắng Gaussian theo thời gian}, ký hiệu $\xi=\dot W$.
+Các đặc trưng của nhiễu trắng được viết dưới dạng hình thức
+\[
+ \mathbb E[\xi(t)]=0,\qquad
+ \mathbb E[\xi(t)\xi(s)]=\delta(t-s),
+\]
+trong đó $\delta$ là phân phối Dirac. Những đẳng thức này được hiểu
+theo nghĩa phân phối; $\dot W$ không phải đạo hàm cổ điển, bởi quỹ đạo
+Wiener hầu chắc chắn không khả vi tại bất kỳ thời
+điểm nào.\footnote{G.~A. Pavliotis (2015),
+\href{https://www.ma.imperial.ac.uk/~pavl/PavliotisBook.pdf}
+{\emph{Stochastic Processes and Applications}}, bản tác giả,
+Mục~1.3 và~3.1.}

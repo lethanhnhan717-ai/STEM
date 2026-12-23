@@ -1,0 +1,157 @@
+% --- Bảng màu thống nhất toàn báo cáo ---
+\definecolor{primary}{RGB}{20,50,90}
+\definecolor{secondary}{RGB}{180,80,20}
+\definecolor{accent}{RGB}{235,243,250}
+\definecolor{darkgray}{RGB}{60,60,60}
+
+\definecolor{focalRed}{HTML}{D93025}
+\definecolor{focalBlue}{HTML}{1A73E8}
+\definecolor{focalCyan}{HTML}{12B5CB}
+\definecolor{focalGreen}{HTML}{1E8E3E}
+\definecolor{focalOrange}{HTML}{FA903E}
+\definecolor{focalPurple}{HTML}{9334E6}
+\definecolor{ctxGray}{HTML}{70757A}
+\definecolor{bldgFill}{HTML}{E5E7EB}
+\definecolor{fanBlue}{HTML}{DCE8FC}
+
+\definecolor{pqInk}{HTML}{254761}
+\definecolor{pqHome}{HTML}{92511C}
+
+% --- Cấu hình tiêu đề mục ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primary}}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondary}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\color{secondary}}{\thesubsubsection}{1em}{}
+
+% --- Cấu hình liên kết hyperref (một khối duy nhất) ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  citecolor=primary
+}
+
+% --- Macro ký hiệu và trình bày dùng chung cho mục bụi mịn PM2.5 & cháy rừng ---
+\newcommand{\PMdustPmfine}{\ensuremath{\mathrm{PM}_{2.5}}}
+\newcommand{\PMdustConcunit}{\ensuremath{\mu\mathrm{g}/\mathrm{m}^3}}
+\newcommand{\PMdustVel}{\mathbf{u}}
+\newcommand{\PMdustVect}[1]{\mathbf{#1}}
+\newcommand{\PMdustBg}{C_{\mathrm{bg}}}
+\newcommand{\PMdustVdw}{v_d^{\mathrm{wall}}}
+\newcommand{\PMdustRole}[1]{\text{\normalfont\sffamily\color{primary!85!black}#1}}
+\newcommand{\WfRole}{\PMdustRole}
+
+\newcommand{\PMdustPreset}[2]{\raisebox{-.30\height}{\shortstack[l]{#1\\[-1pt]{\scriptsize\ttfamily\color{darkgray}#2}}}}
+\newcommand{\PMdustTabstyle}{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}}
+\newcommand{\WfTabstyle}{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}}
+\newcommand{\PMdustTabnote}[1]{\par\vspace{2pt}{\raggedright\footnotesize\color{darkgray}#1\par}}
+\newcommand{\PMdustBandtitle}[1]{{\raggedright\sffamily\small\bfseries\color{secondary}#1\par}\vspace{2pt}}
+
+% Các khối không trôi giữ lời dẫn, hình và chú thích cạnh nhau
+\newenvironment{PMdustReporttable}
+  {\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\captionsetup{type=table}\PMdustTabstyle}
+  {\end{minipage}\par\addvspace{6pt}}
+\newenvironment{PMdustReportfigure}
+  {\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\captionsetup{type=figure}}
+  {\end{minipage}\par\addvspace{6pt}}
+
+\newcommand{\PMdustPanelhead}[2]{{\raggedright\sffamily\small\bfseries\color{primary!85!black}#1\par}%
+  {\raggedright\sffamily\footnotesize\color{darkgray}#2\par}\vspace{3pt}}
+\newcommand{\PMdustPanelpair}[2]{\noindent
+  \begin{minipage}[t]{.477\linewidth}\vspace{0pt}#1\end{minipage}\hfill
+  \begin{minipage}[t]{.477\linewidth}\vspace{0pt}#2\end{minipage}}
+\newcommand{\PMdustPlotline}[1]{\noindent\makebox[\linewidth][c]{#1}\par}
+
+% --- Style TikZ cho sơ đồ Markov P/Q ---
+\tikzset{
+  pq state/.style={circle,draw=pqInk,fill=white,text=pqInk,
+    line width=.75pt,minimum size=8mm,inner sep=1.5pt},
+  pq home/.style={pq state,draw=pqHome,text=pqHome,fill=pqHome!9,
+    double=white,double distance=1pt},
+  pq memory/.style={rectangle,rounded corners=2pt,draw=pqInk,
+    text=pqInk,line width=.75pt,minimum height=8mm,inner xsep=7pt},
+  pq move/.style={->,>=stealth,draw=pqInk,line width=.8pt,
+    shorten <=1pt,shorten >=1pt},
+  pq hit/.style={pq move,draw=pqHome},
+  pq prob/.style={font=\small,inner sep=1.5pt},
+  pq title/.style={font=\small\bfseries,text=pqInk,inner sep=1pt}
+}
+
+% --- Style nét vẽ dùng chung cho biểu đồ bụi mịn PM2.5 ---
+\tikzset{
+  PMdustAirgap/.style={focalCyan!65!black,solid,mark=*,mark size=1.35pt},
+  PMdustCanyon/.style={focalBlue!78!black,densely dashed,mark=square*,mark size=1.35pt},
+  PMdustNeumann/.style={focalRed!82!black,solid,mark=*,mark size=1.45pt},
+  PMdustRobinmid/.style={focalBlue!78!black,dashed,mark=triangle*,mark size=1.75pt},
+  PMdustRobinhigh/.style={focalGreen!75!black,dashdotted,mark=diamond*,mark size=1.8pt},
+  PMdustFitcurve/.style={darkgray,dashed},
+  PMdustMeansample/.style={focalRed!82!black,only marks,mark=o,mark size=2.2pt,mark options={solid,line width=.85pt}},
+  PMdustStation/.style={focalBlue!78!black,solid,mark=square*,mark size=1.35pt},
+  PMdustBasecase/.style={darkgray,densely dashed,mark=square,mark size=1.65pt},
+  PMdustVitcase/.style={focalCyan!65!black,solid,mark=triangle*,mark size=1.7pt},
+  PMdustDustcase/.style={focalRed!82!black,dashed,mark=diamond,mark size=1.95pt},
+  PMdustBothcase/.style={focalOrange!75!black,solid,mark=*,mark size=1.45pt},
+  PMdustDetcurve/.style={focalBlue!78!black,dashed},
+  PMdustOnepath/.style={focalOrange!75!black,solid},
+  PMdustRiskA/.style={focalRed!82!black,solid,mark=*,mark size=1.5pt},
+  PMdustRiskB/.style={focalOrange!75!black,dashed,mark=square*,mark size=1.45pt},
+  PMdustRiskC/.style={focalPurple!76!black,dashdotted,mark=triangle,mark size=1.9pt},
+  PMdustSorbase/.style={focalBlue!78!black,solid,mark=*,mark size=1.2pt},
+  PMdustGsline/.style={focalCyan!65!black,dashdotted},
+  PMdustJacline/.style={darkgray,densely dotted},
+  PMdustSorhigh/.style={focalRed!82!black,dashed},
+  PMdustOnesource/.style={focalRed!82!black,solid,mark=*,mark size=1.35pt},
+  PMdustDivided/.style={focalGreen!75!black,dashed,mark=square*,mark size=1.3pt},
+  PMdustReflimit/.style={darkgray,dashed},
+  PMdustRefstation/.style={darkgray,densely dotted},
+  WFkbTwo/.style={focalRed!82!black,solid,mark=*,mark size=1.35pt},
+  WFkbOne/.style={focalBlue!78!black,dashed,mark=square*,mark size=1.25pt},
+  WFkbFour/.style={focalGreen!75!black,dashdotted},
+  WFpdeBlocked/.style={focalBlue!78!black,dashed},
+  WFspdeSpot/.style={focalOrange!80!black,solid}
+}
+
+\newcommand{\PMdustKeyline}[2]{\mbox{%
+  \tikz[baseline=-.48ex]{\draw[line width=.9pt,#1]
+    plot[mark indices={2}] coordinates {(0,0)(.19,0)(.38,0)};}\hspace{.33em}#2}}
+\newcommand{\PMdustKeymark}[1]{\mbox{\tikz[baseline=-.48ex]{%
+  \draw[focalRed!82!black,line width=.85pt] (.19,0) circle[radius=2.1pt];
+  \path (0,0)--(.38,0);}\hspace{.33em}#1}}
+\newcommand{\PMdustKeyarea}[2]{\mbox{\tikz[baseline=-.48ex]{%
+  \path[draw=darkgray!50,fill=#1,line width=.35pt] (0,-.065) rectangle (.36,.065);}
+  \hspace{.12em}#2}}
+\newcommand{\PMdustLegendrow}[1]{\par\vspace{2pt}{\centering\sffamily\footnotesize\color{primary!85!black}#1\par}}
+\newcommand{\PMdustKeysep}{\hspace{.9em}\allowbreak}
+
+% --- Style trục PGFPlots dùng chung (dấu phẩy thập phân tiếng Việt) ---
+\pgfplotsset{
+  PMdustCommonplot/.style={
+    scale only axis,axis lines=left,axis line style={darkgray,line width=.45pt},
+    tick style={darkgray,line width=.45pt},tick align=outside,major tick length=2pt,
+    ticklabel style={font=\sffamily\footnotesize,text=darkgray,
+      /pgf/number format/use comma,/pgf/number format/1000 sep={\,}},
+    xlabel style={font=\sffamily\footnotesize,text=primary!85!black},
+    label style={font=\sffamily\footnotesize},
+    ymajorgrids=true,grid style={ctxGray!20!white,line width=.35pt},
+    every axis plot/.append style={line width=.9pt},
+    scaled ticks=false,enlargelimits=false,unbounded coords=jump,
+    clip mode=individual,filter discard warning=false,
+  },
+  PMdustSmallplot/.style={PMdustCommonplot,width=.806\linewidth,height=43mm},
+  PMdustWideplot/.style={PMdustCommonplot,width=.885\linewidth,height=34mm}
+}
+
+% --- Nạp dữ liệu bảng số từ thư mục data/ ---
+\pgfplotstableread[col sep=space]{data/pm25_transect.dat}\PMdustTransectData
+\pgfplotstableread[col sep=space]{data/pm25_robin.dat}\PMdustRobinData
+\pgfplotstableread[col sep=space]{data/pm25_robin_time.dat}\PMdustRobinTime
+\pgfplotstableread[col sep=space]{data/pm25_vehicle.dat}\PMdustVehicleData
+\pgfplotstableread[col sep=space]{data/pm25_quantile.dat}\PMdustQuantileData
+\pgfplotstableread[col sep=space]{data/pm25_risk.dat}\PMdustRiskData
+\pgfplotstableread[col sep=space]{data/pm25_solver.dat}\PMdustSolverData
+\pgfplotstableread[col sep=space]{data/pm25_alias.dat}\PMdustAliasData
+\pgfplotstableread[col sep=space]{data/wf_tmax.dat}\WFtmaxData
+\pgfplotstableread[col sep=space]{data/wf_transect_pde.dat}\WFtransectPdeData
+\pgfplotstableread[col sep=space]{data/wf_transect_spde.dat}\WFtransectSpdeData

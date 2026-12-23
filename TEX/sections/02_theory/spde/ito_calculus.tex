@@ -1,0 +1,46 @@
+Ký hiệu $\mathcal F_t=\sigma(W_s:0\leq s\leq t)$ là $\sigma$-đại số
+sinh bởi quá khứ của quá trình Wiener đến thời điểm $t$.
+
+\noindent\textbf{Định nghĩa (Tích phân Itô).}
+Cho phân hoạch $0=t_0<\cdots<t_N=T$ và quá trình bậc thang
+$H_s=H_k$ trên $(t_k,t_{k+1}]$, trong đó $H_k$ là
+$\mathcal F_{t_k}$-đo được và $\mathbb E[|H_k|^2]<\infty$.
+Tích phân Itô của $H$ được định nghĩa bởi
+\[
+ \int_0^T H_s\,dW_s
+ :=\sum_{k=0}^{N-1}H_k\bigl(W_{t_{k+1}}-W_{t_k}\bigr).
+\]
+Định nghĩa được mở rộng bằng giới hạn bình phương trung bình đến các
+quá trình đo được tiến triển $H$ thỏa mãn
+$\mathbb E\int_0^T |H_s|^2\,ds<\infty$.
+Với $I_t=\int_0^t H_s\,dW_s$, ta có
+\[
+ \mathbb E[I_t]=0,\qquad
+ \mathbb E[|I_t|^2]=\mathbb E\int_0^t |H_s|^2\,ds.
+\]
+Đẳng thức thứ hai là \emph{đẳng cự Itô}.
+
+\begin{samepage}
+Một quá trình có biểu diễn
+\[
+ X_t=X_0+\int_0^t a_s\,ds+\int_0^t b_s\,dW_s,
+\]
+với các hệ số đo được tiến triển và các tích phân tồn tại, được gọi là
+\emph{quá trình Itô}, viết tắt $dX_t=a_t\,dt+b_t\,dW_t$.
+\end{samepage}
+
+\noindent\textbf{Bổ đề Itô.}
+Cho $X_t$ là quá trình Itô như trên và
+$f\in C^{1,2}([0,T]\times\mathbb R)$.
+Khi đó,
+\[
+ df(t,X_t)
+ =\left(f_t+a_t f_x+\frac12 b_t^2 f_{xx}\right)dt
+   +b_t f_x\,dW_t,
+\]
+trong đó các đạo hàm của $f$ được tính tại
+$(t,X_t)$.\footnote{D. Gamarnik (2013),
+\emph{Advanced Stochastic Processes}, MIT OpenCourseWare,
+\href{https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/}{Bài giảng~16}
+và
+\href{https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/}{Bài giảng~17}.}

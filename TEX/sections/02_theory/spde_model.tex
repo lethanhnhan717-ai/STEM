@@ -1,0 +1,16 @@
+Trong thực tế phức tạp, các thông số môi trường không bao giờ hằng số mà luôn chứa đựng nhiễu loạn. Dựa trên các nghiên cứu của Lord, Powell, \& Shardlow (2014) (\textit{An Introduction to Computational Stochastic PDEs}) và Øksendal (2003), mô hình hóa hệ thống này yêu cầu sử dụng Phương trình đạo hàm riêng ngẫu nhiên (SPDE). Phương trình có dạng tổng quát:
+\begin{equation}
+\frac{\partial u(s,t)}{\partial t} = -v \cdot \nabla u(s,t) + D \Delta u(s,t) + S(s,t) + \sigma \xi(s,t)
+\end{equation}
+\textit{Trong đó:}
+\begin{itemize}[label = \null]
+    \item $u(s,t)$: Nồng độ chất tại không gian $s$, thời gian $t$.
+    \item $S(s,t)$: Nguồn phát thải (Source term).
+    \item $\sigma \xi(s,t)$: Thành phần nhiễu ngẫu nhiên (Stochastic noise), đại diện cho các dao động không lường trước được của môi trường, với $\sigma$ là biên độ nhiễu.
+\end{itemize}
+
+\noindent\textbf{Ứng dụng mô hình và giải thích sự phù hợp:}
+\begin{itemize}[label = \null]
+    \item \textbf{Mô hình phù hợp:} Mô hình sinh thái học (Reaction-Diffusion SPDE), Phân tích rủi ro ô nhiễm môi trường phức hợp.
+    \item \textbf{Giải thích chi tiết:} Mô hình SPDE thể hiện tính ưu việt trong các bài toán dự báo rủi ro thực tế, nơi tính "bất định" (uncertainty) không thể bị lược bỏ. Đối với các \textbf{mô hình sinh thái} (như lan truyền dịch bệnh hoặc hình thành quần thể), thành phần nhiễu $\sigma \xi(s,t)$ đại diện xuất sắc cho các tác động đột ngột như thay đổi thời tiết, đột biến sinh học, hay sự xuất hiện của thiên địch. Đối với \textbf{cảnh báo môi trường}, việc kết hợp thành phần nhiễu giúp các nhà nghiên cứu không chỉ đưa ra một kết quả duy nhất mà tính toán được "xác suất vượt ngưỡng" an toàn (thông qua mô phỏng Monte Carlo), từ đó phác họa bản đồ cảnh báo rủi ro có độ tin cậy cao.
+\end{itemize}

@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{config/preamble}
+\input{config/styles}
+
+\begin{document}
+
+\input{sections/00_titlepage}
+
+\tableofcontents
+
+\clearpage
+
+\section{MỞ ĐẦU VÀ LÝ DO CHỌN ĐỀ TÀI (GIỚI THIỆU BỐI CẢNH)}
+
+\subsection{Bối cảnh và tính cấp thiết của đề tài}
+\input{sections/01_intro/context}
+
+\subsection{Ý tưởng trung tâm}
+\input{sections/01_intro/idea}
+
+\newpage
+
+\section{CƠ SỞ KHOA HỌC VÀ KHUNG LÝ THUYẾT}
+
+\subsection{Xác suất và thống kê}
+Để xây dựng cầu nối toán học từ các chuyển động ngẫu nhiên ở cấp độ vi mô đến các phương trình khuếch tán ở cấp độ vĩ mô, ta cần điểm qua một số công cụ nền tảng của lý thuyết xác suất và thống kê. Thay vì tiếp cận theo hướng lý thuyết độ đo trừu tượng, phần này tập trung vào các đại lượng đặc trưng cho \textit{sự bất định} (uncertainty) và \textit{tính biến thiên} (variability) của hệ thống động.
+
+\input{sections/02_theory/prob_stats}
+
+\subsection{Bước đi ngẫu nhiên đơn giản}
+\input{sections/02_theory/random_walk}
+
+\subsection{Phương trình vi phân và phương trình đạo hàm riêng}
+\input{sections/02_theory/ode_pde}
+
+\subsection{Phương trình đạo hàm riêng ngẫu nhiên}
+\subsubsection{Quá trình Wiener và nhiễu trắng}
+\input{sections/02_theory/spde/wiener_white_noise}
+
+\subsubsection{Tích phân Ito và bổ đề Ito}
+\input{sections/02_theory/spde/ito_calculus}
+
+\subsubsection{Thiết lập phương trình đạo hàm riêng ngẫu nhiên}
+\input{sections/02_theory/spde/spde_setup}
+
+\subsection{Từ bước đi ngẫu nhiên đến phương trình khuếch tán (PDE)}\label{sec:rw_to_pde}
+\input{sections/02_theory/rw_to_diffusion}
+
+\subsection{Bước đi ngẫu nhiên có xu hướng và phương trình đối lưu - khuếch tán (ADE)}\label{sec:ade}
+\input{sections/02_theory/ade}
+
+\subsection{Mô hình khuếch tán ngẫu nhiên và bất định (SPDE)}\label{sec:spde_intro}
+\input{sections/02_theory/spde_model}
+
+\newpage
+
+\section{LỘ TRÌNH VÀ CHUỖI HOẠT ĐỘNG STEM TRUNG TÂM}
+
+\subsection{Bối cảnh STEM (Bài toán Dẫn dắt)}
+\input{sections/03_stem_models/drunkard_walk}
+\input{sections/03_stem_models/oil_spill}
+\input{sections/03_stem_models/pm25_dust}
+\input{sections/03_stem_models/wildfire}
+
+\input{sections/03_stem_models/learning_trajectory}
+\input{sections/03_stem_models/lesson_plans/lp01_brownian}
+
+\newpage
+
+\section{CÔNG CỤ TÍNH TOÁN VÀ PHẦN MỀM}\label{sec:pm25_implementation}
+\input{sections/04_tools/pm25_implementation}
+
+\newpage
+
+\input{sections/05_methodology/research_eval}
+
+\newpage
+
+\input{sections/06_conclusion/contrib_risk_plan}
+
+\clearpage
+\input{sections/07_references}
+
+\end{document}

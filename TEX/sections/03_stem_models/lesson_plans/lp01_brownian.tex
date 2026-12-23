@@ -1,0 +1,154 @@
+\subsection{Giáo án STEM - Chuyển động Brown}
+
+\textbf{Môn học tích hợp:} Vật lý (Chuyển động phân tử, Nhiệt học), Tin học (Mô phỏng, Tư duy tính toán), Toán học (Xác suất, Thống kê). \\
+\textbf{Đối tượng:} Học sinh THPT (Lớp 11 hoặc 12). \\
+\textbf{Thời lượng dự kiến:} 90 phút (2 tiết).
+
+\subsubsection{Mục tiêu bài học}
+\begin{itemize}[label=\null]
+    \item \textbf{Về Kiến thức \& Năng lực:}
+    \begin{itemize}
+        \item \textit{Hiểu về tính biến thiên:} Giải thích được sự khác biệt giữa các quỹ đạo của hạt trong các lần thử khác nhau dù giữ nguyên điều kiện môi trường.
+        \item \textit{Mô hình hóa:} Kết nối được cơ chế vi mô (sự va chạm ngẫu nhiên của từng hạt) tạo ra quy luật vĩ mô (sự khuếch tán, bản đồ mật độ).
+        \item \textit{Tư duy tính toán:} Biết cách thao tác với phần mềm mô phỏng (điều chỉnh tham số hệ số khuếch tán, số lượng hạt, bước thời gian) để kiểm chứng giả thuyết.
+    \end{itemize}
+    \item \textbf{Về Phẩm chất:}
+    \begin{itemize}
+        \item Phát triển sự tò mò khoa học, nhận thức được rằng: Một kết quả ngẫu nhiên đơn lẻ có thể khó dự đoán, nhưng tập hợp nhiều kết quả ngẫu nhiên vẫn biểu hiện những quy luật ổn định.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Chuẩn bị thiết bị \& học liệu}
+\begin{itemize}[label=\null]
+    \item \textbf{Giáo viên:} Máy tính cài đặt sẵn ứng dụng mô phỏng tính toán (được xây dựng bằng Python/Streamlit hoặc NetLogo). Máy chiếu hoặc màn hình tương tác.
+    \item \textbf{Học sinh:} Chia nhóm 3-4 em. Mỗi nhóm cần 1 thiết bị (laptop/máy tính bảng) truy cập vào ứng dụng, kèm theo \textbf{Phiếu học tập (Worksheet)}.
+\end{itemize}
+
+\subsubsection{Tiến trình dạy học (Chu trình 6 bước)}
+\textit{Hoạt động tuân thủ chu trình: Dự đoán $\longrightarrow$ Mô phỏng $\longrightarrow$ Quan sát $\longrightarrow$ Giải thích $\longrightarrow$ Khái quát hóa $\longrightarrow$ Vận dụng.}
+
+\textbf{Hoạt động 1: Bối cảnh và Dự đoán (15 phút)}
+\begin{itemize}[label=\null]
+    \item \textbf{Tình huống dẫn dắt:} Giáo viên chiếu video một hạt phấn hoa lơ lửng trong nước tĩnh dưới kính hiển vi bị các phân tử nước va chạm vô trật tự.
+    \item \textbf{Nhiệm vụ học sinh:} Trả lời các câu hỏi dự đoán trước khi thao tác phần mềm.
+\end{itemize}
+\begin{mdframed}[backgroundcolor=accent, linecolor=primary, linewidth=1pt, nobreak=true]
+    \textbf{Câu hỏi Dự đoán:}
+    \begin{enumerate}[label=\arabic*.]
+        \item Nếu vẽ lại đường đi của hạt phấn hoa, quỹ đạo của nó sẽ là đường thẳng, đường cong đều, hay đường zig-zag đứt gãy? Vì sao?
+        \item Nếu nhỏ 1.000 hạt thuốc tím vào nước, ta có thể đoán chính xác vị trí của \textit{từng hạt} sau 10 giây không?
+        \item Dù không đoán được từng hạt, hình dáng tổng thể của đám mây hóa chất sẽ thay đổi như thế nào?
+    \end{enumerate}
+\end{mdframed}
+
+\textbf{Hoạt động 2: Tương tác Mô phỏng \& Quan sát (30 phút)}
+\begin{itemize}[label=\null]
+    \item \textbf{Mô tả:} Học sinh truy cập vào ứng dụng mô phỏng đa chế độ (quỹ đạo cá thể và bản đồ nhiệt/vĩ mô).
+    \item \textbf{Nhiệm vụ:} Thao tác thanh trượt và ghi nhận kết quả.
+\end{itemize}
+\begin{mdframed}[backgroundcolor=accent, linecolor=primary, linewidth=1pt, nobreak=true]
+    \textbf{Câu hỏi Mô phỏng \& Quan sát:}
+    \begin{enumerate}[label=\arabic*., start=4]
+        \item \textit{Ngẫu nhiên nội tại:} Chạy mô phỏng 3 lần liên tiếp với số hạt $N=1$ mà không thay đổi thông số. Quỹ đạo 3 lần có trùng khớp không? 
+        \item \textit{Tác động môi trường:} Tăng hệ số khuếch tán $D$ lên gấp đôi. Quỹ đạo của hạt thay đổi thế nào (rộng ra hay hẹp lại)?
+        \item \textit{Vi mô đến vĩ mô:} Chuyển sang Bản đồ nhiệt (Heatmap). Tăng số hạt từ 10 lên 2000. Hình dáng vùng đỏ tập trung hạt biến đổi thế nào?
+    \end{enumerate}
+\end{mdframed}
+
+\textbf{Hoạt động 3: Giải thích và Khái quát hóa (25 phút)}
+\begin{itemize}[label=\null]
+    \item \textbf{Mô tả:} Học sinh thảo luận nhóm tìm ra nguyên lý khoa học đằng sau mô phỏng.
+\end{itemize}
+\begin{mdframed}[backgroundcolor=accent, linecolor=primary, linewidth=1pt, nobreak=true]
+    \textbf{Câu hỏi Giải thích \& Khái quát:}
+    \begin{enumerate}[label=\arabic*., start=7]
+        \item Tại sao quỹ đạo của một hạt thì hỗn loạn, nhưng Bản đồ nhiệt của hàng ngàn hạt lại tạo thành một vùng phân bố cân xứng (Histogram hình chuông)?
+        \item Sự biến thiên (variability) do tính ngẫu nhiên của hệ thống có đồng nghĩa với việc "mô hình bị sai lệch/lỗi" không? Vì sao?
+    \end{enumerate}
+\end{mdframed}
+
+\textbf{Hoạt động 4: Vận dụng - Đánh giá rủi ro (20 phút)}
+\begin{itemize}[label = \null]
+    \item \textbf{Tình huống:} Giả sử một nhà máy xả hóa chất độc hại vào hồ nước. Một khu dân cư nằm cách đó 10km.
+\end{itemize}
+\begin{mdframed}[backgroundcolor=accent, linecolor=primary, linewidth=1pt, nobreak=true]
+    \textbf{Câu hỏi Vận dụng:}
+    \begin{enumerate}[label=\arabic*., start=9]
+        \item Dựa vào sự lan tỏa, em không thể khẳng định 100\% hóa chất có chạm tới khu dân cư hay không. Vậy em sẽ giao tiếp rủi ro với người dân như thế nào bằng thuật ngữ xác suất?
+        \item \textit{Bất định mô hình:} Ứng dụng mô phỏng này đã đơn giản hóa và bỏ qua những yếu tố vật lý nào trong đời thực (gió, vật cản, v.v.)?
+    \end{enumerate}
+\end{mdframed}
+
+\begin{landscape}
+\subsubsection{Khung đánh giá năng lực STEM}
+
+\vspace{0.35cm}
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent
+\begin{tabularx}{\linewidth}{@{} L{3.3cm} *{5}{>{\raggedright\arraybackslash}X} @{}}
+\arrayrulecolor{primary}\toprule[1.2pt]
+\rowcolor{primary}
+\textcolor{white}{\textbf{Tiêu chí}} &
+\textcolor{white}{\textbf{Mức 1\newline (Chưa hình thành)}} &
+\textcolor{white}{\textbf{Mức 2\newline (Bước đầu)}} &
+\textcolor{white}{\textbf{Mức 3\newline (Đạt yêu cầu)}} &
+\textcolor{white}{\textbf{Mức 4\newline (Thành thạo)}} &
+\textcolor{white}{\textbf{Mức 5\newline (Xuất sắc)}} \\
+\arrayrulecolor{primary}\midrule[0.8pt]
+
+\rowcolor{white}
+\textbf{\color{primary}1. Hiểu về tính biến thiên} &
+Cho rằng mọi lần chạy mô phỏng đều phải ra kết quả giống hệt nhau. &
+Nhận ra quỹ đạo có sự khác nhau nhưng không thể giải thích lý do. &
+Giải thích được sự khác biệt cơ bản giữa các lần thử nghiệm ngẫu nhiên. &
+Giải thích rõ sự biến thiên vi mô và nhận diện được sự phân bố vĩ mô ổn định. &
+Liên kết xuất sắc vi mô với vĩ mô; sử dụng phương sai/phân bố để lập luận chặt chẽ. \\
+\arrayrulecolor{primary!25}\midrule[0.4pt]
+
+\rowcolor{accent!50}
+\textbf{\color{primary}2. Hiểu về sự bất định} &
+Coi kết quả mô phỏng là tuyệt đối chính xác (100\%); không thấy rủi ro. &
+Nhận thức hệ thống có sai số nhưng nhầm lẫn các nguồn bất định. &
+Đánh giá được độ tin cậy cơ bản và rủi ro trong các dự báo mô phỏng. &
+Phân biệt rõ các nguồn bất định (nội tại, tham số, giới hạn mô hình). &
+Đánh giá toàn diện, định lượng được bất định và những điểm mô hình đã đơn giản hóa. \\
+\arrayrulecolor{primary!25}\midrule[0.4pt]
+
+\rowcolor{white}
+\textbf{\color{primary}3. Năng lực mô hình hóa} &
+Không thể kết nối hiện tượng thực tế với công cụ toán học/mô phỏng. &
+Liệt kê được các biến số nhưng chưa biết cách thiết lập mối quan hệ. &
+Chuyển đổi bài toán thực tế thành thuật toán tính toán cơ bản. &
+Nhận diện và điều chỉnh linh hoạt các giả định cốt lõi của mô hình. &
+Thiết lập mô hình tối ưu, phân tích độ nhạy tham số và đề xuất cải tiến mô hình. \\
+\arrayrulecolor{primary!25}\midrule[0.4pt]
+
+\rowcolor{accent!50}
+\textbf{\color{primary}4. Tư duy tính toán} &
+Thao tác thụ động (bấm nút, xem hình) mà không quan tâm logic. &
+Đọc được thông số nhưng chưa hiểu rõ tác động vào hệ thống. &
+Hiểu và điều chỉnh được thành công kịch bản mô phỏng để ra kết quả mới. &
+Phân rã bài toán tốt, có khả năng phân tích sự thay đổi trong hệ phương trình/mã nguồn. &
+Làm chủ kịch bản; tự đề xuất logic thuật toán mới để mở rộng bài toán. \\
+\arrayrulecolor{primary!25}\midrule[0.4pt]
+
+\rowcolor{white}
+\textbf{\color{primary}5. Giao tiếp rủi ro} &
+Đưa ra dự báo mang tính khẳng định cảm tính tuyệt đối. &
+Có cảnh báo nhưng mô tả chung chung, thiếu căn cứ dữ liệu từ mô phỏng. &
+Trình bày được bản đồ nguy cơ và đề xuất giải pháp ứng phó phù hợp. &
+Sử dụng biểu đồ (heatmap, histogram) và xác suất để giao tiếp rủi ro khoa học. &
+Thuyết trình sắc bén, diễn giải xác suất vượt ngưỡng chuyên nghiệp để bảo vệ luận điểm. \\
+\arrayrulecolor{primary}\bottomrule[1.2pt]
+\end{tabularx}%
+\par
+\arrayrulecolor{black}
+\endgroup
+\end{landscape}
+

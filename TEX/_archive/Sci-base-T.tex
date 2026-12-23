@@ -1,0 +1,152 @@
+
+
+Để thiết lập cầu nối toán học từ các chuyển động ngẫu nhiên rời rạc ở cấp độ vi mô sang phương trình đạo hàm riêng (PDE) liên tục ở cấp độ vĩ mô, ta sử dụng phương pháp khai triển Kramers--Moyal (theo cách tiếp cận của Einstein, 1905; Risken, 1989; và Gardiner, 2009).
+
+\subsubsection*{Định nghĩa hàm mật độ xác suất chuyển dời $W(r-s, s)$}
+
+Xét một hạt chuyển động ngẫu nhiên liên tục trong không gian $n$ chiều, với vector vị trí tại thời điểm $t$ được ký hiệu là $r = (x_1, x_2, \dots, x_n) \in \mathbb{R}^n$. Gọi $P(r, t)$ là hàm mật độ xác suất tìm thấy hạt tại vị trí $r$ ở thời điểm $t$. 
+
+Thay vì theo dõi từng va chạm vi mô riêng lẻ, ta quan sát sự thay đổi vị trí của hạt sau một khoảng thời gian đủ nhỏ $\Delta t$ (tương ứng với việc hạt thực hiện gộp $k$ bước đi vi mô thành một bước nhảy tổng hợp). Giả sử tại thời điểm $t$, hạt đang ở vị trí xuất phát $r' \in \mathbb{R}^n$ và thực hiện một bước nhảy với vector độ dịch chuyển $s = (\Delta x_1, \Delta x_2, \dots, \Delta x_n)$ để đi đến vị trí đích $r$ vào thời điểm $t + \Delta t$. Khi đó, mối liên hệ hình học giữa các vị trí là:
+\[
+    r = r' + s \quad \Longleftrightarrow \quad r' = r - s
+\]
+
+Ta định nghĩa \textbf{hàm mật độ xác suất chuyển dời} (hay mật độ xác suất bước nhảy -- \textit{jump probability density function}) trong khoảng thời gian $\Delta t$, ký hiệu là $W(r', s)$, như sau:
+\begin{quote}
+    $W(r', s)\,ds$ là xác suất có điều kiện để một hạt đang ở vị trí $r'$ tại thời điểm $t$ sẽ thực hiện một bước nhảy có vector độ dời nằm trong lân cận vô cùng bé $ds$ quanh $s$ trong khoảng thời gian $\Delta t$.
+\end{quote}
+Khi xét các bước nhảy hội tụ về điểm đích $r$, điểm xuất phát là $r' = r - s$, do đó hàm chuyển dời được viết là $W(r-s, s)$, trong đó:
+\begin{itemize}
+    \item \textbf{Đối số thứ nhất $(r-s)$:} Biểu thị vị trí xuất phát của hạt trước bước nhảy, phản ánh sự phụ thuộc của quy luật di chuyển vào tính chất môi trường cục bộ tại điểm đó.
+    \item \textbf{Đối số thứ hai $(s)$:} Biểu thị vector độ dịch chuyển thực hiện được sau thời gian $\Delta t$.
+\end{itemize}
+
+Hàm $W(r', s)$ thỏa mãn hai tính chất vật lý cơ bản:
+\begin{enumerate}
+    \item \textbf{Điều kiện chuẩn hóa (Bảo toàn xác suất):} Từ một vị trí $r'$ bất kỳ, hạt chắc chắn phải nhảy đến một vị trí nào đó (kể cả việc đứng yên với $s = 0$), nên tổng xác suất trên mọi bước nhảy $s$ luôn bằng $1$:
+    \[
+        \int_{\mathbb{R}^n} W(r', s)\,ds = 1 \quad (\forall r' \in \mathbb{R}^n)
+    \]
+    \item \textbf{Tính cục bộ theo thời gian ngắn:} Khi $\Delta t \to 0$, hạt không thể dịch chuyển một quãng đường quá xa trong tích tắc, do đó $W(r', s)$ tập trung rất nhọn quanh $s = 0$ và tiến nhanh về $0$ khi $\|s\|$ lớn.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.05, >=Stealth]
+        % Hệ trục tọa độ
+        \draw[->, thick, gray!70] (-0.5, 0) -- (8.5, 0) node[right, black] {$x_1$};
+        \draw[->, thick, gray!70] (0, -0.5) -- (0, 5.2) node[above, black] {$x_2$};
+        \node[below left] at (0,0) {$O$};
+
+        % Miền lân cận các điểm xuất phát tại thời điểm t
+        \filldraw[fill=blue!6, draw=blue!40, dashed, thick] 
+            (2.8, 2.5) ellipse (2.1cm and 1.5cm);
+        \node[blue!70!black, font=\small\itshape] at (2.8, 4.3) 
+            {Các vị trí xuất phát khả dĩ ở thời điểm $t$};
+
+        % Điểm xuất phát chính r' = r - s
+        \coordinate (O) at (0,0);
+        \coordinate (Rprime) at (2.2, 2.8);
+        \coordinate (R) at (6.2, 2.4);
+        \coordinate (Rprime2) at (3.1, 1.4);
+        \coordinate (Rprime3) at (3.6, 3.3);
+
+        % Vector vị trí từ gốc O
+        \draw[->, thick, black!70] (O) -- (Rprime) 
+            node[midway, above left, font=\small] {$r - s$};
+        \draw[->, thick, black!70] (O) -- (R) 
+            node[midway, below right, font=\small] {$r$};
+
+        % Các bước nhảy phụ minh họa công thức xác suất toàn phần
+        \draw[->, dashed, teal!70, thick] (Rprime2) .. controls (4.5, 1.5) .. (R)
+            node[midway, below, font=\scriptsize] {$s^{(1)}$};
+        \draw[->, dashed, teal!70, thick] (Rprime3) .. controls (4.8, 3.2) .. (R)
+            node[midway, above, font=\scriptsize] {$s^{(2)}$};
+
+        % Bước nhảy chính s
+        \draw[->, ultra thick, red!80!black] (Rprime) -- (R) 
+            node[midway, above, font=\small\bfseries] {Bước nhảy $s$}
+            node[midway, below, font=\footnotesize, text=black] {$W(r-s, s)$};
+
+        % Vẽ các nút điểm
+        \filldraw[blue!80!black] (Rprime) circle (2.5pt) 
+            node[above left, font=\small\bfseries] {$r' = r - s$};
+        \node[below left, font=\scriptsize, blue!80!black] at (2.1, 2.7) {$P(r-s, t)$};
+
+        \filldraw[teal!70] (Rprime2) circle (2pt);
+        \filldraw[teal!70] (Rprime3) circle (2pt);
+
+        \filldraw[red!80!black] (R) circle (3pt) 
+            node[right=4pt, font=\small\bfseries] {$r$ \ (tại $t + \Delta t$)};
+        \node[below right=4pt, font=\scriptsize, red!80!black] at (R) {$P(r, t+\Delta t)$};
+    \end{tikzpicture}
+    \caption{Minh họa cơ chế chuyển dời: Mật độ xác suất $P(r, t+\Delta t)$ tại điểm đích $r$ được tổng hợp từ mọi vị trí xuất phát $r - s$ ở thời điểm $t$ nhân với xác suất nhảy $W(r-s, s)$ tương ứng.}
+    \label{fig:transition_pdf}
+\end{figure}
+
+\subsubsection*{Thiết lập phương trình Fokker--Planck từ bước đi ngẫu nhiên}
+
+Như minh họa ở Hình \ref{fig:transition_pdf}, mật độ xác suất để hạt có mặt tại vị trí $r$ ở thời điểm $t + \Delta t$ được đóng góp bởi tất cả các hạt nằm ở vị trí $r - s$ tại thời điểm $t$ và thực hiện đúng bước nhảy $s$. Theo công thức xác suất toàn phần (phương trình Chapman--Kolmogorov), ta có:
+\begin{equation}
+    P(r, t + \Delta t) = \int_{\mathbb{R}^n} W(r - s, s) \cdot P(r - s, t)\,ds
+    \label{eq:2.5.1}
+\end{equation}
+
+Để làm rõ mối liên hệ giữa mô hình bước đi ngẫu nhiên và PDE, trước hết ta khai triển Taylor vế trái của \eqref{eq:2.5.1} theo biến thời gian $t$ đến bậc nhất của $\Delta t$:
+\begin{equation}
+    P(r, t + \Delta t) \approx P(r, t) + \frac{\partial P(r, t)}{\partial t}\cdot \Delta t + \mathcal{O}(\Delta t^2)
+    \label{eq:2.5.2}
+\end{equation}
+
+Đối với biểu thức dưới dấu tích phân ở vế phải của \eqref{eq:2.5.1}, ta đặt hàm $F(r', s) = W(r', s)\cdot P(r', t)$. Giữ cố định biến bước nhảy $s$ và tiến hành khai triển Taylor nhiều biến cho hàm $F(r - s, s)$ theo biến vị trí xuất phát $r' = r - s$ xung quanh điểm $r$ đến bậc hai (các bậc từ 3 trở lên có vô cùng bé bậc $o(\Delta t)$ khi $\Delta t \to 0$ do tính cục bộ của bước nhảy):
+\begin{align}
+    W(r - s, s) \cdot P(r - s, t) &\approx W(r, s) \cdot P(r, t) 
+    - \sum_{i=1}^{n} s_i \frac{\partial}{\partial x_i}\big[W(r, s) P(r, t)\big] \nonumber \\
+    &\quad + \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} s_i s_j \frac{\partial^2}{\partial x_i \partial x_j}\big[W(r, s) P(r, t)\big]
+    \label{eq:2.5.3}
+\end{align}
+
+Thay khai triển \eqref{eq:2.5.3} vào vế phải của tích phân \eqref{eq:2.5.1} và lấy tích phân theo biến $s$ cho từng số hạng (lưu ý toán tử đạo hàm $\frac{\partial}{\partial x_i}$ chỉ tác động lên biến vị trí $r$ nên có thể đưa ra ngoài dấu tích phân theo $s$):
+\begin{itemize}
+    \item \textbf{Số hạng bậc 0:} Nhờ điều kiện chuẩn hóa $\int W(r, s)\,ds = 1$, ta có:
+    \[
+        \int_{\mathbb{R}^n} W(r, s) P(r, t)\,ds = P(r, t) \int_{\mathbb{R}^n} W(r, s)\,ds = P(r, t) \cdot 1 = P(r, t)
+    \]
+    \item \textbf{Số hạng bậc 1:}
+    \[
+        \int_{\mathbb{R}^n} \left( -\sum_{i=1}^{n} s_i \frac{\partial}{\partial x_i}\big[W(r, s) P(r, t)\big] \right) ds 
+        = -\sum_{i=1}^{n} \frac{\partial}{\partial x_i} \left[ P(r, t) \int_{\mathbb{R}^n} s_i W(r, s)\,ds \right]
+    \]
+    \item \textbf{Số hạng bậc 2:}
+    \[
+        \int_{\mathbb{R}^n} \left( \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} s_i s_j \frac{\partial^2}{\partial x_i \partial x_j}\big[W(r, s) P(r, t)\big] \right) ds 
+        = \frac{1}{2} \sum_{i=1}^{n} \sum_{j=1}^{n} \frac{\partial^2}{\partial x_i \partial x_j} \left[ P(r, t) \int_{\mathbb{R}^n} s_i s_j W(r, s)\,ds \right]
+    \]
+\end{itemize}
+
+Ta nhận diện ý nghĩa vật lý của các tích phân mô-men bước nhảy:
+\begin{enumerate}
+    \item Tích phân $\langle s_i \rangle = \int_{\mathbb{R}^n} s_i W(r, s)\,ds$ là độ dịch chuyển trung bình (kỳ vọng bước nhảy) dọc theo trục $x_i$ trong thời gian $\Delta t$. Khi chia cho $\Delta t$ và lấy giới hạn $\Delta t \to 0$, ta thu được thành phần thứ $i$ của \textbf{vector vận tốc trôi} (drift velocity) $v(r)$:
+    \[
+        v_i(r) = \lim_{\Delta t \to 0} \frac{\langle s_i \rangle}{\Delta t}
+    \]
+    \item Tích phân $\langle s_i s_j \rangle = \int_{\mathbb{R}^n} s_i s_j W(r, s)\,ds$ là mô-men bậc hai của bước nhảy giữa hai trục $x_i$ và $x_j$. Do $\langle s_i \rangle \langle s_j \rangle \sim \mathcal{O}(\Delta t^2)$ triệt tiêu nhanh hơn $\Delta t$, nên trong giới hạn $\Delta t \to 0$, mô-men bậc hai và hiệp phương sai của bước nhảy là tương đương và định nghĩa nên \textbf{Tensor khuếch tán} $D(r)$:
+    \[
+        D_{ij}(r) = \lim_{\Delta t \to 0} \frac{\langle s_i s_j \rangle}{2\Delta t}
+    \]
+\end{enumerate}
+
+Thay các kết quả tích phân trên vào vế phải của \eqref{eq:2.5.1}, đồng thời thay \eqref{eq:2.5.2} vào vế trái, rút gọn $P(r, t)$ ở cả hai vế, chia hai vế cho $\Delta t$ và lấy giới hạn khi $\Delta t \to 0$, ta thu được phương trình khuếch tán tổng quát (hay \textbf{phương trình Fokker--Planck} $n$ chiều):
+\[
+    \frac{\partial P}{\partial t} = -\sum_{i=1}^{n} \frac{\partial}{\partial x_i}\big[v_i(r) P\big] 
+    + \sum_{i=1}^{n} \sum_{j=1}^{n} \frac{\partial^2}{\partial x_i \partial x_j}\big[D_{ij}(r) P\big]
+\]
+Hoặc viết gọn dưới dạng giải tích vector -- tensor:
+\begin{equation}
+    \frac{\partial P}{\partial t} = -\nabla \cdot (v P) + \nabla \cdot \big(\nabla \cdot (D P)\big)
+    \label{eq:2.5.4}
+\end{equation}
+Đặc biệt, khi hạt thực hiện bước đi ngẫu nhiên đối xứng thuần túy (không có xu hướng trôi, $v = 0$) trong môi trường đồng nhất và đẳng hướng ($D_{ij}(r) = D \delta_{ij}$ với $D$ là hằng số), phương trình \eqref{eq:2.5.4} rút gọn trực tiếp về phương trình khuếch tán cổ điển (Định luật Fick II):
+\[
+    \frac{\partial P}{\partial t} = D \nabla^2 P
+\]

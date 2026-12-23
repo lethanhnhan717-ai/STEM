@@ -1,0 +1,220 @@
+Mối liên hệ giữa bước đi ngẫu nhiên và phương trình đạo hàm riêng được
+thiết lập thông qua sự tiến hóa của mật độ xác suất vị trí. Trong giới hạn
+khuếch tán, công thức xác suất toàn phần kết hợp với khai triển
+Kramers--Moyal đến bậc hai dẫn đến phương trình Fokker--Planck
+\cite{Risken,Gardiner}.
+
+\subsubsection*{Mật độ xác suất chuyển dời}
+
+Xét quá trình Markov $X_t\in\mathbb R^n$ biểu diễn vị trí của hạt tại thời
+điểm $t$. Giả sử quy luật chuyển dời không phụ thuộc tường minh vào thời
+gian và hạt không bị mất khỏi hệ. Mật độ xác suất vị trí $P(r,t)$ được
+xác định bởi
+\[
+ \mathbb P(X_t\in A)=\int_A P(r,t)\,dr,
+ \qquad A\subseteq\mathbb R^n\text{ là tập đo được},
+\]
+với $P(r,t)\geq0$ và $\int_{\mathbb R^n}P(r,t)\,dr=1$.
+
+Với khoảng thời gian $h>0$, đặt $S_h=X_{t+h}-X_t$ là vector độ dời.
+Giả sử phân phối có điều kiện của $S_h$ khi $X_t=r'$ có mật độ
+$W_h(r',s)$, nghĩa là
+\[
+ \mathbb P(S_h\in B\mid X_t=r')
+ =\int_B W_h(r',s)\,ds,
+ \qquad B\subseteq\mathbb R^n\text{ là tập đo được},
+\]
+trong đó $ds=ds_1\cdots ds_n$ và
+\[
+ W_h(r',s)\geq0,\qquad
+ \int_{\mathbb R^n}W_h(r',s)\,ds=1.
+\]
+Đây là biểu diễn mật độ chuyển tiếp theo biến độ dời
+\cite[Chương 2]{Pavliotis}. Nếu hạt chuyển từ vị trí $r'$ đến vị trí $r$
+thì $s=r-r'$. Do đó, khi cố định điểm đích $r$, vị trí xuất phát là
+$r-s$ và mật độ chuyển dời tương ứng được viết dưới dạng $W_h(r-s,s)$.
+Quan hệ giữa vị trí xuất phát, độ dời và vị trí đích được minh họa trong
+Hình~\ref{fig:transition_pdf}. Biểu diễn bằng mật độ này được sử dụng cho
+mô hình liên tục; đối với bước đi trên lưới hoặc phân phối có nguyên tử,
+quy luật chuyển dời được biểu diễn bằng độ đo chuyển tiếp tương ứng.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.05, >=Stealth]
+        % Hệ trục tọa độ
+        \draw[->, thick, gray!70] (-0.5, 0) -- (8.5, 0) node[right, black] {$x_1$};
+        \draw[->, thick, gray!70] (0, -0.5) -- (0, 5.2) node[above, black] {$x_2$};
+        \node[below left] at (0,0) {$O$};
+
+        % Miền lân cận các điểm xuất phát tại thời điểm t
+        \filldraw[fill=blue!6, draw=blue!40, dashed, thick] 
+            (2.8, 2.5) ellipse (2.1cm and 1.5cm);
+        \node[blue!70!black, font=\small\itshape] at (2.8, 4.3) 
+            {Các vị trí xuất phát khả dĩ ở thời điểm $t$};
+
+        % Điểm xuất phát chính r' = r - s
+        \coordinate (O) at (0,0);
+        \coordinate (Rprime) at (2.2, 2.8);
+        \coordinate (R) at (6.2, 2.4);
+        \coordinate (Rprime2) at (3.1, 1.4);
+        \coordinate (Rprime3) at (3.6, 3.3);
+
+        % Vector vị trí từ gốc O
+        \draw[->, thick, black!70] (O) -- (Rprime) 
+            node[midway, above left, font=\small] {$r - s$};
+        \draw[->, thick, black!70] (O) -- (R) 
+            node[midway, below right, font=\small] {$r$};
+
+        % Các bước nhảy phụ minh họa công thức xác suất toàn phần
+        \draw[->, dashed, teal!70, thick] (Rprime2) .. controls (4.5, 1.5) .. (R)
+            node[midway, below, font=\scriptsize] {$s^{(1)}$};
+        \draw[->, dashed, teal!70, thick] (Rprime3) .. controls (4.9, 3.7) .. (R)
+            node[midway, above, font=\scriptsize] {$s^{(2)}$};
+
+        % Bước nhảy chính s
+        \draw[->, ultra thick, red!80!black] (Rprime) -- (R) 
+            node[pos=0.44, above=2pt, font=\small\bfseries] {Bước nhảy $s$}
+            node[pos=0.44, below=2pt, font=\footnotesize, text=black] {$W_h(r-s,s)$};
+
+        % Vẽ các nút điểm
+        \filldraw[blue!80!black] (Rprime) circle (2.5pt) 
+            node[above left, font=\small\bfseries] {$r' = r - s$};
+        \node[below, font=\scriptsize, blue!80!black] at (2.25, 2.65) {$P(r-s, t)$};
+
+        \filldraw[teal!70] (Rprime2) circle (2pt);
+        \filldraw[teal!70] (Rprime3) circle (2pt);
+
+        \filldraw[red!80!black] (R) circle (3pt) 
+            node[right=4pt, font=\small\bfseries] {$r$ \ (tại $t + \Delta t$)};
+        \node[below right=4pt, font=\scriptsize, red!80!black] at (R) {$P(r, t+\Delta t)$};
+    \end{tikzpicture}
+    \caption{Minh họa cơ chế chuyển dời: Mật độ xác suất $P(r, t+\Delta t)$ tại điểm đích $r$ được tổng hợp từ mọi vị trí xuất phát $r - s$ ở thời điểm $t$ nhân với mật độ xác suất độ dời $W_h(r-s,s)$ tương ứng.}
+    \label{fig:transition_pdf}
+\end{figure}
+
+\subsubsection*{Suy dẫn phương trình Fokker--Planck}
+
+Áp dụng công thức xác suất toàn phần theo vị trí của hạt tại thời điểm
+$t$, sau đó thực hiện phép đổi biến $r'=r-s$, thu được
+\begin{equation}\tag{2.5.1}\label{eq:2.5.1}
+\begin{aligned}
+ P(r,t+h)
+ &=\int_{\mathbb R^n}W_h(r',r-r')P(r',t)\,dr'\\
+ &=\int_{\mathbb R^n}W_h(r-s,s)P(r-s,t)\,ds.
+\end{aligned}
+\end{equation}
+Phương trình \eqref{eq:2.5.1} mô tả sự tiến hóa của mật độ vị trí thông
+qua quy luật chuyển dời trong khoảng thời gian $h$.
+
+Giới hạn khuếch tán được xét dưới giả thiết các bước nhảy tập trung về
+$0$ khi $h\downarrow0$, với điều kiện mômen
+\[
+ \int_{\mathbb R^n}\|s\|^3W_h(r,s)\,ds=o(h).
+\]
+Đồng thời, giả sử $P$ khả vi theo thời gian và khả vi liên tục ba lần
+theo không gian, còn $W_h$ khả vi liên tục ba lần theo đối số thứ nhất.
+Với mỗi $h>0$, các biểu thức dưới dấu tích phân và các đạo hàm được sử
+dụng dưới đây có hàm trội khả tích theo $s$, đồng đều trên mỗi tập compact
+theo $r$, bảo đảm việc đổi thứ tự đạo hàm và tích phân.
+
+Khai triển theo thời gian tại $t$ cho
+\begin{equation}\tag{2.5.2}\label{eq:2.5.2}
+ P(r,t+h)=P(r,t)+h\frac{\partial P(r,t)}{\partial t}+o(h).
+\end{equation}
+Với $h,s,t$ cố định, áp dụng khai triển Taylor theo biến không gian
+$r=(x_1,\ldots,x_n)$ cho hàm $F_h(r)=W_h(r,s)P(r,t)$, suy ra
+\begin{equation}\tag{2.5.3}\label{eq:2.5.3}
+\begin{aligned}
+ W_h(r-s,s)P(r-s,t)
+ ={}&W_h(r,s)P(r,t)
+ -\sum_{i=1}^n s_i\frac{\partial}{\partial x_i}
+       [W_h(r,s)P(r,t)]\\
+ &+\frac12\sum_{i,j=1}^n s_is_j
+       \frac{\partial^2}{\partial x_i\partial x_j}
+       [W_h(r,s)P(r,t)]
+ +R_h(r,s,t).
+\end{aligned}
+\end{equation}
+Phần dư của khai triển được giả thiết thỏa mãn
+\[
+ \int_{\mathbb R^n}|R_h(r,s,t)|\,ds=o(h).
+\]
+Điều kiện này bảo đảm phần dư không đóng góp vào phương trình giới hạn
+sau khi chia cho $h$. Khi $W_h$ phụ thuộc vị trí, đây là giả thiết bổ
+sung về các đạo hàm không gian của $W_hP$, không suy ra chỉ từ điều kiện
+mômen bậc ba.
+
+Đặt các mômen có điều kiện của độ dời tại vị trí xuất phát $r$ là
+\[
+ m_i^h(r)=\int_{\mathbb R^n}s_iW_h(r,s)\,ds,\qquad
+ M_{ij}^h(r)=\int_{\mathbb R^n}s_is_jW_h(r,s)\,ds.
+\]
+Thay \eqref{eq:2.5.3} vào \eqref{eq:2.5.1}, sử dụng điều kiện chuẩn hóa
+của $W_h$ và đổi thứ tự đạo hàm với tích phân, sau đó chia hai vế cho
+$h$ và kết hợp với \eqref{eq:2.5.2}, thu được
+\[
+ \frac{\partial P}{\partial t}
+ =-\sum_{i=1}^n\frac{\partial}{\partial x_i}
+       \left[P\frac{m_i^h}{h}\right]
+ +\sum_{i,j=1}^n\frac{\partial^2}{\partial x_i\partial x_j}
+       \left[P\frac{M_{ij}^h}{2h}\right]+o(1).
+\]
+
+Vector vận tốc trôi $v=(v_1,\ldots,v_n)$ và tensor khuếch tán
+$D=(D_{ij})$ được xác định bởi
+\[
+ v_i(r)=\lim_{h\downarrow0}\frac{m_i^h(r)}{h},\qquad
+ D_{ij}(r)=\lim_{h\downarrow0}\frac{M_{ij}^h(r)}{2h}.
+\]
+Giả sử các giới hạn trên hữu hạn và hội tụ đều trên mỗi tập compact,
+cùng các đạo hàm không gian đến bậc một đối với $m_i^h/h$ và đến bậc hai
+đối với $M_{ij}^h/(2h)$. Khi đó, có thể đưa giới hạn qua các đạo hàm
+không gian trong phương trình trên.
+
+Đại lượng $M_{ij}^h$ là mômen bậc hai của độ dời, liên hệ với hiệp
+phương sai bởi
+\[
+ \operatorname{Cov}(S_{h,i},S_{h,j}\mid X_t=r)
+ =M_{ij}^h(r)-m_i^h(r)m_j^h(r).
+\]
+Do $m_i^h=O(h)$, tích $m_i^hm_j^h/(2h)$ tiến về $0$ khi
+$h\downarrow0$. Vì vậy, tensor $D$ cũng được xác định bởi giới hạn của
+ma trận hiệp phương sai chia cho $2h$; đặc biệt, $D$ đối xứng và nửa
+xác định dương.
+
+Cho $h\downarrow0$, thu được phương trình Fokker--Planck trong không
+gian $n$ chiều:
+\begin{equation}\tag{2.5.4}\label{eq:2.5.4}
+ \boxed{
+ \frac{\partial P}{\partial t}
+ =-\sum_{i=1}^n\frac{\partial}{\partial x_i}[v_i(r)P]
+ +\sum_{i,j=1}^n\frac{\partial^2}{\partial x_i\partial x_j}
+       [D_{ij}(r)P].}
+\end{equation}
+Tương đương, phương trình có dạng vector--tensor
+\[
+ \frac{\partial P}{\partial t}
+ =-\nabla\cdot(vP)+\nabla\cdot\bigl(\nabla\cdot(DP)\bigr),
+ \qquad
+ [\nabla\cdot(DP)]_i=\sum_{j=1}^n\partial_{x_j}(D_{ij}P).
+\]
+
+Trong trường hợp không có vận tốc trôi và khuếch tán đẳng hướng với
+hệ số không đổi, tức là $v=0$ và $D_{ij}=D_0\delta_{ij}$, trong đó
+$D_0>0$ và $\delta_{ij}$ là ký hiệu Kronecker,
+\eqref{eq:2.5.4} trở thành phương trình khuếch tán
+\[
+ \frac{\partial P}{\partial t}=D_0\Delta P.
+\]
+Đối với bước đi đối xứng một chiều có độ dài bước $\Delta x$ và bước
+thời gian $\Delta t$, tỉ lệ khuếch tán tương ứng là
+\[
+ D_0=\frac{(\Delta x)^2}{2\Delta t},
+ \qquad \Delta x,\Delta t\longrightarrow0,
+ \qquad D_0\text{ được giữ cố định}.
+\]
+Như vậy, trong chế độ khuếch tán và dưới các giả thiết đã nêu, sự tiến
+hóa của mật độ xác suất vị trí được mô tả bởi phương trình
+Fokker--Planck. Phương trình này xác định quy luật ở cấp độ phân phối
+xác suất, trong khi quỹ đạo của từng hạt vẫn mang tính ngẫu nhiên.
+

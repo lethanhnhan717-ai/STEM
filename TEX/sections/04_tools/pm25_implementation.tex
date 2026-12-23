@@ -1,0 +1,138 @@
+\subsubsection*{Kiến trúc lưới 88$\times$88 và vòng lặp hai tầng thời gian.}
+Vùng bản đồ TP.HCM ($10{,}66^\circ$--$10{,}88^\circ\text{N}$; $106{,}56^\circ$--$106{,}82^\circ\text{E}$; $28{,}43 \times 24{,}45\text{ km}$) được rời rạc hóa trên lưới $N_x \times N_y = 88 \times 88$ với bước lưới chuẩn hóa $\Delta x = \Delta y = 1{,}0$ ($\Delta x_{\mathrm{GIS}} \approx 326{,}8\text{ m}$, $\Delta y_{\mathrm{GIS}} \approx 281{,}0\text{ m}$). Toàn bộ trường tâm ô lưu trong mảng phẳng \texttt{Float32Array(7744)} kèm hai lưới vận tốc mặt so le \texttt{uFaceX} ($89\times 88$) và \texttt{uFaceY} ($88\times 89$) cùng mặt nạ công trình \texttt{obstacleMask}. Mỗi khung hình tiến một bước vĩ mô $\Delta T = 0{,}08$: cập nhật CFD một lần rồi chia bộ giải SPDE thành $N_{\mathrm{sub}} \in [1;\ 80]$ bước con thích nghi $\Delta t_{\mathrm{sub}} = \Delta T / N_{\mathrm{sub}}$.
+
+\subsubsection*{Các hàm giải CFD và lý do chọn phép chiếu SOR ($\omega_{\mathrm{SOR}} = 1{,}68$).}
+Trong \texttt{stepCFD(0.16, 22)} (khởi động \texttt{warmupCFD(18)} với $\Delta t_{\mathrm{CFD}} = 0{,}22$, $26$ vòng lặp), bộ giải thực thi tuần tự ba hàm:
+\begin{enumerate}
+\item \texttt{advectAndDiffuseVelocity}: Tính độ xoáy $\omega_{i,j} = \tfrac{1}{2}(u_{y;i+1,j}-u_{y;i-1,j}) - \tfrac{1}{2}(u_{x;i,j+1}-u_{x;i,j-1})$, truy ngược bán-Lagrangian tới $(b_x, b_y) = (i - \Delta t_{\mathrm{CFD}} u_{x;i,j},\ j - \Delta t_{\mathrm{CFD}} u_{y;i,j})$ qua \texttt{sampleVelocityBilinear} và cập nhật:
+\begin{equation}
+\mathbf{u}^*_{i,j} = \mathbf{u}_{\mathrm{SL};i,j} + \Delta t_{\mathrm{CFD}}\Bigl(0{,}14\,\Delta_h \mathbf{u}_{i,j} + 0{,}11\bigl(\mathbf{u}_\infty - \mathbf{u}_{\mathrm{SL};i,j}\bigr) + 0{,}36\bigl(N_y\omega_{i,j},\ -N_x\omega_{i,j}\bigr)\Bigr).
+\label{eq:code_ustar}
+\end{equation}
+\emph{Lý do chọn phương pháp:} Truy ngược bán-Lagrangian ổn định vô điều kiện về đối lưu khi chạy thời gian thực $60\text{ FPS}$, còn lực giam giữ độ xoáy bù hao tán số của nội suy song tuyến tính.
+
+\item \texttt{projectIncompressibleFlow}: Tính phân kỳ $d_{i,j} = (u_e^* - u_w^*) + (v_n^* - v_s^*)$ (đặt $0$ trên cạnh tường) và giải $\Delta_h p = d$ bằng lặp tại chỗ Gauss--Seidel siêu thư giãn (SOR, $\omega_{\mathrm{SOR}} = 1{,}68$, $k = 22$):
+\begin{equation}
+p_{i,j} \leftarrow p_{i,j} + 1{,}68\left(\frac{\sum_{q\in\mathcal{N}_{\mathrm{air}}(i,j)} p_q - d_{i,j}}{|\mathcal{N}_{\mathrm{air}}(i,j)|} - p_{i,j}\right),
+\label{eq:code_sor}
+\end{equation}
+tự động thỏa $\partial p/\partial\mathbf{n} = 0$ trên $\partial\mathcal{B}$. \emph{Lý do chọn $\omega_{\mathrm{SOR}} = 1{,}68$:} Dù hệ số tối ưu tiệm cận Young--Frankel trên lưới $88\times 88$ là $\omega_{\mathrm{opt}} = 2/(1+\sin(\pi/88)) = 1{,}9311$, Bảng~\ref{tab:pm25_sor} và Hình~\ref{fig:pm25_numerical}(a) chứng minh dưới ngân sách hữu hạn $k = 22$, $\omega = 1{,}93$ bị vượt lố mạnh lên $5{,}21$ ở vòng $2$ và còn dư $0{,}9364$ tại $k=22$. Chọn $\omega_{\mathrm{SOR}} = 1{,}68$ đạt phần dư $0{,}1983$ tại $k=22$ (thấp gấp $2{,}95$ lần Jacobi và $4{,}72$ lần $\omega=1{,}93$), giữ ổn định trên mọi hình học nhà do người dùng vẽ.
+
+\item \texttt{updateStaggeredFaceVelocities}: Tính vận tốc pháp tuyến mặt so le theo công thức kiểu Rhie--Chow ($0$ trên mặt tường):
+\begin{equation}
+u_{i+\frac{1}{2},j} = \frac{1}{2}\bigl(u^*_{x;i,j} + u^*_{x;i+1,j}\bigr) - \bigl(p_{i+1,j} - p_{i,j}\bigr), \qquad M_{i,j} = M_{i+1,j} = 0,
+\label{eq:code_rhiechow}
+\end{equation}
+nhằm khử dao động áp suất bàn cờ trên lưới đồng vị và bảo đảm $\nabla_h\cdot\mathbf{u}_{\mathrm{face}} \to 0$ (sau khởi động, phần dư phân kỳ đạt $2{,}19\times 10^{-5}$--$2{,}17\times 10^{-4}$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Kiểm chuẩn hội tụ bộ giải Poisson áp suất trên lưới $88\times 88$ cụm \texttt{q1\_canyon} (144 ô nhà, phép chiếu lạnh đầu tiên).}
+\label{tab:pm25_sor}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Bộ giải / Tham số} & $k=5$ & $k=10$ & $k=22$ (vận hành) & $k=26$ (warmup) & $k=40$ \\
+\midrule
+Jacobi & $1{,}1652$ & $0{,}9056$ & $0{,}5857$ & $0{,}5256$ & $0{,}3926$ \\
+Gauss--Seidel ($\omega = 1{,}00$) & $1{,}0986$ & $0{,}6920$ & $0{,}3839$ & $0{,}3380$ & $0{,}2448$ \\
+SOR ($\omega = 1{,}50$) & $0{,}8507$ & $0{,}4978$ & $0{,}2433$ & $0{,}2080$ & $0{,}1337$ \\
+\textbf{SOR ($\omega = 1{,}68$ -- {\normalfont\ttfamily dust.js})} & $\mathbf{1{,}0519}$ & $\mathbf{0{,}4598}$ & $\mathbf{0{,}1983}$ & $\mathbf{0{,}1636}$ & $\mathbf{0{,}0958}$ \\
+SOR ($\omega = 1{,}85$) & $2{,}5392$ & $1{,}2509$ & $0{,}3326$ & $0{,}2357$ & $0{,}0802$ \\
+SOR ($\omega = 1{,}93$ -- Young--Frankel) & $3{,}8250$ & $2{,}4174$ & $0{,}9364$ & $0{,}6947$ & $0{,}5312$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Chuẩn hóa nhân Gaussian sát tường và chia đoạn chống \emph{spatial aliasing}.}
+Hàm \texttt{injectGaussianKernelAtPoint} rải khối lượng trên tập ô không khí $\mathcal{A}_5$ trong cửa sổ $5\times 5$:
+\begin{equation}
+\begin{aligned}
+\tilde{\delta}_\varepsilon(i - p_x, j - p_y)
+  &= \min\!\left(1{,}8;\ \frac{4{,}92}{\sum_{(a,b)\in\mathcal{A}_5} w_{a,b}}\right)\,w_{i,j}, \\
+w_{i,j}
+  &= \exp\!\left(-\frac{(i - p_x)^2 + (j - p_y)^2}{1{,}55}\right).
+\end{aligned}
+\label{eq:code_gauss}
+\end{equation}
+Hằng số $4{,}92$ khớp tổng $5\times 5$ tự do ($4{,}8427$) và tích phân 2D liên tục ($\pi\cdot 1{,}55 = 4{,}8695$) trong sai số $1{,}04\%$--$1{,}60\%$, tự động bù khối lượng sát vách phẳng (hệ số $1{,}397$), còn trần $1{,}8$ chặn quá mức tại góc lõm ($1{,}921 \to 1{,}800$). Hàm \texttt{injectSourceSegmentAntiAliased} chia bước dịch chuyển $\Delta\ell$ thành $n_s = \max\bigl(1,\ \lceil \Delta\ell/(0{,}35\,\Delta x)\rceil\bigr)$ điểm. Theo công thức tổng Poisson, biên độ hòa âm bậc nhất giảm xuống $1{,}16\times 10^{-54}$ ở $\Delta s = 0{,}35\,\Delta x$; trên lưới 2D (Hình~\ref{fig:pm25_numerical}(b)), CV răng cưa giảm từ $14{,}01\%$ ($\Delta s = 2{,}60$) và $25{,}58\%$ ($\Delta s = 3{,}00$) xuống $\le 0{,}20\%$.
+
+\subsubsection*{Lược đồ Thể tích hữu hạn SPDE, ổn định CFL và đánh giá khuếch tán số.}
+Hàm \texttt{stepFiniteVolumeSPDESubstep} rời rạc hóa thông lượng qua $4$ mặt ô $f \in \partial P$ bằng Upwind bậc nhất và khuếch tán trung tâm ($K_f = \tfrac{1}{2}(K_P + K_L)$):
+\begin{equation}
+F_{P,f} = \begin{cases}
+0\ \text{(Neumann)} \ \text{hoặc}\ v_d^{\mathrm{wall}} C_P^*\ \text{(Robin)}, & f \subset \partial\mathcal{B},\\
+u_f\,C_{\mathrm{up}} - K_f\,(C_L^* - C_P^*)/\Delta x, & f = P\cap L \subset \Omega_{\mathrm{air}},
+\end{cases}
+\label{eq:code_flux}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\tilde{C}_P &= C_P^* - \frac{\Delta t_{\mathrm{sub}}}{\Delta x}\sum_{f\in\partial P} F_{P,f} - \Delta t_{\mathrm{sub}}\lambda(C_P^* - C_{\mathrm{bg}}), \\
+C_P^{\mathrm{new}} &= \mathrm{clamp}_{[0,500]}\!\Bigl(\tilde{C}_P + \sigma(\tilde{C}_P)\sqrt{\Delta t_{\mathrm{sub}}}\,Z_P\Bigr),
+\end{aligned}
+\label{eq:code_em}
+\end{equation}
+trong đó $Z_P \sim \mathcal{N}(0, 1)$ sinh bởi phép biến đổi cực Marsaglia. Hàm \texttt{computeAdaptiveCFL} khống chế số bước con theo ngưỡng $0{,}18$:
+\begin{align}
+R_{\mathrm{tot}} &= \frac{4 K_{\max}}{\Delta x^2} + \frac{\max_{\Omega_{\mathrm{air}}}(|u_x| + |u_y|)}{\Delta x} + \lambda + \mathbf{1}_{\mathrm{Robin}}\frac{4 v_d^{\mathrm{wall}}}{\Delta x} + \frac{\max |\mathbf{v}_m|}{\Delta x}, \nonumber\\
+N_{\mathrm{sub}} &= \min\!\left(80,\ \max\!\left(1,\ \left\lceil\frac{0{,}08\,R_{\mathrm{tot}}}{0{,}18}\right\rceil\right)\right).
+\label{eq:code_cfl}
+\end{align}
+\emph{Kiểm chuẩn và lý do chọn phương pháp:} (i) Dạng bảo toàn thông lượng $F_{P,f} = -F_{L,f}$ bảo toàn khối lượng xung $M_0 = 100$ sát tường với sai số tương đối $2{,}84\times 10^{-16}$ (\texttt{float64}) và $7{,}63\times 10^{-8}$ (\texttt{float32}) dưới biên Neumann ($1{,}42\times 10^{-16}$ và $2{,}49\times 10^{-8}$ dưới biên Robin); (ii) vì $Pe_{\mathrm{bg}} \in [6{,}25;\ 17{,}78] \gg 2$ trên cả năm kịch bản, Upwind bậc nhất là bắt buộc để tránh dao động âm giả của sai phân trung tâm, đổi lại phát sinh khuếch tán số $D_{\mathrm{num}}/K_{\mathrm{bg}} \in [3{,}06;\ 8{,}51]$; (iii) ngưỡng CFL $0{,}18$ giữ độ lệch chuẩn nhiễu Euler--Maruyama mỗi bước con chỉ $0{,}80\%$--$3{,}56\%$ của $C$. Bảng~\ref{tab:pm25_functions} tổng hợp ánh xạ đầy đủ các hàm trong \texttt{dust.js}.
+
+% --- HINH: KIEM CHUNG PHUONG PHAP SO (SOR + ANTI-ALIASING) ---
+\begin{PMdustReportfigure}
+\PMdustPanelpair{
+ \PMdustPanelhead{(a) Hội tụ bộ giải áp suất lưới $88\times 88$}{Phần dư $\max|\nabla_h\cdot\mathbf{u}_{\mathrm{face}}|$ (thang log)}
+ \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,ymode=log,
+   xmin=0,xmax=40,ymin=0.08,ymax=6.5,xtick={0,10,20,30,40},
+   xlabel={Số vòng lặp Poisson $k$}]
+  \draw[PMdustRefstation] (axis cs:22,0.08)--(axis cs:22,6.5);
+  \addplot[PMdustSorbase] table[x=k,y=sor]{\PMdustSolverData};
+  \addplot[PMdustGsline] table[x=k,y=gs]{\PMdustSolverData};
+  \addplot[PMdustJacline] table[x=k,y=jac]{\PMdustSolverData};
+  \addplot[PMdustSorhigh] table[x=k,y=yf]{\PMdustSolverData};
+ \end{axis}\end{tikzpicture}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustSorbase}{SOR $1{,}68$}\PMdustKeysep\PMdustKeyline{PMdustGsline,mark=none}{GS $1{,}00$}\PMdustKeysep\PMdustKeyline{PMdustJacline,mark=none}{Jacobi}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustSorhigh,mark=none}{SOR $1{,}93$ (YF)}\PMdustKeysep\PMdustKeyline{PMdustRefstation,mark=none}{$k=22$}}
+}{
+ \PMdustPanelhead{(b) Hiệu quả chống spatial aliasing}{Hệ số biến thiên răng cưa CV (\%)}
+ \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=0.2,xmax=3.05,ymin=0,ymax=28,
+   xtick={0.5,1.0,1.5,2.0,2.5,3.0},ytick={0,7,14,21,28},
+   xlabel={Bước dịch chuyển nguồn $\Delta s / \Delta x$}]
+  \addplot[PMdustOnesource] table[x=step,y=point]{\PMdustAliasData};
+  \addplot[PMdustDivided] table[x=step,y=segments]{\PMdustAliasData};
+ \end{axis}\end{tikzpicture}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustOnesource}{Bơm điểm đơn}}
+ \PMdustLegendrow{\PMdustKeyline{PMdustDivided}{Chia đoạn $0{,}35\Delta x$ (code)}}
+}
+\caption{Kiểm chứng hai lựa chọn thuật toán cốt lõi của \texttt{dust.js}: (a) SOR $\omega=1{,}68$ tối ưu trong ngân sách $k=22$ vòng lặp thực tế; (b) chia đoạn $0{,}35\Delta x$ dập tắt gợn sóng răng cưa từ $25{,}6\%$ xuống $\le 0{,}20\%$.}
+\label{fig:pm25_numerical}
+\end{PMdustReportfigure}
+
+\begin{table}[htbp]
+\centering
+\caption{Ánh xạ chi tiết từng hàm trong \texttt{dust.js}, công thức rời rạc và lý do lựa chọn phương pháp số.}
+\label{tab:pm25_functions}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{} L{4.25cm} L{4.65cm} X @{}}
+\toprule
+\textbf{Hàm trong {\normalfont\ttfamily dust.js}} & \textbf{Công thức rời rạc cốt lõi} & \textbf{Lý do chọn phương pháp số} \\
+\midrule
+\texttt{advectAndDiffuse\allowbreak Velocity} & Truy ngược bán-Lagrangian + $0{,}14\Delta_h\mathbf{u} + 0{,}11(\mathbf{u}_\infty-\mathbf{u}_{\mathrm{SL}}) + 0{,}36\mathbf{N}\times\omega\hat{\mathbf{k}}$ & Ổn định đối lưu vô điều kiện ở $60\text{ FPS}$; lực giam giữ độ xoáy bù hao tán của nội suy song tuyến. \\
+\texttt{projectIncompressible\allowbreak Flow} & Lặp SOR tại chỗ ($\omega=1{,}68$, $k=22$) giải $\Delta_h p = d$ trên $\mathcal{N}_{\mathrm{air}}$ & Không tốn bộ nhớ ma trận; $\omega=1{,}68$ nhanh gấp $3\times$ Jacobi và tránh vượt lố của $\omega=1{,}93$ tại $k=22$. \\
+\texttt{updateStaggeredFace\allowbreak Velocities} & $u_{i+1/2,j} = \frac{1}{2}(u^*_{x;i}+u^*_{x;i+1}) - (p_{i+1}-p_i)$ ($0$ trên mặt tường) & Nội suy kiểu Rhie--Chow khử dao động áp suất bàn cờ và ép thông lượng đối lưu qua tường bằng $0$. \\
+\texttt{buildDiffusivityField} & $K = K_{\mathrm{bg}} + (c_w K_{\mathrm{bg}}+0{,}09|\omega|) + \sum 0{,}22|\mathbf{v}_m|e^{-d_w^2/3{,}2}$ ($7\times 7$) & Cắt cục bộ cửa sổ $7\times 7$ giữ chi phí $O(1)$ mỗi xe mà vẫn bảo toàn $>99\%$ năng lượng nhân VIT. \\
+\texttt{injectGaussianKernel\allowbreak AtPoint} \& \texttt{injectSource\allowbreak Segment...} & $\tilde{\delta}_\varepsilon = \min(1{,}8;\ 4{,}92/\sum w)e^{-r^2/1{,}55}$ ($5\times 5$); $n_s = \lceil \Delta\ell/0{,}35\Delta x\rceil$ & Chuẩn hóa $4{,}92$ bù khối lượng sát tường (cap $1{,}8$ chống vọt góc lõm); chia $0{,}35\Delta x$ triệt tiêu \emph{spatial aliasing}. \\
+\texttt{stepFiniteVolumeSPDE\allowbreak Substep} \& \texttt{computeAdaptive\allowbreak CFL} & FV Upwind--trung tâm; Euler--Maruyama (Marsaglia); $N_{\mathrm{sub}} \le 80$ ($\mathrm{CFL}=0{,}18$) & Bảo toàn khối lượng đến $10^{-16}$ (\texttt{float64}) / $10^{-8}$ (\texttt{float32}), bảo đảm không âm khi $Pe \in [6{,}25;\ 27]$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Giới hạn mô hình và chuỗi nhiệm vụ khám phá STEM.}
+Khi diễn giải kết quả, người học cần đánh giá bốn giới hạn chính: (1) xấp xỉ phẳng 2D chưa mô tả luồng khí trào qua mái nhà 3D; (2) khuếch tán số của Upwind bậc nhất ($D_{\mathrm{num}}/K_{\mathrm{bg}} \in [3{,}06;\ 8{,}51]$) làm chùm khói nhòe hơn lược đồ TVD bậc hai; (3) phóng đại sư phạm dải $v_d^{\mathrm{wall}} \in [0{,}02;\ 0{,}80]$ cùng trần $500\ \mu\text{g/m}^3$; và (4) khác biệt giữa nồng độ tức thời trên lưới với chuẩn trung bình 24 giờ $45\ \mu\text{g/Nm}^3$ (QCVN 05:2023/BTNMT). Trên giao diện \texttt{Dust.html}, học sinh thực hiện bốn nhiệm vụ: (i) khảo sát vùng bẫy bụi hẻm phố Q1 qua lớp vector gió; (ii) đo đường bão hòa tường cây xanh Robin tại $v_d^{\mathrm{wall}} \in \{0{,}10;\ 0{,}25;\ 0{,}80\}$; (iii) thí nghiệm nhân tố bật/tắt VIT và cuốn bụi theo $|\mathbf{v}_m|$; và (iv) lặp mô phỏng giữa $\sigma = 0$ với $\sigma > 0$ để báo cáo rủi ro bằng xác suất vượt ngưỡng.
