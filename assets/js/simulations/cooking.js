@@ -109,6 +109,32 @@ let userAnswers = {};
 let userNotes = {};
 let quizSubmitted = false;
 
+function shuffleQuizQuestions() {
+    quizQuestions.forEach((q) => {
+        if (!q._baseOptions) {
+            q._baseOptions = q.options.slice();
+            q._baseCorrect = q.correct;
+        }
+    });
+
+    for (let attempt = 0; attempt < 24; attempt++) {
+        const counts = [0, 0, 0, 0];
+        quizQuestions.forEach((q) => {
+            const indices = [0, 1, 2, 3];
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = indices[i];
+                indices[i] = indices[j];
+                indices[j] = tmp;
+            }
+            q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
+            q.correct = indices.indexOf(q._baseCorrect);
+            counts[q.correct]++;
+        });
+        if (Math.max(...counts) <= 2) break;
+    }
+}
+
 function renderQuizCards() {
     const container = document.getElementById('quiz-cards-container');
     if (!container) return;
@@ -253,6 +279,7 @@ function resetQuiz() {
     userAnswers = {};
     userNotes = {};
     quizSubmitted = false;
+    shuffleQuizQuestions();
 
     const scoreBanner = document.getElementById('quiz-score-banner');
     if (scoreBanner) {
@@ -1159,6 +1186,7 @@ function setupTopHeaderAutoSlide() {
 
 // Khởi tạo phiếu câu hỏi và cơ chế tự trượt bảng khi trang tải xong
 window.addEventListener('DOMContentLoaded', () => {
+    shuffleQuizQuestions();
     renderQuizCards();
     setupControlsPanelAutoSlide();
     setupTopHeaderAutoSlide();

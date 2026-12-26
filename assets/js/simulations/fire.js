@@ -853,11 +853,18 @@ function resetSimulation() {
   }
   syncDerivedUI();
   updateTelemetryUI();
+  if (typeof fireQuizSubmitted !== 'undefined' && !fireQuizSubmitted && Object.keys(fireQuizAnswers).length === 0) {
+    shuffleFireQuizQuestions();
+    renderFireQuiz();
+  }
 }
 
 function applyPreset(key) {
   const preset = PRESETS[key];
   if (!preset) return;
+  if (typeof currentFireTab !== 'undefined' && currentFireTab === 'quiz') {
+    window.switchFireTab('sim');
+  }
   Object.assign(state, preset);
   syncInputsFromState();
   document.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -2187,6 +2194,295 @@ function bindUI() {
 }
 
 /* ============================================================================
+ * 10B. BỘ 5 CÂU HỎI DỰ ĐOÁN POE (PREDICT – OBSERVE – EXPLAIN) & XÁO TRỘN ĐÁP ÁN
+ * ============================================================================ */
+const fireQuizQuestions = [
+  {
+    id: 1,
+    topic: 'Gió & sườn dốc',
+    question: 'Trên đồi dốc có gió thổi xuôi lên đỉnh, đám cháy rừng sẽ lan đi như thế nào so với trên đất phẳng lặng gió?',
+    options: [
+      'Lửa luôn cháy lan xuống chân đồi nhanh hơn vì than nóng lăn xuống thấp.',
+      'Lửa leo nhanh lên phía đỉnh đồi theo chiều gió, kéo thành vệt dài thay vì lan tròn đều.',
+      'Đám cháy vẫn mở rộng thành vòng tròn đều đặn quanh điểm châm lửa.',
+      'Gió thổi mạnh làm đám cháy rừng tự tắt ngay tại chỗ.'
+    ],
+    correct: 1,
+    explanation: 'Gió và luồng khí nóng bốc lên nghiêng về phía sườn cao làm sấy nóng thảm cây phía trước nhanh hơn. Kiểm chứng: So sánh tình huống "Lặng gió" (lan tròn đều) với "Gió & Đồi dốc" trên bản đồ.'
+  },
+  {
+    id: 2,
+    topic: 'Độ ẩm lá cây & cành củi',
+    question: 'Khi kéo thanh "Độ ẩm lá khô & cành củi" lên mức cao (khoảng 25–30%, như rừng sau mưa), đám cháy diễn biến ra sao?',
+    options: [
+      'Lửa bốc cao và lan nhanh gấp đôi vì hơi nước đẩy nhiệt đi xa.',
+      'Độ ẩm chỉ làm đổi màu khói chứ không ảnh hưởng đến tốc độ cháy.',
+      'Nhiệt độ giảm dần dưới ngưỡng bén lửa rồi đám cháy tự tắt, chỉ cháy xém một vùng nhỏ.',
+      'Toàn bộ khu rừng bắt lửa đồng loạt cùng một lúc.'
+    ],
+    correct: 2,
+    explanation: 'Nước trong lá và củi ẩm thu nhiều nhiệt để bay hơi khiến cây kế bên không đủ nóng để bén lửa tiếp. Kiểm chứng: Chọn tình huống "Rừng ẩm khó cháy" hoặc kéo thanh Độ ẩm lên trên 26% và xem đồ thị nhiệt độ hạ xuống.'
+  },
+  {
+    id: 3,
+    topic: 'Băng cản lửa & tàn lửa bay',
+    question: 'Phía trước đám cháy đã có một dải đất trống (băng cản lửa), nhưng trời gió lớn và có tàn lửa bay. Điều gì dễ xảy ra?',
+    options: [
+      'Gió cuốn tàn lửa bay vượt qua dải đất trống và châm ra đốm cháy mới ở rừng phía bên kia.',
+      'Đám cháy luôn dừng lại hoàn toàn trước dải đất trống dù gió mạnh đến đâu.',
+      'Ngọn lửa tự động quay ngược lại chạy về phía ngược gió.',
+      'Dải đất trống không có cây vẫn bốc cháy mạnh hơn trong rừng.'
+    ],
+    correct: 0,
+    explanation: 'Dải đất trống chặn được ngọn lửa bò sát đất, nhưng tàn than nóng nhẹ bị gió cuốn bay xa có thể rơi sang bờ rừng bên kia. Kiểm chứng: Chọn tình huống "Băng cản lửa 9 m", chạy thử khi bật và khi tắt ô "Có tàn lửa bay theo gió".'
+  },
+  {
+    id: 4,
+    topic: 'Địa hình hẻm núi',
+    question: 'Khi lửa cháy vào khu vực hẻm núi chữ V có gió mạnh thổi dọc theo khe núi, tốc độ cháy thay đổi thế nào?',
+    options: [
+      'Hai vách núi che gió nên lửa cháy chậm và yếu hơn trên đất phẳng.',
+      'Lửa chỉ cháy nhỏ dưới đáy khe chứ không lan lên hai sườn núi.',
+      'Địa hình hẻm núi cho tốc độ cháy giống hệt mặt đất bằng phẳng.',
+      'Gió hút dọc khe kết hợp hai sườn dốc làm lửa bùng lớn, leo nhanh lên hai bên sườn và tăng vọt diện tích cháy.'
+    ],
+    correct: 3,
+    explanation: 'Hẻm núi chữ V vừa đón luồng gió lùa dọc khe vừa có hai sườn dốc đứng nung nóng lẫn nhau nên lửa lan rất nhanh. Kiểm chứng: Chọn tình huống "Hẻm núi gió mạnh" và quan sát chỉ số "Tốc độ lan" cùng khung cảnh 3D.'
+  },
+  {
+    id: 5,
+    topic: 'Chủ động khống chế đám cháy',
+    question: 'Khi lửa đang lan theo chiều gió, dùng công cụ "Phun nước" hoặc tạo "Băng cản" ở vị trí nào giúp chặn lửa hiệu quả nhất?',
+    options: [
+      'Chỉ phun nước vào vùng tro đen phía sau nơi cây đã cháy hết.',
+      'Đón đầu ngay phía trước mũi lửa đang tiến tới (phía cuối gió) để hạ nhiệt và cắt nguồn cây bắt lửa.',
+      'Tạo băng cản ở góc bản đồ xa tít phía ngược gió, nơi lửa không lan tới.',
+      'Dùng công cụ châm thêm nhiều đám lửa lớn sát bìa rừng chưa cháy.'
+    ],
+    correct: 1,
+    explanation: 'Làm ướt hoặc phát quang thảm cây ngay trước hướng tiến của mũi lửa sẽ cắt đứt nguồn nhiên liệu tiếp theo; vùng tro đen phía sau đã hết cây nên không còn lan tiếp. Kiểm chứng: Chọn công cụ "Phun nước" hoặc "Băng cản" quét chặn trước đầu ngọn lửa trên bản đồ 2D.'
+  }
+];
+
+let currentFireTab = 'sim';
+let fireQuizAnswers = {};
+let fireQuizNotes = {};
+let fireQuizSubmitted = false;
+let fireWasRunningBeforeQuiz = false;
+let fireToastTimer = null;
+
+function showFireToast(msg) {
+  const el = document.getElementById('fireToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(fireToastTimer);
+  fireToastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, 2800);
+}
+
+function shuffleFireQuizQuestions() {
+  fireQuizQuestions.forEach((q) => {
+    if (!q._baseOptions) {
+      q._baseOptions = q.options.slice();
+      q._baseCorrect = q.correct;
+    }
+  });
+
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const counts = [0, 0, 0, 0];
+    fireQuizQuestions.forEach((q) => {
+      const indices = [0, 1, 2, 3];
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = indices[i];
+        indices[i] = indices[j];
+        indices[j] = tmp;
+      }
+      q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
+      q.correct = indices.indexOf(q._baseCorrect);
+      counts[q.correct]++;
+    });
+    if (Math.max(...counts) <= 2) break;
+  }
+}
+
+function updateFireQuizProgress() {
+  const count = Object.keys(fireQuizAnswers).length;
+  const countEl = document.getElementById('fireQuizAnsweredCount');
+  const barEl = document.getElementById('fireQuizProgressBar');
+  const topBadge = document.getElementById('fireQuizBadgeCounter');
+  const sideBadge = document.getElementById('fireSidebarQuizBadge');
+  if (countEl) countEl.textContent = String(count);
+  if (barEl) barEl.style.width = `${(count / 5) * 100}%`;
+  if (topBadge) topBadge.textContent = `${count}/5`;
+  if (sideBadge) sideBadge.textContent = `${count}/5`;
+}
+
+function renderFireQuiz() {
+  const container = document.getElementById('fireQuizCardsList');
+  if (!container) return;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+
+  fireQuizQuestions.forEach((q) => {
+    let optsHtml = '';
+    q.options.forEach((optText, idx) => {
+      const isSelected = fireQuizAnswers[q.id] === idx;
+      let cls = '';
+      if (fireQuizSubmitted) {
+        if (idx === q.correct) cls = 'correct';
+        else if (isSelected && idx !== q.correct) cls = 'incorrect';
+      } else if (isSelected) {
+        cls = 'selected';
+      }
+
+      optsHtml += `
+        <div class="ds-quiz-opt ${cls}" onclick="window.selectFireQuizOption(${q.id}, ${idx})">
+          <div class="ds-opt-letter">${letters[idx]}</div>
+          <div>${optText}</div>
+        </div>
+      `;
+    });
+
+    let statusHtml = '';
+    if (fireQuizSubmitted) {
+      if (fireQuizAnswers[q.id] === q.correct) {
+        statusHtml = '<span class="ds-badge ds-badge-success">Đúng</span>';
+      } else if (fireQuizAnswers[q.id] !== undefined) {
+        statusHtml = '<span class="ds-badge ds-badge-danger">Chưa đúng</span>';
+      } else {
+        statusHtml = '<span class="ds-badge ds-badge-neutral">Chưa chọn</span>';
+      }
+    }
+
+    const noteVal = (fireQuizNotes[q.id] || '').replace(/"/g, '&quot;');
+    const expStyle = fireQuizSubmitted ? 'display:block;' : 'display:none;';
+
+    html += `
+      <div class="ds-quiz-card">
+        <div class="ds-quiz-meta">
+          <span class="ds-quiz-topic">Câu ${q.id} • ${q.topic}</span>
+          ${statusHtml}
+        </div>
+        <p class="ds-quiz-q">${q.question}</p>
+        <div class="ds-quiz-options">
+          ${optsHtml}
+        </div>
+        <input type="text" value="${noteVal}"
+          oninput="window.updateFireQuizNote(${q.id}, this.value)"
+          placeholder="Ghi chú nhanh dự đoán của bạn trước khi chạy thử (không bắt buộc)..."
+          class="ds-quiz-note" />
+        <div class="ds-quiz-explain" style="${expStyle}">
+          <b>Giải thích &amp; Kiểm chứng:</b> ${q.explanation}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+  updateFireQuizProgress();
+}
+
+window.selectFireQuizOption = function (qId, optIdx) {
+  if (fireQuizSubmitted) return;
+  fireQuizAnswers[qId] = optIdx;
+  renderFireQuiz();
+};
+
+window.updateFireQuizNote = function (qId, val) {
+  fireQuizNotes[qId] = val;
+};
+
+window.submitFireQuiz = function () {
+  const count = Object.keys(fireQuizAnswers).length;
+  if (count === 0) {
+    showFireToast('Hãy chọn ít nhất 1 câu trả lời dự đoán trước khi nộp.');
+    return;
+  }
+
+  fireQuizSubmitted = true;
+  let score = 0;
+  fireQuizQuestions.forEach((q) => {
+    if (fireQuizAnswers[q.id] === q.correct) score++;
+  });
+  renderFireQuiz();
+
+  const banner = document.getElementById('fireQuizScoreBanner');
+  const icon = document.getElementById('fireQuizScoreIcon');
+  const title = document.getElementById('fireQuizScoreTitle');
+  const desc = document.getElementById('fireQuizScoreDesc');
+  if (banner) {
+    banner.classList.remove('hidden');
+    if (icon) icon.textContent = `Kết quả: ${score}/5`;
+    if (score >= 4) {
+      title.textContent = `Rất tốt! Bạn dự đoán đúng ${score}/5 câu.`;
+      desc.textContent = 'Hãy bấm sang Mô phỏng và thử từng tình huống mẫu bên cột trái để quan sát trực tiếp.';
+    } else if (score >= 2) {
+      title.textContent = `Bạn dự đoán đúng ${score}/5 câu.`;
+      desc.textContent = 'Xem gợi ý kiểm chứng dưới mỗi câu rồi chạy mô phỏng 2D & 3D để đối chiếu kết quả.';
+    } else {
+      title.textContent = `Đã ghi nhận dự đoán (${score}/5 câu đúng).`;
+      desc.textContent = 'Hãy đọc hướng dẫn kiểm chứng dưới mỗi câu và bấm chọn các tình huống mẫu để quan sát hiện tượng.';
+    }
+    const quizScroll = document.getElementById('fireQuizView');
+    if (quizScroll) quizScroll.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  showFireToast(`Đã chấm phiếu dự đoán: ${score}/5 câu đúng.`);
+};
+
+window.resetFireQuiz = function () {
+  fireQuizAnswers = {};
+  fireQuizNotes = {};
+  fireQuizSubmitted = false;
+  shuffleFireQuizQuestions();
+  const banner = document.getElementById('fireQuizScoreBanner');
+  if (banner) banner.classList.add('hidden');
+  renderFireQuiz();
+  const quizScroll = document.getElementById('fireQuizView');
+  if (quizScroll) quizScroll.scrollTo({ top: 0, behavior: 'smooth' });
+  showFireToast('Đã làm mới và xáo trộn lại thứ tự đáp án.');
+};
+
+window.switchFireTab = function (tab) {
+  if (tab === currentFireTab) return;
+  currentFireTab = tab;
+
+  const mainArea = document.getElementById('fireMainArea');
+  const viewports = document.getElementById('viewports');
+  const charts = document.getElementById('fireChartsStrip');
+  const quizView = document.getElementById('fireQuizView');
+  const btnSim = document.getElementById('tabBtnFireSim');
+  const btnQuiz = document.getElementById('tabBtnFireQuiz');
+
+  if (tab === 'quiz') {
+    fireWasRunningBeforeQuiz = state.running;
+    if (state.running) toggleSimulationPlay();
+    if (mainArea) mainArea.classList.add('quiz-mode');
+    if (viewports) viewports.classList.add('hidden');
+    if (charts) charts.classList.add('hidden');
+    if (quizView) quizView.classList.remove('hidden');
+    if (btnSim) btnSim.classList.remove('active');
+    if (btnQuiz) btnQuiz.classList.add('active');
+    renderFireQuiz();
+  } else {
+    if (quizView) quizView.classList.add('hidden');
+    if (viewports) viewports.classList.remove('hidden');
+    if (charts) charts.classList.remove('hidden');
+    if (mainArea) mainArea.classList.remove('quiz-mode');
+    if (btnQuiz) btnQuiz.classList.remove('active');
+    if (btnSim) btnSim.classList.add('active');
+    resizeCanvases();
+    setTimeout(resizeCanvases, 60);
+    if (fireWasRunningBeforeQuiz && !state.running) {
+      toggleSimulationPlay();
+    }
+  }
+};
+
+/* ============================================================================
  * 11. VÒNG LẶP MÔ PHỎNG CHÍNH (60 FPS) & KHỞI CHẠY
  * ============================================================================ */
 let lastFrameTs = performance.now();
@@ -2233,6 +2529,8 @@ function toggleFireSidebar() {
 }
 
 // Khởi chạy toàn bộ ứng dụng
+shuffleFireQuizQuestions();
+renderFireQuiz();
 initKL2D();
 bindUI();
 initThree3D();

@@ -24,6 +24,10 @@
           <button type="button" class="ds-theme-toggle" data-theme-toggle data-theme-compact>Tối</button>
         </div>
         <p>Quan sát lửa lan theo gió, sườn dốc và tàn lửa bay</p>
+        <button type="button" class="fire-poe-invite" onclick="window.switchFireTab('quiz')">
+          <span>Phiếu câu hỏi dự đoán POE</span>
+          <span id="fireSidebarQuizBadge" class="ds-badge">0/5</span>
+        </button>
       </div>
 
       <!-- Điều khiển chạy & Chế độ khung nhìn -->
@@ -229,8 +233,8 @@
     </aside>
 
     <!-- KHÔNG GIAN LÀM VIỆC CHÍNH BÊN PHẢI -->
-    <main class="main-area">
-      <!-- THANH 5 CHỈ SỐ TRỰC QUAN + NÚT THU GỌN SIDEBAR -->
+    <main class="main-area" id="fireMainArea">
+      <!-- THANH 5 CHỈ SỐ TRỰC QUAN + NÚT THU GỌN SIDEBAR + CHUYỂN TAB POE -->
       <header class="telemetry-bar">
         <button type="button" id="btnToggleFireSidebar" class="ds-sidebar-toggle fire-sidebar-btn" onclick="toggleFireSidebar()" title="Thu gọn hoặc mở bảng điều khiển bên trái">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
@@ -254,6 +258,14 @@
         <div class="kpi">
           <span class="k-lbl">Tàn lửa / Đốm cháy mới</span>
           <span class="k-val" id="kpiEmbers">0 / 0</span>
+        </div>
+
+        <div class="ds-tabs fire-main-tabs">
+          <button id="tabBtnFireSim" type="button" onclick="window.switchFireTab('sim')" class="ds-tab active">Mô phỏng</button>
+          <button id="tabBtnFireQuiz" type="button" onclick="window.switchFireTab('quiz')" class="ds-tab">
+            <span>Câu hỏi dự đoán</span>
+            <span id="fireQuizBadgeCounter" class="ds-badge">0/5</span>
+          </button>
         </div>
       </header>
 
@@ -308,7 +320,7 @@
       </section>
 
       <!-- ĐỒ THỊ THEO THỜI GIAN & MẶT CẮT NGANG -->
-      <section class="charts-strip">
+      <section class="charts-strip" id="fireChartsStrip">
         <div class="chart-box">
           <div class="chart-head">
             <span>Diễn biến nhiệt độ &amp; diện tích cháy</span>
@@ -335,8 +347,45 @@
           </div>
         </div>
       </section>
+
+      <!-- PHIẾU DỰ ĐOÁN KHOA HỌC POE (5 CÂU HỎI) -->
+      <section id="fireQuizView" class="fire-quiz-scroll hidden">
+        <div class="ds-quiz-container">
+          <div class="ds-quiz-header">
+            <div>
+              <h2>Phiếu dự đoán POE: Mô phỏng Cháy Rừng 2D &amp; 3D</h2>
+              <p>Dự đoán hiện tượng trước, sau đó chạy các tình huống trên bản đồ rừng để quan sát và giải thích.</p>
+            </div>
+            <div>
+              <div class="quiz-progress-label">Đã chọn: <strong id="fireQuizAnsweredCount">0</strong>/5 câu</div>
+              <div class="ds-progress-track">
+                <div id="fireQuizProgressBar" class="ds-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="fireQuizScoreBanner" class="ds-quiz-score hidden">
+            <div>
+              <span id="fireQuizScoreIcon" class="quiz-score-badge">Kết quả</span>
+              <h3 id="fireQuizScoreTitle" class="quiz-score-heading">Kết quả dự đoán</h3>
+              <p id="fireQuizScoreDesc" class="quiz-score-sub"></p>
+            </div>
+            <button type="button" onclick="window.switchFireTab('sim')" class="ds-btn ds-btn-primary">Mở mô phỏng kiểm chứng →</button>
+          </div>
+
+          <div id="fireQuizCardsList" class="quiz-cards-stack"></div>
+
+          <div class="quiz-actions-bar">
+            <button type="button" id="btnSubmitFireQuiz" onclick="window.submitFireQuiz()" class="ds-btn ds-btn-primary">Nộp dự đoán</button>
+            <button type="button" onclick="window.resetFireQuiz()" class="ds-btn">Làm lại</button>
+            <button type="button" onclick="window.switchFireTab('sim')" class="ds-btn ds-btn-subtle">Chạy mô phỏng kiểm chứng →</button>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
+
+  <div id="fireToast" class="ds-toast"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>

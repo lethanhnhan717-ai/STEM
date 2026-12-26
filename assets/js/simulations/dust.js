@@ -88,6 +88,32 @@
     let userQuizNotes = {};
     let quizSubmitted = false;
 
+    function shuffleDustQuizQuestions() {
+        dustQuizQuestions.forEach((q) => {
+            if (!q._baseOptions) {
+                q._baseOptions = q.options.slice();
+                q._baseCorrect = q.correct;
+            }
+        });
+
+        for (let attempt = 0; attempt < 24; attempt++) {
+            const counts = [0, 0, 0, 0];
+            dustQuizQuestions.forEach((q) => {
+                const indices = [0, 1, 2, 3];
+                for (let i = indices.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const tmp = indices[i];
+                    indices[i] = indices[j];
+                    indices[j] = tmp;
+                }
+                q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
+                q.correct = indices.indexOf(q._baseCorrect);
+                counts[q.correct]++;
+            });
+            if (Math.max(...counts) <= 2) break;
+        }
+    }
+
     function renderDustQuiz() {
         const container = document.getElementById('quizCardsList');
         if (!container) return;
@@ -213,13 +239,14 @@
         userQuizAnswers = {};
         userQuizNotes = {};
         quizSubmitted = false;
+        shuffleDustQuizQuestions();
         const banner = document.getElementById('quizScoreBanner');
         if (banner) {
             banner.classList.add('hidden');
             banner.classList.remove('flex');
         }
         renderDustQuiz();
-        showToast('Đã làm mới phiếu câu hỏi dự đoán.');
+        showToast('Đã làm mới và xáo trộn lại thứ tự đáp án.');
     };
 
     let hcmMap = null;
@@ -3286,6 +3313,10 @@
         resetAirConcentrationField(AMBIENT_BG_HCMC);
         historyInstant.length = 0;
         historySmooth.length = 0;
+        if (!quizSubmitted && Object.keys(userQuizAnswers).length === 0) {
+            shuffleDustQuizQuestions();
+            renderDustQuiz();
+        }
         showToast('🌬️ Đã làm sạch bầu khí quyển TP.HCM về mức nền tự nhiên (giữ nguyên tòa nhà & nguồn).');
     });
 
@@ -3726,6 +3757,7 @@
 
     window.onload = function () {
         initLeafletMap();
+        shuffleDustQuizQuestions();
         renderDustQuiz();
         setInteractionMode('station');
         updateWallBCUI();

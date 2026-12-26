@@ -199,9 +199,28 @@ function handleServerMessage(msg) {
         studentState.notes = {};
         studentState.score = null;
         studentState.quizUnlocked = false;
+        shuffleStudentQuizOptions();
         updateSubmissionStatusUI();
         renderQuizCards();
         showToast("Thầy/Cô đã làm mới phiên học.");
+    }
+}
+
+function shuffleStudentQuizOptions() {
+    for (let attempt = 0; attempt < 24; attempt++) {
+        const counts = [0, 0, 0, 0];
+        quizQuestions.forEach((q) => {
+            const indices = [0, 1, 2, 3];
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = indices[i];
+                indices[i] = indices[j];
+                indices[j] = tmp;
+            }
+            q._displayOrder = indices;
+            counts[indices.indexOf(q.correct)]++;
+        });
+        if (Math.max(...counts) <= 2) break;
     }
 }
 
@@ -215,22 +234,24 @@ function renderQuizCards() {
         const optLetters = ['A', 'B', 'C', 'D'];
         let optionsHtml = '';
 
-        q.options.forEach((optText, optIdx) => {
-            const isSelected = studentState.answers[q.id] === optIdx;
+        const order = q._displayOrder || [0, 1, 2, 3];
+        order.forEach((origIdx, dispIdx) => {
+            const optText = q.options[origIdx];
+            const isSelected = studentState.answers[q.id] === origIdx;
             let extraClass = '';
 
             // Nếu thầy/cô đã mở khóa đáp án
             if (studentState.quizUnlocked) {
-                if (optIdx === q.correct) extraClass = 'correct';
-                else if (isSelected && optIdx !== q.correct) extraClass = 'incorrect';
+                if (origIdx === q.correct) extraClass = 'correct';
+                else if (isSelected && origIdx !== q.correct) extraClass = 'incorrect';
             } else if (isSelected) {
                 extraClass = 'selected';
             }
 
             const cleanOpt = optText.replace(/^[A-D]\.\s*/, '');
             optionsHtml += `
-                <div class="ds-quiz-opt ${extraClass}" onclick="selectQuizOption(${q.id}, ${optIdx})">
-                    <div class="ds-opt-letter">${optLetters[optIdx]}</div>
+                <div class="ds-quiz-opt ${extraClass}" onclick="selectQuizOption(${q.id}, ${origIdx})">
+                    <div class="ds-opt-letter">${optLetters[dispIdx]}</div>
                     <div>${cleanOpt}</div>
                 </div>
             `;
@@ -633,6 +654,7 @@ function showToast(msg) {
 
 window.addEventListener('load', () => {
     checkSavedStudent();
+    shuffleStudentQuizOptions();
     renderQuizCards();
     window.addEventListener('stem-theme-change', () => {
         if (studentState.simMode === 'free' && freeSim.walksData.length > 0) {

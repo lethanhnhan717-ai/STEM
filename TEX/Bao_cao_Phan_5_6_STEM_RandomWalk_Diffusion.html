@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Phần 5 &amp; 6 — Phương pháp Nghiên cứu, Đánh giá &amp; Quản trị Đề tài STEM Khuếch tán Ngẫu nhiên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-accent-soft: #eff6ff;
+      --bg-teal-soft: #f0fdfa;
+      --bg-amber-soft: #fffbeb;
+      --bg-rose-soft: #fff1f2;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-mid: #2563eb;
+      --teal: #0f766e;
+      --teal-mid: #14b8a6;
+      --amber: #b45309;
+      --amber-mid: #f59e0b;
+      --rose: #be123c;
+      --rose-mid: #f43f5e;
+      --indigo: #4338ca;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-w: 280px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-accent-soft: rgba(37, 99, 235, 0.14);
+      --bg-teal-soft: rgba(20, 184, 166, 0.12);
+      --bg-amber-soft: rgba(245, 158, 11, 0.12);
+      --bg-rose-soft: rgba(244, 63, 94, 0.12);
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #243247;
+      --border-strong: #334155;
+      --primary: #60a5fa;
+      --primary-mid: #3b82f6;
+      --teal: #2dd4bf;
+      --teal-mid: #14b8a6;
+      --amber: #fbbf24;
+      --amber-mid: #f59e0b;
+      --rose: #fb7185;
+      --rose-mid: #f43f5e;
+      --indigo: #818cf8;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--primary-mid); color: var(--primary-mid); }
+    .btn-primary {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #fff; }
+
+    /* Layout */
+    .layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 24px 64px;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 74px;
+      align-self: start;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-heading {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 8px;
+    }
+    .toc-group { margin-bottom: 14px; }
+    .toc-part {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-bottom: 2px;
+    }
+    .toc-part:hover { background: var(--bg-accent-soft); }
+    .toc-link {
+      display: block;
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 5px 8px 5px 16px;
+      border-left: 2px solid transparent;
+      border-radius: 0 7px 7px 0;
+      transition: all 0.14s ease;
+    }
+    .toc-link:hover, .toc-link.active {
+      color: var(--primary-mid);
+      border-left-color: var(--primary-mid);
+      background: var(--bg-accent-soft);
+      font-weight: 600;
+    }
+    .toc-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .toc-pill {
+      display: inline-block;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* Main Content */
+    .report {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    /* Hero Cover Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 36px 38px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 44%),
+                  radial-gradient(circle at 12% 85%, rgba(45, 212, 191, 0.18), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.32;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: rgba(241, 245, 249, 0.9);
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hero-stat {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .hero-stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .hero-stat-lbl {
+      font-size: 11.5px;
+      color: rgba(226, 232, 240, 0.85);
+      margin-top: 3px;
+    }
+
+    /* Part Header & Section Cards */
+    .part-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-mid);
+      box-shadow: var(--shadow-sm);
+    }
+    .part-banner.part-6 { border-left-color: var(--teal); }
+    .part-num {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-mid);
+    }
+    .part-banner.part-6 .part-num { color: var(--teal); }
+    .part-banner h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-card h4 {
+      font-size: 15.2px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-card h4::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--primary-mid);
+      flex-shrink: 0;
+    }
+    .section-card p {
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+      text-align: justify;
+    }
+    .section-card ul, .section-card ol {
+      margin: 8px 0 14px 22px;
+      color: var(--text-secondary);
+    }
+    .section-card li { margin-bottom: 7px; }
+    .section-card strong { color: var(--text-main); }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--bg-subtle);
+      color: var(--primary);
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      background: var(--bg-accent-soft);
+      border-left: 4px solid var(--primary-mid);
+    }
+    .callout.teal { background: var(--bg-teal-soft); border-left-color: var(--teal); }
+    .callout.amber { background: var(--bg-amber-soft); border-left-color: var(--amber-mid); }
+    .callout-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* Grid cards for 2 tracks & RQs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .mini-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+    .mini-card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--bg-accent-soft);
+      color: var(--primary-mid);
+    }
+    .mini-card.teal .mini-card-tag { background: var(--bg-teal-soft); color: var(--teal); }
+    .mini-card h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .mini-card p { font-size: 13.4px; margin-bottom: 0; text-align: left; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      line-height: 1.55;
+      min-width: 680px;
+    }
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--border-strong);
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: color-mix(in srgb, var(--bg-accent-soft) 45%, transparent); }
+    .center { text-align: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-high { background: rgba(244, 63, 94, 0.14); color: var(--rose); }
+    .b-medhigh { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+    .b-med { background: rgba(37, 99, 235, 0.12); color: var(--primary-mid); }
+    .b-ok { background: rgba(20, 184, 166, 0.15); color: var(--teal); }
+    .b-neutral { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    /* Math Formula Box */
+    .formula-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 20px;
+      margin: 14px 0;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      color: var(--text-main);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid var(--text-main);
+      padding: 0 6px 2px;
+      line-height: 1.2;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      line-height: 1.2;
+    }
+    .overline { text-decoration: overline; }
+
+    /* Visual / Chart Container */
+    .chart-figure {
+      margin: 22px 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-header {
+      padding: 14px 20px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .chart-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-mid);
+      background: var(--bg-accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .chart-body {
+      padding: 18px 16px 12px;
+      overflow-x: auto;
+      background: var(--bg-surface);
+    }
+    .chart-body svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .chart-caption {
+      padding: 11px 20px 14px;
+      font-size: 12.6px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-subtle) 45%, var(--bg-surface));
+      line-height: 1.55;
+    }
+
+    /* Interactive Tooltip for SVG charts */
+    .svg-tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 280px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      border: 1px solid rgba(148,163,184,0.3);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .svg-tooltip.show { opacity: 1; transform: translateY(0); }
+    .interactive-el { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+    .interactive-el:hover { filter: brightness(1.06); }
+
+    /* References */
+    .ref-list {
+      list-style: none !important;
+      margin: 10px 0 0 0 !important;
+      padding: 0;
+      columns: 1;
+    }
+    .ref-list li {
+      font-size: 13px;
+      line-height: 1.6;
+      padding-left: 24px;
+      text-indent: -24px;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .report-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 16px 0 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+      .sidebar { position: static; max-height: none; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 20px; }
+      .section-card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+
+    /* Print optimization */
+    @media print {
+      body { background: #fff; color: #0f172a; font-size: 11.5pt; }
+      .topbar, .sidebar, .svg-tooltip { display: none !important; }
+      .layout { display: block; max-width: 100%; padding: 0; }
+      .section-card, .chart-figure, .part-banner { box-shadow: none; break-inside: avoid-page; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .chart-figure { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">STEM</div>
+      <div>
+        <div class="topbar-title">Báo cáo Seminar STEM Tính toán — Phần 5 &amp; Phần 6</div>
+        <div class="topbar-sub">Từ Bước đi Ngẫu nhiên đến Khuếch tán Ngẫu nhiên • Bộ học liệu linh hoạt GDPT 2018</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="btnTheme" onclick="toggleTheme()">🌙 Giao diện tối</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ In / Lưu PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="toc-heading">Mục lục Báo cáo</div>
+      <div class="toc-group">
+        <a class="toc-part" href="#phan-5">PHẦN 5: Phương pháp Nghiên cứu &amp; Đánh giá</a>
+        <a class="toc-link" href="#sec-5-1">5.1. Cơ sở lý luận sư phạm</a>
+        <a class="toc-link" href="#sec-5-2">5.2. Thiết kế DBR &amp; Conjecture Map</a>
+        <a class="toc-link" href="#sec-5-3">5.3. Khách thể, phân tầng &amp; triển khai linh hoạt</a>
+        <a class="toc-link" href="#sec-5-4">5.4. Năm công cụ thu thập dữ liệu</a>
+        <a class="toc-link" href="#sec-5-5">5.5. Khung Rubric 5 tiêu chí × 5 mức</a>
+        <a class="toc-link" href="#sec-5-6">5.6. Chiến lược phân tích &amp; độ tin cậy</a>
+      </div>
+      <div class="toc-group">
+        <a class="toc-part" href="#phan-6">PHẦN 6: Đóng góp, Rủi ro &amp; Lộ trình</a>
+        <a class="toc-link" href="#sec-6-1">6.1. Đóng góp mới của đề tài</a>
+        <a class="toc-link" href="#sec-6-2">6.2. Quản trị 7 rủi ro thực hiện</a>
+        <a class="toc-link" href="#sec-6-3">6.3. Năm nhóm sản phẩm dự kiến</a>
+        <a class="toc-link" href="#sec-6-4">6.4. Lộ trình 8 tháng &amp; 4 cổng QG</a>
+        <a class="toc-link" href="#sec-refs">Tài liệu tham khảo</a>
+      </div>
+      <div class="toc-meta">
+        <div><strong>Cấu hình học liệu đã chốt:</strong></div>
+        <span class="toc-pill">4 mô phỏng (không Oil)</span>
+        <span class="toc-pill">1 bối cảnh lõi PM2.5</span>
+        <span class="toc-pill">Chuyển giao Fire 2D/3D</span>
+        <span class="toc-pill">Không lập trình</span>
+        <span class="toc-pill">Linh hoạt 2 hướng 3089</span>
+      </div>
+    </aside>
+
+    <!-- MAIN REPORT -->
+    <main class="report">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-kicker">Báo cáo Chuyên sâu • Seminar Giáo dục STEM Tính toán</div>
+          <h1>Từ Bước Đi Ngẫu Nhiên Đến Khuếch Tán Ngẫu Nhiên:<br />Phương Pháp Nghiên Cứu Sư Phạm, Đánh Giá Năng Lực &amp; Quản Trị Triển Khai</h1>
+          <p class="hero-desc">
+            Hoàn thiện toàn văn <strong>Phần 5</strong> và <strong>Phần 6</strong> của đề tài STEM bậc THPT (lớp 11–12), định vị sản phẩm là bộ học liệu mô-đun hóa kèm Sổ tay hướng dẫn sử dụng linh hoạt trên thiết bị điện tử (không yêu cầu lập trình), tập trung vào <strong>1 bối cảnh lõi (Bụi mịn PM<sub>2.5</sub> TP.HCM)</strong> kết nối từ Chuyển động Brown và Bước đi ngẫu nhiên, cùng <strong>1 mô-đun chuyển giao nâng cao (Cháy rừng 2D &amp; 3D)</strong>.
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-val">DBR 2 Vòng</div>
+              <div class="hero-stat-lbl">Conjecture Map + Hỗn hợp lồng ghép</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val">6 Buổi × 90'</div>
+              <div class="hero-stat-lbl">1 bối cảnh lõi + 1 chuyển giao</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val">5 Công cụ</div>
+              <div class="hero-stat-lbl">VDUDT-4T • Log VOTAT • POE • Video • PV</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val">8 Tháng • 4 QG</div>
+              <div class="hero-stat-lbl">Gói v1.5 → Pilot 1 → Chính thức 2</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PHẦN 5 -->
+      <!-- ===================================================================== -->
+      <div class="part-banner" id="phan-5">
+        <div>
+          <div class="part-num">Phần 5</div>
+          <h2>PHƯƠNG PHÁP NGHIÊN CỨU VÀ CÔNG CỤ ĐÁNH GIÁ</h2>
+        </div>
+      </div>
+
+      <!-- 5.1 -->
+      <section class="section-card" id="sec-5-1">
+        <h3><span>5.1.</span> Cơ sở lý luận sư phạm định hướng nghiên cứu</h3>
+        <p>
+          Khác với các nghiên cứu toán ứng dụng chủ yếu kiểm định tốc độ hội tụ hay sai số của bộ giải số, nghiên cứu giáo dục STEM về khuếch tán ngẫu nhiên hướng tới giải quyết đồng thời hai vấn đề cốt lõi: <em>chuyển hóa một hệ thống tri thức toán học bậc cao thành chuỗi trải nghiệm học tập trực quan trên thiết bị điện tử mà không làm sai lệch bản chất khoa học</em>, và <em>đo lường được sự chuyển dịch nhận thức của học sinh THPT từ tư duy tất định sang tư duy xác suất – phân bố</em>. Do đó, thiết kế nghiên cứu và hệ thống công cụ đánh giá trong phần này được neo chặt vào bốn trụ cột lý luận sư phạm.
+        </p>
+
+        <h4>Chuyển hóa sư phạm từ tri thức bác học sang học liệu mô phỏng phổ thông</h4>
+        <p>
+          Theo Lý thuyết Chuyển hóa sư phạm (<em>Didactic Transposition Theory</em> — Chevallard, 1985, 1991; Chevallard &amp; Bosch, 2014), tri thức khoa học hàn lâm (<em>savoir savant</em>) khi đi vào nhà trường (<em>savoir enseigné</em>) cần được giải cấu trúc và tái thiết kế môi trường học tập để vừa giữ trọn bất biến bản thể luận, vừa phù hợp với trình độ nhận thức của học sinh. Ở đề tài này, tầng tri thức bác học bao gồm quá trình Wiener, giải tích Itô, phương trình Fokker–Planck, xích Markov hấp thụ trên không gian trạng thái mở rộng, phép chiếu áp suất SOR cho hệ Navier–Stokes 2D và lược đồ Thể tích hữu hạn cho SPDE. Thay vì yêu cầu học sinh tiếp cận hình thức toán học nặng hoặc viết mã lập trình phức tạp, nghiên cứu hiện thân hóa các cơ chế toán học đó thành tương tác trực tiếp trên trình duyệt web:
+        </p>
+        <ul>
+          <li>Chuyển động Brown và động lực học Langevin 3D được trải nghiệm qua tương tác đun nước và vết đường đi của 10 hạt đánh dấu trong <code>Cooking.html</code>.</li>
+          <li>Luật số lớn, phân bố thời gian chạm đích và đối chiếu giữa nghiệm lý thuyết ma trận <i>Q</i> với thực nghiệm Monte Carlo (<i>M</i> = 60 và <i>M</i> = 1.000) được khảo sát trực quan trong <code>Drunk.html</code>.</li>
+          <li>Tương tác giữa đối lưu theo gió, khuếch tán xoáy, điều kiện biên Neumann/Robin (tường bê tông chắn bụi so với tường cây xanh hút bụi) và biến động ngẫu nhiên <i>σ</i>(<i>C</i>) <i>dW</i> được đặt trong bối cảnh thực tế TP.HCM của <code>Dust.html</code>.</li>
+          <li>Tính phi tuyến, điểm rẽ nhánh tắt lửa theo độ ẩm và sự thất bại của dự báo tất định trước hiện tượng nhảy tàn lửa <i>dJ</i><sub>spot</sub> vượt băng cản lửa 9 m được mở rộng trong mô-đun chuyển giao <code>Fire.html</code>.</li>
+        </ul>
+        <p>
+          Cách chuyển hóa này liên kết trực tiếp với các yêu cầu cần đạt của Chương trình GDPT 2018 ở ba môn học: <strong>Toán 12</strong> (các số đặc trưng đo mức độ phân tán, xác suất có điều kiện, công thức xác suất toàn phần), <strong>Vật lí 12</strong> (mô hình động học phân tử của chất và vật lí nhiệt gắn với chuyển động nhiệt của phân tử) và <strong>Tin học 12</strong> (Chủ đề ứng dụng mô phỏng trong giải quyết vấn đề và giáo dục).
+        </p>
+
+        <!-- BIỂU ĐỒ 1: CẦU NỐI TƯ DUY ĐA TẦNG & CHU TRÌNH POE -->
+        <figure class="chart-figure">
+          <div class="chart-header">
+            <div class="chart-title">Biểu đồ 1: Cầu nối Tư duy Đa tầng (Vi mô → Trung gian → Vĩ mô) &amp; Chu trình 6 bước POE</div>
+            <span class="chart-tag">Khung Lý luận Sư phạm</span>
+          </div>
+          <div class="chart-body">
+            <svg viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Cầu nối Tư duy Đa tầng">
+              <defs>
+                <linearGradient id="gMicro" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff7ed"/><stop offset="100%" stop-color="#ffedd5"/>
+                </linearGradient>
+                <linearGradient id="gMeso" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#eef2ff"/><stop offset="100%" stop-color="#e0e7ff"/>
+                </linearGradient>
+                <linearGradient id="gMacro" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ecfdf5"/><stop offset="100%" stop-color="#d1fae5"/>
+                </linearGradient>
+                <linearGradient id="gTransfer" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff1f2"/><stop offset="100%" stop-color="#ffe4e6"/>
+                </linearGradient>
+                <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+                <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                </marker>
+              </defs>
+
+              <!-- Layer 1: Micro -->
+              <g class="interactive-el" data-tip="Tầng Vi mô (Buổi 1–2): Phá vỡ ngộ nhận M1 (hạt có chủ đích), M2 (cân bằng tĩnh) và M3 (tỷ lệ tuyến tính) thông qua quỹ đạo dích dắc trong Cooking.html & Drunk.html.">
+                <rect x="18" y="24" width="210" height="218" rx="14" fill="url(#gMicro)" stroke="#ea580c" stroke-width="1.8"/>
+                <rect x="30" y="36" width="112" height="22" rx="11" fill="#ea580c"/>
+                <text x="86" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">TẦNG VI MÔ</text>
+                <text x="30" y="80" fill="#0f172a" font-size="13.5" font-weight="800">Hạt &amp; Quỹ đạo đơn lẻ</text>
+                <text x="30" y="100" fill="#334155" font-size="11.5">• Chuyển động Brown 3D</text>
+                <text x="30" y="118" fill="#334155" font-size="11.5">• Bước đi ngẫu nhiên Xₜ = Σξₖ</text>
+                <text x="30" y="136" fill="#334155" font-size="11.5">• Quy luật căn bậc hai √t</text>
+                <!-- Mini zigzag illustration -->
+                <rect x="30" y="148" width="186" height="48" rx="8" fill="#ffffff" stroke="#fdba74"/>
+                <polyline points="42,182 58,162 76,178 96,158 112,175 130,164 152,184 176,160 198,170" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="42" cy="182" r="3.5" fill="#1e3a8a"/>
+                <circle cx="198" cy="170" r="4" fill="#ea580c"/>
+                <text x="30" y="216" fill="#9a3412" font-size="11" font-weight="700">App: Cooking.html • Drunk (1D–3D)</text>
+                <text x="30" y="232" fill="#c2410c" font-size="10.5" font-weight="600">Phá ngộ nhận: M1, M2, M3</text>
+              </g>
+
+              <!-- Arrow 1 -> 2 -->
+              <line x1="230" y1="130" x2="262" y2="130" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+              <text x="246" y="118" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="700">LLN</text>
+
+              <!-- Layer 2: Meso -->
+              <g class="interactive-el" data-tip="Tầng Trung gian (Buổi 2–3): Chuyển từ một hạt sang quần thể (M = 60 vs. 1.000), đối chiếu thực nghiệm Monte Carlo với nghiệm ma trận Q trên bản đồ chữ U.">
+                <rect x="268" y="24" width="218" height="218" rx="14" fill="url(#gMeso)" stroke="#4f46e5" stroke-width="1.8"/>
+                <rect x="280" y="36" width="128" height="22" rx="11" fill="#4f46e5"/>
+                <text x="344" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">TẦNG TRUNG GIAN</text>
+                <text x="280" y="80" fill="#0f172a" font-size="13.5" font-weight="800">Tập hợp &amp; Phân bố mẫu</text>
+                <text x="280" y="100" fill="#334155" font-size="11.5">• Hội tụ mẫu M = 60 → 1.000</text>
+                <text x="280" y="118" fill="#334155" font-size="11.5">• Đối chiếu P̂_home(t) vs. Qᵗ</text>
+                <text x="280" y="136" fill="#334155" font-size="11.5">• Vật cản chữ U (Φ_Euc vs. Φ_Geo)</text>
+                <!-- Mini histogram + bell curve -->
+                <rect x="280" y="148" width="194" height="48" rx="8" fill="#ffffff" stroke="#a5b4fc"/>
+                <rect x="296" y="182" width="16" height="10" fill="#818cf8"/>
+                <rect x="316" y="172" width="16" height="20" fill="#6366f1"/>
+                <rect x="336" y="160" width="16" height="32" fill="#4f46e5"/>
+                <rect x="356" y="156" width="16" height="36" fill="#4338ca"/>
+                <rect x="376" y="162" width="16" height="30" fill="#4f46e5"/>
+                <rect x="396" y="174" width="16" height="18" fill="#6366f1"/>
+                <rect x="416" y="184" width="16" height="8" fill="#818cf8"/>
+                <path d="M292,190 Q364,142 440,190" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4,2"/>
+                <text x="280" y="216" fill="#3730a3" font-size="11" font-weight="700">App: Drunk.html (Đô thị 21×21)</text>
+                <text x="280" y="232" fill="#4338ca" font-size="10.5" font-weight="600">Phá ngộ nhận: M4 (Biến thiên ≠ Lỗi)</text>
+              </g>
+
+              <!-- Arrow 2 -> 3 -->
+              <line x1="488" y1="130" x2="520" y2="130" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+              <text x="504" y="118" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">CLT</text>
+
+              <!-- Layer 3: Macro Core -->
+              <g class="interactive-el" data-tip="Tầng Vĩ mô – Bối cảnh lõi (Buổi 4–6): Khảo sát bụi mịn PM2.5 tại TP.HCM (Hẻm Q1 200.12 vs. trung bình 21.71 µg/m³), tường cây xanh Robin và xác suất vượt ngưỡng QCVN 05:2023.">
+                <rect x="526" y="24" width="224" height="218" rx="14" fill="url(#gMacro)" stroke="#0f766e" stroke-width="2.2"/>
+                <rect x="538" y="36" width="150" height="22" rx="11" fill="#0f766e"/>
+                <text x="613" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">VĨ MÔ • BỐI CẢNH LÕI</text>
+                <text x="538" y="80" fill="#0f172a" font-size="13.5" font-weight="800">Khuếch tán &amp; Rủi ro Đô thị</text>
+                <text x="538" y="100" fill="#334155" font-size="11.5">• Đối lưu gió + Khuếch tán + Rửa trôi</text>
+                <text x="538" y="118" fill="#334155" font-size="11.5">• Biên Neumann vs. Tường cây Robin</text>
+                <text x="538" y="136" fill="#334155" font-size="11.5">• Nhiễu σ(C)dW &amp; Ngưỡng 45 µg/Nm³</text>
+                <!-- Mini plume & percentile band -->
+                <rect x="538" y="148" width="200" height="48" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+                <path d="M548,186 C585,182 615,168 655,162 C685,158 708,160 728,159 L728,176 C708,177 685,176 655,179 C615,182 585,188 548,190 Z" fill="rgba(20,184,166,0.28)"/>
+                <path d="M548,188 C585,185 615,175 655,170 C685,167 708,168 728,168" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,2"/>
+                <polyline points="548,188 575,183 602,179 628,168 654,174 680,163 704,171 728,165" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="538" y="216" fill="#115e59" font-size="11" font-weight="700">App: Dust.html (Bản đồ TP.HCM)</text>
+                <text x="538" y="232" fill="#0f766e" font-size="10.5" font-weight="600">Phá ngộ nhận: M5, M6 (3 nguồn bất định)</text>
+              </g>
+
+              <!-- Arrow 3 -> Transfer -->
+              <line x1="752" y1="130" x2="778" y2="130" stroke="#be123c" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrBlue)"/>
+
+              <!-- Transfer Module -->
+              <g class="interactive-el" data-tip="Mô-đun Chuyển giao & Nâng cao: Cháy rừng 2D & 3D (Fire.html) minh họa hệ phi tuyến, rẽ nhánh tắt lửa (Mf = 26%) và tàn lửa bay vượt băng cản lửa 9 m mà PDE tất định không dự báo được.">
+                <rect x="784" y="24" width="178" height="218" rx="14" fill="url(#gTransfer)" stroke="#be123c" stroke-width="1.8" stroke-dasharray="6,3"/>
+                <rect x="796" y="36" width="154" height="22" rx="11" fill="#be123c"/>
+                <text x="873" y="51" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">CHUYỂN GIAO / NÂNG CAO</text>
+                <text x="796" y="80" fill="#0f172a" font-size="13" font-weight="800">Hệ Phi tuyến Cháy rừng</text>
+                <text x="796" y="100" fill="#334155" font-size="11.2">• Rẽ nhánh tắt lửa (M_f=26%)</text>
+                <text x="796" y="118" fill="#334155" font-size="11.2">• Băng cản lửa 9 m (KB3):</text>
+                <text x="804" y="134" fill="#9f1239" font-size="11" font-weight="600">PDE dừng vs. Tàn lửa nhảy</text>
+                <rect x="796" y="148" width="154" height="48" rx="8" fill="#ffffff" stroke="#fda4af"/>
+                <rect x="858" y="150" width="14" height="44" fill="#cbd5e1"/>
+                <polyline points="804,190 832,176 854,158 860,188" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="3,2"/>
+                <polyline points="804,190 832,174 854,156 864,188 892,184 912,155 940,188" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+                <text x="796" y="216" fill="#9f1239" font-size="11" font-weight="700">App: Fire.html (2D &amp; 3D)</text>
+                <text x="796" y="232" fill="#be123c" font-size="10.5" font-weight="600">Vận dụng Buổi 6 / Dự án KHKT</text>
+              </g>
+
+              <!-- Bottom Bar: 6-step POE Cycle -->
+              <rect x="18" y="272" width="944" height="102" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="36" y="297" fill="#1e3a8a" font-size="12" font-weight="800">CHU TRÌNH SƯ PHẠM 6 BƯỚC TRÊN THIẾT BỊ ĐIỆN TỬ (KHÔNG LẬP TRÌNH — KHÓA CAM KẾT NHẬN THỨC POE)</text>
+
+              <!-- 6 Steps -->
+              <g font-size="11.5" font-weight="700" text-anchor="middle">
+                <rect x="34" y="312" width="136" height="46" rx="9" fill="#1e3a8a"/>
+                <text x="102" y="332" fill="#fff">1. DỰ ĐOÁN</text>
+                <text x="102" y="348" fill="#bfdbfe" font-size="10" font-weight="500">Chốt đáp án + lý do</text>
+
+                <text x="181" y="339" fill="#64748b" font-size="15">→</text>
+
+                <rect x="192" y="312" width="136" height="46" rx="9" fill="#2563eb"/>
+                <text x="260" y="332" fill="#fff">2. MÔ PHỎNG</text>
+                <text x="260" y="348" fill="#dbeafe" font-size="10" font-weight="500">Thao tác VOTAT</text>
+
+                <text x="339" y="339" fill="#64748b" font-size="15">→</text>
+
+                <rect x="350" y="312" width="136" height="46" rx="9" fill="#0284c7"/>
+                <text x="418" y="332" fill="#fff">3. QUAN SÁT</text>
+                <text x="418" y="348" fill="#e0f2fe" font-size="10" font-weight="500">Đọc biểu đồ &amp; dừng</text>
+
+                <text x="497" y="339" fill="#64748b" font-size="15">→</text>
+
+                <rect x="508" y="312" width="136" height="46" rx="9" fill="#0f766e"/>
+                <text x="576" y="332" fill="#fff">4. GIẢI THÍCH</text>
+                <text x="576" y="348" fill="#ccfbf1" font-size="10" font-weight="500">Xung đột nhận thức</text>
+
+                <text x="655" y="339" fill="#64748b" font-size="15">→</text>
+
+                <rect x="666" y="312" width="136" height="46" rx="9" fill="#059669"/>
+                <text x="734" y="332" fill="#fff">5. KHÁI QUÁT</text>
+                <text x="734" y="348" fill="#d1fae5" font-size="10" font-weight="500">Quy luật nổi trội</text>
+
+                <text x="813" y="339" fill="#64748b" font-size="15">→</text>
+
+                <rect x="824" y="312" width="124" height="46" rx="9" fill="#b45309"/>
+                <text x="886" y="332" fill="#fff">6. VẬN DỤNG</text>
+                <text x="886" y="348" fill="#fef3c7" font-size="10" font-weight="500">Bản đồ nguy cơ</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="chart-caption">
+            <strong>Hình 1:</strong> Lộ trình dẫn dắt học sinh vượt qua <em>sự trượt tầng nhận thức</em> (level slippage) bằng cách kết nối liên hoàn bốn mô phỏng chính thức (<code>Cooking</code> → <code>Drunk</code> → <code>Dust</code> làm bối cảnh lõi, kết hợp <code>Fire</code> làm mô-đun chuyển giao) trên nền chu trình 6 bước POE. <em>(Di chuột lên từng khối để xem ghi chú chi tiết.)</em>
+          </figcaption>
+        </figure>
+
+        <h4>Tư duy đa tầng và cơ chế phá vỡ sáu ngộ nhận cốt lõi về tính ngẫu nhiên</h4>
+        <p>
+          Nghiên cứu khoa học học tập chỉ ra rằng ngộ nhận về khuếch tán và quá trình ngẫu nhiên rất bền vững trước lối giảng dạy định tính truyền thống. Wilensky &amp; Resnick (1999) chỉ rõ nguyên nhân sâu xa là hiện tượng <strong>trượt tầng nhận thức</strong> (<em>level slippage</em>), khi học sinh gán đặc tính của tập hợp vĩ mô cho từng hạt đơn lẻ; trong khi Chi (2005) lý giải học sinh thường nhầm khuếch tán là <strong>quá trình trực tiếp có định hướng</strong> (<em>direct process</em>) thay vì <strong>quá trình nổi trội</strong> (<em>emergent process</em>) hình thành từ vô số tương tác ngẫu nhiên, phi tập trung. Kế thừa các công trình chẩn đoán khái niệm của Odom &amp; Barrow (1995), Meir et al. (2005), Garvin-Doxas &amp; Klymkowsky (2008) và Tobler et al. (2023), nghiên cứu xác định sáu ngộ nhận trọng tâm (M1–M6) và thiết kế kịch bản mô phỏng tạo xung đột nhận thức tương ứng:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 7%;">Mã</th>
+                <th style="width: 27%;">Ngộ nhận điển hình của học sinh</th>
+                <th style="width: 24%;">Gốc rễ nhận thức luận</th>
+                <th style="width: 42%;">Kịch bản mô phỏng tạo xung đột nhận thức trong đề tài</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>M1</strong></td>
+                <td><strong>Chuyển động có chủ đích / Nhân hóa hạt:</strong> Tin rằng hạt tự "chọn" đi từ nơi nồng độ cao sang thấp nhờ lực đẩy có hướng.</td>
+                <td>Suy luận nhân quả trực tiếp và mục đích luận (<em>teleological reasoning</em>).</td>
+                <td><code>Drunk.html</code> (Chế độ 1 &amp; 2, <i>β</i> = 0) và <code>Cooking.html</code> (bật vết 10 hạt): từng hạt rẽ ngẫu nhiên hoàn toàn đẳng hướng, nhưng tập hợp nhiều hạt vẫn tự lan rộng đều từ tâm.</td>
+              </tr>
+              <tr>
+                <td><strong>M2</strong></td>
+                <td><strong>Cân bằng tĩnh:</strong> Cho rằng khi nhiệt độ hoặc nồng độ đã đồng đều khắp không gian, các phân tử ngừng chuyển động.</td>
+                <td>Đánh đồng trạng thái cân bằng vĩ mô với sự đứng yên vi mô (<em>level slippage</em>).</td>
+                <td><code>Cooking.html</code> (thiết lập nhiệt độ đồng đều toàn nồi): các hạt vẫn liên tục va chạm dích dắc không ngừng ngay cả khi phân lớp nhiệt đã ổn định.</td>
+              </tr>
+              <tr>
+                <td><strong>M3</strong></td>
+                <td><strong>Tỷ lệ tuyến tính theo thời gian:</strong> Tin rằng tăng số bước gấp 4 lần (100 → 400) sẽ làm khoảng cách trung bình tăng gấp 4 lần như chuyển động thẳng đều.</td>
+                <td>Áp đặt quy luật động học tất định <i>s</i> = <i>v</i>·<i>t</i> lên quá trình khuếch tán.</td>
+                <td><code>Drunk.html</code> (Chế độ 1: đồ thị khoảng cách theo số bước): học sinh kiểm chứng trực tiếp quy luật căn bậc hai <i>d</i><sub>RMS</sub>(<i>t</i>) = √<i>t</i>, khi tăng 4 lần số bước khoảng cách điển hình chỉ tăng khoảng 2 lần.</td>
+              </tr>
+              <tr>
+                <td><strong>M4</strong></td>
+                <td><strong>Đánh đồng biến thiên với lỗi mô hình:</strong> Tin rằng chạy lại cùng bộ tham số phải cho kết quả trùng khít; mọi sai khác là lỗi phần mềm.</td>
+                <td>Thế giới quan tất định; chưa tách bạch "tín hiệu" với "nhiễu nội tại".</td>
+                <td><code>Drunk.html</code> (so sánh 1 hạt, <i>M</i> = 60 và nút chạy nhanh <i>M</i> = 1.000 đối chiếu <i>P</i><sub>home</sub>(<i>t</i>)) và <code>Dust.html</code> (<i>σ</i> = 0 so với <i>σ</i> = 0,30 tại trạm đo).</td>
+              </tr>
+              <tr>
+                <td><strong>M5</strong></td>
+                <td><strong>Ngụy biện trung bình không gian &amp; Lạc quan tất định:</strong> Căn cứ duy nhất vào trung bình toàn bản đồ hoặc nghiệm tất định PDE để kết luận "an toàn tuyệt đối".</td>
+                <td>Bỏ qua bẫy cục bộ, đuôi phân phối và sự kiện cực đoan có xác suất khác 0.</td>
+                <td><code>Dust.html</code> (Hẻm phố Quận 1: trung bình toàn miền 21,71 µg/m³ nhưng tại trạm hẻm đạt 200,12 µg/m³) và <code>Fire.html</code> (KB3: PDE bị chặn ở băng cản 9 m, còn SPDE có tàn lửa nhảy vượt băng).</td>
+              </tr>
+              <tr>
+                <td><strong>M6</strong></td>
+                <td><strong>Nhầm lẫn các nguồn bất định:</strong> Gộp chung ngẫu nhiên nội tại, bất định tham số môi trường và giới hạn xấp xỉ của mô hình thành một khái niệm "sai số" mơ hồ.</td>
+                <td>Thiếu hiểu biết nhận thức luận về bản chất xấp xỉ của mô hình khoa học.</td>
+                <td><code>Dust.html</code> (tách nhiễu gió <i>σ</i>, độ nhạy tường cây xanh <i>v</i><sub>d</sub><sup>wall</sup>, giới hạn xấp xỉ 2D, khuếch tán số Upwind và sai khác giữa nồng độ tức thời với chuẩn 24 giờ QCVN 05:2023/BTNMT) và <code>Fire.html</code> (độ ẩm <i>M</i><sub>f</sub> so với tàn lửa bay).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Quản trị tải nhận thức, giàn giáo ẩn và chu trình POE trên thiết bị điện tử</h4>
+        <p>
+          Theo Lý thuyết Tải nhận thức (<em>Cognitive Load Theory</em> — Sweller et al., 2019; Sweller, 2020), chủ đề khuếch tán ngẫu nhiên có tải nhận thức nội tại cao do đòi hỏi liên kết đồng thời không gian, thời gian và xác suất. Vì học sinh thực hành trực tiếp bằng tương tác mô phỏng và trả lời câu hỏi trên thiết bị điện tử (không yêu cầu viết mã lập trình), thiết kế sư phạm tránh hoàn toàn tải nhận thức ngoại lai từ cú pháp lập trình hay ký hiệu vi phân hình thức. Hai lớp giàn giáo được phối hợp song song:
+        </p>
+        <ol>
+          <li><strong>Giàn giáo ẩn trên giao diện (<em>Implicit Scaffolding</em> — Podolefsky, Perkins &amp; Adams, 2010):</strong> Các mô phỏng (<code>Cooking.html</code>, <code>Drunk.html</code>, <code>Dust.html</code>, <code>Fire.html</code>) sử dụng nhãn ngôn ngữ gần gũi, chế độ phân tầng từ đơn giản đến phức tạp và ẩn toàn bộ tham số kỹ thuật chuyên sâu (nhiễu <i>σ</i>, hệ số CFL, chỉ số Byram/Froude, lược đồ số) vào ngăn mở rộng <code>&lt;details&gt;</code> đóng mặc định.</li>
+          <li><strong>Chu trình 6 bước mở rộng từ POE (White &amp; Gunstone, 1992):</strong> Mỗi hoạt động tuân thủ chặt trình tự <em>Dự đoán (kèm giải thích lý do) → Mô phỏng → Quan sát → Giải thích → Khái quát hóa → Vận dụng</em>. Việc yêu cầu học sinh chốt phương án dự đoán và lý do ngay trên phiếu điện tử trước khi chạy mô phỏng tạo ra cam kết nhận thức (<em>epistemic commitment</em>), ngăn chặn hành vi "bấm nút – xem hình" thụ động (Rutten et al., 2012; Smetana &amp; Bell, 2012).</li>
+        </ol>
+
+        <h4>Điều phối bất định sản sinh và năng lực đọc hiểu rủi ro</h4>
+        <p>
+          Nghiên cứu về <strong>Bất định sản sinh (<em>Productive Scientific Uncertainty</em>)</strong> của Manz (2018), Manz &amp; Suárez (2018) và Chen (2022) chỉ ra rằng cảm giác bối rối của học sinh khi quan sát kết quả thay đổi qua mỗi lần chạy là tài nguyên sư phạm quý giá cần được giáo viên dẫn dắt qua ba nhịp: <strong>Khơi gợi (<em>Raise</em>)</strong> qua câu hỏi dự đoán chạm đúng ngộ nhận → <strong>Duy trì (<em>Maintain</em>)</strong> bằng cách trì hoãn việc chốt đáp án và khuyến khích nhóm tự thiết kế phép thử đối chứng → <strong>Thu hẹp có căn cứ (<em>Reduce</em>)</strong> bằng bằng chứng số liệu lặp và phản biện giữa các nhóm (Chen &amp; Techawitthayachinda, 2021). Song song đó, lộ trình đưa học sinh chuyển từ góc nhìn coi mô phỏng là hình ảnh minh họa thụ động (<em>Models of</em>) sang công cụ suy luận và dự báo (<em>Models for</em> — Gouvea &amp; Passmore, 2017), hội tụ ở <strong>Suy luận thống kê phi hình thức</strong> (Makar &amp; Rubin, 2009) và <strong>Năng lực giao tiếp rủi ro</strong> (Spiegelhalter, Pearson &amp; Short, 2011; van der Bles et al., 2019).
+        </p>
+      </section>
+
+      <!-- 5.2 -->
+      <section class="section-card" id="sec-5-2">
+        <h3><span>5.2.</span> Thiết kế nghiên cứu tổng thể: DBR tích hợp Bản đồ giả thuyết (Conjecture Mapping)</h3>
+
+        <h4>Biện luận lựa chọn phương pháp luận</h4>
+        <p>
+          Do mục tiêu của đề tài là phát triển, hoàn thiện và kiểm chứng một <strong>bộ học liệu STEM tính toán kèm hướng dẫn sử dụng linh hoạt</strong> dành cho bậc THPT, việc áp dụng ngay thiết kế thực nghiệm đối chứng ngẫu nhiên (RCT) ở giai đoạn này chưa phù hợp vì chỉ phản ánh chênh lệch điểm số đầu ra mà không giải mã được cơ chế học tập hay điểm nghẽn giao diện. Vì vậy, nghiên cứu chọn <strong>Nghiên cứu dựa trên thiết kế giáo dục (<em>Design-Based Research</em> — DBR)</strong> làm phương pháp luận chủ đạo (McKenney &amp; Reeves, 2019; Cobb et al., 2003). Thiết kế DBR vận hành theo ba pha lặp (<em>Phân tích &amp; Khám phá → Thiết kế &amp; Xây dựng → Đánh giá &amp; Phản tư</em>) qua <strong>hai vòng thực nghiệm sư phạm</strong>, tích hợp chặt hai công cụ điều phối:
+        </p>
+        <ul>
+          <li><strong>Bản đồ giả thuyết (<em>Conjecture Mapping</em> — Sandoval, 2014):</strong> Tường minh hóa hai tầng suy luận khoa học — <em>Giả thuyết thiết kế</em> (cách bộ công cụ web, cấu trúc phiếu POE điện tử, phân tầng 1 bối cảnh lõi và diễn ngôn điều phối bất định kích hoạt các tiến trình trung gian như kiểm soát từng biến VOTAT, tranh biện xung đột nhận thức và đối chiếu đa biểu diễn) và <em>Giả thuyết lý thuyết</em> (cách các tiến trình trung gian đó kiến tạo năm năng lực đích).</li>
+          <li><strong>Phương pháp hỗn hợp lồng ghép đồng thời (<em>Embedded Concurrent Mixed-Methods</em> — Creswell &amp; Plano Clark, 2018):</strong> Thu thập và đối chiếu song song dữ liệu định lượng (bài test chẩn đoán 4 tầng, nhật ký thao tác mô phỏng trên thiết bị điện tử, điểm Rubric) với dữ liệu định tính (lập luận dự đoán POE, băng ghi hình nhóm, phỏng vấn lâm sàng) để khắc phục giới hạn suy rộng thống kê của quy mô lớp học <i>n</i> = 20–40 học sinh.</li>
+        </ul>
+
+        <!-- BIỂU ĐỒ 2: CONJECTURE MAP & KIẾN TRÚC DBR -->
+        <figure class="chart-figure">
+          <div class="chart-header">
+            <div class="chart-title">Biểu đồ 2: Bản đồ giả thuyết (Conjecture Map — Sandoval, 2014) &amp; Vòng lặp DBR tam giác hóa</div>
+            <span class="chart-tag">Kiến trúc Nghiên cứu</span>
+          </div>
+          <div class="chart-body">
+            <svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản đồ giả thuyết Conjecture Map">
+              <defs>
+                <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                </marker>
+                <marker id="arrLoop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+                </marker>
+              </defs>
+
+              <!-- Column Headers -->
+              <rect x="18" y="14" width="275" height="32" rx="8" fill="#1e3a8a"/>
+              <text x="155" y="34" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">1. HIỆN THÂN THIẾT KẾ (EMBODIMENT)</text>
+
+              <rect x="352" y="14" width="275" height="32" rx="8" fill="#0f766e"/>
+              <text x="489" y="34" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">2. TIẾN TRÌNH TRUNG GIAN</text>
+
+              <rect x="686" y="14" width="276" height="32" rx="8" fill="#4338ca"/>
+              <text x="824" y="34" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">3. NĂNG LỰC ĐÍCH (OUTCOMES)</text>
+
+              <!-- Conjecture Labels -->
+              <text x="322" y="72" text-anchor="middle" fill="#1e40af" font-size="10.5" font-weight="800">Giả thuyết</text>
+              <text x="322" y="85" text-anchor="middle" fill="#1e40af" font-size="10.5" font-weight="800">Thiết kế</text>
+              <text x="656" y="72" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">Giả thuyết</text>
+              <text x="656" y="85" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">Lý thuyết</text>
+
+              <!-- Column 1 Boxes -->
+              <g class="interactive-el" data-tip="Hệ web 4 mô phỏng (Cooking, Drunk, Dust lõi, Fire chuyển giao) với giàn giáo ẩn &lt;details&gt; và tương tác không lập trình.">
+                <rect x="18" y="60" width="275" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="30" y="80" fill="#1e3a8a" font-size="12" font-weight="800">Công cụ &amp; Học liệu số</text>
+                <text x="30" y="98" fill="#334155" font-size="11">4 web mô phỏng, giàn giáo ẩn, 1 bối cảnh lõi</text>
+                <text x="30" y="111" fill="#475569" font-size="10.5">PM2.5 TP.HCM + chuyển giao Cháy rừng</text>
+              </g>
+
+              <g class="interactive-el" data-tip="Chu trình 6 bước POE điện tử yêu cầu chốt dự đoán kèm lý do trước khi bấm chạy mô phỏng.">
+                <rect x="18" y="128" width="275" height="54" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="30" y="148" fill="#1e3a8a" font-size="12" font-weight="800">Cấu trúc Nhiệm vụ POE</text>
+                <text x="30" y="166" fill="#334155" font-size="11">Phiếu dự đoán điện tử, bảng đo độ nhạy</text>
+              </g>
+
+              <g class="interactive-el" data-tip="Nhóm cộng tác 3–4 học sinh trên thiết bị điện tử và Sổ tay triển khai linh hoạt theo 2 hướng Công văn 3089.">
+                <rect x="18" y="192" width="275" height="54" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="30" y="212" fill="#1e3a8a" font-size="12" font-weight="800">Cấu trúc Tham gia Linh hoạt</text>
+                <text x="30" y="230" fill="#334155" font-size="11">Nhóm 3–4 HS • Hướng CLB hoặc Chính khóa</text>
+              </g>
+
+              <g class="interactive-el" data-tip="Kịch bản điều phối bất định sản sinh theo 3 nhịp: Khơi gợi (Raise) → Duy trì (Maintain) → Thu hẹp có căn cứ (Reduce).">
+                <rect x="18" y="256" width="275" height="54" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="30" y="276" fill="#1e3a8a" font-size="12" font-weight="800">Diễn ngôn Điều phối Bất định</text>
+                <text x="30" y="294" fill="#334155" font-size="11">3 nhịp GV: Khơi gợi → Duy trì → Thu hẹp</text>
+              </g>
+
+              <!-- Column 2 Boxes -->
+              <g class="interactive-el" data-tip="Đo lường tự động từ nhật ký clickstream JSON: tỷ lệ thay đổi từng biến VOTAT và khoảng dừng phản tư chiến lược.">
+                <rect x="352" y="66" width="275" height="54" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="364" y="86" fill="#115e59" font-size="12" font-weight="800">Thực nghiệm Kiểm soát biến (VOTAT)</text>
+                <text x="364" y="104" fill="#334155" font-size="11">Thay từng tham số + Khoảng dừng phản tư</text>
+              </g>
+
+              <g class="interactive-el" data-tip="Chuyển đổi linh hoạt giữa góc nhìn quỹ đạo hạt, histogram, bản đồ nhiệt AQI và đường lý thuyết Markov / Monte Carlo.">
+                <rect x="352" y="130" width="275" height="54" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="364" y="150" fill="#115e59" font-size="12" font-weight="800">Đối chiếu Đa biểu diễn &amp; Mẫu lặp</text>
+                <text x="364" y="168" fill="#334155" font-size="11">Quỹ đạo ↔ Phân bố ↔ Tổ hợp (M=60, 1000)</text>
+              </g>
+
+              <g class="interactive-el" data-tip="Học sinh tranh biện lý do khác biệt giữa dự đoán ban đầu và kết quả mô phỏng để tự tháo gỡ ngộ nhận M1–M6.">
+                <rect x="352" y="194" width="275" height="54" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="364" y="214" fill="#115e59" font-size="12" font-weight="800">Xung đột Nhận thức &amp; Phản biện</text>
+                <text x="364" y="232" fill="#334155" font-size="11">Giải mã chênh lệch dự đoán vs. dữ liệu thực</text>
+              </g>
+
+              <g class="interactive-el" data-tip="Học sinh lập bản đồ nguy cơ PM2.5, đối chiếu ngưỡng QCVN 05:2023 và phản biện giới hạn mô hình 2D.">
+                <rect x="352" y="258" width="275" height="52" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="364" y="278" fill="#115e59" font-size="12" font-weight="800">Kiến tạo Bản đồ Nguy cơ &amp; Lập luận</text>
+                <text x="364" y="295" fill="#334155" font-size="11">Sản phẩm Buổi 6 + Thảo luận giới hạn 2D</text>
+              </g>
+
+              <!-- Column 3 Boxes (5 Outcomes) -->
+              <g font-size="11.8" font-weight="700">
+                <rect x="686" y="60" width="276" height="42" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                <text x="700" y="85" fill="#312e81">① Hiểu tính biến thiên (Phá M1–M4)</text>
+
+                <rect x="686" y="111" width="276" height="42" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                <text x="700" y="136" fill="#312e81">② Hiểu 3 nguồn bất định (Phá M5–M6)</text>
+
+                <rect x="686" y="162" width="276" height="42" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                <text x="700" y="187" fill="#312e81">③ Năng lực mô hình hóa (Model for)</text>
+
+                <rect x="686" y="213" width="276" height="42" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                <text x="700" y="238" fill="#312e81">④ Tư duy tính toán mô phỏng (CT-MS)</text>
+
+                <rect x="686" y="264" width="276" height="46" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                <text x="700" y="285" fill="#312e81">⑤ Giao tiếp rủi ro bằng xác suất</text>
+                <text x="700" y="301" fill="#4f46e5" font-size="10.5" font-weight="500">(Lưu giữ qua Delayed Post-test 4 tuần)</text>
+              </g>
+
+              <!-- Arrows Col 1 -> Col 2 -->
+              <line x1="293" y1="90" x2="348" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="293" y1="155" x2="348" y2="155" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="293" y1="219" x2="348" y2="219" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="293" y1="283" x2="348" y2="283" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+
+              <!-- Arrows Col 2 -> Col 3 -->
+              <line x1="627" y1="90" x2="682" y2="82" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="627" y1="155" x2="682" y2="132" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="627" y1="175" x2="682" y2="183" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="627" y1="220" x2="682" y2="234" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+              <line x1="627" y1="284" x2="682" y2="286" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+
+              <!-- Feedback Loop & 5 Data Sources -->
+              <rect x="18" y="340" width="944" height="74" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <text x="36" y="362" fill="#92400e" font-size="11.8" font-weight="800">TAM GIÁC HÓA 5 NGUỒN DỮ LIỆU &amp; PHÂN TÍCH HỒI CỨU DBR (VÒNG PILOT 1 → HIỆU CHỈNH v2.0 → VÒNG CHÍNH THỨC 2)</text>
+              <g font-size="11" font-weight="600" fill="#78350f">
+                <rect x="36" y="372" width="166" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="119" y="390" text-anchor="middle">1. Test 4 tầng (Pre/Post/DP)</text>
+
+                <rect x="214" y="372" width="176" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="302" y="390" text-anchor="middle">2. Nhật ký Clickstream/VOTAT</text>
+
+                <rect x="402" y="372" width="184" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="494" y="390" text-anchor="middle">3. Hồ sơ POE &amp; Bản đồ nguy cơ</text>
+
+                <rect x="598" y="372" width="166" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="681" y="390" text-anchor="middle">4. Video thảo luận nhóm</text>
+
+                <rect x="776" y="372" width="170" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="861" y="390" text-anchor="middle">5. Phỏng vấn lâm sàng</text>
+              </g>
+
+              <!-- Feedback arrow back to Column 1 -->
+              <path d="M 824,310 L 824,336" stroke="#b45309" stroke-width="2" marker-end="url(#arrLoop)"/>
+              <path d="M 155,340 L 155,314" stroke="#b45309" stroke-width="2" marker-end="url(#arrLoop)"/>
+            </svg>
+          </div>
+          <figcaption class="chart-caption">
+            <strong>Hình 2:</strong> Bản đồ giả thuyết (<em>Conjecture Map</em>) tường minh hóa chuỗi suy luận hai tầng của nghiên cứu DBR: bốn hợp phần thiết kế hiện thân kích hoạt bốn tiến trình trung gian (Giả thuyết thiết kế), qua đó kiến tạo năm năng lực đích (Giả thuyết lý thuyết), được kiểm chứng và hiệu chỉnh qua hai vòng thực nghiệm bằng năm nguồn dữ liệu tam giác hóa.
+          </figcaption>
+        </figure>
+
+        <h4>Hệ thống bốn câu hỏi nghiên cứu (RQ1–RQ4)</h4>
+        <div class="grid-2">
+          <div class="mini-card">
+            <span class="mini-card-tag">RQ1 • Thiết kế học liệu &amp; Tính khả thi</span>
+            <h5>Cấu trúc HLT 6 buổi &amp; Triển khai linh hoạt</h5>
+            <p>Lộ trình học tập giả định (HLT) gồm 6 buổi theo kiến trúc <em>một bối cảnh lõi kèm mô-đun chuyển giao</em> cùng bộ hướng dẫn sử dụng cần được hiệu chỉnh qua các vòng DBR như thế nào để bảo đảm tính phù hợp, tính nhất quán và khả năng triển khai linh hoạt ở trường THPT?</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card-tag">RQ2 • Chuyển đổi khái niệm</span>
+            <h5>Hiểu biết về biến thiên &amp; bất định</h5>
+            <p>Việc tương tác mô phỏng và thảo luận POE tác động như thế nào đến sự suy giảm sáu ngộ nhận cốt lõi (M1–M6) và mức độ phát triển hiểu biết của học sinh về tính biến thiên vi mô–vĩ mô cũng như phân loại các nguồn bất định?</p>
+          </div>
+          <div class="mini-card teal">
+            <span class="mini-card-tag">RQ3 • Tiến trình trung gian</span>
+            <h5>Mô hình hóa &amp; Tư duy tính toán mô phỏng</h5>
+            <p>Học sinh thực thi các chiến lược khám phá trên thiết bị điện tử (kiểm soát từng biến VOTAT, khoảng dừng phản tư chiến lược, chuyển đổi biểu diễn từ quỹ đạo sang phân bố và bản đồ nhiệt) như thế nào trong quá trình xây dựng lập luận khoa học?</p>
+          </div>
+          <div class="mini-card teal">
+            <span class="mini-card-tag">RQ4 • Vận dụng &amp; Điều phối</span>
+            <h5>Giao tiếp rủi ro &amp; Sổ tay điều phối GV</h5>
+            <p>Học sinh vận dụng kết quả tổ hợp Monte Carlo và nhận thức về giới hạn mô hình để lập bản đồ nguy cơ và giao tiếp rủi ro ra sao, đồng thời kịch bản hướng dẫn điều phối bất định sản sinh hỗ trợ giáo viên triển khai hiệu quả ở mức độ nào?</p>
+          </div>
+        </div>
+
+        <h4>Khung đánh giá hình thành hai vòng lặp (Nieveen &amp; Folmer, 2013)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 21%;">Giai đoạn / Vòng lặp DBR</th>
+                <th style="width: 25%;">Kỹ thuật đánh giá hình thành</th>
+                <th style="width: 25%;">Tiêu chí chất lượng trọng tâm</th>
+                <th style="width: 29%;">Đối tượng &amp; Đầu ra quyết định</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pha 1: Phân tích &amp; Khám phá</strong></td>
+                <td>Rà soát lý luận, đối chiếu GDPT 2018, kiểm toán 4 mô phỏng web và tự sàng lọc (<em>Screening</em>).</td>
+                <td><strong>Tính phù hợp</strong> (nhu cầu sư phạm, độ chuẩn xác toán học) &amp; <strong>Tính nhất quán</strong> ban đầu.</td>
+                <td>Nhóm nghiên cứu &amp; 2 giáo viên phổ thông cố vấn. Đầu ra: HLT v1.0, Conjecture Map v1.0, danh mục chỉnh sửa phần mềm trước thử nghiệm.</td>
+              </tr>
+              <tr>
+                <td><strong>Pha 2a: Thẩm định chuyên gia &amp; Tiền thử nghiệm</strong></td>
+                <td>Thẩm định chuyên gia (<em>Expert Appraisal</em>) + Phỏng vấn nói thành lời (<em>Walkthrough / Cognitive Lab</em>).</td>
+                <td><strong>Hiệu lực nội dung</strong> (bài test 4 tầng, phiếu POE, hướng dẫn sử dụng) &amp; <strong>Tính dễ sử dụng</strong> trên thiết bị điện tử.</td>
+                <td>3–5 chuyên gia (Toán ứng dụng, Giáo dục STEM/Vật lí, Tin học) + 4–6 học sinh THPT thử thao tác trực tiếp. Đầu ra: Chốt học liệu &amp; hệ web v1.5.</td>
+              </tr>
+              <tr>
+                <td><strong>Pha 2b: Vòng Pilot 1 (<em>Micro-evaluation</em>)</strong></td>
+                <td>Dạy thử nghiệm trọn bộ 6 buổi trên nhóm nhỏ; phân tích hồi cứu (<em>Retrospective Analysis</em>) giữa HLT dự kiến và thực tế lớp học.</td>
+                <td><strong>Tính khả thi thực tiễn</strong> (thời lượng, nhịp thảo luận, thao tác trên thiết bị) &amp; <strong>Tính hiệu quả kỳ vọng</strong>.</td>
+                <td>1 nhóm 15–20 học sinh THPT. Đầu ra: Hiệu chỉnh phiếu POE, hoàn thiện Sổ tay hướng dẫn sử dụng linh hoạt 2 hướng, đóng băng học liệu &amp; phần mềm v2.0.</td>
+              </tr>
+              <tr>
+                <td><strong>Pha 3: Vòng Chính thức 2 (<em>Field Tryout</em>)</strong></td>
+                <td>Triển khai phiên bản chuẩn hóa v2.0; thu thập đủ 5 nguồn dữ liệu + bài kiểm tra lưu giữ sau 4 tuần (<em>Delayed Post-test</em>).</td>
+                <td><strong>Tính khả thi thực tế</strong> &amp; <strong>Tính hiệu quả thực chứng</strong> (chuyển đổi khái niệm, mô hình hóa, giao tiếp rủi ro).</td>
+                <td>1–2 nhóm/lớp mới gồm 25–40 học sinh THPT (không trùng mẫu Pilot). Đầu ra: Bộ học liệu &amp; hướng dẫn v2.0 + Nguyên tắc thiết kế &amp; Lý thuyết dạy học cục bộ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5.3 -->
+      <section class="section-card" id="sec-5-3">
+        <h3><span>5.3.</span> Khách thể, kiến trúc phân tầng học liệu và hướng dẫn triển khai linh hoạt</h3>
+
+        <h4>Khách thể thực nghiệm và chuẩn mực đạo đức nghiên cứu</h4>
+        <p>
+          Khách thể nghiên cứu là học sinh <strong>lớp 11 và lớp 12</strong> (16–18 tuổi) được chọn có chủ đích với quy mô <strong>15–20 học sinh ở Vòng Pilot 1</strong> và <strong>25–40 học sinh ở Vòng Chính thức 2</strong>, làm việc theo nhóm cộng tác 3–4 học sinh trên máy tính bảng hoặc máy tính cá nhân kết nối ứng dụng web. Vì khách thể dưới 18 tuổi, quy trình nghiên cứu tuân thủ chặt Hướng dẫn đạo đức nghiên cứu giáo dục lần thứ 5 của BERA (2024): (1) thu thập <strong>đồng thuận kép có đầy đủ thông tin</strong> từ phụ huynh/người giám hộ (<em>informed consent</em>) và sự đồng ý tự nguyện từ chính học sinh (<em>assent</em>), trong khi ban giám hiệu chỉ giữ vai trò cấp phép tiếp cận; (2) bảo đảm <strong>quyền rút dữ liệu vô điều kiện</strong> mà không ảnh hưởng đến quyền tham gia học tập hay điểm số môn học; và (3) <strong>ẩn danh hóa toàn bộ dữ liệu</strong> bằng mã định danh giả (như <code>HS01_V2</code>), góc quay video chỉ tập trung vào màn hình thiết bị và bàn làm việc nhóm, lưu trữ bảo mật nội bộ.
+        </p>
+
+        <h4>Kiến trúc "1 Bối cảnh lõi + 1 Mô-đun nâng cao/chuyển giao" (Không yêu cầu lập trình)</h4>
+        <p>
+          Để kiểm soát tải nhận thức ngoại lai và tránh dàn trải bối cảnh trong quỹ thời lượng 6 buổi (90 phút/buổi), học liệu được cấu trúc xoay quanh <strong>một trục bối cảnh lõi thống nhất</strong> — dẫn từ chuyển động hạt vi mô (<code>Cooking.html</code>, <code>Drunk.html</code>) đến bài toán môi trường trọng tâm là <strong>phát tán bụi mịn PM<sub>2.5</sub> tại TP.HCM</strong> (<code>Dust.html</code>) — kết hợp với <strong>mô-đun nâng cao và chuyển giao</strong> về <strong>cháy rừng 2D &amp; 3D</strong> (<code>Fire.html</code>). Học sinh thực hiện toàn bộ nhiệm vụ bằng cách tương tác trực quan với mô phỏng, thu thập số liệu hiển thị và trả lời câu hỏi trên thiết bị điện tử mà không cần viết mã nguồn lập trình.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 12%;">Buổi (90')</th>
+                <th style="width: 16%;">Chủ đề HLT</th>
+                <th style="width: 22%;">Mô phỏng trên thiết bị điện tử</th>
+                <th style="width: 24%;">Mục tiêu toán – khoa học (GDPT 2018)</th>
+                <th style="width: 26%;">Hoạt động tương tác &amp; Sản phẩm học sinh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Buổi 1</strong></td>
+                <td><em>Một hạt đi đâu?</em></td>
+                <td><code>Cooking.html</code> (Nồi nước ↔ Buồng hạt 3D) &amp; <code>Drunk.html</code> (Chế độ 1: 1D/2D, <i>N</i> = 1)</td>
+                <td>Mô hình động học phân tử và chuyển động Brown (Vật lí 12); quỹ đạo ngẫu nhiên rời rạc <i>X</i><sub>t</sub> = Σ<i>ξ</i><sub>k</sub>; phá ngộ nhận M1, M2.</td>
+                <td>Trả lời phiếu dự đoán POE trên thiết bị trước khi bật 3D; so sánh 3 lần chạy liên tiếp với <i>N</i> = 1 cùng tham số để nhận diện ngẫu nhiên nội tại.</td>
+              </tr>
+              <tr>
+                <td><strong>Buổi 2</strong></td>
+                <td><em>Vì sao kết quả khác nhau?</em></td>
+                <td><code>Drunk.html</code> (Chế độ 1: 1D/2D/3D, <i>N</i> = 10–50)</td>
+                <td>Kỳ vọng E[<i>X</i><sub>t</sub>] = 0 so với khoảng cách căn quân phương <i>d</i><sub>RMS</sub>(<i>t</i>) = √<i>t</i>; phương sai và độ lệch chuẩn (Toán 12); định lý Pólya; phá M3, M4.</td>
+                <td>Thí nghiệm kiểm soát từng biến (VOTAT) tăng số bước 100 → 400 để đo tỷ lệ tăng khoảng cách; ghi bảng so sánh biến thiên giữa các nhóm trên phiếu số.</td>
+              </tr>
+              <tr>
+                <td><strong>Buổi 3</strong></td>
+                <td><em>Từ hạt đến phân bố</em></td>
+                <td><code>Drunk.html</code> (Chế độ 2: Đô thị 2D — Quảng trường &amp; Tường chữ U; <i>M</i> = 60 vs. 1.000)</td>
+                <td>Luật số lớn (<i>P̂</i><sub>home</sub>(<i>t</i>) → <i>P</i><sub>home</sub>(<i>t</i>)); phân bố thời gian chạm đích (Histogram); tác động của vật cản và thông tin đường đi (<i>Φ</i><sub>Euc</sub> vs. <i>Φ</i><sub>Geo</sub>).</td>
+                <td>Đối chiếu đường thực nghiệm <i>M</i> = 60 với nút chạy nhanh <i>M</i> = 1.000; khảo sát bẫy chữ U khi đổi từ "đường chim bay" sang "đường vòng"; nộp phiếu phân tích phân bố.</td>
+              </tr>
+              <tr>
+                <td><strong>Buổi 4</strong></td>
+                <td><em>Khuếch tán hình thành thế nào?</em></td>
+                <td>Đối chiếu bản đồ nhiệt từ <code>Drunk.html</code> sang <code>Dust.html</code> (miền thoáng, gió yếu, <i>σ</i> = 0)</td>
+                <td>Cầu nối rời rạc → liên tục (Định luật Fick / PDE); trường nồng độ vĩ mô như giới hạn thống kê của tập hợp hạt vi mô.</td>
+                <td>Dự đoán hình dạng đám mây bụi khi tăng gấp đôi hệ số khuếch tán <i>K</i>; hoàn thành sơ đồ kết nối tầng vi mô – trung gian – vĩ mô trên phiếu điện tử.</td>
+              </tr>
+              <tr>
+                <td><strong>Buổi 5</strong></td>
+                <td><em>Khi môi trường thay đổi &amp; Bất định tham số</em></td>
+                <td><code>Dust.html</code> (<strong>Bối cảnh lõi TP.HCM:</strong> Hẻm phố Quận 1, Cảng Cát Lái, Mưa rào, Xe di động)</td>
+                <td>Đối lưu – khuếch tán – rửa trôi; biên tường bê tông (Neumann) vs. tường cây xanh (Robin, <i>v</i><sub>d</sub><sup>wall</sup>); thí nghiệm nhân tố VIT và cuốn bụi mặt đường; phá M5, M6.</td>
+                <td>Thực nghiệm VOTAT đo đường bão hòa tường cây xanh tại <i>v</i><sub>d</sub><sup>wall</sup> ∈ {0,10; 0,25; 0,80}; phân tích nghịch lý trung bình toàn thành phố (21,71) vs. trạm hẻm Q1 (200,12 µg/m³).</td>
+              </tr>
+              <tr>
+                <td><strong>Buổi 6</strong></td>
+                <td><em>Bản đồ nguy cơ &amp; Ra quyết định</em></td>
+                <td><code>Dust.html</code> (<i>σ</i> &gt; 0, chạy tổ hợp Monte Carlo) + <strong>Chuyển giao ngắn:</strong> <code>Fire.html</code> (KB3: Băng cản 9 m)</td>
+                <td>Xác suất vượt ngưỡng QCVN 05:2023/BTNMT (45 µg/Nm³ từ 01/01/2026); dải phân vị; thất bại của dự báo tất định trước tàn lửa bay; giao tiếp rủi ro.</td>
+                <td>Xây dựng <strong>Bản đồ nguy cơ và Khuyến nghị cộng đồng</strong> (báo cáo rủi ro bằng xác suất vượt ngưỡng, nêu rõ giới hạn mô hình 2D và chuẩn 24 giờ); phản biện nhóm.</td>
+              </tr>
+              <tr>
+                <td><strong>Mở rộng / Chuyển giao</strong></td>
+                <td><em>Dự án nâng cao hệ phi tuyến</em></td>
+                <td><code>Fire.html</code> (trọn bộ 6 kịch bản KB1–KB5: Đồi dốc, Hẻm núi chữ V, Rẽ nhánh tắt lửa <i>M</i><sub>f</sub> = 26% hoặc <i>h</i> = 8)</td>
+                <td>Phi tuyến khuếch tán bức xạ, ngưỡng bén lửa 400 K, rẽ nhánh tắt lửa sớm, cường độ tuyến lửa Byram <i>I</i><sub>B</sub> và tàn lửa bay vượt địa hình.</td>
+                <td>Dành cho lớp nâng cao, nhóm học sinh hoàn thành sớm hoặc phát triển đề tài Nghiên cứu khoa học kỹ thuật học sinh.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Thiết kế học liệu và hướng dẫn sử dụng linh hoạt theo hai hướng của Công văn 3089/BGDĐT-GDTrH</h4>
+        <p>
+          Đề tài định vị sản phẩm sư phạm là <strong>bộ học liệu mô-đun hóa kèm Sổ tay hướng dẫn sử dụng</strong>, cho phép giáo viên và nhà trường chủ động lựa chọn phương thức triển khai phù hợp với kế hoạch giáo dục thực tế theo Công văn 3089/BGDĐT-GDTrH:
+        </p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <span class="mini-card-tag">Hướng triển khai 1 • Ngoại khóa / Chuyên đề</span>
+            <h5>Hoạt động trải nghiệm STEM (CLB STEM / Chuyên đề liên môn)</h5>
+            <p>Thực hiện trọn vẹn chuỗi <strong>6 buổi × 90 phút</strong> theo đúng lộ trình HLT (kèm mô-đun chuyển giao <code>Fire.html</code> ở cuối khóa hoặc mở rộng thành đề tài KHKT). Phù hợp với Câu lạc bộ STEM, hoạt động trải nghiệm hướng nghiệp hoặc chuyên đề học tập liên môn Toán – Vật lí – Tin học.</p>
+          </div>
+          <div class="mini-card teal">
+            <span class="mini-card-tag">Hướng triển khai 2 • Chính khóa GDPT 2018</span>
+            <h5>Bài học STEM chính khóa (Tích hợp phân mảnh vào môn học)</h5>
+            <p>Sổ tay đóng gói từng cặp buổi thành bài học STEM độc lập (2–3 tiết): <em>Vật lí 12</em> dùng <code>Cooking.html</code>; <em>Toán 12</em> dùng <code>Drunk.html</code>; <em>Tin học 12 / STEM liên môn</em> dùng <code>Dust.html</code>. Giáo viên có thể tùy chọn quy đổi điểm Rubric vào cột <strong>đánh giá thường xuyên</strong> theo Điều 6 Thông tư 22/2021/TT-BGDĐT.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.4 -->
+      <section class="section-card" id="sec-5-4">
+        <h3><span>5.4.</span> Hệ thống năm công cụ thu thập dữ liệu tam giác hóa</h3>
+        <p>
+          Nhằm nắm bắt toàn diện cả kết quả lĩnh hội khái niệm lẫn quá trình tương tác thực tế của học sinh trên thiết bị điện tử, nghiên cứu triển khai <strong>tam giác hóa đa phương pháp</strong> gồm năm công cụ bổ trợ nhau:
+        </p>
+
+        <h4>1. Bài kiểm tra chẩn đoán 4 tầng (VDUDT-4T: Pre-test, Post-test và Delayed Post-test)</h4>
+        <p>
+          Để khắc phục nhược điểm đoán mò hoặc chọn đúng đáp án nhưng sai cơ chế của trắc nghiệm thông thường, đề tài xây dựng <strong>Bài kiểm tra chẩn đoán 4 tầng về Biến thiên, Khuếch tán và Bất định (VDUDT-4T)</strong> gồm 12–15 câu hỏi bao phủ đều sáu ngộ nhận M1–M6, theo chuẩn của Caleon &amp; Subramaniam (2010) và Gurel, Eryilmaz &amp; McDermott (2015). Mỗi câu hỏi gồm 4 tầng: <strong>Tầng 1</strong> (dự báo/nhận định hiện tượng), <strong>Tầng 2</strong> (mức tự tin Tầng 1: <em>Chắc chắn / Không chắc chắn</em>), <strong>Tầng 3</strong> (lựa chọn cơ chế giải thích), và <strong>Tầng 4</strong> (mức tự tin Tầng 3). Bài kiểm tra thực hiện ở 3 mốc: <strong>Pre-test</strong> (trước Buổi 1), <strong>Post-test</strong> (sau Buổi 6) và <strong>Delayed Post-test (DP-test)</strong> sau 4 tuần bằng biến thể đồng đẳng bối cảnh (có thể tổ chức linh hoạt trực tuyến có giám sát hoặc bố trí lệch lịch kiểm tra học kỳ/nghỉ hè nhằm bảo đảm tỷ lệ thu hồi mẫu và đo độ bền chuyển đổi khái niệm).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tầng 1 (Nội dung)</th>
+                <th>Tầng 2 (Tự tin T1)</th>
+                <th>Tầng 3 (Lý do)</th>
+                <th>Tầng 4 (Tự tin T3)</th>
+                <th>Phân loại chẩn đoán</th>
+                <th>Ý nghĩa sư phạm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Đúng</td><td>Chắc chắn</td><td>Đúng</td><td>Chắc chắn</td>
+                <td><span class="badge b-ok">Hiểu biết khoa học (SC)</span></td>
+                <td>Nắm vững cơ chế nổi trội/xác suất; đủ nền tảng chuyển giao.</td>
+              </tr>
+              <tr>
+                <td>Đúng</td><td>Chắc chắn</td><td>Sai</td><td>Chắc chắn</td>
+                <td><span class="badge b-medhigh">Dương tính giả (FP)</span></td>
+                <td>Chọn đúng kết quả nhưng dựa trên cơ chế sai (ví dụ: đoán đúng bụi lan ra nhưng tin hạt tự đẩy nhau).</td>
+              </tr>
+              <tr>
+                <td>Sai</td><td>Chắc chắn</td><td>Đúng</td><td>Chắc chắn</td>
+                <td><span class="badge b-med">Âm tính giả (FN)</span></td>
+                <td>Hiểu cơ chế nhưng nhầm đơn vị, đọc lệch trục biểu đồ hoặc sơ suất diễn đạt.</td>
+              </tr>
+              <tr>
+                <td>Sai</td><td>Chắc chắn</td><td>Sai</td><td>Chắc chắn</td>
+                <td><span class="badge b-high">Ngộ nhận bền vững (MSC)</span></td>
+                <td>Niềm tin thay thế sai lệch có hệ thống — mục tiêu trực tiếp của xung đột POE.</td>
+              </tr>
+              <tr>
+                <td colspan="4">Bất kỳ tổ hợp còn lại có ít nhất một tầng chọn <em>Không chắc chắn</em></td>
+                <td><span class="badge b-neutral">Thiếu kiến thức (LK)</span></td>
+                <td>Còn mơ hồ hoặc phỏng đoán; cần bổ sung giàn giáo trực quan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. Nhật ký tương tác mô phỏng trên thiết bị điện tử (Clickstream &amp; VOTAT Analytics)</h4>
+        <p>
+          Do học sinh không lập trình mà khám phá qua giao diện web, dữ liệu quá trình trọng yếu để đo lường tư duy tính toán và thực hành thí nghiệm đến từ <strong>nhật ký tương tác ẩn danh</strong> gắn trực tiếp vào ứng dụng mô phỏng (xuất tệp JSON cục bộ cuối buổi hoặc đồng bộ qua mạng LAN nội bộ). Tham chiếu phương pháp phân tích chuỗi hành vi phòng thí nghiệm ảo của Gobert et al. (2013) và Perez et al. (2017), nghiên cứu trích xuất bốn chỉ báo khách quan:
+        </p>
+        <ul>
+          <li><strong>Tỷ lệ kiểm soát từng biến — VOTAT (<em>Vary-One-Thing-At-A-Time</em>):</strong> Tỷ phần các bước thử liên tiếp mà học sinh chỉ thay đổi đúng một tham số mục tiêu (như giữ cố định gió và địa hình hẻm Quận 1, chỉ thay đổi <i>v</i><sub>d</sub><sup>wall</sup> qua 3 mốc; hoặc giữ cố định <i>β</i>, <i>γ</i> khi đổi <i>Φ</i><sub>Euc</sub> ↔ <i>Φ</i><sub>Geo</sub>).</li>
+          <li><strong>Khoảng dừng phản tư chiến lược (<em>Strategic Pauses</em>):</strong> Tần suất các khoảng dừng có chủ đích ngay sau khi chạy mô phỏng để quan sát biểu đồ hoặc trước khi chỉnh tham số tiếp theo (ngưỡng thời lượng dừng được hiệu chuẩn từ phân bố thực tế của Vòng Pilot 1).</li>
+          <li><strong>Tần suất chuyển tầng và đối chiếu mô hình:</strong> Số lần học sinh chủ động chuyển giữa góc nhìn cá thể và phân bố tập hợp, bật lớp vector gió/bản đồ nhiệt hoặc kích hoạt chạy nhanh tổ hợp Monte Carlo đối chiếu đường lý thuyết.</li>
+          <li><strong>Chỉ số tái lặp khám phá biến thiên:</strong> Số lần lặp lại cùng một cấu hình tham số khi <i>σ</i> &gt; 0 để khảo sát độ phân tán giữa các quỹ đạo.</li>
+        </ul>
+
+        <h4>3, 4 &amp; 5. Hồ sơ POE điện tử, Băng ghi hình lớp học và Phỏng vấn lâm sàng</h4>
+        <ul>
+          <li><strong>Hồ sơ học tập POE điện tử và Sản phẩm Bản đồ nguy cơ:</strong> Gồm 06 Phiếu học tập cấu trúc theo chu trình POE thực hiện trực tiếp trên thiết bị điện tử (ghi nhận phương án dự đoán, lý do giải thích trước khi mở mô phỏng, bảng số liệu đo đạc và kết luận sau quan sát) cùng sản phẩm tổng hợp Buổi 6 là <strong>Báo cáo Bản đồ nguy cơ và Khuyến nghị cộng đồng</strong>.</li>
+          <li><strong>Băng ghi hình thảo luận nhóm và điều phối lớp học:</strong> Áp dụng quy trình chọn lọc sự kiện và phân tích video của Derry et al. (2010), ghi hình 2–3 nhóm tiêu điểm xuyên suốt 6 buổi và các phiên thảo luận toàn lớp nhằm phân tích cách học sinh thương lượng ý nghĩa khi gặp hiện tượng phản trực giác và cách giáo viên vận hành ba nhịp điều phối bất định (<em>Khơi gợi – Duy trì – Thu hẹp</em>).</li>
+          <li><strong>Phỏng vấn lâm sàng kết hợp Nói thành lời (<em>Clinical Interview &amp; Think-Aloud</em>):</strong> Áp dụng phương pháp phỏng vấn lâm sàng (Ginsburg, 1997) kết hợp kỹ thuật nói thành lời (Ericsson &amp; Simon, 1993) trong 15–20 phút sau Buổi 6 với 6–8 học sinh được chọn phân tầng theo mức tiến bộ. Học sinh thao tác trực tiếp trên tình huống mới (tường chữ U ở <code>Drunk.html</code>, trạm Cát Lái ở <code>Dust.html</code> hoặc băng cản lửa ở <code>Fire.html</code>) và diễn giải thành lời cách đánh giá rủi ro.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Câu hỏi nghiên cứu</th>
+                <th class="center">Test 4 tầng (VDUDT-4T)</th>
+                <th class="center">Nhật ký thiết bị (VOTAT/Pause)</th>
+                <th class="center">Hồ sơ POE &amp; Bản đồ nguy cơ</th>
+                <th class="center">Video tương tác nhóm</th>
+                <th class="center">Phỏng vấn lâm sàng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RQ1 (Thiết kế HLT &amp; Tính khả thi linh hoạt)</strong></td>
+                <td class="center">—</td>
+                <td class="center">✓<br/><small>(thời lượng, điểm nghẽn)</small></td>
+                <td class="center">✓<br/><small>(mức hoàn thành)</small></td>
+                <td class="center">✓<br/><small>(nhịp dạy, hỗ trợ GV)</small></td>
+                <td class="center">✓<br/><small>(trải nghiệm, tải nhận thức)</small></td>
+              </tr>
+              <tr>
+                <td><strong>RQ2 (Hiểu biết biến thiên &amp; bất định)</strong></td>
+                <td class="center"><strong>✓ Chủ đạo</strong><br/><small>(SC/MSC, DP-test)</small></td>
+                <td class="center">✓<br/><small>(tái lặp khi <i>σ</i> &gt; 0)</small></td>
+                <td class="center">✓<br/><small>(lập luận POE)</small></td>
+                <td class="center">✓<br/><small>(xung đột nhận thức)</small></td>
+                <td class="center">✓<br/><small>(chuyển đổi bản thể)</small></td>
+              </tr>
+              <tr>
+                <td><strong>RQ3 (Mô hình hóa &amp; CT mô phỏng)</strong></td>
+                <td class="center">✓<br/><small>(đọc hiểu biểu đồ)</small></td>
+                <td class="center"><strong>✓ Chủ đạo</strong><br/><small>(VOTAT, Pause)</small></td>
+                <td class="center">✓<br/><small>(bảng đo độ nhạy)</small></td>
+                <td class="center">✓<br/><small>(thương lượng biểu diễn)</small></td>
+                <td class="center">✓<br/><small>(think-aloud thao tác)</small></td>
+              </tr>
+              <tr>
+                <td><strong>RQ4 (Giao tiếp rủi ro &amp; Điều phối GV)</strong></td>
+                <td class="center">✓<br/><small>(câu hỏi ngưỡng)</small></td>
+                <td class="center">—</td>
+                <td class="center"><strong>✓ Chủ đạo</strong><br/><small>(Bản đồ nguy cơ)</small></td>
+                <td class="center"><strong>✓ Chủ đạo</strong><br/><small>(3 nhịp GV)</small></td>
+                <td class="center">✓<br/><small>(phản biện giới hạn)</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5.5 -->
+      <section class="section-card" id="sec-5-5">
+        <h3><span>5.5.</span> Khung đánh giá năng lực STEM (Rubric 5 tiêu chí × 5 mức độ)</h3>
+        <p>
+          Kế thừa khung 5 tiêu chí tại Mục 3.3.4, bảng Rubric dưới đây được chuẩn hóa cho môi trường <strong>tương tác mô phỏng trên thiết bị điện tử (không yêu cầu lập trình)</strong>, neo vào các khung năng lực quốc tế tương ứng và chỉ định rõ minh chứng hành vi để đảm bảo độ nhất quán khi chấm:
+        </p>
+
+        <div class="table-wrap">
+          <table style="min-width: 960px;">
+            <thead>
+              <tr>
+                <th style="width: 15%;">Tiêu chí &amp; Khung tham chiếu</th>
+                <th style="width: 14%;">Mức 1<br/><small>(Chưa hình thành)</small></th>
+                <th style="width: 14%;">Mức 2<br/><small>(Bước đầu)</small></th>
+                <th style="width: 15%;">Mức 3<br/><small>(Đạt yêu cầu)</small></th>
+                <th style="width: 16%;">Mức 4<br/><small>(Thành thạo)</small></th>
+                <th style="width: 16%;">Mức 5<br/><small>(Xuất sắc)</small></th>
+                <th style="width: 10%;">Minh chứng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Hiểu về tính biến thiên</strong><br/><small>Reading &amp; Shaughnessy (2004); Wilensky &amp; Resnick (1999)</small></td>
+                <td>Cho rằng mọi lần chạy cùng tham số phải giống hệt nhau; quy kết sai khác là lỗi phần mềm (M4).</td>
+                <td>Nhận ra quỹ đạo khác nhau nhưng giải thích cảm tính hoặc quy về yếu tố ngoài mô hình.</td>
+                <td>Giải thích được sự khác biệt giữa các lần thử bằng bản chất ngẫu nhiên của từng bước hoặc va chạm vi mô.</td>
+                <td>Liên kết rõ sự hỗn loạn ở tầng vi mô với quy luật ổn định dần của phân bố vĩ mô (histogram, <i>d</i><sub>RMS</sub>, Luật số lớn khi tăng <i>M</i>).</td>
+                <td>Vận dụng chặt chẽ tín hiệu – nhiễu, độ lệch chuẩn và sự hội tụ mẫu để biện luận giữa đường lý thuyết <i>P</i><sub>home</sub>(<i>t</i>) và mẫu Monte Carlo.</td>
+                <td>Test 4 tầng (M1–M4); Phiếu POE B1–B3; Log tái lặp; Phỏng vấn.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Hiểu về sự bất định</strong><br/><small>Makar &amp; Rubin (2009); van der Bles et al. (2019)</small></td>
+                <td>Coi kết quả mô phỏng là chính xác tuyệt đối 100%; không thấy rủi ro hay giới hạn mô hình.</td>
+                <td>Thừa nhận có sai số nhưng gộp chung mọi nguồn bất định thành nhận định mơ hồ.</td>
+                <td>Đánh giá được độ tin cậy cơ bản của dự báo và chỉ ra ít nhất một yếu tố thực tế mà mô hình bỏ qua.</td>
+                <td>Phân biệt rõ ba nguồn bất định: nội tại (nhiễu <i>σ</i>), tham số (gió, độ ẩm, <i>v</i><sub>d</sub><sup>wall</sup>) và mô hình (xấp xỉ 2D, khuếch tán số, chuẩn 24 giờ).</td>
+                <td>Định lượng bất định trực tiếp (dải phân vị, xác suất vượt ngưỡng) kết hợp đánh giá phê phán bất định gián tiếp về mức tin cậy của chính mô hình.</td>
+                <td>Test 4 tầng (M5–M6); Phiếu B5–B6; Báo cáo nhóm; Phỏng vấn.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Năng lực mô hình hóa</strong><br/><small>Blum &amp; Leiß (2007); Gouvea &amp; Passmore (2017)</small></td>
+                <td>Không kết nối được hiện tượng thực tế với các biến số hay giả định của mô phỏng.</td>
+                <td>Liệt kê được các biến đầu vào rời rạc (gió, nguồn, vật cản) nhưng chưa nối được cơ chế tác động.</td>
+                <td>Ánh xạ bài toán thực tế thành cấu hình mô phỏng hợp lý (đặt nguồn, tòa nhà, trạm đo) và diễn giải đúng tham số.</td>
+                <td>Vận dụng mô phỏng như <em>"Model for"</em>: chủ động kiểm định giả định (Neumann vs. Robin, <i>Φ</i><sub>Euc</sub> vs. <i>Φ</i><sub>Geo</sub>, VIT vs. tái lơ lửng) và đối chiếu thực tiễn.</td>
+                <td>Thiết lập chuỗi thực nghiệm tối ưu, phân tích quan hệ phi tuyến/bão hòa (<i>C</i><sub>canyon</sub>(<i>v</i><sub>d</sub>) hoặc ngưỡng tắt lửa) và đề xuất mở rộng giả định mô hình có căn cứ.</td>
+                <td>Cấu hình kịch bản B3–B6; Phiếu độ nhạy; Báo cáo nhóm.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Tư duy tính toán mô phỏng (CT-MS)</strong><br/><small>Weintrop et al. (2016)</small></td>
+                <td>Thao tác thụ động ("bấm nút – xem hình"), kéo đồng loạt nhiều thanh trượt không chủ đích.</td>
+                <td>Đọc được số liệu hiển thị nhưng lúng túng khi chọn biến cần cố định hay thay đổi để kiểm chứng giả thuyết.</td>
+                <td>Thực hiện đúng chiến lược kiểm soát từng biến (VOTAT) trên thiết bị điện tử và lập bảng số liệu hợp lệ.</td>
+                <td>Phân rã bài toán phức hợp thành các thí nghiệm nhân tố độc lập; khai thác khoảng dừng phản tư và đối chiếu đa biểu diễn (2D/3D, vector gió, histogram).</td>
+                <td>Làm chủ toàn diện kịch bản thử nghiệm tính toán; phát hiện ảnh hưởng của kích thước mẫu (<i>M</i> = 60 vs. 1.000), điều kiện biên và đề xuất kịch bản kiểm chứng mới.</td>
+                <td>Log Clickstream (VOTAT, Pause, chuyển lớp); Video nhóm; Phỏng vấn.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Giao tiếp rủi ro</strong><br/><small>Spiegelhalter et al. (2011); Gigerenzer (2013)</small></td>
+                <td>Đưa ra dự báo khẳng định tuyệt đối cảm tính ("chắc chắn an toàn" hoặc "chắc chắn ô nhiễm").</td>
+                <td>Có cảnh báo rủi ro nhưng mô tả định tính chung chung, thiếu dẫn chứng biểu đồ hay số liệu mô phỏng.</td>
+                <td>Trình bày được bản đồ nguy cơ và đề xuất giải pháp ứng phó (tường cây xanh, dời trạm đo, băng cản lửa) có căn cứ cơ bản.</td>
+                <td>Kết hợp biểu đồ (heatmap, histogram, đồ thị chuỗi thời gian) với ngôn ngữ xác suất hoặc tần suất tự nhiên để truyền đạt rủi ro rõ ràng.</td>
+                <td>Thuyết trình và phản biện sắc bén: diễn giải xác suất vượt ngưỡng (đối chiếu QCVN 05:2023/BTNMT), phân biệt điểm nóng cục bộ với trung bình toàn miền và đề xuất phương án theo kịch bản.</td>
+                <td>Báo cáo Bản đồ nguy cơ &amp; Phiên phản biện nhóm B6.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout teal">
+          <div class="callout-title">Ghi chú sử dụng linh hoạt cho giáo viên phổ thông (Thông tư 22/2021/TT-BGDĐT)</div>
+          <p>
+            Bảng Rubric được công bố công khai cho học sinh ngay đầu khóa học. Trong nghiên cứu thực nghiệm, điểm Rubric được chấm ẩn danh và tách bạch hoàn toàn khỏi điểm sổ học bạ. Khi giáo viên triển khai đại trà ở nhà trường, có thể sử dụng linh hoạt bảng Rubric này để nhận xét định tính (ở CLB STEM) hoặc quy đổi thành điểm <strong>đánh giá thường xuyên</strong> (ở Bài học STEM chính khóa, kết hợp điểm quá trình qua phiếu POE với điểm sản phẩm nhóm và tự đánh giá/đánh giá đồng đẳng).
+          </p>
+        </div>
+      </section>
+
+      <!-- 5.6 -->
+      <section class="section-card" id="sec-5-6">
+        <h3><span>5.6.</span> Chiến lược phân tích dữ liệu và kiểm soát độ tin cậy khoa học</h3>
+
+        <h4>Phân tích định lượng phù hợp với cỡ mẫu lớp học (<i>n</i> = 20–40)</h4>
+        <p>
+          Với quy mô mẫu nhỏ và thang đo thứ bậc/phân loại, nghiên cứu sử dụng tổ hợp bốn kỹ thuật thống kê phi tham số và đo lường chuyển đổi khái niệm chuẩn mực:
+        </p>
+        <ol>
+          <li><strong>Kiểm định dấu hạng Wilcoxon (<em>Wilcoxon Signed-Rank Test</em>) và kích thước hiệu ứng <i>r</i><sub>rb</sub>:</strong> So sánh cặp điểm Pre–Post và Post–Delayed trên tổng điểm Hiểu biết khoa học (SC) và từng tiêu chí Rubric. Kích thước hiệu ứng được báo cáo bằng hệ số tương quan nhị phân hạng bắt cặp <i>r</i><sub>rb</sub> (Kerby, 2014), diễn giải theo ngưỡng quy chuẩn giáo dục khoa học: nhỏ (0,10–0,29), trung bình (0,30–0,49) và lớn (≥ 0,50).</li>
+          <li><strong>Độ tăng chuẩn hóa Hake (<i>g</i>) kết hợp Độ thay đổi chuẩn hóa Marx–Cummings (<i>c</i>):</strong> Đánh giá mức tiến bộ cấp tập thể có kiểm soát điểm nền qua công thức của Hake (1998), đồng thời tính song song độ thay đổi chuẩn hóa cấp cá nhân <i>c</i> ∈ [−1, +1] theo Marx &amp; Cummings (2007) — dùng mẫu số Pre khi Post &lt; Pre — nhằm khắc phục tính bất đối xứng của <i>g</i> ở mức cá thể:</li>
+        </ol>
+
+        <div class="formula-box mono">
+          <span><i>g</i> =</span>
+          <span class="frac">
+            <span class="num"><span class="overline">Post</span> − <span class="overline">Pre</span></span>
+            <span class="den">100% − <span class="overline">Pre</span></span>
+          </span>
+          <span style="color: var(--text-muted); margin: 0 12px;">|</span>
+          <span><i>c</i><sub>i</sub> =</span>
+          <span class="frac">
+            <span class="num">Post<sub>i</sub> − Pre<sub>i</sub></span>
+            <span class="den">100% − Pre<sub>i</sub></span>
+          </span>
+          <small style="color: var(--text-muted);">(khi Post<sub>i</sub> ≥ Pre<sub>i</sub>)</small>
+        </div>
+
+        <ol start="3">
+          <li><strong>Kiểm định McNemar chính xác (<em>Exact McNemar Test</em>):</strong> Thực hiện trên bảng 2×2 bắt cặp cho từng ngộ nhận M1–M6 (chuyển dịch giữa trạng thái <em>Ngộ nhận bền vững MSC</em> và <em>Hiểu biết khoa học SC</em>) để chỉ rõ ngộ nhận nào được phá vỡ hiệu quả và ngộ nhận nào còn kháng cự.</li>
+          <li><strong>Tương quan hạng Spearman (<i>ρ</i>):</strong> Kiểm chứng mối liên hệ giữa các chỉ báo hành vi từ nhật ký thiết bị điện tử (tỷ lệ VOTAT, tần suất khoảng dừng phản tư, số lần đối chiếu Monte Carlo) với độ thay đổi chuẩn hóa <i>c</i> và điểm Rubric, trực tiếp kiểm định <em>Giả thuyết lý thuyết</em> của Conjecture Map.</li>
+        </ol>
+
+        <h4>Phân tích định tính, phân tích hồi cứu và tiêu chuẩn độ tin cậy</h4>
+        <p>
+          Dữ liệu định tính (giải thích lý do POE, báo cáo Bản đồ nguy cơ, bản gỡ băng thảo luận và phỏng vấn lâm sàng) được mã hóa hai chu kỳ (Miles, Huberman &amp; Saldaña, 2020), kết hợp mã hóa diễn dịch (theo các nút Conjecture Map, M1–M6, thực hành CT-MS và 3 nhịp điều phối bất định) với mã hóa quy nạp để phát hiện các chiến lược lập luận nảy sinh mới. Song song, <strong>Phân tích hồi cứu (<em>Retrospective Analysis</em> — Cobb et al., 2003; Gravemeijer, 2004)</strong> đối chiếu quỹ đạo tư duy dự kiến trong HLT với diễn biến thực tế từng buổi để lập cơ sở tường minh cho vòng hiệu chỉnh giữa Pilot 1 và Vòng Chính thức 2.
+        </p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <span class="mini-card-tag">Độ tin cậy nhánh Định lượng</span>
+            <h5>Chuẩn kiểm định VDUDT-4T &amp; Chấm chéo Rubric</h5>
+            <p>Độ tin cậy nội tại tính bằng KR-20 / Cronbach's <i>α</i> (mục tiêu ≥ 0,70), kiểm soát tỷ lệ trung bình FP và FN dưới 10%. Độ đồng thuận liên giám khảo trên 25–30% mẫu chấm độc lập đo bằng <strong>Weighted Kappa bậc hai (<i>κ</i><sub>w</sub> ≥ 0,75)</strong> kèm tỷ lệ đồng thuận trực tiếp và phân bố tần suất điểm nhằm tránh nghịch lý tỷ lệ phổ biến.</p>
+          </div>
+          <div class="mini-card teal">
+            <span class="mini-card-tag">Độ tin cậy nhánh Định tính</span>
+            <h5>Bốn chuẩn tin cậy Lincoln &amp; Guba (1985)</h5>
+            <p><strong>Tính khả tín</strong> (tam giác hóa 5 nguồn dữ liệu &amp; phản biện đồng nghiệp), <strong>Tính có thể chuyển giao</strong> (mô tả dày bối cảnh trường học và năng lực nền), <strong>Tính ổn định</strong> và <strong>Tính có thể xác nhận</strong> (lưu trữ <em>nhật ký kiểm toán thiết kế — audit trail</em> cho mọi chỉnh sửa học liệu và phần mềm qua hai vòng DBR).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PHẦN 6 -->
+      <!-- ===================================================================== -->
+      <div class="part-banner part-6" id="phan-6">
+        <div>
+          <div class="part-num">Phần 6</div>
+          <h2>ĐÓNG GÓP, QUẢN TRỊ RỦI RO VÀ LỘ TRÌNH THỰC HIỆN</h2>
+        </div>
+      </div>
+
+      <!-- 6.1 -->
+      <section class="section-card" id="sec-6-1">
+        <h3><span>6.1.</span> Đóng góp mới của đề tài</h3>
+        <p>
+          Tổng quan các nghiên cứu quốc tế về dạy học bước đi ngẫu nhiên, khuếch tán (Kutzner &amp; Pearson, 2017; Leborán &amp; Rivadulla, 2023) và mô hình hóa phương trình vi phân (Spooner, 2024; Fulford, 2024; Rezaei &amp; Asghary, 2025) cho thấy dù đã có nhiều hoạt động mô phỏng rời rạc (chủ yếu ở bậc đại học), vẫn còn thiếu các nghiên cứu thiết kế và đánh giá thực nghiệm một quỹ đạo học tập STEM tính toán tích hợp dành cho học sinh THPT kết nối liền mạch từ ngẫu nhiên cấp độ hạt, khuếch tán vĩ mô đến dự báo rủi ro dựa trên bất định. Trên khoảng trống đó, đề tài xác lập ba tầng đóng góp mới có cơ sở khoa học rõ ràng:
+        </p>
+        <ol>
+          <li><strong>Đóng góp về lý luận chuyển hóa sư phạm và giáo dục STEM tích hợp:</strong> Xây dựng và kiểm chứng thực nghiệm một <strong>Lý thuyết dạy học cục bộ (<em>Local Instruction Theory</em>)</strong> kèm bộ nguyên tắc thiết kế cho việc sư phạm hóa cầu nối <em>Bước đi ngẫu nhiên → Khuếch tán → Dự báo bất định</em> ở bậc THPT mà không đòi hỏi học sinh viết mã lập trình hay giải phương trình vi phân hình thức. Cách tiếp cận này trực tiếp nâng cao vai trò cốt lõi của Toán học và mô hình hóa dữ liệu trong giáo dục STEM tích hợp (English, 2016).</li>
+          <li><strong>Đóng góp về chuyển dịch nhận thức luận:</strong> Định vị <strong>sự bất định là một đối tượng khoa học trung tâm cần phân loại, định lượng và diễn giải</strong> thay vì "nhiễu cần loại bỏ", qua đó kết nối ba mảng kiến thức vốn giảng dạy tách rời (Xác suất – Thống kê, Vật lí nhiệt/Môi trường và Tư duy tính toán) thành năng lực đọc hiểu và giao tiếp rủi ro cho học sinh phổ thông.</li>
+          <li><strong>Đóng góp về bộ học liệu mở và công cụ ứng dụng linh hoạt tại Việt Nam:</strong> Cung cấp trọn bộ học liệu mô-đun hóa, Sổ tay hướng dẫn sử dụng thích ứng linh hoạt với cả hai hình thức của Công văn 3089/BGDĐT-GDTrH (<em>Hoạt động trải nghiệm/CLB STEM</em> và <em>Bài học STEM chính khóa</em>) cùng hệ sinh thái web mô phỏng chạy trực tiếp trên trình duyệt điện tử (không cần cài đặt, vận hành được trên mạng LAN nội bộ), gắn chặt với địa bàn TP.HCM và quy chuẩn quốc gia <strong>QCVN 05:2023/BTNMT</strong> (ngưỡng PM<sub>2.5</sub> trung bình 24 giờ 45 µg/Nm³ áp dụng từ 01/01/2026).</li>
+        </ol>
+      </section>
+
+      <!-- 6.2 -->
+      <section class="section-card" id="sec-6-2">
+        <h3><span>6.2.</span> Quản trị rủi ro thực hiện</h3>
+        <p>
+          Từ kết quả kiểm toán trực tiếp mã nguồn bốn mô phỏng chính thức (<code>Cooking.html</code>/<code>cooking.js</code>, <code>Drunk.html</code>/<code>drunk.js</code>, <code>Dust.html</code>/<code>dust.js</code>, <code>Fire.html</code>) kết hợp phân tích thực tiễn tổ chức dạy học trên thiết bị điện tử tại trường THPT, biểu đồ kiểm toán dưới đây định vị chính xác mức độ sẵn sàng hiện tại của từng ứng dụng và các hạng mục ưu tiên nâng cấp trong gói kỹ thuật <strong>v1.5</strong> trước Vòng Pilot 1.
+        </p>
+
+        <!-- BIỂU ĐỒ 3: KIỂM TOÁN ĐỘ SẴN SÀNG 4 MÔ PHỎNG (KHÔNG CÓ OIL) -->
+        <figure class="chart-figure">
+          <div class="chart-header">
+            <div class="chart-title">Biểu đồ 3: Ma trận Kiểm toán Độ sẵn sàng Sư phạm &amp; Kỹ thuật của 4 Mô phỏng Chính thức (Hiện trạng v1.0 → Mục tiêu v1.5)</div>
+            <span class="chart-tag">Kiểm toán Mã nguồn</span>
+          </div>
+          <div class="chart-body">
+            <svg viewBox="0 0 980 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Kiểm toán Độ sẵn sàng 4 Mô phỏng">
+              <!-- Legend -->
+              <g font-size="11.5" font-weight="600">
+                <rect x="20" y="10" width="14" height="14" rx="3" fill="#10b981"/>
+                <text x="40" y="21" fill="#334155">Đạt chuẩn (2đ)</text>
+                <rect x="155" y="10" width="14" height="14" rx="3" fill="#f59e0b"/>
+                <text x="175" y="21" fill="#334155">Cần tinh chỉnh (1đ)</text>
+                <rect x="320" y="10" width="14" height="14" rx="3" fill="#f43f5e"/>
+                <text x="340" y="21" fill="#334155">Cần bổ sung gói v1.5 (0đ)</text>
+                <rect x="520" y="10" width="14" height="14" rx="3" fill="#cbd5e1"/>
+                <text x="540" y="21" fill="#64748b">Không áp dụng (N/A)</text>
+              </g>
+
+              <!-- Table Column Headers -->
+              <g font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">
+                <text x="108" y="64" text-anchor="start">MÔ PHỎNG (4 APP)</text>
+                <text x="275" y="56">Giàn giáo ẩn</text>
+                <text x="275" y="70">&amp; Không code</text>
+                <text x="365" y="56">Phiếu dự đoán</text>
+                <text x="365" y="70">POE tích hợp</text>
+                <text x="455" y="56">Đáp án POE</text>
+                <text x="455" y="70">không lệch A</text>
+                <text x="545" y="56">Tổ hợp</text>
+                <text x="545" y="70">Monte Carlo</text>
+                <text x="635" y="56">Ghi nhật ký</text>
+                <text x="635" y="70">VOTAT / JSON</text>
+                <text x="725" y="56">Chế độ nhẹ</text>
+                <text x="725" y="70">&amp; Chạy LAN</text>
+                <text x="872" y="64">TỔNG ĐIỂM SẴN SÀNG</text>
+              </g>
+              <line x1="16" y1="80" x2="964" y2="80" stroke="#cbd5e1" stroke-width="1.5"/>
+
+              <!-- Row 1: Cooking -->
+              <g class="interactive-el" data-tip="Cooking.html (Đun nước 3D): Giàn giáo rất tốt, có phiếu POE 5 câu. Cần xáo trộn đáp án (hiện 4/5 là A) và gắn bộ ghi nhật ký thao tác VOTAT.">
+                <text x="20" y="114" fill="#0f172a" font-size="13" font-weight="800">1. Cooking.html</text>
+                <text x="20" y="130" fill="#64748b" font-size="10.8">Buổi 1 • Nhiệt học 3D</text>
+                <rect x="242" y="96" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
+                <rect x="332" y="96" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu</text>
+                <rect x="422" y="96" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4/5 A</text>
+                <rect x="512" y="96" width="66" height="36" rx="8" fill="#e2e8f0"/><text x="545" y="118" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">N/A</text>
+                <rect x="602" y="96" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="692" y="96" width="66" height="36" rx="8" fill="#f59e0b"/><text x="725" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">WebGL</text>
+                <!-- Bar 5/10 -->
+                <rect x="782" y="104" width="136" height="20" rx="6" fill="#e2e8f0"/>
+                <rect x="782" y="104" width="68" height="20" rx="6" fill="#f59e0b"/>
+                <text x="928" y="119" fill="#0f172a" font-size="12" font-weight="800">50%</text>
+              </g>
+              <line x1="16" y1="145" x2="964" y2="145" stroke="#f1f5f9" stroke-width="1"/>
+
+              <!-- Row 2: Drunk -->
+              <g class="interactive-el" data-tip="Drunk.html (Bước đi ngẫu nhiên): Độ hoàn thiện cao nhất (có sẵn nút Monte Carlo 1.000 hạt đối chiếu Qᵗ, ẩn thông số trong &lt;details&gt;). Cần xáo trộn đáp án POE (5/5 là A) và gắn log VOTAT.">
+                <text x="20" y="179" fill="#0f172a" font-size="13" font-weight="800">2. Drunk.html</text>
+                <text x="20" y="195" fill="#64748b" font-size="10.8">Buổi 1–3 • RW &amp; Markov</text>
+                <rect x="242" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
+                <rect x="332" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu</text>
+                <rect x="422" y="161" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5/5 A</text>
+                <rect x="512" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="545" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1000 hạt</text>
+                <rect x="602" y="161" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="692" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="725" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Nhẹ 2D</text>
+                <!-- Bar 8/12 -->
+                <rect x="782" y="169" width="136" height="20" rx="6" fill="#e2e8f0"/>
+                <rect x="782" y="169" width="91" height="20" rx="6" fill="#10b981"/>
+                <text x="928" y="184" fill="#0f172a" font-size="12" font-weight="800">67%</text>
+              </g>
+              <line x1="16" y1="210" x2="964" y2="210" stroke="#f1f5f9" stroke-width="1"/>
+
+              <!-- Row 3: Dust (CORE) -->
+              <g class="interactive-el" data-tip="Dust.html (BỐI CẢNH LÕI PM2.5 TP.HCM): Bộ giải CFD+SPDE rất chuẩn, có 5 kịch bản TP.HCM và lớp vẽ sông/địa danh offline. Cần ưu tiên gói v1.5: xáo trộn đáp án POE (5/5 A), thêm nút chạy nhanh tổ hợp Monte Carlo tại trạm đo và ghi log VOTAT.">
+                <rect x="14" y="216" width="952" height="58" rx="10" fill="rgba(15,118,110,0.06)"/>
+                <text x="20" y="244" fill="#0f766e" font-size="13" font-weight="800">3. Dust.html ★ LÕI</text>
+                <text x="20" y="260" fill="#0f766e" font-size="10.8" font-weight="600">Buổi 4–6 • PM2.5 TP.HCM</text>
+                <rect x="242" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
+                <rect x="332" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu</text>
+                <rect x="422" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5/5 A</text>
+                <rect x="512" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="545" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="602" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="692" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="725" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Offline OK</text>
+                <!-- Bar 6/12 -->
+                <rect x="782" y="234" width="136" height="20" rx="6" fill="#e2e8f0"/>
+                <rect x="782" y="234" width="68" height="20" rx="6" fill="#2563eb"/>
+                <text x="928" y="249" fill="#0f172a" font-size="12" font-weight="800">50%</text>
+              </g>
+              <line x1="16" y1="278" x2="964" y2="278" stroke="#f1f5f9" stroke-width="1"/>
+
+              <!-- Row 4: Fire (Transfer) -->
+              <g class="interactive-el" data-tip="Fire.html (MÔ-ĐUN CHUYỂN GIAO Cháy rừng): Giàn giáo tốt, có sẵn chế độ Chỉ 2D nhẹ và 6 tình huống mẫu. Cần bổ sung phiếu POE cho KB3 (băng cản lửa 9 m), bộ đếm xác suất vượt băng và log VOTAT.">
+                <text x="20" y="309" fill="#9f1239" font-size="13" font-weight="800">4. Fire.html • CHUYỂN GIAO</text>
+                <text x="20" y="325" fill="#64748b" font-size="10.8">Buổi 6 / Nâng cao • Cháy rừng</text>
+                <rect x="242" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
+                <rect x="332" y="291" width="66" height="36" rx="8" fill="#f43f5e"/><text x="365" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="422" y="291" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Chưa có</text>
+                <rect x="512" y="291" width="66" height="36" rx="8" fill="#f59e0b"/><text x="545" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đếm tàn</text>
+                <rect x="602" y="291" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="692" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="725" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Chỉ 2D</text>
+                <!-- Bar 5/12 -->
+                <rect x="782" y="299" width="136" height="20" rx="6" fill="#e2e8f0"/>
+                <rect x="782" y="299" width="57" height="20" rx="6" fill="#f43f5e"/>
+                <text x="928" y="314" fill="#0f172a" font-size="12" font-weight="800">42%</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="chart-caption">
+            <strong>Hình 3:</strong> Kết quả kiểm toán 4 mô phỏng chính thức (đã loại bỏ mô phỏng Oil). Toàn bộ các ô màu đỏ là danh mục đích của <strong>gói hiệu chỉnh v1.5</strong> trước Vòng Pilot 1: xáo trộn đáp án POE, tích hợp xuất nhật ký VOTAT JSON, thêm tổ hợp Monte Carlo cho <code>Dust.html</code> và phiếu POE + bộ đếm xác suất vượt băng cho <code>Fire.html</code>.
+          </figcaption>
+        </figure>
+
+        <h4>Bảng quản trị bảy rủi ro trọng yếu và phương án phòng ngừa</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 21%;">Rủi ro tiềm ẩn</th>
+                <th style="width: 25%;">Dấu hiệu nhận diện sớm</th>
+                <th class="center" style="width: 12%;">Mức ảnh hưởng</th>
+                <th style="width: 42%;">Biện pháp kiểm soát và phương án xử lý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>R1. Quá tải nhận thức và nặng toán hình thức</strong></td>
+                <td>Học sinh lúng túng trước thuật ngữ mô hình, bỏ trống phần giải thích lý do trong phiếu POE hoặc mất tập trung khi chuyển nhiều bối cảnh.</td>
+                <td class="center"><span class="badge b-high">Rất cao</span></td>
+                <td>Chuyển toàn bộ chứng minh Itô, Fokker–Planck và kiểm chuẩn thuật toán SOR vào phụ lục dành cho giáo viên/nghiên cứu viên; cố định <strong>1 bối cảnh lõi</strong> (PM<sub>2.5</sub> nối từ Brown và Random Walk) trong 6 buổi và tách <code>Fire.html</code> thành mô-đun chuyển giao/nâng cao; giữ nguyên cơ chế ẩn tham số kỹ thuật trong <code>&lt;details&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>R2. Thiên lệch công cụ đo và khoảng trống chức năng phần mềm</strong></td>
+                <td>5/5 câu POE ở <code>drunk.js</code> và <code>dust.js</code> cùng 4/5 câu ở <code>cooking.js</code> đặt đáp án đúng ở phương án A; <code>dust.js</code> chưa có chạy nhanh tổ hợp Monte Carlo; <code>Fire.html</code> chưa có phiếu POE và các ứng dụng chưa xuất nhật ký tương tác.</td>
+                <td class="center"><span class="badge b-high">Rất cao</span></td>
+                <td>Hoàn tất gói hiệu chỉnh kỹ thuật <strong>v1.5</strong> trước Vòng Pilot 1: (i) xáo trộn tự động vị trí đáp án POE; (ii) tích hợp mô-đun ghi nhật ký thao tác (xuất JSON cục bộ hoặc qua máy chủ LAN); (iii) bổ sung chế độ chạy nhanh tổ hợp Monte Carlo tại trạm đo cho <code>dust.js</code> và bộ đếm xác suất vượt băng cản lửa + phiếu POE cho <code>Fire.html</code>; (iv) dọn gọn danh mục trên <code>portal.js</code> tương ứng 4 mô phỏng chính thức.</td>
+              </tr>
+              <tr>
+                <td><strong>R3. Thao tác bấm nút thụ động trên thiết bị điện tử</strong></td>
+                <td>Nhật ký tương tác ghi nhận kéo thanh trượt ngẫu hứng liên tục dưới 2 giây/lần, tỷ lệ VOTAT thấp hoặc trả lời câu hỏi cảm tính không dựa vào bảng số liệu.</td>
+                <td class="center"><span class="badge b-medhigh">Cao</span></td>
+                <td>Bắt buộc hoàn thành bước <strong>Dự đoán kèm lý do</strong> trên phiếu POE điện tử trước khi chạy mô phỏng; thiết kế bảng đo có cấu trúc (3 mốc <i>v</i><sub>d</sub><sup>wall</sup>, so sánh <i>M</i> = 60 với 1.000); khai thác dữ liệu nhật ký Pilot để tinh chỉnh câu hỏi dẫn dắt.</td>
+              </tr>
+              <tr>
+                <td><strong>R4. Đánh đồng biến thiên ngẫu nhiên với lỗi mô hình</strong></td>
+                <td>Học sinh kết luận mô phỏng "bị lỗi" khi hai lần chạy cùng thông số cho đường đồ thị hay nồng độ khác nhau (ngộ nhận M4).</td>
+                <td class="center"><span class="badge b-medhigh">Cao</span></td>
+                <td>Bố trí hoạt động đối chiếu tường minh ở Buổi 1–3: chạy lặp cùng tham số ở <i>N</i> = 1, <i>M</i> = 60 và <i>M</i> = 1.000 trên <code>Drunk.html</code> để quan sát sự ổn định vĩ mô nổi trội, rồi đối chiếu <i>σ</i> = 0 với <i>σ</i> &gt; 0 trên <code>Dust.html</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>R5. Giáo viên áp dụng vội vàng triệt tiêu bất định sản sinh</strong></td>
+                <td>Giáo viên giải thích trước hoặc chốt đáp án đúng ngay khi học sinh tranh cãi, làm gián đoạn quá trình tự khám phá.</td>
+                <td class="center"><span class="badge b-medhigh">TB – Cao</span></td>
+                <td>Biên soạn <strong>Sổ tay hướng dẫn sử dụng &amp; Điều phối bất định</strong> đi kèm kịch bản gợi mở theo 3 nhịp (<em>Khơi gợi – Duy trì – Thu hẹp</em>) và bảng dự đoán các tình huống ngộ nhận thường gặp của học sinh để giáo viên áp dụng linh hoạt.</td>
+              </tr>
+              <tr>
+                <td><strong>R6. Hạn chế hạ tầng thiết bị điện tử và kết nối mạng</strong></td>
+                <td>Máy tính/máy tính bảng cấu hình yếu bị giật khi dựng hình 3D WebGL (<code>Cooking</code>, <code>Fire</code>) hoặc mất Internet khiến bản đồ nền Leaflet (<code>Dust</code>) không tải được.</td>
+                <td class="center"><span class="badge b-med">Trung bình</span></td>
+                <td>Sử dụng chế độ 2D dự phòng nhẹ (<code>Fire.html</code> có sẵn chế độ <em>Chỉ 2D</em>, <code>Dust.html</code> có lớp vẽ sông Sài Gòn/địa danh độc lập khi ngoại tuyến); đóng gói chạy cục bộ qua máy chủ mạng LAN nội bộ (<code>server.py</code> đã có trong dự án) không phụ thuộc đường truyền Internet.</td>
+              </tr>
+              <tr>
+                <td><strong>R7. Cỡ mẫu nhỏ và nhiễu lịch trình đo lưu giữ (DP-test)</strong></td>
+                <td>Cỡ mẫu <i>n</i> = 20–40 hạn chế suy rộng thống kê; mốc đo nhắc lại sau 4 tuần có nguy cơ rơi vào kỳ thi học kỳ hoặc nghỉ hè gây hao hụt mẫu.</td>
+                <td class="center"><span class="badge b-med">Trung bình</span></td>
+                <td>Dùng thống kê phi tham số kèm kích thước hiệu ứng (<i>r</i><sub>rb</sub>, <i>g</i>, <i>c</i>) kết hợp tam giác hóa 5 nguồn bằng chứng quá trình và tránh suy rộng quá phạm vi mẫu; chủ động lên lịch Vòng 2 đầu/giữa học kỳ và chuẩn bị phương án làm <strong>Delayed Post-test</strong> trực tuyến có giám sát để giữ tỷ lệ hoàn thành cao.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6.3 -->
+      <section class="section-card" id="sec-6-3">
+        <h3><span>6.3.</span> Hệ thống sản phẩm dự kiến và chuẩn chất lượng đầu ra</h3>
+        <p>
+          Sản phẩm đầu ra của đề tài được tổ chức thành <strong>năm nhóm đồng bộ</strong>, nhấn mạnh tính sẵn sàng chuyển giao cho nhà giáo dục và giáo viên THPT:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center" style="width: 6%;">STT</th>
+                <th style="width: 24%;">Nhóm sản phẩm dự kiến</th>
+                <th style="width: 42%;">Quy cách chi tiết &amp; Thành phần cấu thành</th>
+                <th style="width: 28%;">Tiêu chí nghiệm thu chất lượng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><strong>1</strong></td>
+                <td><strong>Bộ học liệu STEM &amp; Sổ tay hướng dẫn sử dụng linh hoạt (v2.0)</strong></td>
+                <td>06 giáo án chi tiết (90 phút/buổi), 06 phiếu học tập POE điện tử, 01 mô-đun chuyển giao nâng cao (<code>Fire.html</code>), và <strong>Sổ tay hướng dẫn sử dụng cho giáo viên</strong> thiết kế song song hai kịch bản triển khai (CLB STEM / Chuyên đề liên môn và Bài học STEM chính khóa theo Công văn 3089) kèm kịch bản điều phối bất định.</td>
+                <td>Đạt đồng thuận chuyên gia về tính phù hợp GDPT 2018 và được kiểm chứng tính khả thi thực tiễn qua Vòng Pilot 1.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>2</strong></td>
+                <td><strong>Hệ sinh thái ứng dụng Web mô phỏng tương tác (v2.0)</strong></td>
+                <td>Cổng web mở (<code>index.html</code>, <code>portal.js</code>) tích hợp đồng bộ 04 mô phỏng chuẩn hóa (<code>Cooking</code>, <code>Drunk</code>, <code>Dust</code>, <code>Fire</code>), tối ưu thao tác trên máy tính và máy tính bảng (không cần lập trình, không cần cài đặt, hỗ trợ chạy LAN qua <code>server.py</code>), đã vá vị trí đáp án POE, bổ sung Monte Carlo cho <code>Dust</code>/<code>Fire</code> và bộ xuất nhật ký VOTAT JSON.</td>
+                <td>Chạy mượt ≥ 30 FPS trên thiết bị phổ thông; bảo đảm ổn định CFL và ghi nhận đầy đủ 100% sự kiện tương tác.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>3</strong></td>
+                <td><strong>Bộ công cụ chẩn đoán và Đánh giá năng lực</strong></td>
+                <td>Bài kiểm tra chẩn đoán 4 tầng VDUDT-4T (bộ Pre/Post và biến thể đồng đẳng cho Delayed Post-test kèm bảng quyết định SC/LK/FP/FN/MSC), Rubric 5 tiêu chí × 5 mức độ tương thích Thông tư 22/2021/TT-BGDĐT và kịch bản phỏng vấn lâm sàng.</td>
+                <td>Độ tin cậy nội tại KR-20 / <i>α</i> ≥ 0,70; tỷ lệ FP và FN &lt; 10%; độ đồng thuận chấm Rubric liên giám khảo <i>κ</i><sub>w</sub> ≥ 0,75.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>4</strong></td>
+                <td><strong>Nguyên tắc thiết kế &amp; Lý thuyết dạy học cục bộ</strong></td>
+                <td>Bản đồ giả thuyết (<em>Conjecture Map</em>) sau kiểm chứng thực nghiệm và bộ 5–7 Nguyên tắc thiết kế theo logic <em>CIMO (Context – Intervention – Mechanism – Outcome)</em> cho dạy học STEM dựa trên mô phỏng ngẫu nhiên.</td>
+                <td>Chứng minh được chuỗi liên kết thực nghiệm giữa thiết kế học liệu, hành vi tương tác (VOTAT/POE) và tiến bộ năng lực học sinh.</td>
+              </tr>
+              <tr>
+                <td class="center"><strong>5</strong></td>
+                <td><strong>Báo cáo thực nghiệm sư phạm &amp; Bài báo khoa học</strong></td>
+                <td>Toàn văn báo cáo tổng kết đề tài/seminar, bộ dữ liệu thực nghiệm ẩn danh và 01–02 bản thảo bài báo khoa học gửi tạp chí chuyên ngành giáo dục hoặc hội thảo giáo dục STEM/Toán học.</td>
+                <td>Tuân thủ chuẩn báo cáo nghiên cứu phương pháp hỗn hợp và quy tắc đạo đức BERA (2024).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6.4 -->
+      <section class="section-card" id="sec-6-4">
+        <h3><span>6.4.</span> Lộ trình thực hiện 8 tháng và bốn cổng kiểm soát chất lượng</h3>
+        <p>
+          Kế hoạch thực hiện kéo dài <strong>8 tháng</strong> (phân chia hài hòa giữa 4 tháng thiết kế – chuẩn bị học liệu và 4 tháng thực nghiệm hai vòng DBR – hoàn thiện công bố), gắn với <strong>bốn Cổng kiểm soát chất lượng (<em>Quality Gates</em> QG1–QG4)</strong> nhằm bảo đảm tiến độ và độ tin cậy khoa học:
+        </p>
+
+        <!-- BIỂU ĐỒ 4: BIỂU ĐỒ GANTT 8 THÁNG & 4 CỔNG QG -->
+        <figure class="chart-figure">
+          <div class="chart-header">
+            <div class="chart-title">Biểu đồ 4: Lộ trình Thực hiện DBR 8 Tháng &amp; Bốn Cổng Kiểm soát Chất lượng (QG1–QG4)</div>
+            <span class="chart-tag">Kế hoạch Triển khai</span>
+          </div>
+          <div class="chart-body">
+            <svg viewBox="0 0 980 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Gantt Lộ trình 8 tháng">
+              <!-- Phase background shading -->
+              <rect x="270" y="34" width="340" height="320" fill="rgba(37,99,235,0.04)"/>
+              <rect x="610" y="34" width="340" height="320" fill="rgba(15,118,110,0.04)"/>
+
+              <!-- Top Phase Labels -->
+              <text x="440" y="24" text-anchor="middle" fill="#1e40af" font-size="11.5" font-weight="800">GIAI ĐOẠN I: THIẾT KẾ HỌC LIỆU &amp; THẨM ĐỊNH (THÁNG 1–4)</text>
+              <text x="780" y="24" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="800">GIAI ĐOẠN II: THỰC NGHIỆM 2 VÒNG DBR &amp; CÔNG BỐ (THÁNG 5–8)</text>
+
+              <!-- Month Grid (8 months: 270 to 950 -> 85px per month) -->
+              <g font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">
+                <text x="312.5" y="54">T1</text>
+                <text x="397.5" y="54">T2</text>
+                <text x="482.5" y="54">T3</text>
+                <text x="567.5" y="54">T4</text>
+                <text x="652.5" y="54">T5</text>
+                <text x="737.5" y="54">T6</text>
+                <text x="822.5" y="54">T7</text>
+                <text x="907.5" y="54">T8</text>
+              </g>
+              <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+                <line x1="270" y1="36" x2="270" y2="354"/>
+                <line x1="355" y1="62" x2="355" y2="354"/>
+                <line x1="440" y1="62" x2="440" y2="354"/>
+                <line x1="525" y1="62" x2="525" y2="354"/>
+                <line x1="610" y1="36" x2="610" y2="354" stroke="#94a3b8" stroke-dasharray="none" stroke-width="1.5"/>
+                <line x1="695" y1="62" x2="695" y2="354"/>
+                <line x1="780" y1="62" x2="780" y2="354"/>
+                <line x1="865" y1="62" x2="865" y2="354"/>
+                <line x1="950" y1="36" x2="950" y2="354"/>
+              </g>
+              <line x1="16" y1="64" x2="960" y2="64" stroke="#cbd5e1" stroke-width="1.5"/>
+
+              <!-- Task Labels & Bars -->
+              <g font-size="11.5" font-weight="600" fill="#1e293b">
+                <!-- Row 1 -->
+                <text x="20" y="92">1. Lý luận, Conjecture Map &amp; HLT</text>
+                <g class="interactive-el" data-tip="Tháng 1–2: Chốt khung lý luận, Bản đồ giả thuyết v1.0, cấu trúc 1 bối cảnh lõi + 1 chuyển giao và đặc tả v1.5.">
+                  <rect x="272" y="76" width="166" height="24" rx="6" fill="#2563eb"/>
+                  <text x="355" y="92" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">T1 – T2</text>
+                </g>
+
+                <!-- Row 2 -->
+                <text x="20" y="128">2. Giáo án, Phiếu POE, Sổ tay 2 hướng</text>
+                <g class="interactive-el" data-tip="Tháng 1.5–3: Biên soạn 06 giáo án, 06 phiếu POE điện tử, Sổ tay triển khai linh hoạt 2 hướng Công văn 3089 và bản thảo đề 4 tầng VDUDT-4T.">
+                  <rect x="312" y="112" width="211" height="24" rx="6" fill="#3b82f6"/>
+                  <text x="417" y="128" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">T1.5 – T3</text>
+                </g>
+
+                <!-- Row 3 -->
+                <text x="20" y="164">3. Nâng cấp phần mềm gói v1.5</text>
+                <g class="interactive-el" data-tip="Tháng 2–3.5: Xáo trộn đáp án POE, gắn bộ ghi log VOTAT JSON, thêm Monte Carlo cho Dust.html và phiếu POE/bộ đếm vượt băng cho Fire.html.">
+                  <rect x="355" y="148" width="212" height="24" rx="6" fill="#0284c7"/>
+                  <text x="461" y="164" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Vá v1.5 (Log + MC + POE)</text>
+                </g>
+
+                <!-- Row 4 -->
+                <text x="20" y="200">4. Thẩm định chuyên gia &amp; Lab HS</text>
+                <g class="interactive-el" data-tip="Tháng 3.5–4.5: 3–5 chuyên gia thẩm định nội dung; 4–6 HS thử thao tác think-aloud; hoàn tất đồng thuận đạo đức BERA (2024) và test LAN.">
+                  <rect x="482" y="184" width="168" height="24" rx="6" fill="#6366f1"/>
+                  <text x="566" y="200" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Thẩm định &amp; BERA</text>
+                </g>
+
+                <!-- Row 5 -->
+                <text x="20" y="236">5. Vòng Pilot 1 (15–20 HS) &amp; Hồi cứu</text>
+                <g class="interactive-el" data-tip="Tháng 4.5–6: Dạy thử 6 buổi (3 tuần), phân tích hồi cứu HLT, hiệu chuẩn ngưỡng VOTAT/Pause và đóng băng bản v2.0 tại cuối Tháng 6.">
+                  <rect x="568" y="220" width="210" height="24" rx="6" fill="#0f766e"/>
+                  <text x="673" y="236" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Pilot 1 → Hiệu chỉnh v2.0</text>
+                </g>
+
+                <!-- Row 6 -->
+                <text x="20" y="272">6. Vòng Chính thức 2 (25–40 HS)</text>
+                <g class="interactive-el" data-tip="Tháng 6–7: Thực nghiệm v2.0 trên nhóm/lớp mới (3 tuần), thu đủ 5 kênh dữ liệu và phỏng vấn lâm sàng 6–8 HS.">
+                  <rect x="705" y="256" width="128" height="24" rx="6" fill="#059669"/>
+                  <text x="769" y="272" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Chính thức + PV</text>
+                </g>
+
+                <!-- Row 7 -->
+                <text x="20" y="308">7. Delayed Post-test (+4 tuần)</text>
+                <g class="interactive-el" data-tip="Cuối Tháng 7 – đầu Tháng 8: Đo lưu giữ khái niệm sau 4 tuần bằng biến thể đồng đẳng (linh hoạt trực tuyến có giám sát hoặc khớp lịch học kỳ).">
+                  <rect x="833" y="292" width="52" height="24" rx="6" fill="#d97706"/>
+                  <text x="859" y="308" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">DP-test</text>
+                </g>
+
+                <!-- Row 8 -->
+                <text x="20" y="344">8. Xử lý thống kê, Báo cáo &amp; Bài báo</text>
+                <g class="interactive-el" data-tip="Tháng 7.5–8: Chấm chéo Rubric (κ_w ≥ 0,75), kiểm định Wilcoxon/McNemar/Spearman, hoàn thiện 5 nhóm sản phẩm và bản thảo bài báo khoa học.">
+                  <rect x="822" y="328" width="126" height="24" rx="6" fill="#be123c"/>
+                  <text x="885" y="344" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Phân tích &amp; Công bố</text>
+                </g>
+              </g>
+
+              <!-- Quality Gate Diamonds (Bottom Track) -->
+              <line x1="270" y1="376" x2="950" y2="376" stroke="#94a3b8" stroke-width="2"/>
+
+              <!-- QG1 at End T2 (x=440) -->
+              <g class="interactive-el" data-tip="QG1 (Cuối Tháng 2): Phê duyệt Conjecture Map v1.0, cấu trúc 1 bối cảnh lõi + 1 chuyển giao và đặc tả kỹ thuật v1.5.">
+                <polygon points="440,365 450,376 440,387 430,376" fill="#1e3a8a"/>
+                <text x="440" y="402" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">QG1 (Chốt v1.0)</text>
+              </g>
+
+              <!-- QG2 at End T4 (x=610) -->
+              <g class="interactive-el" data-tip="QG2 (Cuối Tháng 4): Đề VDUDT-4T đạt hiệu lực chuyên gia; web v1.5 chạy ổn định trên LAN; đủ 100% phiếu đồng thuận đạo đức.">
+                <polygon points="610,365 620,376 610,387 600,376" fill="#6366f1"/>
+                <text x="610" y="402" text-anchor="middle" fill="#4338ca" font-size="11" font-weight="800">QG2 (Sẵn sàng Pilot)</text>
+              </g>
+
+              <!-- QG3 at End T6 (x=780) -->
+              <g class="interactive-el" data-tip="QG3 (Cuối Tháng 6 — Code &amp; Material Freeze): Đóng băng hoàn toàn mã nguồn và bộ học liệu v2.0 trước khi triển khai Vòng Chính thức 2.">
+                <polygon points="780,365 790,376 780,387 770,376" fill="#0f766e"/>
+                <text x="780" y="402" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="800">QG3 (Đóng băng v2.0)</text>
+              </g>
+
+              <!-- QG4 at End T8 (x=946) -->
+              <g class="interactive-el" data-tip="QG4 (Cuối Tháng 8): Đạt chuẩn tin cậy (α ≥ 0,70; FP/FN &lt; 10%; κ_w ≥ 0,75) và nghiệm thu trọn vẹn 5 nhóm sản phẩm đầu ra.">
+                <polygon points="946,365 956,376 946,387 936,376" fill="#be123c"/>
+                <text x="928" y="402" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">QG4 (Nghiệm thu)</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="chart-caption">
+            <strong>Hình 4:</strong> Biểu đồ Gantt lộ trình 8 tháng chia hai giai đoạn cân đối, gắn bốn Cổng kiểm soát chất lượng (QG1–QG4) nhằm chặn lỗi kỹ thuật trước khi đưa học liệu vào lớp học và bảo đảm đủ quỹ thời gian cho bài kiểm tra lưu giữ Delayed Post-test.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Giai đoạn</th>
+                <th class="center" style="width: 12%;">Thời gian</th>
+                <th style="width: 40%;">Nội dung triển khai trọng tâm</th>
+                <th style="width: 26%;">Cổng kiểm soát chất lượng (QG)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chặng 1: Phân tích, Thiết kế học liệu &amp; Hiệu chỉnh v1.5</strong></td>
+                <td class="center">Tháng 1 – 3</td>
+                <td>Hoàn thiện khung lý luận, Conjecture Map v1.0, HLT 6 buổi; biên soạn 06 giáo án, phiếu POE điện tử, Sổ tay hướng dẫn linh hoạt 2 hướng và bản thảo đề 4 tầng VDUDT-4T. Chủ động hoàn tất gói nâng cấp kỹ thuật v1.5 (xáo trộn đáp án POE, gắn bộ ghi log VOTAT, bổ sung Monte Carlo cho <code>Dust.html</code> và phiếu POE/bộ đếm vượt băng cho <code>Fire.html</code>, tinh gọn <code>portal.js</code>).</td>
+                <td><strong>QG1 (Cuối Tháng 2):</strong> Phê duyệt Conjecture Map v1.0, cấu trúc 1 bối cảnh lõi + 1 mô-đun chuyển giao và bảng đặc tả kỹ thuật v1.5.</td>
+              </tr>
+              <tr>
+                <td><strong>Chặng 2: Thẩm định chuyên gia &amp; Tiền thử nghiệm</strong></td>
+                <td class="center">Tháng 3,5 – 4,5</td>
+                <td>Gửi bộ đề VDUDT-4T, Rubric và bộ học liệu cho 3–5 chuyên gia thẩm định nội dung; tổ chức phòng lab nhận thức (<em>think-aloud</em>) với 4–6 học sinh THPT trên thiết bị điện tử; hoàn tất hồ sơ đồng thuận đạo đức BERA (2024) và chạy thử hạ tầng mạng LAN.</td>
+                <td><strong>QG2 (Cuối Tháng 4):</strong> Đề chẩn đoán đạt hiệu lực nội dung chuyên gia; hệ web v1.5 chạy ổn định ngoại tuyến qua mạng LAN; đủ 100% phiếu đồng thuận đạo đức.</td>
+              </tr>
+              <tr>
+                <td><strong>Chặng 3: Vòng Pilot 1 &amp; Đóng băng phiên bản v2.0</strong></td>
+                <td class="center">Tháng 4,5 – 6</td>
+                <td>Triển khai thử nghiệm trọn 6 buổi trên 15–20 học sinh (2 buổi/tuần trong 3 tuần); thu thập đủ 5 nguồn dữ liệu, hiệu chuẩn ngưỡng phân tích VOTAT/Pause và thực hiện <em>Phân tích hồi cứu</em> để hiệu chỉnh dứt điểm phiếu POE, Sổ tay giáo viên và phần mềm sang phiên bản v2.0.</td>
+                <td><strong>QG3 (Cuối Tháng 6 — Freeze):</strong> Đóng băng hoàn toàn mã nguồn và học liệu v2.0 trước khi triển khai vòng chính thức.</td>
+              </tr>
+              <tr>
+                <td><strong>Chặng 4: Vòng Chính thức 2, DP-test &amp; Công bố</strong></td>
+                <td class="center">Tháng 6 – 8</td>
+                <td>Thực nghiệm chính thức phiên bản v2.0 trên 25–40 học sinh mới (3 tuần); thực hiện phỏng vấn lâm sàng 6–8 học sinh; tổ chức bài đo lưu giữ <strong>Delayed Post-test</strong> sau 4 tuần (bố trí linh hoạt trực tuyến có giám sát hoặc khớp lịch học kỳ); chấm chéo Rubric (<i>κ</i><sub>w</sub>), xử lý thống kê phi tham số + mã hóa định tính, viết báo cáo tổng kết và bài báo khoa học.</td>
+                <td><strong>QG4 (Cuối Tháng 8):</strong> Đạt các ngưỡng tin cậy (<i>α</i> ≥ 0,70, FP/FN &lt; 10%, <i>κ</i><sub>w</sub> ≥ 0,75) và nghiệm thu đủ 5 nhóm sản phẩm đầu ra.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section class="section-card" id="sec-refs">
+        <h3><span>Tài liệu tham khảo</span> bổ sung cho Phần 5 và Phần 6</h3>
+        <ul class="ref-list">
+          <li>BERA. (2024). <em>Ethical Guidelines for Educational Research</em> (5th ed.). British Educational Research Association.</li>
+          <li>Blum, W., &amp; Leiß, D. (2007). How do students and teachers deal with modelling problems? Trong C. Haines et al. (Chủ biên), <em>Mathematical Modelling: Education, Engineering and Economics</em> (tr. 222–231). Horwood.</li>
+          <li>Bộ Giáo dục và Đào tạo. (2020). <em>Công văn số 3089/BGDĐT-GDTrH về việc triển khai thực hiện giáo dục STEM trong giáo dục trung học</em>.</li>
+          <li>Bộ Giáo dục và Đào tạo. (2021). <em>Thông tư số 22/2021/TT-BGDĐT quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông</em>.</li>
+          <li>Bộ Tài nguyên và Môi trường. (2023). <em>QCVN 05:2023/BTNMT — Quy chuẩn kỹ thuật quốc gia về chất lượng không khí xung quanh</em> (ban hành kèm Thông tư 01/2023/TT-BTNMT).</li>
+          <li>Caleon, I. S., &amp; Subramaniam, R. (2010). Do students know what they know and what they don't know? Using a four-tier diagnostic test to assess the nature of students' alternative conceptions. <em>Research in Science Education</em>, 40(3), 313–337.</li>
+          <li>Chen, Y.-C. (2022). Epistemic uncertainty and the support of productive struggle during scientific modeling for knowledge co-development. <em>Journal of Research in Science Teaching</em>, 59(3), 383–422.</li>
+          <li>Chen, Y.-C., &amp; Techawitthayachinda, R. (2021). Developing deep learning in science classrooms: Tactics to manage epistemic uncertainty during whole-class discussion. <em>Journal of Research in Science Teaching</em>, 58(8), 1083–1116.</li>
+          <li>Chevallard, Y., &amp; Bosch, M. (2014). Didactic transposition in mathematics education. Trong S. Lerman (Chủ biên), <em>Encyclopedia of Mathematics Education</em> (tr. 170–174). Springer.</li>
+          <li>Chi, M. T. H. (2005). Commonsense conceptions of emergent processes: Why some misconceptions are robust. <em>Journal of the Learning Sciences</em>, 14(2), 161–199.</li>
+          <li>Cobb, P., Confrey, J., diSessa, A., Lehrer, R., &amp; Schauble, L. (2003). Design experiments in educational research. <em>Educational Researcher</em>, 32(1), 9–13.</li>
+          <li>Creswell, J. W., &amp; Plano Clark, V. L. (2018). <em>Designing and Conducting Mixed Methods Research</em> (3rd ed.). SAGE.</li>
+          <li>Derry, S. J., Pea, R. D., Barron, B., Engle, R. A., Erickson, F., Goldman, R., ... &amp; Sherin, B. L. (2010). Conducting video research in the learning sciences. <em>Journal of the Learning Sciences</em>, 19(1), 3–53.</li>
+          <li>English, L. D. (2016). STEM education K–12: Perspectives on integration. <em>International Journal of STEM Education</em>, 3(1), 3.</li>
+          <li>Ericsson, K. A., &amp; Simon, H. A. (1993). <em>Protocol Analysis: Verbal Reports as Data</em> (Rev. ed.). MIT Press.</li>
+          <li>Garvin-Doxas, K., &amp; Klymkowsky, M. W. (2008). Understanding randomness and its impact on student learning: Lessons learned from building the Biology Concept Inventory (BCI). <em>CBE—Life Sciences Education</em>, 7(2), 227–233.</li>
+          <li>Gigerenzer, G. (2013). <em>Risk Savvy: How to Make Good Decisions</em>. Viking.</li>
+          <li>Ginsburg, H. P. (1997). <em>Entering the Child's Mind: The Clinical Interview in Psychological Research and Practice</em>. Cambridge University Press.</li>
+          <li>Gobert, J. D., Sao Pedro, M., Raziuddin, J., &amp; Baker, R. S. (2013). From log files to assessment metrics: Measuring students' science inquiry skills using educational data mining. <em>Journal of the Learning Sciences</em>, 22(4), 521–563.</li>
+          <li>Gouvea, J., &amp; Passmore, C. (2017). 'Models of' versus 'Models for': Toward an agent-based conception of modeling in the science classroom. <em>Science &amp; Education</em>, 26(1–2), 49–63.</li>
+          <li>Gravemeijer, K. (2004). Local instruction theories as means of support for teachers in reform mathematics education. <em>Mathematical Thinking and Learning</em>, 6(2), 105–128.</li>
+          <li>Gurel, D. K., Eryilmaz, A., &amp; McDermott, L. C. (2015). A review and comparison of diagnostic instruments to identify students' misconceptions in science. <em>Eurasia Journal of Mathematics, Science and Technology Education</em>, 11(5), 989–1008.</li>
+          <li>Hake, R. R. (1998). Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses. <em>American Journal of Physics</em>, 66(1), 64–74.</li>
+          <li>Kerby, D. S. (2014). The simple difference formula: An approach to teaching nonparametric correlation. <em>Comprehensive Psychology</em>, 3, Article 1.</li>
+          <li>Kutzner, M., &amp; Pearson, B. (2017). A student diffusion activity. <em>The Physics Teacher</em>, 55(2), 109–111.</li>
+          <li>Leborán, V., &amp; Rivadulla, F. (2023). Interactive learning of diffusion and the diffusion equation with mathematical software. <em>Journal of Chemical Education</em>, 100(11), 4525–4529.</li>
+          <li>Lincoln, Y. S., &amp; Guba, E. G. (1985). <em>Naturalistic Inquiry</em>. SAGE.</li>
+          <li>Makar, K., &amp; Rubin, A. (2009). A framework for thinking about informal statistical inference. <em>Statistics Education Research Journal</em>, 8(1), 82–105.</li>
+          <li>Manz, E. (2018). Designing for and analyzing productive uncertainty in science investigations. <em>Science Education</em>, 102(4), 771–795.</li>
+          <li>Marx, J. D., &amp; Cummings, K. (2007). Normalized change. <em>American Journal of Physics</em>, 75(1), 87–91.</li>
+          <li>McKenney, S., &amp; Reeves, T. C. (2019). <em>Conducting Educational Design Research</em> (2nd ed.). Routledge.</li>
+          <li>Meir, E., Perry, J., Stal, D., Maruca, S., &amp; Klopfer, E. (2005). How effective are simulated molecular-level experiments for teaching diffusion and osmosis? <em>Cell Biology Education</em>, 4(3), 235–248.</li>
+          <li>Miles, M. B., Huberman, A. M., &amp; Saldaña, J. (2020). <em>Qualitative Data Analysis: A Methods Sourcebook</em> (4th ed.). SAGE.</li>
+          <li>Nieveen, N., &amp; Folmer, E. (2013). Formative evaluation in educational design research. Trong T. Plomp &amp; N. Nieveen (Chủ biên), <em>Educational Design Research – Part A</em> (tr. 152–169). SLO.</li>
+          <li>Odom, A. L., &amp; Barrow, L. H. (1995). Development and application of a two-tier diagnostic test measuring college biology students' understanding of diffusion and osmosis after a course of instruction. <em>Journal of Research in Science Teaching</em>, 32(1), 45–61.</li>
+          <li>Perez, S., Massey-Allard, J., Butler, D., Ives, J., Bonn, D., Yee, N., &amp; Roll, I. (2017). Identifying productive inquiry in virtual labs using sequence mining. <em>Artificial Intelligence in Education (AIED 2017)</em>, 287–298.</li>
+          <li>Podolefsky, N. S., Perkins, K. K., &amp; Adams, W. K. (2010). Factors promoting engaged exploration with computer simulations. <em>Physical Review Special Topics – Physics Education Research</em>, 6(2), 020117.</li>
+          <li>Reading, C., &amp; Shaughnessy, J. M. (2004). Reasoning about variation. Trong D. Ben-Zvi &amp; J. Garfield (Chủ biên), <em>The Challenge of Developing Statistical Literacy, Reasoning and Thinking</em> (tr. 201–226). Springer.</li>
+          <li>Rezaei, J., &amp; Asghary, N. (2025). Teaching differential equations through a mathematical modelling approach. <em>International Journal of Mathematical Education in Science and Technology</em>, 56(5), 899–919.</li>
+          <li>Rutten, N., van Joolingen, W. R., &amp; van der Veen, J. T. (2012). The learning effects of computer simulations in science education. <em>Computers &amp; Education</em>, 58(1), 136–153.</li>
+          <li>Sandoval, W. (2014). Conjecture mapping: An approach to systematic educational design research. <em>Journal of the Learning Sciences</em>, 23(1), 18–36.</li>
+          <li>Smetana, L. K., &amp; Bell, R. L. (2012). Computer simulations to support science instruction and learning: A critical review of the literature. <em>International Journal of Science Education</em>, 34(9), 1337–1370.</li>
+          <li>Spiegelhalter, D., Pearson, M., &amp; Short, I. (2011). Visualizing uncertainty about the future. <em>Science</em>, 333(6048), 1393–1400.</li>
+          <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. <em>Educational Psychology Review</em>, 31(2), 261–292.</li>
+          <li>Tobler, S., Köhler, K., Sinha, T., Hafen, E., &amp; Kapur, M. (2023). Understanding randomness on a molecular level: A diagnostic tool. <em>CBE—Life Sciences Education</em>, 22(2), ar17.</li>
+          <li>van der Bles, A. M., van der Linden, S., Freeman, A. L. J., Mitchell, J., Galvao, A. B., Zaval, L., &amp; Spiegelhalter, D. J. (2019). Communicating uncertainty about facts, numbers and science. <em>Royal Society Open Science</em>, 6(5), 181870.</li>
+          <li>Weintrop, D., Beheshti, E., Horn, M., Orton, K., Jona, K., Trouille, L., &amp; Wilensky, U. (2016). Defining computational thinking for mathematics and science classrooms. <em>Journal of Science Education and Technology</em>, 25(1), 127–147.</li>
+          <li>White, R., &amp; Gunstone, R. (1992). <em>Probing Understanding</em>. Falmer Press.</li>
+          <li>Wilensky, U., &amp; Resnick, M. (1999). Thinking in levels: A dynamic systems approach to making sense of the world. <em>Journal of Science Education and Technology</em>, 8(1), 3–19.</li>
+        </ul>
+      </section>
+
+      <footer class="report-footer">
+        Báo cáo Seminar STEM Tính toán: Từ Bước Đi Ngẫu Nhiên Đến Khuếch Tán Ngẫu Nhiên — Phần 5 &amp; Phần 6 • Tối ưu xem trực tiếp, ngoại tuyến và in PDF.
+      </footer>
+    </main>
+  </div>
+
+  <div class="svg-tooltip" id="svgTooltip"></div>
+
+  <script>
+    // Dark / Light mode toggle
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      const btn = document.getElementById('btnTheme');
+      btn.textContent = next === 'dark' ? '☀️ Giao diện sáng' : '🌙 Giao diện tối';
+    }
+
+    // Interactive hover tooltip for SVG diagrams
+    const tooltip = document.getElementById('svgTooltip');
+    document.querySelectorAll('.interactive-el').forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        const txt = el.getAttribute('data-tip');
+        if (!txt) return;
+        tooltip.textContent = txt;
+        tooltip.classList.add('show');
+      });
+      el.addEventListener('mousemove', (e) => {
+        const pad = 14;
+        let x = e.clientX + pad;
+        let y = e.clientY + pad;
+        if (x + 290 > window.innerWidth) x = e.clientX - 290;
+        if (y + 110 > window.innerHeight) y = e.clientY - 100;
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+      });
+      el.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('show');
+      });
+    });
+
+    // Scroll spy for sidebar TOC
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    const sections = tocLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-18% 0px -70% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>

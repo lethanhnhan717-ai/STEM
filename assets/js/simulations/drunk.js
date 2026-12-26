@@ -305,6 +305,10 @@ function resetSimulation() {
     generateWalks();
     state.currentStep = 0;
     renderStep();
+    if (typeof quizSubmitted !== 'undefined' && !quizSubmitted && Object.keys(userAnswers).length === 0) {
+        shuffleQuizQuestions();
+        renderQuizCards();
+    }
 }
 
 // --- Lắng nghe Sự kiện UI (Chế độ 1) ---
@@ -1711,6 +1715,10 @@ function pauseUrbanSim() {
 
 function resetUrbanSim() {
     rebuildUrbanModelAndReset(null);
+    if (!quizSubmitted && Object.keys(userAnswers).length === 0) {
+        shuffleQuizQuestions();
+        renderQuizCards();
+    }
 }
 
 function runFastMonteCarlo1000() {
@@ -2002,6 +2010,32 @@ let userNotes = {};
 let quizSubmitted = false;
 let toastTimer = null;
 
+function shuffleQuizQuestions() {
+    quizQuestions.forEach((q) => {
+        if (!q._baseOptions) {
+            q._baseOptions = q.options.slice();
+            q._baseCorrect = q.correct;
+        }
+    });
+
+    for (let attempt = 0; attempt < 24; attempt++) {
+        const counts = [0, 0, 0, 0];
+        quizQuestions.forEach((q) => {
+            const indices = [0, 1, 2, 3];
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = indices[i];
+                indices[i] = indices[j];
+                indices[j] = tmp;
+            }
+            q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
+            q.correct = indices.indexOf(q._baseCorrect);
+            counts[q.correct]++;
+        });
+        if (Math.max(...counts) <= 2) break;
+    }
+}
+
 function showToast(msg) {
     let toast = document.getElementById('appToast');
     if (!toast) {
@@ -2191,6 +2225,7 @@ function resetQuiz() {
     userAnswers = {};
     userNotes = {};
     quizSubmitted = false;
+    shuffleQuizQuestions();
 
     const scoreBanner = document.getElementById('quizScoreBanner');
     if (scoreBanner) {
@@ -2226,6 +2261,7 @@ function startSimFromQuiz() {
 
 // Khởi tạo lần đầu
 window.onload = () => {
+    shuffleQuizQuestions();
     renderQuizCards();
     resetSimulation();
 
