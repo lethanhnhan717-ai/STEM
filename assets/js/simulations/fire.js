@@ -750,7 +750,47 @@ function updateDiagnostics() {
 /* ============================================================================
  * 6. CỌ TƯƠNG TÁC (CHÂM LỬA, ĐƯỜNG BĂNG CẢN LỬA, PHUN NƯỚC, RỪNG) & KỊCH BẢN
  * ============================================================================ */
+let activeFirePresetKey = 'kb2';
+const brushTouchStamp = new Int32Array(NCELL);
+let currentStrokeId = 0;
+let currentStrokeCells = 0;
+let strokeStartCell = null;
+let strokeLastCell = null;
+
+function beginFireBrushStroke(ix, iy) {
+  currentStrokeId += 1;
+  currentStrokeCells = 0;
+  strokeStartCell = ix !== undefined ? [ix, iy] : null;
+  strokeLastCell = strokeStartCell;
+}
+
+function endFireBrushStroke(surface) {
+  if (currentStrokeId === 0) return;
+  const touched = currentStrokeCells;
+  const startPt = strokeStartCell;
+  const endPt = strokeLastCell;
+  currentStrokeId = 0;
+  currentStrokeCells = 0;
+  strokeStartCell = null;
+  strokeLastCell = null;
+
+  if (touched > 0 && window.StemLogger) {
+    window.StemLogger.logEvent('map_edit', 'brush_' + state.tool, null, touched, {
+      tool: state.tool,
+      radius_m: state.brushRadius,
+      changed_cells: touched,
+      surface: surface || '2d',
+      start_cell: startPt,
+      end_cell: endPt
+    });
+  }
+}
+
 function applyBrush(cx, cy, tool, radius) {
+  if (currentStrokeId > 0) {
+    if (!strokeStartCell) strokeStartCell = [cx, cy];
+    strokeLastCell = [cx, cy];
+  }
   const r2 = radius * radius;
   const rInt = Math.ceil(radius + 2);
   let modifiedMask = false;
@@ -763,22 +803,34 @@ function applyBrush(cx, cy, tool, radius) {
       if (ix < 0 || ix >= NX) continue;
       const d2 = dx * dx + dy * dy;
       const k = iy * NX + ix;
+      let cellAffected = false;
 
       if (tool === 'ignite') {
         const addT = 460.0 * Math.exp(-d2 / Math.max(4, r2 * 0.45));
-        if (addT > 5) theta[k] = Math.min(1800, theta[k] + addT);
+        if (addT > 5) {
+          theta[k] = Math.min(1800, theta[k] + addT);
+          cellAffected = true;
+        }
       } else if (tool === 'firebreak' && d2 <= r2) {
         Y[k] = 0;
         Y0[k] = 0;
         theta[k] *= 0.6;
         modifiedMask = true;
+        cellAffected = true;
       } else if (tool === 'water' && d2 <= r2) {
         const w = Math.exp(-d2 / (r2 * 0.7));
         theta[k] *= (1.0 - 0.85 * w);
+        cellAffected = true;
       } else if (tool === 'forest' && d2 <= r2) {
         Y[k] = 1.0;
         Y0[k] = 1.0;
         modifiedMask = true;
+        cellAffected = true;
+      }
+
+      if (cellAffected && currentStrokeId > 0 && brushTouchStamp[k] !== currentStrokeId) {
+        brushTouchStamp[k] = currentStrokeId;
+        currentStrokeCells += 1;
       }
     }
   }
@@ -817,7 +869,7 @@ function addFirebreakStrip(x1, x2, y1 = 0, y2 = LY) {
   }
 }
 
-function resetSimulation() {
+function resetSimulation(silentLog = false) {
   state.simTime = 0;
   state.stepCount = 0;
   state.embersLaunched = 0;
@@ -856,21 +908,31 @@ function resetSimulation() {
   if (typeof fireQuizSubmitted !== 'undefined' && !fireQuizSubmitted && Object.keys(fireQuizAnswers).length === 0) {
     shuffleFireQuizQuestions();
     renderFireQuiz();
+    if (window.StemLogger) window.StemLogger.syncQuizStructure(fireQuizQuestions);
+  }
+  if (!silentLog && window.StemLogger) {
+    window.StemLogger.logEvent('sim_reset', 'fire_domain', 'running_or_burned', 'initial');
   }
 }
 
-function applyPreset(key) {
+function applyPreset(key, isInitialLoad = false) {
   const preset = PRESETS[key];
   if (!preset) return;
+  const prevKey = activeFirePresetKey;
+  activeFirePresetKey = key;
   if (typeof currentFireTab !== 'undefined' && currentFireTab === 'quiz') {
     window.switchFireTab('sim');
   }
   Object.assign(state, preset);
   syncInputsFromState();
+  if (typeof syncAllStemRanges === 'function') syncAllStemRanges();
   document.querySelectorAll('.preset-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.preset === key);
   });
-  resetSimulation();
+  resetSimulation(true);
+  if (!isInitialLoad && window.StemLogger) {
+    window.StemLogger.logEvent('preset_load', 'fire_scenario', prevKey, key);
+  }
 }
 
 /* ============================================================================
@@ -1737,6 +1799,7 @@ function setup3DPainting(domEl) {
     if (e.shiftKey && e.button === 0) {
       painting3D = true;
       controls.enabled = false;
+      beginFireBrushStroke();
       hitAndPaint(e);
     }
   });
@@ -1747,6 +1810,7 @@ function setup3DPainting(domEl) {
     if (painting3D) {
       painting3D = false;
       controls.enabled = true;
+      endFireBrushStroke('3d');
     }
   });
 }
@@ -2022,26 +2086,39 @@ function resizeCanvases() {
   }
 }
 
-function toggleSimulationPlay() {
+function toggleSimulationPlay(fromUser = false) {
   const btnPlay = document.getElementById('btnPlay');
   const badge = document.getElementById('statusBadge');
+  const prev = state.running;
   state.running = !state.running;
   btnPlay.textContent = state.running ? 'Tạm dừng' : 'Tiếp tục';
   badge.textContent = state.running ? 'Đang chạy' : 'Tạm dừng';
   badge.className = state.running ? 'status-running' : 'status-paused';
+
+  if (fromUser && window.StemLogger) {
+    window.StemLogger.logEvent(state.running ? 'sim_run' : 'sim_pause', 'fire_spde', prev, state.running);
+  }
 }
 
 function stepSimulationOnce() {
-  if (state.running) toggleSimulationPlay();
+  const prevTime = Number(state.simTime.toFixed(3));
+  if (state.running) toggleSimulationPlay(false);
   stepSPDE(DT_BASE);
   updateDiagnostics();
   updateTelemetryUI();
   render2D();
   render3D(0.03);
   renderCharts();
+  if (window.StemLogger) {
+    window.StemLogger.logEvent('sim_run', 'fire_single_step', prevTime, Number(state.simTime.toFixed(3)), {
+      dt_s: DT_BASE
+    });
+  }
 }
 
 function setViewMode(mode) {
+  if (state.viewMode === mode) return;
+  const prev = state.viewMode;
   state.viewMode = mode;
   document.querySelectorAll('[data-view]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === mode);
@@ -2051,6 +2128,9 @@ function setViewMode(mode) {
   if (mode === '2d') vp.classList.add('mode-2d');
   if (mode === '3d') vp.classList.add('mode-3d');
   requestAnimationFrame(resizeCanvases);
+  if (window.StemLogger) {
+    window.StemLogger.logEvent('view_switch', 'viewport_layout', prev, mode);
+  }
 }
 
 function selectTool(tool) {
@@ -2062,9 +2142,9 @@ function selectTool(tool) {
 }
 
 function bindUI() {
-  document.getElementById('btnPlay').addEventListener('click', toggleSimulationPlay);
+  document.getElementById('btnPlay').addEventListener('click', () => toggleSimulationPlay(true));
   document.getElementById('btnStep').addEventListener('click', stepSimulationOnce);
-  document.getElementById('btnReset').addEventListener('click', resetSimulation);
+  document.getElementById('btnReset').addEventListener('click', () => resetSimulation(false));
 
   document.querySelectorAll('[data-view]').forEach((btn) => {
     btn.addEventListener('click', () => setViewMode(btn.dataset.view));
@@ -2087,11 +2167,15 @@ function bindUI() {
     document.getElementById('valBrush').textContent = `${state.brushRadius} m`;
   });
   document.getElementById('selTerrain').addEventListener('change', (e) => {
+    const prev = state.terrainType;
     state.terrainType = e.target.value;
     buildTerrain(state.terrainType);
     if (threeReady) {
       rebuildTerrainMesh3D();
       initTrees3D();
+    }
+    if (window.StemLogger && prev !== state.terrainType) {
+      window.StemLogger.logEvent('param_change', 'terrain_type', prev, state.terrainType);
     }
   });
   document.getElementById('slWind').addEventListener('input', (e) => {
@@ -2112,7 +2196,11 @@ function bindUI() {
     document.getElementById('valH').textContent = `${fmtVi(state.hLoss, 1)} kW/(m³·K)`;
   });
   document.getElementById('selScheme').addEventListener('change', (e) => {
+    const prev = state.scheme;
     state.scheme = e.target.value;
+    if (window.StemLogger && prev !== state.scheme) {
+      window.StemLogger.logEvent('param_change', 'advection_scheme', prev, state.scheme);
+    }
   });
   document.getElementById('slEta').addEventListener('input', (e) => {
     state.etaSigma = Number(e.target.value);
@@ -2120,24 +2208,44 @@ function bindUI() {
     syncDerivedUI();
   });
   document.getElementById('chkSpot').addEventListener('change', (e) => {
+    const prev = state.spottingOn;
     state.spottingOn = e.target.checked;
+    if (window.StemLogger && prev !== state.spottingOn) {
+      window.StemLogger.logEvent('param_change', 'spotting_on', prev, state.spottingOn);
+    }
   });
   document.getElementById('slSpotRate').addEventListener('input', (e) => {
     state.spotRate = Number(e.target.value);
     document.getElementById('valSpotRate').textContent = `${fmtVi(state.spotRate, 3)} s⁻¹`;
   });
   document.getElementById('selLayer2d').addEventListener('change', (e) => {
+    const prev = state.layer2d;
     state.layer2d = e.target.value;
+    if (window.StemLogger && prev !== state.layer2d) {
+      window.StemLogger.logEvent('layer_toggle', 'layer_2d', prev, state.layer2d);
+    }
   });
   document.getElementById('chkTrees').addEventListener('change', (e) => {
+    const prev = state.showTrees;
     state.showTrees = e.target.checked;
     updateTreeVisuals(true);
+    if (window.StemLogger && prev !== state.showTrees) {
+      window.StemLogger.logEvent('layer_toggle', 'show_trees_3d', prev, state.showTrees);
+    }
   });
   document.getElementById('chkParticles').addEventListener('change', (e) => {
+    const prev = state.showParticles;
     state.showParticles = e.target.checked;
+    if (window.StemLogger && prev !== state.showParticles) {
+      window.StemLogger.logEvent('layer_toggle', 'show_particles_3d', prev, state.showParticles);
+    }
   });
   document.getElementById('chkContours').addEventListener('change', (e) => {
+    const prev = state.showContours;
     state.showContours = e.target.checked;
+    if (window.StemLogger && prev !== state.showContours) {
+      window.StemLogger.logEvent('layer_toggle', 'show_contours_2d', prev, state.showContours);
+    }
   });
 
   document.getElementById('btnCamReset').addEventListener('click', resetCamera3D);
@@ -2163,7 +2271,12 @@ function bindUI() {
   canvas2d.addEventListener('pointerdown', (e) => {
     down2d = true;
     const p = map2DCoords(e);
-    if (p) applyBrush(p.ix, p.iy, state.tool, state.brushRadius);
+    if (p) {
+      beginFireBrushStroke(p.ix, p.iy);
+      applyBrush(p.ix, p.iy, state.tool, state.brushRadius);
+    } else {
+      beginFireBrushStroke();
+    }
   });
 
   canvas2d.addEventListener('pointermove', (e) => {
@@ -2179,7 +2292,10 @@ function bindUI() {
   });
 
   window.addEventListener('pointerup', () => {
-    down2d = false;
+    if (down2d) {
+      down2d = false;
+      endFireBrushStroke('2d');
+    }
   });
   window.addEventListener('resize', resizeCanvases);
   window.addEventListener('stem-theme-change', () => renderCharts());
@@ -2325,20 +2441,20 @@ function shuffleFireQuizQuestions() {
 
   fireQuizQuestions.forEach((q, qIdx) => {
     const targetCorrectIdx = targetSlots[qIdx];
-    const correctText = q._baseOptions[q._baseCorrect];
-    const distractors = q._baseOptions.filter((_, idx) => idx !== q._baseCorrect);
-    shuffleInPlace(distractors);
+    const distractorOrigIndices = [0, 1, 2, 3].filter((idx) => idx !== q._baseCorrect);
+    shuffleInPlace(distractorOrigIndices);
 
-    const newOptions = new Array(4);
+    const optionOrder = new Array(4);
     let dIdx = 0;
     for (let slot = 0; slot < 4; slot++) {
       if (slot === targetCorrectIdx) {
-        newOptions[slot] = correctText;
+        optionOrder[slot] = q._baseCorrect;
       } else {
-        newOptions[slot] = distractors[dIdx++];
+        optionOrder[slot] = distractorOrigIndices[dIdx++];
       }
     }
-    q.options = newOptions;
+    q._optionOrder = optionOrder;
+    q.options = optionOrder.map((origIdx) => q._baseOptions[origIdx]);
     q.correct = targetCorrectIdx;
   });
 }
@@ -2425,10 +2541,25 @@ window.selectFireQuizOption = function (qId, optIdx) {
   if (fireQuizSubmitted) return;
   fireQuizAnswers[qId] = optIdx;
   renderFireQuiz();
+
+  const q = fireQuizQuestions.find((item) => item.id === qId);
+  if (q && window.StemLogger) {
+    const origIdx = Array.isArray(q._optionOrder) ? q._optionOrder[optIdx] : optIdx;
+    window.StemLogger.recordQuizSelect({
+      qId: qId,
+      displayedIdx: optIdx,
+      originalIdx: origIdx,
+      isCorrect: optIdx === q.correct,
+      displayedOptionsOrder: q._optionOrder
+    });
+  }
 };
 
 window.updateFireQuizNote = function (qId, val) {
   fireQuizNotes[qId] = val;
+  if (window.StemLogger) {
+    window.StemLogger.recordQuizNote(qId, val);
+  }
 };
 
 window.submitFireQuiz = function () {
@@ -2466,6 +2597,12 @@ window.submitFireQuiz = function () {
     if (quizScroll) quizScroll.scrollTo({ top: 0, behavior: 'smooth' });
   }
   showFireToast(`Đã chấm phiếu dự đoán: ${score}/5 câu đúng.`);
+  if (window.StemLogger) {
+    window.StemLogger.recordQuizSubmit({
+      score: score,
+      totalQuestions: fireQuizQuestions.length
+    });
+  }
 };
 
 window.resetFireQuiz = function () {
@@ -2473,6 +2610,9 @@ window.resetFireQuiz = function () {
   fireQuizNotes = {};
   fireQuizSubmitted = false;
   shuffleFireQuizQuestions();
+  if (window.StemLogger) {
+    window.StemLogger.recordQuizReset(fireQuizQuestions);
+  }
   const banner = document.getElementById('fireQuizScoreBanner');
   if (banner) banner.classList.add('hidden');
   renderFireQuiz();
@@ -2483,6 +2623,7 @@ window.resetFireQuiz = function () {
 
 window.switchFireTab = function (tab) {
   if (tab === currentFireTab) return;
+  const prevTab = currentFireTab;
   currentFireTab = tab;
 
   const mainArea = document.getElementById('fireMainArea');
@@ -2512,8 +2653,12 @@ window.switchFireTab = function (tab) {
     resizeCanvases();
     setTimeout(resizeCanvases, 60);
     if (fireWasRunningBeforeQuiz && !state.running) {
-      toggleSimulationPlay();
+      toggleSimulationPlay(false);
     }
+  }
+
+  if (window.StemLogger) {
+    window.StemLogger.logEvent('view_switch', 'main_tab', prevTab, tab);
   }
 };
 
@@ -2528,6 +2673,9 @@ function animate(now) {
   requestAnimationFrame(animate);
   const dtReal = Math.min(0.05, (now - lastFrameTs) / 1000.0);
   lastFrameTs = now;
+  if (state.running && currentFireTab === 'sim' && window.StemLogger) {
+    window.StemLogger.tickFrame(dtReal);
+  }
 
   if (state.running) {
     simAccum += dtReal * state.speed;
@@ -2570,5 +2718,88 @@ initKL2D();
 bindUI();
 initThree3D();
 resizeCanvases();
-applyPreset('kb2');
+applyPreset('kb2', true);
+
+if (window.StemLogger) {
+  window.StemLogger.init({
+    simId: 'fire',
+    independentVars: [
+      'terrain_type',
+      'wind_u10',
+      'wind_dir_deg',
+      'fuel_moisture_mf',
+      'heat_loss_h',
+      'gust_noise_eta',
+      'spotting_on',
+      'spot_rate',
+      'advection_scheme'
+    ],
+    quizTotal: fireQuizQuestions.length,
+    isSimActive: () => currentFireTab === 'sim' && state.running,
+    getParams: () => ({
+      scenario: activeFirePresetKey,
+      terrain_type: state.terrainType,
+      wind_u10: Number(state.U10.toFixed(2)),
+      wind_dir_deg: Math.round(state.windDirDeg),
+      fuel_moisture_mf: Number(state.Mf.toFixed(4)),
+      heat_loss_h: Number(state.hLoss.toFixed(2)),
+      gust_noise_eta: Number(state.etaSigma.toFixed(3)),
+      spotting_on: Boolean(state.spottingOn),
+      spot_rate: Number(state.spotRate.toFixed(4)),
+      advection_scheme: state.scheme,
+      playback_speed: state.speed,
+      brush_radius_m: state.brushRadius,
+      active_tool: state.tool,
+      view_mode: state.viewMode,
+      layer_2d: state.layer2d
+    }),
+    getKpi: () => ({
+      running: Boolean(state.running),
+      sim_time_s: Number(state.simTime.toFixed(2)),
+      t_max_k: Number(state.Tmax.toFixed(1)),
+      burned_area_m2: Math.round(state.burnedArea),
+      ros_head_ms: Number(state.rosHead.toFixed(4)),
+      byram_ib_kwm: Math.round(state.byramIB),
+      froude_number: Number(state.froudeFr.toFixed(3)),
+      embers_launched: state.embersLaunched,
+      spot_ignitions: state.spotIgnitions
+    })
+  });
+
+  window.StemLogger.syncQuizStructure(fireQuizQuestions);
+
+  window.StemLogger.bindRangeSlider('slWind', {
+    target: 'wind_u10',
+    parse: (v) => Number(parseFloat(v).toFixed(1))
+  });
+  window.StemLogger.bindRangeSlider('slWindDir', {
+    target: 'wind_dir_deg',
+    parse: (v) => Math.round(parseFloat(v))
+  });
+  window.StemLogger.bindRangeSlider('slMf', {
+    target: 'fuel_moisture_pct',
+    parse: (v) => Number(parseFloat(v).toFixed(1))
+  });
+  window.StemLogger.bindRangeSlider('slH', {
+    target: 'heat_loss_h',
+    parse: (v) => Number(parseFloat(v).toFixed(1))
+  });
+  window.StemLogger.bindRangeSlider('slEta', {
+    target: 'gust_noise_eta',
+    parse: (v) => Number(parseFloat(v).toFixed(2))
+  });
+  window.StemLogger.bindRangeSlider('slSpotRate', {
+    target: 'spot_rate',
+    parse: (v) => Number(parseFloat(v).toFixed(3))
+  });
+  window.StemLogger.bindRangeSlider('slSpeed', {
+    target: 'playback_speed',
+    parse: (v) => parseInt(v, 10)
+  });
+  window.StemLogger.bindRangeSlider('slBrush', {
+    target: 'brush_radius_m',
+    parse: (v) => parseInt(v, 10)
+  });
+}
+
 requestAnimationFrame(animate);

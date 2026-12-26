@@ -275,6 +275,7 @@ function stepAnimation() {
     }
 
     state.currentStep++;
+    if (window.StemLogger) window.StemLogger.tickFrame(1 / Math.max(1, state.fps));
     renderStep();
 }
 
@@ -308,15 +309,18 @@ function resetSimulation() {
     if (typeof quizSubmitted !== 'undefined' && !quizSubmitted && Object.keys(userAnswers).length === 0) {
         shuffleQuizQuestions();
         renderQuizCards();
+        if (window.StemLogger) window.StemLogger.syncQuizStructure(quizQuestions);
     }
 }
 
 // --- Lắng nghe Sự kiện UI (Chế độ 1) ---
 ui.numDrunks.addEventListener('input', (e) => ui.numDrunksVal.innerText = e.target.value);
+ui.numDrunks.addEventListener('change', () => { state.drunks = parseInt(ui.numDrunks.value, 10); });
 ui.numSteps.addEventListener('input', (e) => {
     ui.numStepsVal.innerText = e.target.value;
     ui.progressTotal.innerText = e.target.value;
 });
+ui.numSteps.addEventListener('change', () => { state.steps = parseInt(ui.numSteps.value, 10); });
 ui.speed.addEventListener('input', (e) => {
     ui.speedVal.innerText = e.target.value;
     state.fps = parseInt(e.target.value);
@@ -325,10 +329,44 @@ ui.speed.addEventListener('input', (e) => {
     }
 });
 
-ui.btnPlay.addEventListener('click', () => { if (!state.isPlaying) playAnimation(); });
-ui.btnPause.addEventListener('click', pauseAnimation);
-ui.btnReset.addEventListener('click', resetSimulation);
-ui.dimSelect.addEventListener('change', resetSimulation);
+ui.btnPlay.addEventListener('click', () => {
+    if (!state.isPlaying) {
+        if (parseInt(ui.numDrunks.value, 10) !== state.drunks || parseInt(ui.numSteps.value, 10) !== state.steps || state.walksData.length === 0) {
+            generateWalks();
+            state.currentStep = 0;
+        }
+        playAnimation();
+        if (window.StemLogger) {
+            window.StemLogger.logEvent('sim_run', 'basic_random_walk', false, true, {
+                dim: state.dim,
+                drunks: state.drunks,
+                steps: state.steps
+            });
+        }
+    }
+});
+ui.btnPause.addEventListener('click', () => {
+    const wasPlaying = state.isPlaying;
+    pauseAnimation();
+    if (wasPlaying && window.StemLogger) {
+        window.StemLogger.logEvent('sim_pause', 'basic_random_walk', true, false, {
+            current_step: state.currentStep
+        });
+    }
+});
+ui.btnReset.addEventListener('click', () => {
+    resetSimulation();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('sim_reset', 'basic_random_walk', 'previous', 'new_seed');
+    }
+});
+ui.dimSelect.addEventListener('change', () => {
+    const prevDim = state.dim;
+    resetSimulation();
+    if (window.StemLogger && prevDim !== state.dim) {
+        window.StemLogger.logEvent('param_change', 'basic_dim', prevDim, state.dim);
+    }
+});
 
 // ==============================================================
 // CHẾ ĐỘ 2: MODULE BƯỚC ĐI NGẪU NHIÊN ĐÔ THỊ 2D (MARKOV + MONTE CARLO)
@@ -410,9 +448,19 @@ const urbanState = {
     isPointerDown: false,
     paintWallValue: 1,
     mapDirtyDuringDrag: false,
+    dragChangedCells: 0,
+    wallsBeforeStroke: 0,
     hoverCellX: -1,
     hoverCellY: -1
 };
+
+function countUrbanWalls() {
+    let c = 0;
+    for (let i = 0; i < URBAN_CELLS; i++) {
+        if (urbanState.obstacles[i] === 1) c++;
+    }
+    return c;
+}
 
 function cellIndex(x, y) {
     return y * URBAN_L + x;
@@ -421,6 +469,7 @@ function cellIndex(x, y) {
 // --- Chuyển đổi giữa Chế độ 1 (Cơ bản) và Chế độ 2 (Đô thị 2D) ---
 function switchSubMode(mode) {
     if (mode === currentSubMode) return;
+    const prevMode = currentSubMode;
     currentSubMode = mode;
 
     const btnBasic = document.getElementById('subModeBasicBtn');
@@ -457,6 +506,10 @@ function switchSubMode(mode) {
             Plotly.Plots.resize(ui.chart);
             Plotly.Plots.resize(ui.distChart);
         }, 50);
+    }
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('view_switch', 'sub_mode', prevMode, mode);
     }
 }
 
@@ -555,9 +608,15 @@ function updateMapPresetButtonsUI() {
 }
 
 function applyMapPreset(presetName) {
+    const prevPreset = urbanState.activeMapPreset;
     pauseUrbanSim();
     loadMapPresetGeometry(presetName);
     rebuildUrbanModelAndReset();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('preset_load', 'urban_map_preset', prevPreset, presetName, {
+            wall_cells: countUrbanWalls()
+        });
+    }
 }
 
 // --- 4 Kịch bản hành vi cài sẵn (Behavior Presets) ---
@@ -612,9 +671,17 @@ function applyBehaviorPreset(presetKey) {
     document.getElementById('urbanBetaVal').innerText = urbanState.beta.toFixed(1);
     document.getElementById('urbanGammaVal').innerText = urbanState.gamma.toFixed(1);
 
+    if (typeof syncAllStemRanges === 'function') syncAllStemRanges();
     updatePotentialSwitchUI();
     updateBehaviorPresetUI(presetKey, preset.title, preset.desc);
     rebuildUrbanModelAndReset();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('preset_load', 'urban_behavior_preset', null, presetKey, {
+            beta: urbanState.beta,
+            gamma: urbanState.gamma,
+            phi_mode: urbanState.phiMode
+        });
+    }
 }
 
 function updateBehaviorPresetUI(activeKey, title, desc) {
@@ -647,20 +714,30 @@ function setUrbanTool(tool) {
 }
 
 function clearUrbanObstacles() {
+    const prevWalls = countUrbanWalls();
     pauseUrbanSim();
     urbanState.obstacles.fill(0);
     urbanState.activeMapPreset = null;
     updateMapPresetButtonsUI();
     rebuildUrbanModelAndReset();
+    if (window.StemLogger && prevWalls > 0) {
+        window.StemLogger.logEvent('map_edit', 'clear_urban_walls', prevWalls, 0, {
+            cleared_cells: prevWalls
+        });
+    }
     showToast('🗑️ Đã xóa toàn bộ vật cản trên khu phố!');
 }
 
 function setUrbanPotential(mode) {
     if (urbanState.phiMode === mode) return;
+    const prev = urbanState.phiMode;
     pauseUrbanSim();
     urbanState.phiMode = mode;
     updatePotentialSwitchUI();
     rebuildUrbanModelAndReset();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('param_change', 'urban_phi_mode', prev, mode);
+    }
 }
 
 function updatePotentialSwitchUI() {
@@ -673,17 +750,36 @@ function updatePotentialSwitchUI() {
 }
 
 function toggleUrbanLazyReflection(checked) {
+    const prev = urbanState.lazyReflection;
     pauseUrbanSim();
     urbanState.lazyReflection = Boolean(checked);
     rebuildUrbanModelAndReset();
+    if (window.StemLogger && prev !== urbanState.lazyReflection) {
+        window.StemLogger.logEvent('param_change', 'urban_lazy_reflection', prev, urbanState.lazyReflection);
+    }
 }
 
 function updateUrbanOverlays() {
+    const prevPot = urbanState.showPotential;
+    const prevHeat = urbanState.showHeatmap;
+    const prevTrails = urbanState.showTrails;
     urbanState.showPotential = document.getElementById('togglePotentialLayer').checked;
     urbanState.showHeatmap = document.getElementById('toggleHeatmapLayer').checked;
     urbanState.showTrails = document.getElementById('toggleTrailsLayer').checked;
     renderOffscreenUrbanMap();
     renderUrbanCanvas();
+
+    if (window.StemLogger) {
+        if (prevPot !== urbanState.showPotential) {
+            window.StemLogger.logEvent('layer_toggle', 'urban_potential_layer', prevPot, urbanState.showPotential);
+        }
+        if (prevHeat !== urbanState.showHeatmap) {
+            window.StemLogger.logEvent('layer_toggle', 'urban_heatmap_layer', prevHeat, urbanState.showHeatmap);
+        }
+        if (prevTrails !== urbanState.showTrails) {
+            window.StemLogger.logEvent('layer_toggle', 'urban_trails_layer', prevTrails, urbanState.showTrails);
+        }
+    }
 }
 
 // ==============================================================
@@ -1154,10 +1250,14 @@ function updateBoltzmannFormulaAndKPIs() {
 
 function switchUrbanPlotTab(tab) {
     if (urbanState.plotTab === tab) return;
+    const prev = urbanState.plotTab;
     urbanState.plotTab = tab;
     document.getElementById('urbanTabProbBtn').classList.toggle('active', tab === 'prob');
     document.getElementById('urbanTabHistBtn').classList.toggle('active', tab === 'hist');
     renderUrbanPlot(true);
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('view_switch', 'urban_plot_tab', prev, tab);
+    }
 }
 
 function renderUrbanPlot(force = false) {
@@ -1644,6 +1744,7 @@ function rebuildUrbanModelAndReset(ensembleOverride = null) {
 
 function urbanAnimationLoop(timestamp) {
     if (!urbanState.isPlaying) return;
+    if (window.StemLogger) window.StemLogger.tickFrame();
 
     const intervalMs = 1000 / Math.max(1, urbanState.fps);
     if (!urbanState.lastStepTimestamp) {
@@ -1699,9 +1800,17 @@ function playUrbanSim() {
 
     if (urbanState.rafId) cancelAnimationFrame(urbanState.rafId);
     urbanState.rafId = requestAnimationFrame(urbanAnimationLoop);
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('sim_run', 'urban_random_walk', false, true, {
+            walkers: urbanState.numWalkers,
+            max_steps: urbanState.maxSteps
+        });
+    }
 }
 
-function pauseUrbanSim() {
+function pauseUrbanSim(fromUser = false) {
+    const wasPlaying = urbanState.isPlaying;
     urbanState.isPlaying = false;
     if (urbanState.rafId) {
         cancelAnimationFrame(urbanState.rafId);
@@ -1711,6 +1820,12 @@ function pauseUrbanSim() {
     const btnS = document.getElementById('btnUrbanPause');
     if (btnP) btnP.classList.remove('opacity-50', 'cursor-not-allowed');
     if (btnS) btnS.classList.add('opacity-50', 'cursor-not-allowed');
+
+    if (fromUser && wasPlaying && window.StemLogger) {
+        window.StemLogger.logEvent('sim_pause', 'urban_random_walk', true, false, {
+            current_step: urbanState.currentStep
+        });
+    }
 }
 
 function resetUrbanSim() {
@@ -1718,6 +1833,10 @@ function resetUrbanSim() {
     if (!quizSubmitted && Object.keys(userAnswers).length === 0) {
         shuffleQuizQuestions();
         renderQuizCards();
+        if (window.StemLogger) window.StemLogger.syncQuizStructure(quizQuestions);
+    }
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('sim_reset', 'urban_random_walk', 'previous', 'new_seed');
     }
 }
 
@@ -1728,6 +1847,13 @@ function runFastMonteCarlo1000() {
         return;
     }
     rebuildUrbanModelAndReset(1000);
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('mc_batch_run', 'urban_fast_mc_1000', urbanState.numWalkers, 1000, {
+            ensemble_size: 1000,
+            emp_home_prob: Number(((urbanState.mcArrivedByStep[urbanState.maxSteps] || 0) / 1000).toFixed(4)),
+            theory_home_prob: Number((urbanState.theoryCumProb[urbanState.maxSteps] || 0).toFixed(4))
+        });
+    }
     showToast('⚡ Đã hoàn tất Monte Carlo 1.000 hạt độc lập và đối chiếu với nghiệm Markov chính xác!');
 }
 
@@ -1792,6 +1918,7 @@ function applyCanvasEditAtCell(gx, gy, isInitialClick) {
             urbanState.activeMapPreset = null;
             updateMapPresetButtonsUI();
             urbanState.mapDirtyDuringDrag = true;
+            urbanState.dragChangedCells += 1;
 
             computeGeodesicAndPotential();
             renderOffscreenUrbanMap();
@@ -1803,6 +1930,7 @@ function applyCanvasEditAtCell(gx, gy, isInitialClick) {
             showToast('⚠️ Quán rượu (A) không được trùng vị trí với Nhà (H)!');
             return;
         }
+        const prevPub = { x: urbanState.pubX, y: urbanState.pubY };
         pauseUrbanSim();
         urbanState.obstacles[idx] = 0;
         urbanState.pubX = gx;
@@ -1810,12 +1938,16 @@ function applyCanvasEditAtCell(gx, gy, isInitialClick) {
         urbanState.activeMapPreset = null;
         updateMapPresetButtonsUI();
         rebuildUrbanModelAndReset();
+        if (window.StemLogger && (prevPub.x !== gx || prevPub.y !== gy)) {
+            window.StemLogger.logEvent('map_edit', 'urban_pub_pos', prevPub, { x: gx, y: gy });
+        }
     }
     else if (urbanState.activeTool === 'home' && isInitialClick) {
         if (gx === urbanState.pubX && gy === urbanState.pubY) {
             showToast('⚠️ Nhà (H) không được trùng vị trí với Quán rượu (A)!');
             return;
         }
+        const prevHome = { x: urbanState.homeX, y: urbanState.homeY };
         pauseUrbanSim();
         urbanState.obstacles[idx] = 0;
         urbanState.homeX = gx;
@@ -1823,6 +1955,9 @@ function applyCanvasEditAtCell(gx, gy, isInitialClick) {
         urbanState.activeMapPreset = null;
         updateMapPresetButtonsUI();
         rebuildUrbanModelAndReset();
+        if (window.StemLogger && (prevHome.x !== gx || prevHome.y !== gy)) {
+            window.StemLogger.logEvent('map_edit', 'urban_home_pos', prevHome, { x: gx, y: gy });
+        }
     }
 }
 
@@ -1841,6 +1976,8 @@ function initUrbanModule() {
             if (!info) return;
             urbanState.isPointerDown = true;
             urbanState.mapDirtyDuringDrag = false;
+            urbanState.dragChangedCells = 0;
+            urbanState.wallsBeforeStroke = countUrbanWalls();
             applyCanvasEditAtCell(info.gx, info.gy, true);
         });
 
@@ -1868,8 +2005,19 @@ function initUrbanModule() {
 
         const finishPointer = () => {
             if (urbanState.isPointerDown && urbanState.mapDirtyDuringDrag) {
+                const changedCount = urbanState.dragChangedCells;
+                const beforeWalls = urbanState.wallsBeforeStroke;
                 urbanState.mapDirtyDuringDrag = false;
+                urbanState.dragChangedCells = 0;
                 rebuildUrbanModelAndReset();
+                if (window.StemLogger && changedCount > 0) {
+                    const afterWalls = countUrbanWalls();
+                    window.StemLogger.logEvent('map_edit', 'urban_wall_brush', beforeWalls, afterWalls, {
+                        changed_cells: changedCount,
+                        action: urbanState.paintWallValue === 1 ? 'add_wall' : 'erase_wall',
+                        is_connected: urbanState.isConnected
+                    });
+                }
             }
             urbanState.isPointerDown = false;
         };
@@ -2009,6 +2157,26 @@ let userAnswers = {};
 let userNotes = {};
 let quizSubmitted = false;
 let toastTimer = null;
+let lastDrunkQuizKeySig = '';
+
+function drunkRandomInt(maxExclusive) {
+    if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] % maxExclusive;
+    }
+    return Math.floor(Math.random() * maxExclusive);
+}
+
+function shuffleDrunkArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = drunkRandomInt(i + 1);
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
+    return arr;
+}
 
 function shuffleQuizQuestions() {
     quizQuestions.forEach((q) => {
@@ -2018,22 +2186,35 @@ function shuffleQuizQuestions() {
         }
     });
 
-    for (let attempt = 0; attempt < 24; attempt++) {
-        const counts = [0, 0, 0, 0];
-        quizQuestions.forEach((q) => {
-            const indices = [0, 1, 2, 3];
-            for (let i = indices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                const tmp = indices[i];
-                indices[i] = indices[j];
-                indices[j] = tmp;
-            }
-            q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
-            q.correct = indices.indexOf(q._baseCorrect);
-            counts[q.correct]++;
-        });
-        if (Math.max(...counts) <= 2) break;
+    let targetSlots = [0, 1, 2, 3, drunkRandomInt(4)];
+    for (let attempt = 0; attempt < 12; attempt++) {
+        targetSlots = shuffleDrunkArray([0, 1, 2, 3, drunkRandomInt(4)]);
+        const sig = targetSlots.join(',');
+        if (sig !== lastDrunkQuizKeySig) {
+            lastDrunkQuizKeySig = sig;
+            break;
+        }
     }
+
+    quizQuestions.forEach((q, qIdx) => {
+        const targetCorrectIdx = targetSlots[qIdx];
+        const distractorOrigIndices = [0, 1, 2, 3].filter((idx) => idx !== q._baseCorrect);
+        shuffleDrunkArray(distractorOrigIndices);
+
+        const optionOrder = new Array(4);
+        let dPos = 0;
+        for (let slot = 0; slot < 4; slot++) {
+            if (slot === targetCorrectIdx) {
+                optionOrder[slot] = q._baseCorrect;
+            } else {
+                optionOrder[slot] = distractorOrigIndices[dPos++];
+            }
+        }
+
+        q._optionOrder = optionOrder;
+        q.options = optionOrder.map((origIdx) => q._baseOptions[origIdx]);
+        q.correct = targetCorrectIdx;
+    });
 }
 
 function showToast(msg) {
@@ -2054,6 +2235,7 @@ function showToast(msg) {
 
 function switchMainTab(tab) {
     if (tab === currentMainTab) return;
+    const prevTab = currentMainTab;
     currentMainTab = tab;
 
     const btnSim = document.getElementById('tabNavSim');
@@ -2085,6 +2267,10 @@ function switchMainTab(tab) {
                 if (uPlot) Plotly.Plots.resize(uPlot);
             }
         }, 50);
+    }
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('view_switch', 'main_tab', prevTab, tab);
     }
 }
 
@@ -2160,10 +2346,25 @@ function selectQuizOption(qId, optIdx) {
     if (quizSubmitted) return;
     userAnswers[qId] = optIdx;
     renderQuizCards();
+
+    const q = quizQuestions.find((item) => item.id === qId);
+    if (q && window.StemLogger) {
+        const origIdx = Array.isArray(q._optionOrder) ? q._optionOrder[optIdx] : optIdx;
+        window.StemLogger.recordQuizSelect({
+            qId: qId,
+            displayedIdx: optIdx,
+            originalIdx: origIdx,
+            isCorrect: optIdx === q.correct,
+            displayedOptionsOrder: q._optionOrder
+        });
+    }
 }
 
 function updateQuizNote(qId, note) {
     userNotes[qId] = note;
+    if (window.StemLogger) {
+        window.StemLogger.recordQuizNote(qId, note);
+    }
 }
 
 function updateQuizProgress() {
@@ -2219,6 +2420,13 @@ function submitQuiz() {
     if (submitBtn) {
         submitBtn.innerText = 'Đã nộp dự đoán (bấm để cập nhật)';
     }
+
+    if (window.StemLogger) {
+        window.StemLogger.recordQuizSubmit({
+            score: correctCount,
+            totalQuestions: quizQuestions.length
+        });
+    }
 }
 
 function resetQuiz() {
@@ -2226,6 +2434,10 @@ function resetQuiz() {
     userNotes = {};
     quizSubmitted = false;
     shuffleQuizQuestions();
+
+    if (window.StemLogger) {
+        window.StemLogger.recordQuizReset(quizQuestions);
+    }
 
     const scoreBanner = document.getElementById('quizScoreBanner');
     if (scoreBanner) {
@@ -2256,7 +2468,25 @@ function startSimFromQuiz() {
     }
     resetSimulation();
     playAnimation();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('sim_run', 'basic_random_walk_from_poe', false, true, {
+            dim: state.dim,
+            drunks: state.drunks,
+            steps: state.steps
+        });
+    }
     showToast('Đang chạy mô phỏng để kiểm chứng dự đoán.');
+}
+
+function getBasicMeanDistanceAtCurrentStep() {
+    if (!state.walksData || state.walksData.length === 0) return 0;
+    const stepIdx = Math.max(0, Math.min(state.currentStep, state.steps));
+    let sum = 0;
+    for (let i = 0; i < state.walksData.length; i++) {
+        const dArr = state.walksData[i].dist;
+        sum += (dArr && dArr[stepIdx] !== undefined) ? dArr[stepIdx] : 0;
+    }
+    return Number((sum / state.walksData.length).toFixed(3));
 }
 
 // Khởi tạo lần đầu
@@ -2264,6 +2494,103 @@ window.onload = () => {
     shuffleQuizQuestions();
     renderQuizCards();
     resetSimulation();
+
+    if (window.StemLogger) {
+        window.StemLogger.init({
+            simId: 'drunk',
+            independentVars: [
+                'sub_mode',
+                'basic_dim',
+                'basic_drunks',
+                'basic_steps',
+                'urban_beta',
+                'urban_gamma',
+                'urban_phi_mode',
+                'urban_lazy_reflection',
+                'urban_num_walkers',
+                'urban_max_steps'
+            ],
+            quizTotal: quizQuestions.length,
+            isSimActive: () => currentMainTab === 'sim' && (state.isPlaying || urbanState.isPlaying),
+            getParams: () => ({
+                sub_mode: currentSubMode,
+                basic_dim: Number(ui.dimSelect ? parseInt(ui.dimSelect.value, 10) : state.dim),
+                basic_drunks: Number(ui.numDrunks ? parseInt(ui.numDrunks.value, 10) : state.drunks),
+                basic_steps: Number(ui.numSteps ? parseInt(ui.numSteps.value, 10) : state.steps),
+                basic_fps: Number(state.fps),
+                urban_map_preset: urbanState.activeMapPreset,
+                urban_behav_preset: urbanState.activeBehavPreset,
+                urban_beta: Number(urbanState.beta.toFixed(2)),
+                urban_gamma: Number(urbanState.gamma.toFixed(2)),
+                urban_phi_mode: urbanState.phiMode,
+                urban_lazy_reflection: Boolean(urbanState.lazyReflection),
+                urban_num_walkers: Number(document.getElementById('urbanNumWalkers') ? parseInt(document.getElementById('urbanNumWalkers').value, 10) : urbanState.numWalkers),
+                urban_max_steps: Number(document.getElementById('urbanMaxSteps') ? parseInt(document.getElementById('urbanMaxSteps').value, 10) : urbanState.maxSteps),
+                urban_fps: Number(urbanState.fps),
+                urban_wall_cells: urbanState.initialized ? countUrbanWalls() : 9
+            }),
+            getKpi: () => {
+                if (currentSubMode === 'urban' && urbanState.initialized) {
+                    const N = urbanState.maxSteps;
+                    const t = Math.min(urbanState.currentStep, N);
+                    const M = Math.max(1, urbanState.activeEnsembleSize);
+                    const pubIdx = cellIndex(urbanState.pubX, urbanState.pubY);
+                    const dGeo = urbanState.geodesicDist[pubIdx];
+                    return {
+                        mode: 'urban',
+                        current_step: t,
+                        ensemble_size: M,
+                        is_connected: Boolean(urbanState.isConnected),
+                        emp_home_prob: urbanState.isConnected ? Number(((urbanState.mcArrivedByStep[t] || 0) / M).toFixed(4)) : null,
+                        theory_home_prob_end: urbanState.isConnected ? Number((urbanState.theoryCumProb[N] || 0).toFixed(4)) : null,
+                        shortest_path_ah: Number.isFinite(dGeo) ? dGeo : null
+                    };
+                }
+                return {
+                    mode: 'basic',
+                    current_step: state.currentStep,
+                    total_steps: state.steps,
+                    mean_distance: getBasicMeanDistanceAtCurrentStep()
+                };
+            }
+        });
+
+        window.StemLogger.syncQuizStructure(quizQuestions);
+
+        // Gắn bộ lọc chống nhiễu cho toàn bộ thanh trượt Chế độ 1 & Chế độ 2
+        window.StemLogger.bindRangeSlider('numDrunks', {
+            target: 'basic_drunks',
+            parse: (v) => parseInt(v, 10)
+        });
+        window.StemLogger.bindRangeSlider('numSteps', {
+            target: 'basic_steps',
+            parse: (v) => parseInt(v, 10)
+        });
+        window.StemLogger.bindRangeSlider('speed', {
+            target: 'basic_speed_fps',
+            parse: (v) => parseInt(v, 10)
+        });
+        window.StemLogger.bindRangeSlider('urbanBeta', {
+            target: 'urban_beta',
+            parse: (v) => Number(parseFloat(v).toFixed(1))
+        });
+        window.StemLogger.bindRangeSlider('urbanGamma', {
+            target: 'urban_gamma',
+            parse: (v) => Number(parseFloat(v).toFixed(1))
+        });
+        window.StemLogger.bindRangeSlider('urbanNumWalkers', {
+            target: 'urban_num_walkers',
+            parse: (v) => parseInt(v, 10)
+        });
+        window.StemLogger.bindRangeSlider('urbanMaxSteps', {
+            target: 'urban_max_steps',
+            parse: (v) => parseInt(v, 10)
+        });
+        window.StemLogger.bindRangeSlider('urbanSpeed', {
+            target: 'urban_speed_fps',
+            parse: (v) => parseInt(v, 10)
+        });
+    }
 
     window.addEventListener('resize', () => {
         if (currentSubMode === 'basic') {

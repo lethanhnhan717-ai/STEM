@@ -12,6 +12,7 @@ let params = {
     extraCount: 0,
     showTrails: false
 };
+let manualTempSetpoint = 0.1; // Giá trị nhiệt độ do học sinh chủ động kéo thanh trượt (tách khỏi nhiệt tự trôi khi bật bếp)
 
 // --- Hệ thống lan tỏa nhiệt độ phân lớp (Thermodynamic Layer Diffusion & Convection) ---
 const NUM_LAYERS = 10;
@@ -108,6 +109,26 @@ const quizQuestions = [
 let userAnswers = {};
 let userNotes = {};
 let quizSubmitted = false;
+let lastCookingQuizKeySig = '';
+
+function cookingRandomInt(maxExclusive) {
+    if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] % maxExclusive;
+    }
+    return Math.floor(Math.random() * maxExclusive);
+}
+
+function shuffleCookingArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = cookingRandomInt(i + 1);
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
+    return arr;
+}
 
 function shuffleQuizQuestions() {
     quizQuestions.forEach((q) => {
@@ -117,22 +138,36 @@ function shuffleQuizQuestions() {
         }
     });
 
-    for (let attempt = 0; attempt < 24; attempt++) {
-        const counts = [0, 0, 0, 0];
-        quizQuestions.forEach((q) => {
-            const indices = [0, 1, 2, 3];
-            for (let i = indices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                const tmp = indices[i];
-                indices[i] = indices[j];
-                indices[j] = tmp;
-            }
-            q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
-            q.correct = indices.indexOf(q._baseCorrect);
-            counts[q.correct]++;
-        });
-        if (Math.max(...counts) <= 2) break;
+    // Phân bố ngẫu nhiên phủ đủ 4 chữ cái A, B, C, D và lưu _optionOrder để xuất Schema 1.5
+    let targetSlots = [0, 1, 2, 3, cookingRandomInt(4)];
+    for (let attempt = 0; attempt < 12; attempt++) {
+        targetSlots = shuffleCookingArray([0, 1, 2, 3, cookingRandomInt(4)]);
+        const sig = targetSlots.join(',');
+        if (sig !== lastCookingQuizKeySig) {
+            lastCookingQuizKeySig = sig;
+            break;
+        }
     }
+
+    quizQuestions.forEach((q, qIdx) => {
+        const targetCorrectIdx = targetSlots[qIdx];
+        const distractorOrigIndices = [0, 1, 2, 3].filter((idx) => idx !== q._baseCorrect);
+        shuffleCookingArray(distractorOrigIndices);
+
+        const optionOrder = new Array(4);
+        let dPos = 0;
+        for (let slot = 0; slot < 4; slot++) {
+            if (slot === targetCorrectIdx) {
+                optionOrder[slot] = q._baseCorrect;
+            } else {
+                optionOrder[slot] = distractorOrigIndices[dPos++];
+            }
+        }
+
+        q._optionOrder = optionOrder;
+        q.options = optionOrder.map((origIdx) => q._baseOptions[origIdx]);
+        q.correct = targetCorrectIdx;
+    });
 }
 
 function renderQuizCards() {
@@ -207,10 +242,25 @@ function selectQuizOption(qId, optIdx) {
     if (quizSubmitted) return; // Đã nộp bài thì không sửa
     userAnswers[qId] = optIdx;
     renderQuizCards();
+
+    const q = quizQuestions.find((item) => item.id === qId);
+    if (q && window.StemLogger) {
+        const origIdx = Array.isArray(q._optionOrder) ? q._optionOrder[optIdx] : optIdx;
+        window.StemLogger.recordQuizSelect({
+            qId: qId,
+            displayedIdx: optIdx,
+            originalIdx: origIdx,
+            isCorrect: optIdx === q.correct,
+            displayedOptionsOrder: q._optionOrder
+        });
+    }
 }
 
 function updateQuizNote(qId, note) {
     userNotes[qId] = note;
+    if (window.StemLogger) {
+        window.StemLogger.recordQuizNote(qId, note);
+    }
 }
 
 function updateQuizProgress() {
@@ -273,6 +323,13 @@ function submitQuiz() {
     if (submitBtn) {
         submitBtn.innerText = 'Đã nộp dự đoán';
     }
+
+    if (window.StemLogger) {
+        window.StemLogger.recordQuizSubmit({
+            score: correctCount,
+            totalQuestions: quizQuestions.length
+        });
+    }
 }
 
 function resetQuiz() {
@@ -280,6 +337,10 @@ function resetQuiz() {
     userNotes = {};
     quizSubmitted = false;
     shuffleQuizQuestions();
+
+    if (window.StemLogger) {
+        window.StemLogger.recordQuizReset(quizQuestions);
+    }
 
     const scoreBanner = document.getElementById('quiz-score-banner');
     if (scoreBanner) {
@@ -316,6 +377,7 @@ function startSimFromQuiz() {
 // ==============================================================
 function switchMainTab(tab) {
     if (tab === currentMainTab) return;
+    const prevTab = currentMainTab;
     currentMainTab = tab;
 
     const btnSim = document.getElementById('tab-nav-sim');
@@ -367,6 +429,10 @@ function switchMainTab(tab) {
             }
             if (statusText) statusText.innerText = 'Trạng thái: Đang ở chế độ vĩ mô (Nồi nước)';
         }
+    }
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('view_switch', 'main_tab', prevTab, tab);
     }
 }
 
@@ -421,9 +487,10 @@ function updateThermalDiffusion(dt) {
     let tempVal = document.getElementById('val-temp');
     if (tempVal) tempVal.innerText = params.temperature.toFixed(1);
     let tempSlider = document.getElementById('param-temp');
-    if (tempSlider) {
+    if (tempSlider && !isDraggingSlider) {
         tempSlider.value = params.temperature.toFixed(1);
         tempSlider.title = params.temperature.toFixed(1);
+        if (typeof syncStemRangeInput === 'function') syncStemRangeInput(tempSlider);
     }
     let bottomTempVal = document.getElementById('val-temp-bottom');
     if (bottomTempVal) bottomTempVal.innerText = layerTemps[0].toFixed(1);
@@ -453,6 +520,7 @@ function updateThermalDiffusion(dt) {
 
 // Chỉnh nhiệt độ thủ công bằng thanh trượt
 window.setGlobalTemperatureManual = function(val) {
+    manualTempSetpoint = val;
     params.temperature = val;
     bottomPlateTemp = val;
     for (let k = 0; k < NUM_LAYERS; k++) {
@@ -502,13 +570,33 @@ function syncStoveUI() {
 // --- Điều khiển Bếp ---
 function toggleStove(event) {
     if (event) event.stopPropagation();
+    const prev = stoveIsOn;
     stoveIsOn = !stoveIsOn;
     syncStoveUI();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent(
+            stoveIsOn ? 'sim_run' : 'sim_pause',
+            'stove_burner',
+            prev,
+            stoveIsOn,
+            { view: inMicroView ? 'micro_3d' : 'macro_pot' }
+        );
+    }
 }
 
 function toggleStoveMicro() {
+    const prev = stoveIsOn;
     stoveIsOn = !stoveIsOn;
     syncStoveUI();
+    if (window.StemLogger) {
+        window.StemLogger.logEvent(
+            stoveIsOn ? 'sim_run' : 'sim_pause',
+            'stove_burner',
+            prev,
+            stoveIsOn,
+            { view: 'micro_3d' }
+        );
+    }
 }
 
 // ==============================================================
@@ -695,9 +783,14 @@ function setupControlsPanelAutoSlide() {
 
 // --- Chuyển đổi qua lại giữa Macro và Micro ---
 function enterMicroView() {
+    if (inMicroView) return;
     inMicroView = true;
     previousSimMode = 'micro';
     setTopHeaderCollapsed(true);
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('view_switch', 'representation_level', 'macro', 'micro');
+    }
 
     if (!stoveIsOn) {
         bottomPlateTemp = 0.1;
@@ -737,8 +830,13 @@ function enterMicroView() {
 }
 
 function returnToMacroView() {
+    if (!inMicroView) return;
     inMicroView = false;
     previousSimMode = 'macro';
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('view_switch', 'representation_level', 'micro', 'macro');
+    }
 
     if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);
@@ -871,10 +969,75 @@ function createPotBoundary() {
 }
 
 function toggleTrails() {
+    const prev = params.showTrails;
     params.showTrails = !params.showTrails;
     trackedLines.forEach(l => {
         if (l.mesh) l.mesh.visible = params.showTrails;
     });
+    const trailBtn = document.getElementById('toggle-trail-btn');
+    if (trailBtn) {
+        trailBtn.classList.toggle('active', params.showTrails);
+        trailBtn.innerText = params.showTrails ? 'Ẩn vết đường đi (10 hạt)' : 'Hiện vết đường đi (10 hạt)';
+    }
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('layer_toggle', 'particle_trails_10', prev, params.showTrails);
+    }
+}
+
+function resetCookingParams() {
+    stoveIsOn = false;
+    manualTempSetpoint = 0.1;
+    params.temperature = 0.1;
+    params.particleSize = 0.5;
+    params.particleMass = 0.2;
+    params.extraCount = 0;
+    params.showTrails = false;
+    bottomPlateTemp = 0.1;
+    layerTemps.fill(0.1);
+    syncStoveUI();
+
+    const sTemp = document.getElementById('param-temp');
+    const sSize = document.getElementById('param-size');
+    const sMass = document.getElementById('param-mass');
+    const sExtra = document.getElementById('param-extra');
+    if (sTemp) sTemp.value = '0.1';
+    if (sSize) sSize.value = '0.5';
+    if (sMass) sMass.value = '0.2';
+    if (sExtra) sExtra.value = '0';
+    if (typeof syncAllStemRanges === 'function') syncAllStemRanges();
+
+    const vTemp = document.getElementById('val-temp');
+    const vSize = document.getElementById('val-size');
+    const vMass = document.getElementById('val-mass');
+    const vExtra = document.getElementById('val-extra');
+    const vTop = document.getElementById('val-temp-top');
+    const vBot = document.getElementById('val-temp-bottom');
+    if (vTemp) vTemp.innerText = '0.1';
+    if (vSize) vSize.innerText = '0.5';
+    if (vMass) vMass.innerText = '0.2';
+    if (vExtra) vExtra.innerText = '0';
+    if (vTop) vTop.innerText = '0.1';
+    if (vBot) vBot.innerText = '0.1';
+
+    const trailBtn = document.getElementById('toggle-trail-btn');
+    if (trailBtn) {
+        trailBtn.classList.remove('active');
+        trailBtn.innerText = 'Hiện vết đường đi (10 hạt)';
+    }
+
+    if (scene) {
+        adjustExtraParticles();
+        particles.forEach((p) => { p.temp = 0.1; });
+        trackedLines.forEach((l) => {
+            l.points = [];
+            if (l.mesh) l.mesh.visible = false;
+        });
+    }
+
+    if (window.StemLogger) {
+        window.StemLogger.logEvent('sim_reset', 'cooking_chamber', 'modified', 'default');
+    }
+    showSimToast('Đã đặt lại thông số buồng hạt về mặc định.');
 }
 
 // Khởi tạo hạt vật lý
@@ -1029,6 +1192,7 @@ function animate() {
 
     let dt = clock.getDelta();
     if (dt > 0.05) dt = 0.05; // Giới hạn delta time để tránh bước nhảy lớn
+    if (window.StemLogger) window.StemLogger.tickFrame(dt);
 
     // Cập nhật mô hình lan tỏa nhiệt từ đáy
     updateThermalDiffusion(dt);
@@ -1184,10 +1348,54 @@ function setupTopHeaderAutoSlide() {
     // Giữ thanh tiêu đề cố định để luôn chuyển được tab & chế độ Sáng/Tối
 }
 
-// Khởi tạo phiếu câu hỏi và cơ chế tự trượt bảng khi trang tải xong
+// Khởi tạo phiếu câu hỏi, nhật ký nghiên cứu và cơ chế tự trượt bảng khi trang tải xong
 window.addEventListener('DOMContentLoaded', () => {
     shuffleQuizQuestions();
     renderQuizCards();
     setupControlsPanelAutoSlide();
     setupTopHeaderAutoSlide();
+
+    if (window.StemLogger) {
+        window.StemLogger.init({
+            simId: 'cooking',
+            independentVars: ['manual_temp', 'particle_size', 'particle_mass', 'extra_count'],
+            quizTotal: quizQuestions.length,
+            isSimActive: () => currentMainTab === 'sim' && (inMicroView || stoveIsOn),
+            getParams: () => ({
+                stove_on: Boolean(stoveIsOn),
+                manual_temp: Number(manualTempSetpoint.toFixed(2)),
+                particle_size: Number(params.particleSize.toFixed(2)),
+                particle_mass: Number(params.particleMass.toFixed(2)),
+                extra_count: Number(params.extraCount),
+                show_trails: Boolean(params.showTrails)
+            }),
+            getKpi: () => ({
+                view_mode: currentMainTab === 'quiz' ? 'quiz' : (inMicroView ? 'micro_3d' : 'macro_pot'),
+                mean_temp: Number(params.temperature.toFixed(2)),
+                bottom_temp: Number(layerTemps[0].toFixed(2)),
+                top_temp: Number(layerTemps[NUM_LAYERS - 1].toFixed(2)),
+                total_particles: 10 + Number(params.extraCount)
+            })
+        });
+
+        window.StemLogger.syncQuizStructure(quizQuestions);
+
+        // Gắn bộ lọc chống nhiễu cho 4 thanh trượt (chỉ ghi log trên change / debounce phím 400ms)
+        window.StemLogger.bindRangeSlider('param-temp', {
+            target: 'temperature',
+            parse: (v) => Number(parseFloat(v).toFixed(1))
+        });
+        window.StemLogger.bindRangeSlider('param-size', {
+            target: 'particle_size',
+            parse: (v) => Number(parseFloat(v).toFixed(1))
+        });
+        window.StemLogger.bindRangeSlider('param-mass', {
+            target: 'particle_mass',
+            parse: (v) => Number(parseFloat(v).toFixed(1))
+        });
+        window.StemLogger.bindRangeSlider('param-extra', {
+            target: 'extra_count',
+            parse: (v) => parseInt(v, 10)
+        });
+    }
 });

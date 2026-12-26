@@ -205,10 +205,20 @@ function onFrameLoaded() {
     }
 
     const frame = document.getElementById('simulation-frame');
-    if (frame && frame.contentWindow && typeof getStemTheme === 'function') {
-        try {
-            frame.contentWindow.postMessage({ type: 'stem-theme-sync', theme: getStemTheme() }, '*');
-        } catch (e) {}
+    if (frame && frame.contentWindow) {
+        if (typeof getStemTheme === 'function') {
+            try {
+                frame.contentWindow.postMessage({ type: 'stem-theme-sync', theme: getStemTheme() }, '*');
+            } catch (e) {}
+        }
+        if (window.StemLogger && typeof window.StemLogger.getProfile === 'function') {
+            try {
+                frame.contentWindow.postMessage(
+                    { type: 'stem-research-profile-sync', profile: window.StemLogger.getProfile() },
+                    '*'
+                );
+            } catch (e) {}
+        }
     }
 }
 
@@ -269,6 +279,13 @@ function checkUrlHash() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+    if (window.StemLogger) {
+        window.StemLogger.init({
+            simId: 'portal',
+            portalOnly: true,
+            topbarContainerSelector: '.portal-actions'
+        });
+    }
     await autoDetectBasePath();
     checkUrlHash();
 });

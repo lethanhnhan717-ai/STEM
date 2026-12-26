@@ -87,6 +87,27 @@
     let userQuizAnswers = {};
     let userQuizNotes = {};
     let quizSubmitted = false;
+    let currentDustTab = 'sim';
+    let lastDustQuizKeySig = '';
+
+    function dustRandomInt(maxExclusive) {
+        if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            return buf[0] % maxExclusive;
+        }
+        return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function shuffleDustArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = dustRandomInt(i + 1);
+            const tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+        }
+        return arr;
+    }
 
     function shuffleDustQuizQuestions() {
         dustQuizQuestions.forEach((q) => {
@@ -96,22 +117,35 @@
             }
         });
 
-        for (let attempt = 0; attempt < 24; attempt++) {
-            const counts = [0, 0, 0, 0];
-            dustQuizQuestions.forEach((q) => {
-                const indices = [0, 1, 2, 3];
-                for (let i = indices.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    const tmp = indices[i];
-                    indices[i] = indices[j];
-                    indices[j] = tmp;
-                }
-                q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
-                q.correct = indices.indexOf(q._baseCorrect);
-                counts[q.correct]++;
-            });
-            if (Math.max(...counts) <= 2) break;
+        let targetSlots = [0, 1, 2, 3, dustRandomInt(4)];
+        for (let attempt = 0; attempt < 12; attempt++) {
+            targetSlots = shuffleDustArray([0, 1, 2, 3, dustRandomInt(4)]);
+            const sig = targetSlots.join(',');
+            if (sig !== lastDustQuizKeySig) {
+                lastDustQuizKeySig = sig;
+                break;
+            }
         }
+
+        dustQuizQuestions.forEach((q, qIdx) => {
+            const targetCorrectIdx = targetSlots[qIdx];
+            const distractorOrigIndices = [0, 1, 2, 3].filter((idx) => idx !== q._baseCorrect);
+            shuffleDustArray(distractorOrigIndices);
+
+            const optionOrder = new Array(4);
+            let dPos = 0;
+            for (let slot = 0; slot < 4; slot++) {
+                if (slot === targetCorrectIdx) {
+                    optionOrder[slot] = q._baseCorrect;
+                } else {
+                    optionOrder[slot] = distractorOrigIndices[dPos++];
+                }
+            }
+
+            q._optionOrder = optionOrder;
+            q.options = optionOrder.map((origIdx) => q._baseOptions[origIdx]);
+            q.correct = targetCorrectIdx;
+        });
     }
 
     function renderDustQuiz() {
@@ -194,10 +228,25 @@
         if (quizSubmitted) return;
         userQuizAnswers[qId] = optIdx;
         renderDustQuiz();
+
+        const q = dustQuizQuestions.find((item) => item.id === qId);
+        if (q && window.StemLogger) {
+            const origIdx = Array.isArray(q._optionOrder) ? q._optionOrder[optIdx] : optIdx;
+            window.StemLogger.recordQuizSelect({
+                qId: qId,
+                displayedIdx: optIdx,
+                originalIdx: origIdx,
+                isCorrect: optIdx === q.correct,
+                displayedOptionsOrder: q._optionOrder
+            });
+        }
     };
 
     window.updateDustQuizNote = function (qId, val) {
         userQuizNotes[qId] = val;
+        if (window.StemLogger) {
+            window.StemLogger.recordQuizNote(qId, val);
+        }
     };
 
     window.submitDustQuiz = function () {
@@ -233,6 +282,12 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         showToast(`Đã chấm phiếu dự đoán: ${score}/5 câu đúng.`);
+        if (window.StemLogger) {
+            window.StemLogger.recordQuizSubmit({
+                score: score,
+                totalQuestions: dustQuizQuestions.length
+            });
+        }
     };
 
     window.resetDustQuiz = function () {
@@ -240,6 +295,9 @@
         userQuizNotes = {};
         quizSubmitted = false;
         shuffleDustQuizQuestions();
+        if (window.StemLogger) {
+            window.StemLogger.recordQuizReset(dustQuizQuestions);
+        }
         const banner = document.getElementById('quizScoreBanner');
         if (banner) {
             banner.classList.add('hidden');
@@ -251,6 +309,10 @@
 
     let hcmMap = null;
     window.switchDustTab = function (tab) {
+        if (tab === currentDustTab) return;
+        const prevTab = currentDustTab;
+        currentDustTab = tab;
+
         const simView = document.getElementById('simViewContainer');
         const quizView = document.getElementById('quizViewContainer');
         const btnSim = document.getElementById('tabBtnSim');
@@ -270,6 +332,10 @@
             if (hcmMap) {
                 setTimeout(() => hcmMap.invalidateSize(), 60);
             }
+        }
+
+        if (window.StemLogger) {
+            window.StemLogger.logEvent('view_switch', 'main_tab', prevTab, tab);
         }
     };
 
@@ -484,6 +550,10 @@
     let simTime = 0;
     let currentUMax = 2.2;
     let sourceIdCounter = 1;
+    let activePresetKey = 'industrial';
+    let lastDomainMaxC = 0;
+    let lastDomainMeanC = 0;
+    let lastStationVal = 0;
 
     // Active Sources (Both Stationary & Mobile) + Draft Polyline State
     let sources = [];
@@ -501,7 +571,8 @@
         hasHover: false,
         dragDistance: 0,
         rectActive: false,
-        brushModified: false
+        brushModified: false,
+        bldgCellsBefore: 0
     };
 
     const station = { x: 47, y: 45 }; // Default near Quận 1 (Bến Thành)
@@ -772,6 +843,7 @@
     }
 
     function clearAllBuildings(silent) {
+        const prevCells = countBuildingCells();
         for (let k = 0; k < N_CELLS; k++) {
             if (obstacleMask[k] === 1) {
                 obstacleMask[k] = 0;
@@ -783,11 +855,17 @@
         resetFlowToAmbient();
         updateBuildingBadgeUI();
         if (!silent) {
+            if (window.StemLogger && prevCells > 0) {
+                window.StemLogger.logEvent('map_edit', 'clear_all_buildings', prevCells, 0, {
+                    cleared_cells: prevCells
+                });
+            }
             showToast('🧹 Đã xóa toàn bộ khối tòa nhà vật cản trên bản đồ TP.HCM.');
         }
     }
 
     function loadBuildingPreset(presetId, silent) {
+        const prevCells = countBuildingCells();
         clearAllBuildings(true);
 
         if (presetId === 'q1_canyon') {
@@ -829,6 +907,11 @@
         sanitizeEntitiesAfterBuildingEdit();
         warmupCFD(18);
         if (!silent) {
+            if (window.StemLogger) {
+                window.StemLogger.logEvent('preset_load', 'building_preset', prevCells, presetId, {
+                    building_cells: countBuildingCells()
+                });
+            }
             showToast('🏙️ Đã dựng cụm tòa nhà đô thị và cập nhật trường dòng chảy CFD u(x,y)!');
         }
     }
@@ -1688,6 +1771,12 @@
             sources.push(newSrc);
             updateSourceCountUI();
             if (!silent) {
+                if (window.StemLogger) {
+                    window.StemLogger.logEvent('source_add', 'mobile_route_preset', null, routeKey, {
+                        label: newSrc.label,
+                        speed: newSrc.speed
+                    });
+                }
                 showToast(`🚀 Đã thả nguồn di động: ${newSrc.label}`);
             }
         }
@@ -1706,7 +1795,9 @@
         }
     }
 
-    function loadPreset(presetKey) {
+    function loadPreset(presetKey, isInitialLoad) {
+        const prevPreset = activePresetKey;
+        activePresetKey = presetKey;
         sources = [];
         draftWaypoints = [];
         clearAllBuildings(true);
@@ -1893,6 +1984,13 @@
 
         for (let w = 0; w < 24; w++) {
             stepSPDE(0.08);
+        }
+
+        if (!isInitialLoad && window.StemLogger) {
+            window.StemLogger.logEvent('preset_load', 'hcm_scenario', prevPreset, presetKey, {
+                source_count: sources.length,
+                building_cells: countBuildingCells()
+            });
         }
     }
 
@@ -3036,6 +3134,11 @@
         if (idx >= 0 && idx < sources.length) {
             const removed = sources.splice(idx, 1)[0];
             updateSourceCountUI();
+            if (window.StemLogger) {
+                window.StemLogger.logEvent('source_remove', removed.type + '_source', removed.label, null, {
+                    remaining_sources: sources.length
+                });
+            }
             showToast(`🗑️ Đã xóa nguồn: ${removed.label}`);
         }
     };
@@ -3043,8 +3146,14 @@
     window.toggleMobileSourcePause = function (idx) {
         if (idx >= 0 && idx < sources.length && sources[idx].type === 'mobile') {
             const src = sources[idx];
+            const prev = src.paused;
             src.paused = !src.paused;
             updateSourceCountUI();
+            if (window.StemLogger) {
+                window.StemLogger.logEvent('param_change', 'mobile_source_paused', prev, src.paused, {
+                    label: src.label
+                });
+            }
             showToast(src.paused ? `⏸ Đã tạm dừng: ${src.label}` : `▶ Tiếp tục di chuyển: ${src.label}`);
         }
     };
@@ -3178,6 +3287,13 @@
         draftWaypoints = [];
         updateWaypointDraftUI();
         updateSourceCountUI();
+        if (window.StemLogger) {
+            window.StemLogger.logEvent('source_add', 'mobile_custom_route', null, routeLabel, {
+                motion_mode: newMob.motionMode,
+                waypoints_count: newMob.waypoints.length,
+                speed: newMob.speed
+            });
+        }
         showToast(`🚚 Đã hoàn tất tuyến và thả nguồn di động: ${routeLabel}`);
     }
 
@@ -3233,26 +3349,38 @@
     });
 
     document.getElementById('selectRouteBehavior').addEventListener('change', (e) => {
+        const prev = mobileConfig.routeBehavior;
         mobileConfig.routeBehavior = e.target.value;
         sources.forEach(s => {
             if (s.type === 'mobile' && s.motionMode !== 'random' && s.motionMode !== 'loop') {
                 s.routeBehavior = mobileConfig.routeBehavior;
             }
         });
+        if (window.StemLogger && prev !== mobileConfig.routeBehavior) {
+            window.StemLogger.logEvent('param_change', 'mobile_route_behavior', prev, mobileConfig.routeBehavior);
+        }
     });
 
     document.getElementById('chkMobileVIT').addEventListener('change', (e) => {
+        const prev = mobileConfig.vitEnabled;
         mobileConfig.vitEnabled = e.target.checked;
         sources.forEach(s => {
             if (s.type === 'mobile') s.vitEnabled = mobileConfig.vitEnabled;
         });
+        if (window.StemLogger && prev !== mobileConfig.vitEnabled) {
+            window.StemLogger.logEvent('param_change', 'mobile_vit_enabled', prev, mobileConfig.vitEnabled);
+        }
     });
 
     document.getElementById('chkMobileResusp').addEventListener('change', (e) => {
+        const prev = mobileConfig.resuspEnabled;
         mobileConfig.resuspEnabled = e.target.checked;
         sources.forEach(s => {
             if (s.type === 'mobile') s.resuspEnabled = mobileConfig.resuspEnabled;
         });
+        if (window.StemLogger && prev !== mobileConfig.resuspEnabled) {
+            window.StemLogger.logEvent('param_change', 'mobile_resusp_enabled', prev, mobileConfig.resuspEnabled);
+        }
     });
 
     document.querySelectorAll('.mobile-route-preset-btn').forEach(btn => {
@@ -3274,8 +3402,12 @@
 
     document.querySelectorAll('.wallbc-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+            const prev = params.wallBC;
             params.wallBC = btn.getAttribute('data-wallbc');
             updateWallBCUI();
+            if (window.StemLogger && prev !== params.wallBC) {
+                window.StemLogger.logEvent('param_change', 'wall_bc', prev, params.wallBC);
+            }
             showToast(params.wallBC === 'robin'
                 ? `🌿 Đã bật Tường cây xanh hấp thụ (Robin: v_d = ${params.vWall.toFixed(2)})`
                 : '🧱 Đã bật Tường bê tông không thấm (Neumann: ∂C/∂n = 0)');
@@ -3302,10 +3434,14 @@
 
     // Clear & Pause controls
     document.getElementById('clearSourcesBtn').addEventListener('click', () => {
+        const prevCount = sources.length;
         sources = [];
         draftWaypoints = [];
         updateWaypointDraftUI();
         updateSourceCountUI();
+        if (window.StemLogger && prevCount > 0) {
+            window.StemLogger.logEvent('source_remove', 'clear_all_sources', prevCount, 0);
+        }
         showToast('🗑️ Đã xóa toàn bộ nguồn tĩnh và nguồn di động trên bản đồ.');
     });
 
@@ -3316,11 +3452,16 @@
         if (!quizSubmitted && Object.keys(userQuizAnswers).length === 0) {
             shuffleDustQuizQuestions();
             renderDustQuiz();
+            if (window.StemLogger) window.StemLogger.syncQuizStructure(dustQuizQuestions);
+        }
+        if (window.StemLogger) {
+            window.StemLogger.logEvent('sim_reset', 'clean_air_field', 'polluted', AMBIENT_BG_HCMC);
         }
         showToast('🌬️ Đã làm sạch bầu khí quyển TP.HCM về mức nền tự nhiên (giữ nguyên tòa nhà & nguồn).');
     });
 
     document.getElementById('pauseResumeBtn').addEventListener('click', () => {
+        const prev = isRunning;
         isRunning = !isRunning;
         const txt = document.getElementById('pauseResumeText');
         const btn = document.getElementById('pauseResumeBtn');
@@ -3330,6 +3471,9 @@
         } else {
             txt.textContent = 'Tiếp tục';
             btn.classList.add('active');
+        }
+        if (window.StemLogger) {
+            window.StemLogger.logEvent(isRunning ? 'sim_run' : 'sim_pause', 'dust_spde', prev, isRunning);
         }
     });
 
@@ -3385,6 +3529,9 @@
     }
     let isDraggingCompass = false;
     compassCanvas.addEventListener('pointerdown', (e) => {
+        if (window.StemLogger) {
+            window.StemLogger.beginGesture('wind_compass', params.windAngle);
+        }
         isDraggingCompass = true;
         updateWindFromCompassEvent(e);
     });
@@ -3392,7 +3539,16 @@
         if (isDraggingCompass) updateWindFromCompassEvent(e);
     });
     window.addEventListener('pointerup', () => {
-        isDraggingCompass = false;
+        if (isDraggingCompass) {
+            isDraggingCompass = false;
+            if (window.StemLogger) {
+                window.StemLogger.endGesture('wind_compass', {
+                    type: 'param_change',
+                    target: 'wind_angle_compass',
+                    newVal: params.windAngle
+                });
+            }
+        }
     });
 
     // 2D / 3D Switcher & Visual Toggles
@@ -3401,20 +3557,30 @@
     const resetCamBtn = document.getElementById('resetCamera3DBtn');
 
     view2DBtn.addEventListener('click', () => {
+        if (viewMode === '2D') return;
+        const prev = viewMode;
         viewMode = '2D';
         view2DBtn.className = 'ds-tab active';
         view3DBtn.className = 'ds-tab';
         resetCamBtn.classList.add('hidden');
         setInteractionMode(interactionMode);
         if (hcmMap) setTimeout(() => hcmMap.invalidateSize(), 50);
+        if (window.StemLogger) {
+            window.StemLogger.logEvent('view_switch', 'map_dimension', prev, '2D');
+        }
     });
 
     view3DBtn.addEventListener('click', () => {
+        if (viewMode === '3D') return;
+        const prev = viewMode;
         viewMode = '3D';
         view3DBtn.className = 'ds-tab active';
         view2DBtn.className = 'ds-tab';
         resetCamBtn.classList.remove('hidden');
         setInteractionMode(interactionMode);
+        if (window.StemLogger) {
+            window.StemLogger.logEvent('view_switch', 'map_dimension', prev, '3D');
+        }
     });
 
     resetCamBtn.addEventListener('click', () => {
@@ -3423,16 +3589,24 @@
     });
 
     document.getElementById('toggleWindVectors').addEventListener('change', (e) => {
+        const prev = showWindVectors;
         showWindVectors = e.target.checked;
+        if (window.StemLogger) window.StemLogger.logEvent('layer_toggle', 'wind_vectors', prev, showWindVectors);
     });
     document.getElementById('toggleHcmLabels').addEventListener('change', (e) => {
+        const prev = showHcmLabels;
         showHcmLabels = e.target.checked;
+        if (window.StemLogger) window.StemLogger.logEvent('layer_toggle', 'hcm_labels', prev, showHcmLabels);
     });
     document.getElementById('toggleParticles').addEventListener('change', (e) => {
+        const prev = showParticles;
         showParticles = e.target.checked;
+        if (window.StemLogger) window.StemLogger.logEvent('layer_toggle', 'wind_particles', prev, showParticles);
     });
     document.getElementById('toggleContours').addEventListener('change', (e) => {
+        const prev = showContours;
         showContours = e.target.checked;
+        if (window.StemLogger) window.StemLogger.logEvent('layer_toggle', 'aqi_contours', prev, showContours);
     });
 
     // Canvas Coordinate Conversion (Handles both 2D Map & 3D Floor Unprojection)
@@ -3471,6 +3645,7 @@
         pointerState.currGridY = pt.gy;
         pointerState.dragDistance = 0;
         pointerState.brushModified = false;
+        pointerState.bldgCellsBefore = interactionMode === 'building' ? countBuildingCells() : 0;
 
         // Building Tools in 2D (or non-orbit)
         if (interactionMode === 'building' && viewMode === '2D') {
@@ -3546,6 +3721,13 @@
                 fillBuildingRect(pointerState.startGridX, pointerState.startGridY, pt.gx, pt.gy, 175);
                 sanitizeEntitiesAfterBuildingEdit();
                 warmupCFD(14);
+                const afterCells = countBuildingCells();
+                if (window.StemLogger && afterCells !== pointerState.bldgCellsBefore) {
+                    window.StemLogger.logEvent('map_edit', 'building_rect', pointerState.bldgCellsBefore, afterCells, {
+                        delta_cells: afterCells - pointerState.bldgCellsBefore,
+                        rect: [pointerState.startGridX, pointerState.startGridY, pt.gx, pt.gy]
+                    });
+                }
                 showToast('🏢 Đã dựng khối tòa nhà và tính lại trường dòng chảy CFD u(x,y)!');
                 return;
             }
@@ -3553,6 +3735,13 @@
                 sanitizeEntitiesAfterBuildingEdit();
                 warmupCFD(12);
                 pointerState.brushModified = false;
+                const afterCells = countBuildingCells();
+                if (window.StemLogger && afterCells !== pointerState.bldgCellsBefore) {
+                    window.StemLogger.logEvent('map_edit', 'building_' + buildingTool, pointerState.bldgCellsBefore, afterCells, {
+                        delta_cells: afterCells - pointerState.bldgCellsBefore,
+                        tool: buildingTool
+                    });
+                }
                 return;
             }
             if (viewMode === '3D' && wasClick) {
@@ -3563,6 +3752,12 @@
                 }
                 sanitizeEntitiesAfterBuildingEdit();
                 warmupCFD(12);
+                const afterCells = countBuildingCells();
+                if (window.StemLogger && afterCells !== pointerState.bldgCellsBefore) {
+                    window.StemLogger.logEvent('map_edit', 'building_3d_' + buildingTool, pointerState.bldgCellsBefore, afterCells, {
+                        delta_cells: afterCells - pointerState.bldgCellsBefore
+                    });
+                }
                 return;
             }
             return;
@@ -3581,9 +3776,17 @@
                 showToast('⚠️ Không thể đặt Trạm đo AQI bên trong khối tòa nhà! Hãy click vào vùng thoáng khí.');
                 return;
             }
+            const prevSt = { x: station.x, y: station.y };
             station.x = gx;
             station.y = gy;
             updateStationBadgeUI();
+            if (window.StemLogger && (prevSt.x !== gx || prevSt.y !== gy)) {
+                window.StemLogger.logEvent('station_move', 'aqi_station', prevSt, {
+                    x: gx,
+                    y: gy,
+                    landmark: nearLm.name
+                });
+            }
             showToast(`📡 Đã dời Trạm quan trắc AQI tới khu vực ${nearLm.name}`);
             return;
         }
@@ -3599,6 +3802,13 @@
             sources.push(src);
             injectGaussianKernelAtPoint(src.x, src.y, params.S0 * 0.45);
             updateSourceCountUI();
+            if (window.StemLogger) {
+                window.StemLogger.logEvent('source_add', 'static_source', null, newLabel, {
+                    x: gx,
+                    y: gy,
+                    power: src.power
+                });
+            }
             showToast(`🏭 Đã đặt ${newLabel} (${params.S0} µg/m³·s)`);
             return;
         }
@@ -3624,6 +3834,13 @@
                 });
                 sources.push(sdeSrc);
                 updateSourceCountUI();
+                if (window.StemLogger) {
+                    window.StemLogger.logEvent('source_add', 'mobile_sde_source', null, label, {
+                        x: gx,
+                        y: gy,
+                        speed: sdeSrc.speed
+                    });
+                }
                 showToast(`🎲 Đã thả nguồn chuyển động ngẫu nhiên: ${label}`);
             } else {
                 // Avoid duplicate consecutive waypoint on double-click second event
@@ -3662,11 +3879,14 @@
             }
         }
         const meanC = airCount > 0 ? sumC / airCount : 0.0;
+        lastDomainMaxC = maxC;
+        lastDomainMeanC = meanC;
 
         document.getElementById('domainMaxVal').textContent = `${maxC.toFixed(1)} µg/m³`;
         document.getElementById('domainMeanVal').textContent = `${meanC.toFixed(1)} µg/m³`;
 
         const stVal = sampleConcentration(station.x, station.y);
+        lastStationVal = stVal;
         smoothedStationVal = historySmooth.length === 0
             ? stVal
             : 0.88 * smoothedStationVal + 0.12 * stVal;
@@ -3704,6 +3924,9 @@
     }
 
     function animate() {
+        if (isRunning && currentDustTab === 'sim' && window.StemLogger) {
+            window.StemLogger.tickFrame();
+        }
         const rect = simCanvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
             const targetW = Math.floor(rect.width);
@@ -3761,8 +3984,93 @@
         renderDustQuiz();
         setInteractionMode('station');
         updateWallBCUI();
-        loadPreset('industrial');
+        loadPreset('industrial', true);
         updateAnalyticsUI();
+
+        if (window.StemLogger) {
+            window.StemLogger.init({
+                simId: 'dust',
+                independentVars: [
+                    'K',
+                    'wind_speed',
+                    'wind_angle',
+                    'lambda',
+                    'sigma',
+                    'S0',
+                    'wall_bc',
+                    'v_wall',
+                    'mobile_speed',
+                    'mobile_vit',
+                    'mobile_resusp'
+                ],
+                quizTotal: dustQuizQuestions.length,
+                isSimActive: () => currentDustTab === 'sim' && isRunning,
+                getParams: () => ({
+                    scenario: activePresetKey,
+                    K: Number(params.K.toFixed(3)),
+                    wind_speed: Number(params.windSpeed.toFixed(2)),
+                    wind_angle: Math.round(params.windAngle),
+                    lambda: Number(params.lambda.toFixed(4)),
+                    sigma: Number(params.sigma.toFixed(3)),
+                    S0: Math.round(params.S0),
+                    wall_bc: params.wallBC,
+                    v_wall: Number(params.vWall.toFixed(3)),
+                    mobile_speed: Number(mobileConfig.speed.toFixed(2)),
+                    mobile_route_behavior: mobileConfig.routeBehavior,
+                    mobile_vit: Boolean(mobileConfig.vitEnabled),
+                    mobile_resusp: Boolean(mobileConfig.resuspEnabled),
+                    source_count: sources.length,
+                    building_cells: countBuildingCells(),
+                    view_mode: viewMode
+                }),
+                getKpi: () => ({
+                    is_running: Boolean(isRunning),
+                    station_pm25: Number(lastStationVal.toFixed(2)),
+                    station_smooth_pm25: Number(smoothedStationVal.toFixed(2)),
+                    domain_max_pm25: Number(lastDomainMaxC.toFixed(2)),
+                    domain_mean_pm25: Number(lastDomainMeanC.toFixed(2)),
+                    u_max_ms: Number(currentUMax.toFixed(2)),
+                    station_x: station.x,
+                    station_y: station.y
+                })
+            });
+
+            window.StemLogger.syncQuizStructure(dustQuizQuestions);
+
+            window.StemLogger.bindRangeSlider('sliderU', {
+                target: 'wind_speed',
+                parse: (v) => Number(parseFloat(v).toFixed(1))
+            });
+            window.StemLogger.bindRangeSlider('sliderTheta', {
+                target: 'wind_angle',
+                parse: (v) => Math.round(parseFloat(v))
+            });
+            window.StemLogger.bindRangeSlider('sliderK', {
+                target: 'eddy_diffusivity_K',
+                parse: (v) => Number(parseFloat(v).toFixed(2))
+            });
+            window.StemLogger.bindRangeSlider('sliderLambda', {
+                target: 'rain_deposition_lambda',
+                parse: (v) => Number(parseFloat(v).toFixed(3))
+            });
+            window.StemLogger.bindRangeSlider('sliderS0', {
+                target: 'emission_rate_S0',
+                parse: (v) => Math.round(parseFloat(v))
+            });
+            window.StemLogger.bindRangeSlider('sliderSigma', {
+                target: 'urban_turbulence_sigma',
+                parse: (v) => Number(parseFloat(v).toFixed(2))
+            });
+            window.StemLogger.bindRangeSlider('sliderVWall', {
+                target: 'green_wall_v_d',
+                parse: (v) => Number(parseFloat(v).toFixed(2))
+            });
+            window.StemLogger.bindRangeSlider('sliderMobileSpeed', {
+                target: 'mobile_source_speed',
+                parse: (v) => Number(parseFloat(v).toFixed(1))
+            });
+        }
+
         animate();
     };
 })();

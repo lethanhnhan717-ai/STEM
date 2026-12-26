@@ -215,7 +215,7 @@
         <!-- Nút điều khiển chạy -->
         <div class="action-grid">
           <button id="btnUrbanPlay" type="button" onclick="playUrbanSim()" class="ds-btn ds-btn-primary">Chạy</button>
-          <button id="btnUrbanPause" type="button" onclick="pauseUrbanSim()" class="ds-btn">Tạm dừng</button>
+          <button id="btnUrbanPause" type="button" onclick="pauseUrbanSim(true)" class="ds-btn">Tạm dừng</button>
           <button id="btnUrbanReset" type="button" onclick="resetUrbanSim()" class="ds-btn span-2">Đặt lại lượt mới</button>
           <button id="btnUrbanFastMC" type="button" onclick="runFastMonteCarlo1000()" class="ds-btn ds-btn-subtle span-2">
             Thử nhanh 1.000 người đi
@@ -364,6 +364,8 @@
     </div>
   </div>
 
-  <script src="../assets/js/simulations/drunk.js?v=20261226-2"></script>
+  <script src="../assets/js/logger-config.js?v=20261226-3"></script>
+  <script src="../assets/js/research-logger.js?v=20261226-3"></script>
+  <script src="../assets/js/simulations/drunk.js?v=20261226-3"></script>
 </body>
 </html>
