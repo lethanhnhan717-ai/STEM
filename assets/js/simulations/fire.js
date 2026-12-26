@@ -2282,6 +2282,27 @@ function showFireToast(msg) {
   }, 2800);
 }
 
+function secureRandomInt(maxExclusive) {
+  if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+    const buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    return buf[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = secureRandomInt(i + 1);
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+let lastFireQuizKeySignature = '';
+
 function shuffleFireQuizQuestions() {
   fireQuizQuestions.forEach((q) => {
     if (!q._baseOptions) {
@@ -2290,22 +2311,36 @@ function shuffleFireQuizQuestions() {
     }
   });
 
-  for (let attempt = 0; attempt < 24; attempt++) {
-    const counts = [0, 0, 0, 0];
-    fireQuizQuestions.forEach((q) => {
-      const indices = [0, 1, 2, 3];
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = indices[i];
-        indices[i] = indices[j];
-        indices[j] = tmp;
-      }
-      q.options = indices.map((origIdx) => q._baseOptions[origIdx]);
-      q.correct = indices.indexOf(q._baseCorrect);
-      counts[q.correct]++;
-    });
-    if (Math.max(...counts) <= 2) break;
+  // Đảm bảo cả 4 vị trí A, B, C, D đều xuất hiện ngẫu nhiên trong 5 câu hỏi
+  // (3 chữ cái xuất hiện 1 lần, 1 chữ cái ngẫu nhiên xuất hiện 2 lần)
+  let targetSlots = [0, 1, 2, 3, secureRandomInt(4)];
+  for (let attempt = 0; attempt < 12; attempt++) {
+    targetSlots = shuffleInPlace([0, 1, 2, 3, secureRandomInt(4)]);
+    const sig = targetSlots.join(',');
+    if (sig !== lastFireQuizKeySignature) {
+      lastFireQuizKeySignature = sig;
+      break;
+    }
   }
+
+  fireQuizQuestions.forEach((q, qIdx) => {
+    const targetCorrectIdx = targetSlots[qIdx];
+    const correctText = q._baseOptions[q._baseCorrect];
+    const distractors = q._baseOptions.filter((_, idx) => idx !== q._baseCorrect);
+    shuffleInPlace(distractors);
+
+    const newOptions = new Array(4);
+    let dIdx = 0;
+    for (let slot = 0; slot < 4; slot++) {
+      if (slot === targetCorrectIdx) {
+        newOptions[slot] = correctText;
+      } else {
+        newOptions[slot] = distractors[dIdx++];
+      }
+    }
+    q.options = newOptions;
+    q.correct = targetCorrectIdx;
+  });
 }
 
 function updateFireQuizProgress() {
