@@ -845,3 +845,23 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Dark glass panels over the dark street map. */
+.map-overlay-left,
+.map-overlay-right,
+.map-aqi-legend {
+  background: rgba(30, 38, 54, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #e4e8ef !important;
+  backdrop-filter: blur(14px);
+}
+
+.map-overlay-left *,
+.map-overlay-right :not(strong):not(b):not(#domainMaxVal),
+.map-aqi-legend .aqi-title {
+  color: #e4e8ef !important;
+}
+
+.map-aqi-legend .ds-badge {
+  filter: brightness(1.7) saturate(1.15);
+}

@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import osm from './hcm-osm.json';
+import osmStreets from './hcm-streets.json';
 
 (function () {
     "use strict";
@@ -1998,24 +1999,38 @@ import osm from './hcm-osm.json';
 
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.fillStyle = '#f2efe9';
+        ctx.fillStyle = '#384254';
         ctx.fillRect(0, 0, width, height);
-        osm.park.forEach(ring => fill([ring], '#cdebb0'));
-        fill([osm.airport[0]], '#e4e2e8');
-        stroke(osm.runway, '#bbbbcc', 5);
-        osm.water.forEach(rings => fill(rings, '#aad3df'));
-        stroke(osm.river, '#aad3df', 3.5);
-        stroke(osm.canal, '#aad3df', 2);
+        osm.park.forEach(ring => fill([ring], '#2e4d55'));
+        fill([osm.airport[0]], '#39496b');
+        stroke(osm.runway, '#556182', 5);
+        osm.water.forEach(rings => fill(rings, '#243a7e'));
+        stroke(osm.river, '#243a7e', 3.5);
+        stroke(osm.canal, '#243a7e', 2.2);
 
-        // Each road class: darker casing first, then its fill, so junctions merge cleanly.
-        const roads = [
-            [osm.minor, '#d4d0c8', '#ffffff', 1.1],
-            [osm.secondary, '#c9cc8a', '#f7fabf', 1.6],
-            [osm.primary, '#d9ad6c', '#fcd6a4', 2.2],
-            [osm.major, '#d8788a', '#f4a6b0', 2.8]
-        ];
-        roads.forEach(([lines, casing, , size]) => stroke(lines, casing, size + 1.1));
-        roads.forEach(([lines, , color, size]) => stroke(lines, color, size));
+        // Small streets are stored as 1e-4 degree steps: first point, then differences.
+        ctx.beginPath();
+        for (const steps of osmStreets) {
+            let lon = 0, lat = 0;
+            for (let k = 0; k < steps.length; k += 2) {
+                lon += steps[k];
+                lat += steps[k + 1];
+                const px = ((lon / 1e4 - LON_MIN) / (LON_MAX - LON_MIN)) * width;
+                const py = ((LAT_MAX - lat / 1e4) / (LAT_MAX - LAT_MIN)) * height;
+                if (k === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+        }
+        ctx.strokeStyle = '#566075';
+        ctx.lineWidth = 0.55 * unit;
+        ctx.stroke();
+
+        stroke(osm.minor, '#626d84', 0.9);
+        stroke(osm.secondary, '#6d7990', 1.4);
+        stroke(osm.primary, '#2f394b', 3.2);
+        stroke(osm.primary, '#7d8aa2', 2);
+        stroke(osm.major, '#2f394b', 4);
+        stroke(osm.major, '#8b98b0', 2.6);
     }
 
     function drawBaseMap2D(width, height) {
@@ -2028,6 +2043,33 @@ import osm from './hcm-osm.json';
         simCtx.drawImage(baseMapCanvas, 0, 0, width, height);
     }
 
+    const HCM_PLACES = [
+        { name: 'Chợ Bến Thành', lat: 10.7725, lon: 106.6981, color: '#b08a35', ink: '#f3dc86', dx: -1, dy: 15 },
+        { name: 'Sân bay Tân Sơn Nhất', lat: 10.8188, lon: 106.6520, color: '#3d6fc4', ink: '#8fbaff', dx: 1, dy: -12 }
+    ];
+
+    function drawPlaces2D(width, height) {
+        simCtx.save();
+        simCtx.font = '600 11px Inter, sans-serif';
+        simCtx.textBaseline = 'middle';
+        simCtx.lineJoin = 'round';
+        HCM_PLACES.forEach(place => {
+            const x = ((place.lon - LON_MIN) / (LON_MAX - LON_MIN)) * width;
+            const y = ((LAT_MAX - place.lat) / (LAT_MAX - LAT_MIN)) * height + place.dy;
+            simCtx.beginPath();
+            simCtx.arc(x, y, 6.5, 0, Math.PI * 2);
+            simCtx.fillStyle = place.color;
+            simCtx.fill();
+            simCtx.textAlign = place.dx > 0 ? 'left' : 'right';
+            simCtx.strokeStyle = '#273044';
+            simCtx.lineWidth = 3.5;
+            simCtx.strokeText(place.name, x + place.dx * 11, y);
+            simCtx.fillStyle = place.ink;
+            simCtx.fillText(place.name, x + place.dx * 11, y);
+        });
+        simCtx.restore();
+    }
+
     function drawHcmLabels2D(width, height) {
         if (showHcmLabels) {
             simCtx.save();
@@ -2038,28 +2080,30 @@ import osm from './hcm-osm.json';
                 const covered = sources.some(src => src.type === 'static' && Math.hypot(src.x - lm.gx, src.y - lm.gy) < 5);
                 const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height - (covered ? 22 : 0);
 
-                simCtx.font = lm.major ? '700 13px Inter, sans-serif' : '600 11px Inter, sans-serif';
+                simCtx.font = lm.major ? '700 15px Inter, sans-serif' : '700 12.5px Inter, sans-serif';
                 simCtx.textAlign = 'center';
                 simCtx.lineJoin = 'round';
                 simCtx.textBaseline = 'middle';
-                simCtx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                simCtx.strokeStyle = '#273044';
                 simCtx.lineWidth = 3.5;
                 simCtx.strokeText(lm.name, lx, ly);
-                simCtx.fillStyle = lm.major ? '#333333' : '#555555';
+                simCtx.fillStyle = lm.major ? '#eef1f6' : '#d3d9e4';
                 simCtx.fillText(lm.name, lx, ly);
             }
             simCtx.restore();
         }
     
+        if (showHcmLabels) drawPlaces2D(width, height);
+
         simCtx.save();
         simCtx.font = '10px Inter, sans-serif';
         simCtx.textAlign = 'right';
         simCtx.textBaseline = 'middle';
         simCtx.lineJoin = 'round';
-        simCtx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        simCtx.strokeStyle = '#273044';
         simCtx.lineWidth = 3;
         simCtx.strokeText('© OpenStreetMap contributors', width - 10, 50);
-        simCtx.fillStyle = '#444444';
+        simCtx.fillStyle = '#aab4c6';
         simCtx.fillText('© OpenStreetMap contributors', width - 10, 50);
         simCtx.restore();
     }
@@ -2081,11 +2125,11 @@ import osm from './hcm-osm.json';
                 const px = i * cellW;
 
                 // 2.5D South-East shadow
-                simCtx.fillStyle = 'rgba(90, 74, 60, 0.28)';
+                simCtx.fillStyle = 'rgba(8, 12, 22, 0.5)';
                 simCtx.fillRect(px + 2.5, py + 2.5, Math.ceil(cellW), Math.ceil(cellH));
 
                 // Architectural roof fill (emerald-slate tint when Robin green wall is active)
-                simCtx.fillStyle = isRobin ? '#b7cdb4' : '#cbbcae';
+                simCtx.fillStyle = isRobin ? '#33605a' : '#8791a8';
                 simCtx.fillRect(px, py, Math.ceil(cellW), Math.ceil(cellH));
 
                 // Subtle diagonal roof hatch
@@ -2097,7 +2141,7 @@ import osm from './hcm-osm.json';
         }
 
         // 2. Crisp Perimeter Facade Edges (Highlights ∂B_b wall boundary condition)
-        simCtx.strokeStyle = isRobin ? '#3f7d55' : '#8c7665';
+        simCtx.strokeStyle = isRobin ? '#4ade80' : '#c3cbdc';
         simCtx.lineWidth = isRobin ? 1.8 : 1.3;
         simCtx.beginPath();
         for (let j = 1; j < NY - 1; j++) {
@@ -2420,7 +2464,7 @@ import osm from './hcm-osm.json';
         simCtx.imageSmoothingEnabled = true;
         simCtx.imageSmoothingQuality = 'high';
         // Keep streets readable through the pollution layer.
-        simCtx.globalAlpha = 0.72;
+        simCtx.globalAlpha = 0.82;
         simCtx.drawImage(offscreenCanvas, 0, 0, width, height);
         simCtx.globalAlpha = 1;
 
