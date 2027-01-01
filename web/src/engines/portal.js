@@ -366,40 +366,6 @@ function reloadActiveSimulation() {
   }
 }
 
-function setStudioDevice(dev) {
-  const wrapper = document.getElementById('device-wrapper');
-  const btnDesk = document.getElementById('dev-desktop');
-  const btnTab = document.getElementById('dev-tablet');
-  const btnMob = document.getElementById('dev-mobile');
-
-  [btnDesk, btnTab, btnMob].forEach((b) => {
-    if (b) b.classList.remove('active');
-  });
-
-  if (!wrapper) return;
-  if (dev === 'tablet') {
-    wrapper.className = 'device-tablet';
-    if (btnTab) btnTab.classList.add('active');
-  } else if (dev === 'mobile') {
-    wrapper.className = 'device-mobile';
-    if (btnMob) btnMob.classList.add('active');
-  } else {
-    wrapper.className = 'device-desktop';
-    if (btnDesk) btnDesk.classList.add('active');
-  }
-}
-
-function toggleStudioFullscreen() {
-  const stage = document.getElementById('studio-stage');
-  if (!stage) return;
-  if (!document.fullscreenElement) {
-    if (stage.requestFullscreen) stage.requestFullscreen();
-    else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
-  } else if (document.exitFullscreen) {
-    document.exitFullscreen();
-  }
-}
-
 function toggleMobileDrawer() {
   const drawer = document.getElementById('mobileNavDrawer');
   const btn = document.getElementById('mobileMenuBtn');
@@ -519,8 +485,6 @@ Object.assign(window, {
   launchSimulation,
   onFrameLoaded,
   reloadActiveSimulation,
-  setStudioDevice,
-  toggleStudioFullscreen,
   toggleMobileDrawer,
   closeMobileDrawer,
   toggleModal,

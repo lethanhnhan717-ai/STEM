@@ -909,108 +909,55 @@ body {
   flex-direction: column;
 }
 
-.studio-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 20px;
-  flex-shrink: 0;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
-.studio-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.studio-divider {
-  width: 1px;
-  height: 22px;
-  background: var(--border);
-}
-
-.studio-meta-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.studio-accent-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-.studio-meta-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.studio-meta-title h2 {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-heading);
-}
-
-.studio-meta-tag {
-  margin: 0;
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
 .studio-sim-select {
-  min-height: 33px;
+  flex-shrink: 0;
+  min-height: 34px;
+  width: 240px;
   padding: 4px 10px;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.studio-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+/* The simulation switcher lives in the header, and only while a simulation is open. */
+.portal-shell:not(.in-studio) .studio-sim-select {
+  display: none;
 }
 
-.device-switcher {
-  display: inline-flex;
-  align-items: center;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-btn);
-  padding: 2px;
-  gap: 2px;
+.portal-shell.in-studio .portal-header-inner {
+  max-width: none;
+  min-height: 0;
+  padding-block: 7px;
 }
 
-.dev-btn {
-  appearance: none;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: calc(var(--radius-btn) - 2px);
+.portal-shell.in-studio .portal-logo-sub {
+  display: none;
 }
 
-.dev-btn:hover {
-  color: var(--text-primary);
+/* Not enough room for every link: keep the two that lead back. */
+@media (max-width: 1279px) {
+  .portal-shell.in-studio .portal-nav > .nav-btn:nth-child(n + 3) {
+    display: none;
+  }
 }
 
-.dev-btn.active {
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  border-color: var(--border);
+@media (max-width: 600px) {
+  .portal-shell.in-studio .portal-header-inner {
+    flex-wrap: wrap;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  .portal-shell.in-studio .portal-logo-text {
+    display: none;
+  }
+
+  .portal-shell.in-studio .portal-brand-cluster {
+    gap: 10px;
+  }
+
+  .portal-shell.in-studio .studio-sim-select {
+    width: 220px;
+  }
 }
 
 .studio-stage {
@@ -1398,9 +1345,6 @@ body {
     flex: 1;
   }
 
-  .device-switcher {
-    display: none;
-  }
 
   .modal-card {
     padding: 20px;

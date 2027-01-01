@@ -39,6 +39,31 @@ export default function Portal() {
                 </span>
               </button>
               {" "}
+              <label htmlFor="studio-sim-select" className="sr-only">
+                Chuyển nhanh bài mô phỏng
+              </label>
+              {" "}
+              <select id="studio-sim-select" className="studio-sim-select" onChange={(event: any) => { legacy.launchSimulation(event.currentTarget.value); }}>
+                <option value="dust">
+                  Bụi Mịn PM2.5 Tại TP.HCM
+                </option>
+                <option value="fire">
+                  {"Cháy Rừng 2D & 3D"}
+                </option>
+                <option value="cooking">
+                  {"Đun Nước & Chuyển Động Hạt"}
+                </option>
+                <option value="drunk">
+                  Bước Đi Ngẫu Nhiên
+                </option>
+                <option value="oil">
+                  Vết Dầu Loang Trên Biển
+                </option>
+                <option value="weather">
+                  Quỹ Đạo Bão 3D
+                </option>
+              </select>
+              {" "}
               <nav className="portal-nav" id="portalPrimaryNav" aria-label="Điều hướng chính">
                 <button id="nav-hub" type="button" onClick={() => { legacy.switchViewMode('hub'); }} className="nav-btn active">
                   Tổng quan
@@ -648,89 +673,6 @@ export default function Portal() {
         </main>
         {" "}
         <div id="view-studio" className="studio-view hidden">
-          <div className="studio-toolbar">
-            <div className="studio-left">
-              <button type="button" onClick={() => { legacy.switchViewMode('hub'); }} className="ds-btn ds-btn-sm">
-                {" Quay lại thư viện "}
-              </button>
-              {" "}
-              <div className="studio-divider" />
-              {" "}
-              <div className="studio-meta-wrap">
-                <span id="studio-dot" className="studio-accent-dot" aria-hidden="true" />
-                {" "}
-                <div>
-                  <div className="studio-meta-title">
-                    <h2 id="studio-title">
-                      Bụi Mịn PM2.5 Tại TP.HCM
-                    </h2>
-                    {" "}
-                    <span id="studio-badge" className="ds-badge ds-badge-neutral">
-                      Bản đồ TP.HCM
-                    </span>
-                  </div>
-                  {" "}
-                  <p id="studio-tag" className="studio-meta-tag">
-                    Không khí đô thị
-                  </p>
-                </div>
-              </div>
-              {" "}
-              <label htmlFor="studio-sim-select" className="sr-only">
-                Chuyển nhanh bài mô phỏng
-              </label>
-              {" "}
-              <select id="studio-sim-select" className="studio-sim-select" onChange={(event: any) => { legacy.launchSimulation(event.currentTarget.value); }}>
-                <option value="dust">
-                  Bụi Mịn PM2.5 Tại TP.HCM
-                </option>
-                <option value="fire">
-                  {"Cháy Rừng 2D & 3D"}
-                </option>
-                <option value="cooking">
-                  {"Đun Nước & Chuyển Động Hạt"}
-                </option>
-                <option value="drunk">
-                  Bước Đi Ngẫu Nhiên
-                </option>
-                <option value="oil">
-                  Vết Dầu Loang Trên Biển
-                </option>
-                <option value="weather">
-                  Quỹ Đạo Bão 3D
-                </option>
-              </select>
-            </div>
-            {" "}
-            <div className="studio-right">
-              <div className="device-switcher" role="group" aria-label="Kích thước khung xem trước">
-                <button type="button" onClick={() => { legacy.setStudioDevice('desktop'); }} id="dev-desktop" className="dev-btn active">
-                  Máy tính
-                </button>
-                {" "}
-                <button type="button" onClick={() => { legacy.setStudioDevice('tablet'); }} id="dev-tablet" className="dev-btn">
-                  Tablet
-                </button>
-                {" "}
-                <button type="button" onClick={() => { legacy.setStudioDevice('mobile'); }} id="dev-mobile" className="dev-btn">
-                  Di động
-                </button>
-              </div>
-              {" "}
-              <button type="button" onClick={() => { legacy.reloadActiveSimulation(); }} className="ds-btn ds-btn-sm">
-                Tải lại
-              </button>
-              {" "}
-              <a id="studio-open-external" href="/studio/dust" target="_blank" rel="noopener" className="ds-btn ds-btn-sm">
-                Tab riêng
-              </a>
-              {" "}
-              <button type="button" onClick={() => { legacy.toggleStudioFullscreen(); }} className="ds-btn ds-btn-primary ds-btn-sm">
-                Toàn màn hình
-              </button>
-            </div>
-          </div>
-          {" "}
           <div id="studio-stage" className="studio-stage">
             <div id="studio-loading" className="studio-loader" role="status" aria-live="polite">
               <div className="spinner" aria-hidden="true" />
