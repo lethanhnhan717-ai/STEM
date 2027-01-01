@@ -915,12 +915,15 @@
 }
 
 .map-viewport {
-  width: min(100%, max(360px, calc((100vh - 132px) * 1.161)));
+  /* Fill the column, but never get more than a little taller than the window. */
+  width: min(100%, calc((100vh + 100px) * 1.161));
 }
 
+/* Top left, so it stays in view on short windows. */
 .map-overlay-right {
-  top: auto;
-  bottom: 10px;
+  top: 62px;
+  left: 10px;
+  right: auto;
 }
 
 .map-view-switch {
@@ -1083,7 +1086,9 @@
   /* Everything on one screen: the side columns scroll on their own. */
   .dust-sidebar,
   .bottom-analytics {
-    max-height: calc(100vh - 84px);
+    position: sticky;
+    top: 10px;
+    max-height: calc(100vh - 20px);
     overflow-y: auto;
   }
 
