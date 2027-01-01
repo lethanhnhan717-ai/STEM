@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PM2.5 TP.HCM · Mockup kiểu Apple Maps</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --glass: rgba(255,255,255,.74); --text: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,.08); --page: #e8e8ed; }
+  body.dark { --glass: rgba(36,36,40,.74); --text: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.1); --page: #000; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--page); color: var(--text);
+    font: 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif; }
+  .stage { position: relative; width: min(100%, 1280px, calc((100vh - 40px) * 5 / 3)); aspect-ratio: 5 / 3; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+  svg { display: block; width: 100%; height: 100%; font-family: inherit; }
+  .glass { position: absolute; background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.14), inset 0 0 0 .5px var(--line); }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  .panel { left: 14px; top: 14px; bottom: 14px; width: 250px; padding: 12px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+  .search { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--line); color: var(--muted); }
+  h2 { margin: 2px 0 -4px; font-size: 20px; letter-spacing: -.02em; }
+  .segment { display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 9px; background: var(--line); }
+  .segment button { padding: 5px 0; border-radius: 7px; font-size: 12px; font-weight: 600; }
+  .segment button[aria-pressed="true"] { background: var(--glass); box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+  .place { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 4px; text-align: left; border-bottom: .5px solid var(--line); }
+  .place i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; flex: none; }
+  .place small { display: block; color: var(--muted); }
+  .tools { right: 14px; top: 14px; display: flex; flex-direction: column; width: 40px; }
+  .tools button { height: 40px; font-size: 17px; border-bottom: .5px solid var(--line); }
+  .tools button:last-child { border: 0; }
+  .zoom { top: auto; right: 14px; bottom: 14px; }
+  .legend { left: 278px; bottom: 14px; padding: 10px 14px; width: 310px; }
+  .bar { height: 6px; margin: 7px 0 4px; border-radius: 9px; background: linear-gradient(90deg, #34c759, #ffd60a, #ff9f0a, #ff453a, #bf5af2); }
+  .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+  @media (max-width: 800px) { .panel, .legend { display: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="map"></div>
+  <aside class="glass panel">
+    <div class="search">⌕ <span>Tìm trên bản đồ</span></div>
+    <h2>Chất lượng không khí</h2>
+    <div class="segment" role="group" aria-label="Cách hiển thị">
+      <button type="button" data-mode="plume" aria-pressed="true">Luồng bụi</button>
+      <button type="button" data-mode="district" aria-pressed="false">Theo quận</button>
+    </div>
+    <div id="places"></div>
+  </aside>
+  <div class="glass tools">
+    <button type="button" id="theme" title="Sáng / tối" aria-label="Đổi chế độ sáng tối">◐</button>
+    <button type="button" id="reset" title="Về toàn cảnh" aria-label="Về toàn cảnh">➤</button>
+  </div>
+  <div class="glass tools zoom">
+    <button type="button" id="in" aria-label="Phóng to">+</button>
+    <button type="button" id="out" aria-label="Thu nhỏ">−</button>
+  </div>
+  <div class="glass legend"><b>PM2.5 · µg/m³</b><div class="bar"></div><div class="scale"><span>Tốt</span><span>Trung bình</span><span>Kém</span><span>Xấu</span><span>Rất xấu</span></div></div>
+</div>
+<script>
+// One hand-drawn geography in a 1000 x 600 space, shared by every style.
+const districts = [
+  ['H. Hóc Môn', '194,50 304,53 333,82 342,144 293,184 224,176 171,153 159,104', 238, 112],
+  ['Quận 12', '304,53 432,42 500,48 545,89 516,153 449,164 405,185 342,144 333,82', 425, 104],
+  ['Gò Vấp', '405,185 449,164 516,153 556,170 578,203 542,239 496,229 459,251 414,226', 492, 198],
+  ['Bình Thạnh', '556,170 600,160 652,192 676,262 660,320 627,335 599,331 573,300 577,262 542,239 578,203', 615, 245],
+  ['Tân Bình', '342,144 405,185 414,226 459,251 444,301 395,314 351,275 293,272 293,184', 362, 238],
+  ['Tân Phú', '293,184 293,272 351,275 395,314 375,377 305,386 257,339 270,272 224,176', 315, 327],
+  ['Bình Tân', '224,176 270,272 257,339 305,386 375,377 379,457 331,477 259,455 213,434 183,391 205,352 170,270', 262, 420],
+  ['H. Bình Chánh', '183,391 213,434 259,455 331,477 379,457 423,496 470,513 503,576 423,604 331,586 248,547 195,563 137,513 103,452', 282, 535],
+  ['Phú Nhuận', '496,229 542,239 577,262 573,300 530,314 487,289 459,251', 522, 265],
+  ['Quận 10', '444,301 459,251 487,289 530,314 507,350 460,363 421,344 395,314', 461, 322],
+  ['Quận 11', '395,314 421,344 460,363 440,402 398,411 375,377', 415, 378],
+  ['Quận 3', '530,314 573,300 599,331 578,365 535,374 507,350', 553, 339],
+  ['Quận 1', '578,365 599,331 627,335 648,379 621,404 586,395 535,374', 596, 370],
+  ['Quận 5', '460,363 507,350 535,374 524,414 476,424 440,402', 487, 390],
+  ['Quận 6', '398,411 440,402 476,424 470,465 423,496 379,457 375,377', 424, 447],
+  ['Quận 8', '476,424 524,414 586,395 621,404 639,436 613,474 563,453 531,487 470,465', 536, 447],
+  ['Quận 4', '621,404 648,379 689,398 639,436', 648, 408],
+  ['Quận 7', '639,436 689,398 737,414 763,461 726,499 713,553 666,536 613,474', 688, 464],
+  ['H. Nhà Bè', '613,474 666,536 713,553 747,590 711,618 617,618 565,584 503,576 470,513 531,487 563,453', 585, 545],
+  ['TP. Thủ Đức', '545,89 596,82 650,112 709,79 781,104 844,74 904,120 937,196 881,268 849,330 872,394 812,428 737,414 689,398 648,379 627,335 660,320 676,262 652,192 600,160 556,170 516,153', 780, 215]
+];
+const river = 'M500,-60 L503,-20 C489,39 527,52 551,89 C575,126 520,152 555,174 C590,196 650,150 676,190 C702,230 728,262 700,292 C672,322 636,296 650,265 C668,226 720,300 682,353 C650,398 626,386 640,412 C654,440 752,454 769,507 C786,560 749,561 803,579 C857,597 903,572 1020,626';
+const canals = ['M662,395 C610,425 560,395 520,420 S430,455 370,470 S300,505 250,520', 'M650,265 C600,262 585,300 550,292 S480,255 440,270'];
+const roads = [
+  'M-20,120 C180,110 240,70 420,75 S700,60 1020,150',
+  'M150,-20 C190,160 150,260 190,380 S250,540 240,620',
+  'M-20,470 C180,430 330,530 520,505 S760,470 830,420 S930,330 1020,320',
+  'M330,120 C410,220 500,270 580,350 C660,300 720,210 900,170',
+  'M190,300 C330,330 430,380 590,372 S690,390 730,470 S750,560 770,620'
+];
+const streets = [
+  'M260,180 L640,420', 'M300,420 L620,240', 'M410,140 L470,470', 'M230,250 L560,230', 'M360,340 L700,330',
+  'M520,190 L520,520', 'M300,240 L420,520', 'M600,300 L560,560', 'M700,130 L820,330', 'M640,120 L900,250'
+];
+const sources = [
+  { name: 'KCN Tân Bình', x: 352, y: 208, angle: 38, len: 190, level: 145 },
+  { name: 'Cảng Cát Lái', x: 826, y: 392, angle: 30, len: 210, level: 158 },
+  { name: 'KCN Hiệp Phước', x: 668, y: 552, angle: 22, len: 220, level: 132 }
+];
+
+const station = { x: 590, y: 352, value: '45.5' };
+
+const themes = {
+  light: { land: '#f6f4ee', urban: '#f0ede5', block: '#e9e5db', water: '#a5d5f7', park: '#c9e7b4', street: '#ffffff', casing: '#dedad1',
+    highway: '#fddc8a', highCasing: '#eeb94e', ink: '#3a3a3c', soft: '#7c7c80', halo: '#f6f4ee', waterInk: '#2f7fb5' },
+  dark: { land: '#1f2124', urban: '#25272b', block: '#2c2f33', water: '#17344f', park: '#1f3a2a', street: '#3c3f45', casing: '#222428',
+    highway: '#8a6d2f', highCasing: '#4d3f20', ink: '#e5e5ea', soft: '#98989f', halo: '#1f2124', waterInk: '#6fb3e0' }
+};
+const state = { theme: 'light', mode: 'plume', view: [-190, -40, 1200, 720] };
+
+const path = (d, stroke, width, extra = '') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const levelColor = v => v > 130 ? '#bf5af2' : v > 100 ? '#ff453a' : v > 65 ? '#ff9f0a' : v > 35 ? '#ffd60a' : '#34c759';
+const points = text => text.split(' ').map(pair => pair.split(',').map(Number));
+const inside = (x, y, pts) => pts.reduce((hit, [x1, y1], i) => {
+  const [x2, y2] = pts[(i + 1) % pts.length];
+  return (y1 > y) !== (y2 > y) && x < x1 + (x2 - x1) * (y - y1) / (y2 - y1) ? !hit : hit;
+}, false);
+function concentration(x, y) {
+  let value = 12;
+  for (const src of sources) {
+    const a = -src.angle * Math.PI / 180, dx = x - src.x, dy = y - src.y;
+    const along = -(dx * Math.cos(a) - dy * Math.sin(a)), across = dx * Math.sin(a) + dy * Math.cos(a);
+    const t = Math.max(0, along) / (src.len * 1.15);
+    if (t > 1) continue;
+    const back = along < 0 ? Math.exp(-((along / 14) ** 2)) : 1;
+    value = Math.max(value, src.level * (1 - 0.7 * t) * Math.exp(-((across / (13 + 38 * t)) ** 2)) * back);
+  }
+  return value;
+}
+// A district is coloured by its average, so one hot corner does not paint the whole area.
+const averages = districts.map(([, outline]) => {
+  const pts = points(outline); let sum = 0, count = 0;
+  for (let y = 0; y < 600; y += 8) for (let x = 0; x < 1000; x += 8) if (inside(x, y, pts)) { sum += concentration(x, y); count++; }
+  return sum / count;
+});
+
+function render() {
+  const c = themes[state.theme];
+  let seed = 11; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const label = (x, y, value, size, color, weight = 500, anchor = 'middle', extra = '') =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${color}" stroke="${c.halo}" stroke-width="3" stroke-linejoin="round" paint-order="stroke" ${extra}>${value}</text>`;
+
+  // Each district has its own rotated block grid with small building footprints.
+  const blocks = districts.map(([name, outline, x, y], i) => {
+    const big = /H\.|Thủ Đức/.test(name), gap = big ? 30 : 16, turn = Math.round(random() * 60 - 30);
+    let lanes = '', houses = '';
+    for (let k = -256; k <= 256; k += gap) lanes += `M-260,${k} C-90,${k - 4} 90,${k + 4} 260,${k} M${k},-260 C${k - 4},-90 ${k + 4},90 ${k},260 `;
+    if (!big) for (let bx = -104; bx < 104; bx += gap) for (let by = -104; by < 104; by += gap)
+      if (random() > 0.45) houses += `M${bx + 3},${by + 3}h${5 + random() * 5}v${4 + random() * 6}h-${5}z`;
+    const tint = state.mode === 'district' ? `<polygon points="${outline}" fill="${levelColor(averages[i])}" fill-opacity="0.36"/>` : '';
+    return `<clipPath id="d${i}"><polygon points="${outline}"/></clipPath><g clip-path="url(#d${i})">
+      <polygon points="${outline}" fill="${big ? c.land : c.urban}"/>${tint}
+      <g transform="translate(${x} ${y}) rotate(${turn})"><path d="${houses}" fill="${c.block}"/><path d="${lanes}" fill="none" stroke="${c.street}" stroke-width="1.8"/></g></g>`;
+  }).join('');
+  const borders = state.mode === 'district' ? districts.map(([, outline]) => `<polygon points="${outline}" fill="none" stroke="${c.soft}" stroke-opacity="0.6" stroke-width="1.2" stroke-linejoin="round"/>`).join('') : '';
+
+  const parks = ['M470,108 q30,-22 62,-4 q14,22 -14,34 q-40,8 -48,-30z', 'M690,436 q26,-8 38,16 l-8,34 q-26,12 -38,-14z',
+    'M790,130 q50,-26 82,6 q6,34 -34,44 q-52,2 -48,-50z', 'M196,482 q38,-14 60,10 q-2,30 -34,34 q-34,-6 -26,-44z', 'M652,300 q24,-10 30,12 q-8,22 -28,12z']
+    .map(d => `<path d="${d}" fill="${c.park}"/>`).join('');
+  const airport = `<path d="M372,196 L470,178 L488,224 L392,248 Z" fill="${c.block}"/>${path('M386,232 L474,196', c.casing, 7)}${path('M400,240 L478,208', c.casing, 4)}`;
+  const avenues = streets.map(d => path(d, c.casing, 5.6)).join('') + streets.map(d => path(d, c.street, 4)).join('');
+  const highways = roads.map(d => path(d, c.highCasing, 7.5)).join('') + roads.map(d => path(d, c.highway, 5.5)).join('');
+  const water = path(river, c.water, 24) + canals.map(d => path(d, c.water, 6)).join('');
+
+  const haze = state.mode !== 'plume' ? '' : sources.map(src => {
+    const a = src.angle * Math.PI / 180;
+    return [[0.62, 120, 42, '#ffd60a', 0.38], [0.4, 82, 28, '#ff9f0a', 0.46], [0.18, 44, 18, '#ff453a', 0.55]].map(([k, rx, ry, color, opacity]) => {
+      const x = src.x - Math.cos(a) * src.len * k, y = src.y - Math.sin(a) * src.len * k;
+      return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}" fill-opacity="${opacity}" transform="rotate(${src.angle} ${x} ${y})" filter="url(#blur)"/>`;
+    }).join('');
+  }).join('');
+
+  const roadNames = [[0, 'Quốc lộ 1A', '19%'], [2, 'Nguyễn Văn Linh', '25%'], [3, 'Xa lộ Hà Nội', '76%'], [4, 'Võ Văn Kiệt', '22%']].map(([i, name, at]) =>
+    `<path id="r${i}" d="${roads[i]}" fill="none"/><text font-size="8.5" font-weight="600" fill="${c.ink}" stroke="${c.highway}" stroke-width="3" paint-order="stroke" dy="3"><textPath href="#r${i}" startOffset="${at}">${name}</textPath></text>`).join('');
+  const shields = [[110, 98, '1A'], [188, 356, '1A'], [876, 166, '52'], [778, 568, '50']].map(([x, y, n]) =>
+    `<rect x="${x - 10}" y="${y - 7}" width="20" height="14" rx="4" fill="#3478f6" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${n}</text>`).join('');
+
+  const names = districts.map(([name, , x, y]) => {
+    const big = /Thủ Đức/.test(name);
+    return label(x, name === 'Tân Bình' ? y + 30 : y, big ? name : name.toUpperCase(), big ? 16 : 9.5, big ? c.ink : c.soft, 600, 'middle', big ? '' : 'letter-spacing="1"');
+  }).join('') + label(786, 528, 'Sông Sài Gòn', 10.5, c.waterInk, 500, 'middle', 'font-style="italic" transform="rotate(52 786 528)"');
+
+  const poi = (x, y, color, glyph, name) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${color}" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8.5" fill="#fff">${glyph}</text>${label(x + 11, y + 3, name, 9, color, 600, 'start')}`;
+  const pois = poi(440, 214, '#8e8e93', '✈', 'Sân bay Tân Sơn Nhất') + poi(488, 118, '#30a14e', '♣', 'Công viên Gò Vấp') + poi(568, 390, '#f7931e', '★', 'Chợ Bến Thành') + poi(474, 418, '#f7931e', '★', 'Chợ Lớn') + poi(520, 572, '#ff453a', '✚', 'BV Nhà Bè');
+
+  const pins = sources.map(src => `<g filter="url(#shadow)"><path d="M${src.x},${src.y} l-5,-9 h10z" fill="${levelColor(src.level)}"/><circle cx="${src.x}" cy="${src.y - 22}" r="15" fill="${levelColor(src.level)}" stroke="#fff" stroke-width="2.5"/>
+    <text x="${src.x}" y="${src.y - 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${src.level}</text></g>${label(src.x, src.y + 13, src.name, 11, c.ink, 700)}`).join('');
+  const me = `<circle cx="${station.x}" cy="${station.y}" r="20" fill="#0a84ff" opacity="0.16"/><circle cx="${station.x}" cy="${station.y}" r="8" fill="#0a84ff" stroke="#fff" stroke-width="3" filter="url(#shadow)"/>${label(station.x + 14, station.y - 6, 'Trạm Quận 1 · ' + station.value, 10, '#0a84ff', 700, 'start')}`;
+
+  document.getElementById('map').innerHTML = `<svg viewBox="${state.view.join(' ')}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bản đồ PM2.5 TP.HCM">
+    <defs><filter id="blur" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.28"/></filter></defs>
+    <rect x="-300" y="-200" width="1600" height="1100" fill="${c.land}"/>
+    ${blocks}${parks}${airport}${avenues}${water}${borders}${highways}${haze}${roadNames}${shields}${names}${pois}${me}${pins}</svg>`;
+}
+
+document.getElementById('places').innerHTML = sources.map((src, i) => `<button type="button" class="place" data-source="${i}"><i style="background:${levelColor(src.level)}">${src.level}</i><span><b>${src.name}</b><small>Nguồn thải · µg/m³</small></span></button>`).join('')
+  + `<div class="place"><i style="background:#0a84ff">${Math.round(station.value)}</i><span><b>Trạm Quận 1</b><small>Trạm đo · µg/m³</small></span></div>`;
+
+function zoomTo(cx, cy, width) {
+  const w = Math.max(320, Math.min(1200, width)), h = w * 0.6;
+  state.view = w >= 1200 ? [-190, -40, 1200, 720] : [Math.max(-190, Math.min(1010 - w, cx - w / 2)), Math.max(-40, Math.min(680 - h, cy - h / 2)), w, h];
+  render();
+}
+const zoomBy = factor => { const [x, y, w, h] = state.view; zoomTo(x + w / 2, y + h / 2, w * factor); };
+document.getElementById('in').onclick = () => zoomBy(0.7);
+document.getElementById('out').onclick = () => zoomBy(1 / 0.7);
+document.getElementById('reset').onclick = () => zoomTo(500, 300, 1200);
+document.getElementById('theme').onclick = () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; document.body.classList.toggle('dark'); render(); };
+document.querySelectorAll('[data-mode]').forEach(button => button.onclick = () => {
+  state.mode = button.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(other => other.setAttribute('aria-pressed', other === button));
+  render();
+});
+document.querySelectorAll('[data-source]').forEach(button => button.onclick = () => { const src = sources[button.dataset.source]; zoomTo(src.x - 40, src.y - 20, 480); });
+render();
+</script>
+</body>
+</html>
