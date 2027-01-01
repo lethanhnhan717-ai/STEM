@@ -2053,7 +2053,7 @@ import osmStreets from './hcm-streets.json';
 
     function drawPlaces2D(width, height) {
         simCtx.save();
-        simCtx.font = '600 11px Inter, sans-serif';
+        simCtx.font = '600 11px Nunito, sans-serif';
         simCtx.textBaseline = 'middle';
         simCtx.lineJoin = 'round';
         HCM_PLACES.forEach(place => {
@@ -2083,7 +2083,7 @@ import osmStreets from './hcm-streets.json';
                 const covered = sources.some(src => src.type === 'static' && Math.hypot(src.x - lm.gx, src.y - lm.gy) < 5);
                 const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height - (covered ? 22 : 0);
 
-                simCtx.font = lm.major ? '700 15px Inter, sans-serif' : '700 12.5px Inter, sans-serif';
+                simCtx.font = lm.major ? '700 15px Nunito, sans-serif' : '700 12.5px Nunito, sans-serif';
                 simCtx.textAlign = 'center';
                 simCtx.lineJoin = 'round';
                 simCtx.textBaseline = 'middle';
@@ -2099,7 +2099,7 @@ import osmStreets from './hcm-streets.json';
         if (showHcmLabels) drawPlaces2D(width, height);
 
         simCtx.save();
-        simCtx.font = '10px Inter, sans-serif';
+        simCtx.font = '10px Nunito, sans-serif';
         simCtx.textAlign = 'right';
         simCtx.textBaseline = 'middle';
         simCtx.lineJoin = 'round';
@@ -2363,7 +2363,7 @@ import osmStreets from './hcm-streets.json';
                 simCtx.stroke();
                 simCtx.restore();
 
-                simCtx.font = '700 10px Inter, sans-serif';
+                simCtx.font = '700 10px Nunito, sans-serif';
                 simCtx.strokeStyle = 'rgba(2, 6, 23, 0.9)';
                 simCtx.lineWidth = 3;
                 simCtx.strokeText(src.label, sx + 11, sy + 3);
@@ -2385,7 +2385,7 @@ import osmStreets from './hcm-streets.json';
                 simCtx.strokeStyle = '#0f172a';
                 simCtx.stroke();
 
-                simCtx.font = '700 10px Inter, sans-serif';
+                simCtx.font = '700 10px Nunito, sans-serif';
                 simCtx.strokeStyle = 'rgba(2, 6, 23, 0.9)';
                 simCtx.lineWidth = 3;
                 simCtx.strokeText(src.label, sx + 10, sy + 4);
@@ -2567,7 +2567,7 @@ import osmStreets from './hcm-streets.json';
         const stVal = sampleConcentration(station.x, station.y);
         const nearLm = findNearestLandmark(station.x, station.y);
         const badgeText = `Trạm ${nearLm.name}: ${stVal.toFixed(1)} µg/m³`;
-        simCtx.font = '700 11px JetBrains Mono, monospace';
+        simCtx.font = '700 11px Nunito, sans-serif';
         const textW = simCtx.measureText(badgeText).width;
         const boxX = Math.min(width - textW - 20, Math.max(8, stX - textW / 2 - 6));
         const boxY = Math.max(46, stY - 30);
@@ -2892,7 +2892,7 @@ import osmStreets from './hcm-streets.json';
 
         // 3D District Labels
         if (showHcmLabels) {
-            simCtx.font = '700 10px Inter, sans-serif';
+            simCtx.font = '700 10px Nunito, sans-serif';
             simCtx.textAlign = 'center';
             for (let i = 0; i < HCM_LANDMARKS.length; i++) {
                 const lm = HCM_LANDMARKS[i];
@@ -2949,7 +2949,7 @@ import osmStreets from './hcm-streets.json';
         simCtx.stroke();
 
         const nearLm = findNearestLandmark(station.x, station.y);
-        simCtx.font = '700 11px JetBrains Mono, monospace';
+        simCtx.font = '700 11px Nunito, sans-serif';
         simCtx.fillStyle = '#7dd3fc';
         simCtx.fillText(`Trạm ${nearLm.name}: ${stC.toFixed(1)} µg/m³`, projScratchB.x - 55, projScratchB.y - 10);
 
@@ -2984,7 +2984,7 @@ import osmStreets from './hcm-streets.json';
         compassCtx.lineWidth = 1.2;
         compassCtx.stroke();
 
-        compassCtx.font = '600 9px Inter, sans-serif';
+        compassCtx.font = '600 9px Nunito, sans-serif';
         compassCtx.fillStyle = pal.muted;
         compassCtx.textAlign = 'center';
         compassCtx.textBaseline = 'middle';

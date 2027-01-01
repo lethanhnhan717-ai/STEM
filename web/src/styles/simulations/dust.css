@@ -1088,7 +1088,7 @@
   .bottom-analytics {
     position: sticky;
     top: 10px;
-    max-height: calc(100vh - 20px);
+    max-height: calc(100vh - 84px);
     overflow-y: auto;
   }
 
@@ -1112,4 +1112,297 @@
   .dust-grid.sidebar-collapsed {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ============================================================================
+ * 5. "BÁO KHÍ TƯỢNG": không khung hộp, đường kẻ mảnh, chữ Nunito bo tròn.
+ * ============================================================================ */
+body {
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-display: 'Nunito', system-ui, sans-serif;
+  --font-mono: 'Nunito', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-topbar {
+  background: transparent;
+  border-bottom: 1px solid var(--text-primary);
+  margin: 0 16px;
+  padding-inline: 0;
+}
+
+.ds-brand-dot {
+  display: none;
+}
+
+.ds-brand-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ds-topbar .ds-tabs {
+  background: none;
+  border: none;
+}
+
+.ds-topbar .ds-tab.active {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.ds-topbar-actions > button {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dust-grid {
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.dust-main {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+}
+
+.dust-sidebar,
+.dust-page .ds-card {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dust-page .map-panel {
+  padding: 0;
+}
+
+.map-viewport {
+  border-radius: 0;
+  border: none;
+}
+
+.map-toolbar {
+  top: 10px;
+  right: 10px;
+  border-radius: 0;
+}
+
+.bottom-analytics {
+  gap: 0;
+}
+
+.side-sec {
+  padding: 14px 12px 18px 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.dust-page .station-card,
+.dust-page .hot-card,
+.dust-page .chart-card {
+  padding: 14px 4px 18px 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.dust-page .chart-card {
+  border-bottom: none;
+}
+
+.sec-head h2,
+.station-head h3,
+.chart-top h3,
+.hot-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+
+/* Map tools: four tabs in a row */
+.mode-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.mode-grid .mode-select-btn {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 6px 2px 8px;
+  font-size: 12.5px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  border-radius: 0;
+}
+
+.mode-grid .mode-select-btn.active-station,
+.mode-grid .mode-select-btn.active-static_source,
+.mode-grid .mode-select-btn.active-mobile_source,
+.mode-grid .mode-select-btn.active-building {
+  background: none;
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+  font-weight: 800;
+}
+
+.hint-box {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Scenarios: a ruled list */
+.presets-block .sub-row-2 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.presets-block .sub-row-2 .span-2 {
+  grid-column: auto;
+}
+
+.presets-block .preset-btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 9px 0;
+  font-size: 14px;
+}
+
+.presets-block .preset-btn.active {
+  background: none;
+  color: var(--accent-text);
+  font-weight: 800;
+  border-bottom-color: var(--accent);
+}
+
+.presets-block .preset-btn.active::before {
+  content: '→';
+}
+
+.preset-active-label {
+  display: none;
+}
+
+.sources-pills,
+.wind-box {
+  background: none;
+  border: none;
+  padding-inline: 0;
+}
+
+.ctrl-field label,
+.ctrl-num {
+  font-size: 14px;
+}
+
+.ctrl-num {
+  font-weight: 800;
+}
+
+.dust-sidebar input[type="range"] {
+  height: 2px;
+}
+
+.dust-sidebar input[type="range"]::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+}
+
+/* Station reading */
+.reading-num strong {
+  font-size: 104px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.reading-num span {
+  font-size: 15px;
+}
+
+.station-reading .aqi-status {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--aqi);
+}
+
+.aqi-meter-bar {
+  height: 3px;
+}
+
+.station-advice {
+  font-size: 14.5px;
+}
+
+.hot-list li {
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+.hot-list b {
+  background: none;
+  font-weight: 800;
+}
+
+.chart-wrap {
+  height: 160px;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.aqi-scale > div {
+  background: none;
+  border-radius: 0;
+}
+
+@media (min-width: 1200px) {
+  .dust-sidebar,
+  .bottom-analytics {
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 1399px) {
+  .dust-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .dust-main {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+
+  .reading-num strong {
+    font-size: 84px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .dust-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1080px) {
+  .dust-grid,
+  .dust-grid.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dust-grid.sidebar-collapsed {
+  grid-template-columns: minmax(0, 1fr);
 }
