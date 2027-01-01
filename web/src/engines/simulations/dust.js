@@ -1981,13 +1981,13 @@ import osmStreets from './hcm-streets.json';
             land: '#384254', park: '#2e4d55', airport: '#39496b', runway: '#556182', water: '#243a7e',
             street: '#566075', minor: '#626d84', secondary: '#6d7990', casing: '#2f394b', primary: '#7d8aa2', major: '#8b98b0',
             halo: '#273044', name: '#eef1f6', subName: '#d3d9e4', credit: '#aab4c6',
-            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: 'rgba(241, 245, 249, 0.55)', windHead: 'rgba(255,255,255,0.82)'
+            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: '#22f3ff', windFast: '#ff5fd2', windEdge: 'rgba(8, 14, 30, 0.85)'
         },
         light: {
             land: '#f2efe8', park: '#cfe6c4', airport: '#dde1ec', runway: '#c2c8d8', water: '#a9cdf0',
             street: '#d9d5cc', minor: '#ffffff', secondary: '#ffffff', casing: '#cfc9bd', primary: '#ffffff', major: '#fbe3a0',
             halo: '#ffffff', name: '#26303f', subName: '#4d586a', credit: '#6b7384',
-            marketInk: '#7a5a10', airportInk: '#2456a6', wind: 'rgba(51, 65, 85, 0.5)', windHead: 'rgba(30,41,59,0.8)'
+            marketInk: '#7a5a10', airportInk: '#2456a6', wind: '#0a2fb8', windFast: '#c0117f', windEdge: '#ffffff'
         }
     };
 
@@ -2204,10 +2204,36 @@ import osmStreets from './hcm-streets.json';
         simCtx.restore();
     }
 
+    // One arrow as a path: shaft from the tail to the tip, then the two barbs.
+    function traceArrow(path, tailX, tailY, tipX, tipY, head) {
+        const angle = Math.atan2(tipY - tailY, tipX - tailX);
+        path.moveTo(tailX, tailY);
+        path.lineTo(tipX, tipY);
+        path.moveTo(tipX - head * Math.cos(angle - 0.55), tipY - head * Math.sin(angle - 0.55));
+        path.lineTo(tipX, tipY);
+        path.lineTo(tipX - head * Math.cos(angle + 0.55), tipY - head * Math.sin(angle + 0.55));
+    }
+
+    // A wide contrasting edge first, then the colour, so arrows read over roads and dust alike.
+    function strokeArrows(path, color, lineWidth) {
+        simCtx.save();
+        simCtx.lineCap = 'round';
+        simCtx.lineJoin = 'round';
+        simCtx.strokeStyle = mapColors().windEdge;
+        simCtx.lineWidth = lineWidth + 2.4;
+        simCtx.stroke(path);
+        simCtx.strokeStyle = color;
+        simCtx.lineWidth = lineWidth;
+        simCtx.stroke(path);
+        simCtx.restore();
+    }
+
     function drawWindVectorField2D(width, height) {
         simCtx.save();
-        const stepGrid = 3;
+        const stepGrid = 4;
         const baseRef = Math.max(1.2, params.windSpeed);
+        const normal = new Path2D();
+        const fast = new Path2D();
 
         for (let j = 2; j < NY - 2; j += stepGrid) {
             const row = j * NX;
@@ -2223,42 +2249,16 @@ import osmStreets from './hcm-streets.json';
 
                 const px = (i / (NX - 1)) * width;
                 const ratio = spd / baseRef;
-                const arrowLen = Math.min(18, Math.max(4.5, 8.5 * ratio));
+                const arrowLen = Math.min(24, Math.max(10, 14 * ratio));
                 const dirX = vx / spd;
                 const dirY = -vy / spd; // Canvas Y inverted
 
-                const ex = px + dirX * arrowLen;
-                const ey = py + dirY * arrowLen;
-
-                // Color highlights Venturi acceleration (amber/cyan) vs low-speed wake (indigo/slate)
-                if (ratio > 1.22) {
-                    simCtx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
-                    simCtx.fillStyle = 'rgba(251, 191, 36, 0.9)';
-                } else if (ratio < 0.55) {
-                    simCtx.strokeStyle = 'rgba(129, 140, 248, 0.78)';
-                    simCtx.fillStyle = 'rgba(129, 140, 248, 0.78)';
-                } else {
-                    simCtx.strokeStyle = 'rgba(45, 212, 191, 0.78)';
-                    simCtx.fillStyle = 'rgba(45, 212, 191, 0.78)';
-                }
-
-                simCtx.lineWidth = 1.3;
-                simCtx.beginPath();
-                simCtx.moveTo(px - dirX * 2, py - dirY * 2);
-                simCtx.lineTo(ex, ey);
-                simCtx.stroke();
-
-                // Arrowhead
-                const angle = Math.atan2(dirY, dirX);
-                const head = 3.8;
-                simCtx.beginPath();
-                simCtx.moveTo(ex, ey);
-                simCtx.lineTo(ex - head * Math.cos(angle - 0.5), ey - head * Math.sin(angle - 0.5));
-                simCtx.lineTo(ex - head * Math.cos(angle + 0.5), ey - head * Math.sin(angle + 0.5));
-                simCtx.closePath();
-                simCtx.fill();
+                // Wind squeezed between buildings gets the second colour.
+                traceArrow(ratio > 1.22 ? fast : normal, px - dirX * 3, py - dirY * 3, px + dirX * arrowLen, py + dirY * arrowLen, 7);
             }
         }
+        strokeArrows(normal, mapColors().wind, 2.4);
+        strokeArrows(fast, mapColors().windFast, 2.8);
         simCtx.restore();
     }
 
@@ -2509,8 +2509,7 @@ import osmStreets from './hcm-streets.json';
 
         // 6. Tracer Wind Particles advected by ACTUAL CFD Flow Field u(x,y)!
         if (showParticles) {
-            simCtx.strokeStyle = params.lambda >= 0.15 ? 'rgba(125, 211, 252, 0.78)' : mapColors().wind;
-            simCtx.lineWidth = params.lambda >= 0.15 ? 1.8 : 1.4;
+            const tracers = new Path2D();
 
             for (let p = 0; p < particles.length; p++) {
                 const pt = particles[p];
@@ -2523,17 +2522,11 @@ import osmStreets from './hcm-streets.json';
                 const py = ((NY - 1 - pt.y) / (NY - 1)) * height;
 
                 if (spd > 0.03 && !isObstacleCell(Math.round(pt.x), Math.round(pt.y))) {
-                    const tailScale = Math.min(18, Math.max(4, spd * 4.8));
+                    const tailScale = Math.min(22, Math.max(9, spd * 5.5));
                     const tx = px - (localUx / spd) * tailScale;
                     const ty = py + (localUy / spd) * tailScale;
 
-                    simCtx.beginPath();
-                    simCtx.moveTo(tx, ty);
-                    simCtx.lineTo(px, py);
-                    simCtx.stroke();
-
-                    simCtx.fillStyle = mapColors().windHead;
-                    simCtx.fillRect(px - 1, py - 1, 2, 2);
+                    traceArrow(tracers, tx, ty, px, py, 5);
                 }
 
                 if (isRunning) {
@@ -2558,6 +2551,7 @@ import osmStreets from './hcm-streets.json';
                     }
                 }
             }
+            strokeArrows(tracers, mapColors().wind, 2);
         }
 
         // Draw map names above roads, heat, buildings and wind particles.
