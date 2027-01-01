@@ -848,18 +848,12 @@
   }
 }
 
-/* Dark glass panels over the dark street map. */
+/* Panels floating over the map use the theme's surface colours. */
 .map-overlay-left,
 .map-overlay-right {
-  background: rgba(30, 38, 54, 0.82) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  color: #e4e8ef !important;
-  backdrop-filter: blur(14px);
-}
-
-.map-overlay-left *,
-.map-overlay-right :not(strong):not(b):not(#domainMaxVal) {
-  color: #e4e8ef !important;
+  background: var(--overlay-bg);
+  border-color: var(--overlay-border);
+  color: var(--overlay-text);
 }
 
 /* ============================================================================

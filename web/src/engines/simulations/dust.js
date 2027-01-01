@@ -1976,7 +1976,27 @@ import osmStreets from './hcm-streets.json';
     // It is drawn with the same linear lat/lon mapping as the simulation grid, then cached as a bitmap.
     const baseMapCanvas = document.createElement('canvas');
 
+    const MAP_COLORS = {
+        dark: {
+            land: '#384254', park: '#2e4d55', airport: '#39496b', runway: '#556182', water: '#243a7e',
+            street: '#566075', minor: '#626d84', secondary: '#6d7990', casing: '#2f394b', primary: '#7d8aa2', major: '#8b98b0',
+            halo: '#273044', name: '#eef1f6', subName: '#d3d9e4', credit: '#aab4c6',
+            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: 'rgba(241, 245, 249, 0.55)', windHead: 'rgba(255,255,255,0.82)'
+        },
+        light: {
+            land: '#f2efe8', park: '#cfe6c4', airport: '#dde1ec', runway: '#c2c8d8', water: '#a9cdf0',
+            street: '#d9d5cc', minor: '#ffffff', secondary: '#ffffff', casing: '#cfc9bd', primary: '#ffffff', major: '#fbe3a0',
+            halo: '#ffffff', name: '#26303f', subName: '#4d586a', credit: '#6b7384',
+            marketInk: '#7a5a10', airportInk: '#2456a6', wind: 'rgba(51, 65, 85, 0.5)', windHead: 'rgba(30,41,59,0.8)'
+        }
+    };
+
+    function mapColors() {
+        return MAP_COLORS[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+    }
+
     function paintBaseMap(ctx, width, height) {
+        const c = mapColors();
         const unit = width / 1000;
         const trace = (coords) => {
             for (let k = 0; k < coords.length; k += 2) {
@@ -2002,14 +2022,14 @@ import osmStreets from './hcm-streets.json';
 
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.fillStyle = '#384254';
+        ctx.fillStyle = c.land;
         ctx.fillRect(0, 0, width, height);
-        osm.park.forEach(ring => fill([ring], '#2e4d55'));
-        fill([osm.airport[0]], '#39496b');
-        stroke(osm.runway, '#556182', 5);
-        osm.water.forEach(rings => fill(rings, '#243a7e'));
-        stroke(osm.river, '#243a7e', 3.5);
-        stroke(osm.canal, '#243a7e', 2.2);
+        osm.park.forEach(ring => fill([ring], c.park));
+        fill([osm.airport[0]], c.airport);
+        stroke(osm.runway, c.runway, 5);
+        osm.water.forEach(rings => fill(rings, c.water));
+        stroke(osm.river, c.water, 3.5);
+        stroke(osm.canal, c.water, 2.2);
 
         // Small streets are stored as 1e-4 degree steps: first point, then differences.
         ctx.beginPath();
@@ -2024,21 +2044,23 @@ import osmStreets from './hcm-streets.json';
                 else ctx.lineTo(px, py);
             }
         }
-        ctx.strokeStyle = '#566075';
+        ctx.strokeStyle = c.street;
         ctx.lineWidth = 0.55 * unit;
         ctx.stroke();
 
-        stroke(osm.minor, '#626d84', 0.9);
-        stroke(osm.secondary, '#6d7990', 1.4);
-        stroke(osm.primary, '#2f394b', 3.2);
-        stroke(osm.primary, '#7d8aa2', 2);
-        stroke(osm.major, '#2f394b', 4);
-        stroke(osm.major, '#8b98b0', 2.6);
+        stroke(osm.minor, c.minor, 0.9);
+        stroke(osm.secondary, c.secondary, 1.4);
+        stroke(osm.primary, c.casing, 3.2);
+        stroke(osm.primary, c.primary, 2);
+        stroke(osm.major, c.casing, 4);
+        stroke(osm.major, c.major, 2.6);
     }
 
     function drawBaseMap2D(width, height) {
         const { width: pixelWidth, height: pixelHeight } = simCtx.canvas;
-        if (baseMapCanvas.width !== pixelWidth || baseMapCanvas.height !== pixelHeight) {
+        const theme = document.documentElement.dataset.theme;
+        if (baseMapCanvas.width !== pixelWidth || baseMapCanvas.height !== pixelHeight || baseMapCanvas.dataset.theme !== theme) {
+            baseMapCanvas.dataset.theme = theme;
             baseMapCanvas.width = pixelWidth;
             baseMapCanvas.height = pixelHeight;
             paintBaseMap(baseMapCanvas.getContext('2d'), pixelWidth, pixelHeight);
@@ -2047,8 +2069,8 @@ import osmStreets from './hcm-streets.json';
     }
 
     const HCM_PLACES = [
-        { name: 'Chợ Bến Thành', lat: 10.7725, lon: 106.6981, color: '#b08a35', ink: '#f3dc86', dx: -1, dy: 15 },
-        { name: 'Sân bay Tân Sơn Nhất', lat: 10.8188, lon: 106.6520, color: '#3d6fc4', ink: '#8fbaff', dx: 1, dy: -12 }
+        { name: 'Chợ Bến Thành', lat: 10.7725, lon: 106.6981, color: '#b08a35', ink: 'marketInk', dx: -1, dy: 15 },
+        { name: 'Sân bay Tân Sơn Nhất', lat: 10.8188, lon: 106.6520, color: '#3d6fc4', ink: 'airportInk', dx: 1, dy: -12 }
     ];
 
     function drawPlaces2D(width, height) {
@@ -2064,10 +2086,10 @@ import osmStreets from './hcm-streets.json';
             simCtx.fillStyle = place.color;
             simCtx.fill();
             simCtx.textAlign = place.dx > 0 ? 'left' : 'right';
-            simCtx.strokeStyle = '#273044';
+            simCtx.strokeStyle = mapColors().halo;
             simCtx.lineWidth = 3.5;
             simCtx.strokeText(place.name, x + place.dx * 11, y);
-            simCtx.fillStyle = place.ink;
+            simCtx.fillStyle = mapColors()[place.ink];
             simCtx.fillText(place.name, x + place.dx * 11, y);
         });
         simCtx.restore();
@@ -2087,10 +2109,10 @@ import osmStreets from './hcm-streets.json';
                 simCtx.textAlign = 'center';
                 simCtx.lineJoin = 'round';
                 simCtx.textBaseline = 'middle';
-                simCtx.strokeStyle = '#273044';
+                simCtx.strokeStyle = mapColors().halo;
                 simCtx.lineWidth = 3.5;
                 simCtx.strokeText(lm.name, lx, ly);
-                simCtx.fillStyle = lm.major ? '#eef1f6' : '#d3d9e4';
+                simCtx.fillStyle = lm.major ? mapColors().name : mapColors().subName;
                 simCtx.fillText(lm.name, lx, ly);
             }
             simCtx.restore();
@@ -2103,10 +2125,10 @@ import osmStreets from './hcm-streets.json';
         simCtx.textAlign = 'right';
         simCtx.textBaseline = 'middle';
         simCtx.lineJoin = 'round';
-        simCtx.strokeStyle = '#273044';
+        simCtx.strokeStyle = mapColors().halo;
         simCtx.lineWidth = 3;
         simCtx.strokeText('© OpenStreetMap contributors', width - 10, 50);
-        simCtx.fillStyle = '#aab4c6';
+        simCtx.fillStyle = mapColors().credit;
         simCtx.fillText('© OpenStreetMap contributors', width - 10, 50);
         simCtx.restore();
     }
@@ -2487,7 +2509,7 @@ import osmStreets from './hcm-streets.json';
 
         // 6. Tracer Wind Particles advected by ACTUAL CFD Flow Field u(x,y)!
         if (showParticles) {
-            simCtx.strokeStyle = params.lambda >= 0.15 ? 'rgba(125, 211, 252, 0.78)' : 'rgba(241, 245, 249, 0.55)';
+            simCtx.strokeStyle = params.lambda >= 0.15 ? 'rgba(125, 211, 252, 0.78)' : mapColors().wind;
             simCtx.lineWidth = params.lambda >= 0.15 ? 1.8 : 1.4;
 
             for (let p = 0; p < particles.length; p++) {
@@ -2510,7 +2532,7 @@ import osmStreets from './hcm-streets.json';
                     simCtx.lineTo(px, py);
                     simCtx.stroke();
 
-                    simCtx.fillStyle = 'rgba(255,255,255,0.82)';
+                    simCtx.fillStyle = mapColors().windHead;
                     simCtx.fillRect(px - 1, py - 1, 2, 2);
                 }
 
