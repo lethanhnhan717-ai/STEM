@@ -606,12 +606,66 @@
       padding: 0;
       columns: 1;
     }
-    .ref-list li {
+.ref-list li {
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.68;
       padding-left: 24px;
       text-indent: -24px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      color: var(--text-secondary);
+    }
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 11.4px;
+      font-weight: 600;
+      text-decoration: none;
+      text-indent: 0;
+      color: var(--primary-mid);
+      background: var(--bg-accent-soft);
+      border: 1px solid color-mix(in srgb, var(--primary-mid) 25%, transparent);
+      transition: all 0.14s ease;
+    }
+    .ref-link:hover {
+      background: var(--primary-mid);
+      color: #ffffff;
+    }
+    .ref-link-rel {
+      color: var(--teal);
+      background: var(--bg-teal-soft);
+      border-color: color-mix(in srgb, var(--teal) 28%, transparent);
+    }
+    .ref-link-rel:hover {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .ref-nolink {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      text-indent: 0;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .ref-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 4px 0 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.4px;
       color: var(--text-secondary);
     }
 
@@ -692,6 +746,7 @@
         <span class="toc-pill">Chuyển giao Fire 2D/3D</span>
         <span class="toc-pill">Không lập trình</span>
         <span class="toc-pill">Linh hoạt 2 hướng 3089</span>
+        <span class="toc-pill">Log JSON v1.5 → Drive</span>
       </div>
     </aside>
 
@@ -1368,18 +1423,18 @@
 
         <h4>2. Nhật ký tương tác mô phỏng trên thiết bị điện tử (Clickstream &amp; VOTAT Analytics)</h4>
         <p>
-          Do học sinh không lập trình mà khám phá qua giao diện web, dữ liệu quá trình trọng yếu để đo lường tư duy tính toán và thực hành thí nghiệm đến từ <strong>nhật ký tương tác ẩn danh</strong> gắn trực tiếp vào ứng dụng mô phỏng (xuất tệp JSON cục bộ cuối buổi hoặc đồng bộ qua mạng LAN nội bộ). Tham chiếu phương pháp phân tích chuỗi hành vi phòng thí nghiệm ảo của Gobert et al. (2013) và Perez et al. (2017), nghiên cứu trích xuất bốn chỉ báo khách quan:
+          Do học sinh không lập trình mà khám phá qua giao diện web, dữ liệu quá trình trọng yếu để đo lường tư duy tính toán và thực hành thí nghiệm được thu thập tự động qua mô-đun <strong>nhật ký tương tác ẩn danh Schema v1.5</strong> (<code>research-logger.js</code> và <code>logger-config.js</code>) tích hợp đồng bộ trên cả bốn mô phỏng và cổng <code>portal.js</code>. Hệ thống đồng bộ mã học sinh ẩn danh một lần duy nhất giữa cổng và <code>iframe</code> (chặn email và họ tên thật theo chuẩn BERA, 2024), tự lưu nháp vào <code>localStorage</code> chống mất dữ liệu khi tải lại trang, và cho phép <strong>nộp trực tiếp tệp JSON về Google Drive của giáo viên</strong> qua Google Apps Script (phân thư mục tự động theo đợt, buổi và mô phỏng; dùng <code>text/plain</code> tránh lỗi CORS, tự động thử lại và kích hoạt tải tệp <code>.json</code> dự phòng nếu mất mạng). Các quy tắc làm sạch dữ liệu được cài đặt sẵn gồm: ghi thanh trượt trên <code>change</code>/debounce 400 ms (không ghi nhiễu <code>input</code>), gom mỗi nét vẽ cọ hoặc kéo la bàn thành một sự kiện duy nhất trên <code>pointerup</code>, và loại trừ thời gian ẩn tab qua <code>visibilitychange</code>. Tham chiếu phương pháp phân tích chuỗi hành vi phòng thí nghiệm ảo của Gobert et al. (2013) và Perez et al. (2017), nghiên cứu trích xuất bốn chỉ báo khách quan:
         </p>
         <ul>
-          <li><strong>Tỷ lệ kiểm soát từng biến — VOTAT (<em>Vary-One-Thing-At-A-Time</em>):</strong> Tỷ phần các bước thử liên tiếp mà học sinh chỉ thay đổi đúng một tham số mục tiêu (như giữ cố định gió và địa hình hẻm Quận 1, chỉ thay đổi <i>v</i><sub>d</sub><sup>wall</sup> qua 3 mốc; hoặc giữ cố định <i>β</i>, <i>γ</i> khi đổi <i>Φ</i><sub>Euc</sub> ↔ <i>Φ</i><sub>Geo</sub>).</li>
-          <li><strong>Khoảng dừng phản tư chiến lược (<em>Strategic Pauses</em>):</strong> Tần suất các khoảng dừng có chủ đích ngay sau khi chạy mô phỏng để quan sát biểu đồ hoặc trước khi chỉnh tham số tiếp theo (ngưỡng thời lượng dừng được hiệu chuẩn từ phân bố thực tế của Vòng Pilot 1).</li>
-          <li><strong>Tần suất chuyển tầng và đối chiếu mô hình:</strong> Số lần học sinh chủ động chuyển giữa góc nhìn cá thể và phân bố tập hợp, bật lớp vector gió/bản đồ nhiệt hoặc kích hoạt chạy nhanh tổ hợp Monte Carlo đối chiếu đường lý thuyết.</li>
-          <li><strong>Chỉ số tái lặp khám phá biến thiên:</strong> Số lần lặp lại cùng một cấu hình tham số khi <i>σ</i> &gt; 0 để khảo sát độ phân tán giữa các quỹ đạo.</li>
+          <li><strong>Tỷ lệ kiểm soát từng biến — VOTAT (<em>Vary-One-Thing-At-A-Time</em>):</strong> Tính trực tiếp qua trường <code>changed_vars_since_last_run</code> và <code>votat_ratio</code>, đo tỷ phần các lượt thử liên tiếp mà học sinh chỉ thay đổi đúng một biến độc lập mục tiêu (như giữ cố định gió và địa hình hẻm Quận 1, chỉ thay đổi <i>v</i><sub>d</sub><sup>wall</sup> qua 3 mốc; hoặc giữ cố định <i>β</i>, <i>γ</i> khi đổi <i>Φ</i><sub>Euc</sub> ↔ <i>Φ</i><sub>Geo</sub>).</li>
+          <li><strong>Khoảng dừng phản tư chiến lược (<em>Strategic Pauses</em>):</strong> Tần suất các khoảng dừng hoạt động thực tế (đã loại trừ thời gian chuyển tab <code>total_hidden_ms</code>) từ 3 giây trở lên (<code>strategic_pauses_ge_3s</code>) ngay sau khi chạy mô phỏng để quan sát biểu đồ hoặc trước khi chỉnh tham số tiếp theo (ngưỡng chi tiết tiếp tục được hiệu chuẩn theo phân bố Vòng Pilot 1).</li>
+          <li><strong>Tần suất chuyển tầng, mở giàn giáo và đối chiếu mô hình:</strong> Số lần học sinh chủ động chuyển giữa góc nhìn cá thể và phân bố tập hợp (<code>view_switches</code>), mở ngăn thông số nâng cao <code>&lt;details&gt;</code> (<code>advanced_panel_opens</code>), bật lớp vector gió/bản đồ nhiệt hoặc kích hoạt chạy nhanh tổ hợp Monte Carlo (<code>mc_batch_runs</code>).</li>
+          <li><strong>Chỉ số tái lặp khám phá biến thiên:</strong> Số lần lặp lại cùng một cấu hình tham số (<code>repeat_same_param_runs</code>) khi <i>σ</i> &gt; 0 để khảo sát độ phân tán giữa các quỹ đạo.</li>
         </ul>
 
         <h4>3, 4 &amp; 5. Hồ sơ POE điện tử, Băng ghi hình lớp học và Phỏng vấn lâm sàng</h4>
         <ul>
-          <li><strong>Hồ sơ học tập POE điện tử và Sản phẩm Bản đồ nguy cơ:</strong> Gồm 06 Phiếu học tập cấu trúc theo chu trình POE thực hiện trực tiếp trên thiết bị điện tử (ghi nhận phương án dự đoán, lý do giải thích trước khi mở mô phỏng, bảng số liệu đo đạc và kết luận sau quan sát) cùng sản phẩm tổng hợp Buổi 6 là <strong>Báo cáo Bản đồ nguy cơ và Khuyến nghị cộng đồng</strong>.</li>
+          <li><strong>Hồ sơ học tập POE điện tử và Sản phẩm Bản đồ nguy cơ:</strong> Gồm 06 Phiếu học tập cấu trúc theo chu trình POE thực hiện trực tiếp trên thiết bị điện tử — trong đó cả 04 mô phỏng (<code>Cooking</code>, <code>Drunk</code>, <code>Dust</code> và mô-đun chuyển giao <code>Fire</code>) đều tích hợp bộ 5 câu dự đoán có <strong>xáo trộn ngẫu nhiên đáp án phủ đủ 4 phương án A–D</strong> bằng <code>crypto.getRandomValues</code>, lưu thứ tự hiển thị (<code>displayed_options_order</code>), ghi chú lập luận và cờ kiểm soát cam kết nhận thức trước thí nghiệm (<code>submitted_before_first_sim_run</code>) — cùng sản phẩm tổng hợp Buổi 6 là <strong>Báo cáo Bản đồ nguy cơ và Khuyến nghị cộng đồng</strong>.</li>
           <li><strong>Băng ghi hình thảo luận nhóm và điều phối lớp học:</strong> Áp dụng quy trình chọn lọc sự kiện và phân tích video của Derry et al. (2010), ghi hình 2–3 nhóm tiêu điểm xuyên suốt 6 buổi và các phiên thảo luận toàn lớp nhằm phân tích cách học sinh thương lượng ý nghĩa khi gặp hiện tượng phản trực giác và cách giáo viên vận hành ba nhịp điều phối bất định (<em>Khơi gợi – Duy trì – Thu hẹp</em>).</li>
           <li><strong>Phỏng vấn lâm sàng kết hợp Nói thành lời (<em>Clinical Interview &amp; Think-Aloud</em>):</strong> Áp dụng phương pháp phỏng vấn lâm sàng (Ginsburg, 1997) kết hợp kỹ thuật nói thành lời (Ericsson &amp; Simon, 1993) trong 15–20 phút sau Buổi 6 với 6–8 học sinh được chọn phân tầng theo mức tiến bộ. Học sinh thao tác trực tiếp trên tình huống mới (tường chữ U ở <code>Drunk.html</code>, trạm Cát Lái ở <code>Dust.html</code> hoặc băng cản lửa ở <code>Fire.html</code>) và diễn giải thành lời cách đánh giá rủi ro.</li>
         </ul>
@@ -1590,119 +1645,119 @@
       <section class="section-card" id="sec-6-2">
         <h3><span>6.2.</span> Quản trị rủi ro thực hiện</h3>
         <p>
-          Từ kết quả kiểm toán trực tiếp mã nguồn bốn mô phỏng chính thức (<code>Cooking.html</code>/<code>cooking.js</code>, <code>Drunk.html</code>/<code>drunk.js</code>, <code>Dust.html</code>/<code>dust.js</code>, <code>Fire.html</code>) kết hợp phân tích thực tiễn tổ chức dạy học trên thiết bị điện tử tại trường THPT, biểu đồ kiểm toán dưới đây định vị chính xác mức độ sẵn sàng hiện tại của từng ứng dụng và các hạng mục ưu tiên nâng cấp trong gói kỹ thuật <strong>v1.5</strong> trước Vòng Pilot 1.
+          Từ kết quả kiểm toán trực tiếp mã nguồn phiên bản cập nhật <strong>v1.5</strong> của bốn mô phỏng chính thức (<code>Cooking.html</code>/<code>cooking.js</code>, <code>Drunk.html</code>/<code>drunk.js</code>, <code>Dust.html</code>/<code>dust.js</code>, <code>Fire.html</code>/<code>fire.js</code>) cùng mô-đun nhật ký dùng chung (<code>research-logger.js</code>, <code>logger-config.js</code>) và cổng <code>portal.js</code>, biểu đồ dưới đây phản ánh mức độ sẵn sàng hiện tại sau khi đã hoàn thiện xáo trộn đáp án POE trên 4/4 ứng dụng, bổ sung phiếu dự đoán POE cho cháy rừng và tích hợp nhật ký JSON gửi tự động về Google Drive, đồng thời chỉ rõ các hạng mục hoàn thiện cuối trước Vòng Pilot 1.
         </p>
 
-        <!-- BIỂU ĐỒ 3: KIỂM TOÁN ĐỘ SẴN SÀNG 4 MÔ PHỎNG (KHÔNG CÓ OIL) -->
+        <!-- BIỂU ĐỒ 3: KIỂM TOÁN ĐỘ SẴN SÀNG 4 MÔ PHỎNG (CẬP NHẬT SAU GÓI v1.5) -->
         <figure class="chart-figure">
           <div class="chart-header">
-            <div class="chart-title">Biểu đồ 3: Ma trận Kiểm toán Độ sẵn sàng Sư phạm &amp; Kỹ thuật của 4 Mô phỏng Chính thức (Hiện trạng v1.0 → Mục tiêu v1.5)</div>
-            <span class="chart-tag">Kiểm toán Mã nguồn</span>
+            <div class="chart-title">Biểu đồ 3: Ma trận Kiểm toán Độ sẵn sàng Sư phạm &amp; Kỹ thuật của 4 Mô phỏng Chính thức (Cập nhật mã nguồn v1.5)</div>
+            <span class="chart-tag">Đã kiểm toán v1.5</span>
           </div>
           <div class="chart-body">
-            <svg viewBox="0 0 980 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Kiểm toán Độ sẵn sàng 4 Mô phỏng">
+            <svg viewBox="0 0 980 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Kiểm toán Độ sẵn sàng 4 Mô phỏng v1.5">
               <!-- Legend -->
               <g font-size="11.5" font-weight="600">
                 <rect x="20" y="10" width="14" height="14" rx="3" fill="#10b981"/>
                 <text x="40" y="21" fill="#334155">Đạt chuẩn (2đ)</text>
                 <rect x="155" y="10" width="14" height="14" rx="3" fill="#f59e0b"/>
-                <text x="175" y="21" fill="#334155">Cần tinh chỉnh (1đ)</text>
-                <rect x="320" y="10" width="14" height="14" rx="3" fill="#f43f5e"/>
-                <text x="340" y="21" fill="#334155">Cần bổ sung gói v1.5 (0đ)</text>
-                <rect x="520" y="10" width="14" height="14" rx="3" fill="#cbd5e1"/>
-                <text x="540" y="21" fill="#64748b">Không áp dụng (N/A)</text>
+                <text x="175" y="21" fill="#334155">Cần tinh chỉnh nhẹ (1đ)</text>
+                <rect x="335" y="10" width="14" height="14" rx="3" fill="#f43f5e"/>
+                <text x="355" y="21" fill="#334155">Hạng mục bổ sung tiếp (0đ)</text>
+                <rect x="545" y="10" width="14" height="14" rx="3" fill="#cbd5e1"/>
+                <text x="565" y="21" fill="#64748b">Không áp dụng (N/A)</text>
               </g>
 
               <!-- Table Column Headers -->
               <g font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">
-                <text x="108" y="64" text-anchor="start">MÔ PHỎNG (4 APP)</text>
+                <text x="20" y="64" text-anchor="start">MÔ PHỎNG (4 APP)</text>
                 <text x="275" y="56">Giàn giáo ẩn</text>
                 <text x="275" y="70">&amp; Không code</text>
                 <text x="365" y="56">Phiếu dự đoán</text>
                 <text x="365" y="70">POE tích hợp</text>
-                <text x="455" y="56">Đáp án POE</text>
-                <text x="455" y="70">không lệch A</text>
+                <text x="455" y="56">Xáo trộn POE</text>
+                <text x="455" y="70">(A–D ngẫu nhiên)</text>
                 <text x="545" y="56">Tổ hợp</text>
                 <text x="545" y="70">Monte Carlo</text>
-                <text x="635" y="56">Ghi nhật ký</text>
-                <text x="635" y="70">VOTAT / JSON</text>
+                <text x="635" y="56">Nhật ký JSON</text>
+                <text x="635" y="70">VOTAT → Drive</text>
                 <text x="725" y="56">Chế độ nhẹ</text>
-                <text x="725" y="70">&amp; Chạy LAN</text>
+                <text x="725" y="70">&amp; Dự phòng</text>
                 <text x="872" y="64">TỔNG ĐIỂM SẴN SÀNG</text>
               </g>
               <line x1="16" y1="80" x2="964" y2="80" stroke="#cbd5e1" stroke-width="1.5"/>
 
-              <!-- Row 1: Cooking -->
-              <g class="interactive-el" data-tip="Cooking.html (Đun nước 3D): Giàn giáo rất tốt, có phiếu POE 5 câu. Cần xáo trộn đáp án (hiện 4/5 là A) và gắn bộ ghi nhật ký thao tác VOTAT.">
+              <!-- Row 1: Cooking (9/10 = 90%) -->
+              <g class="interactive-el" data-tip="Cooking.html (90%): Đã hoàn tất xáo trộn đáp án POE phủ đủ A–D, gắn StemLogger v1.5 cho 4 thanh trượt + nút đặt lại và nộp Google Drive. Chỉ cần lưu ý máy yếu chạy WebGL 3D.">
                 <text x="20" y="114" fill="#0f172a" font-size="13" font-weight="800">1. Cooking.html</text>
                 <text x="20" y="130" fill="#64748b" font-size="10.8">Buổi 1 • Nhiệt học 3D</text>
                 <rect x="242" y="96" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
                 <rect x="332" y="96" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu</text>
-                <rect x="422" y="96" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4/5 A</text>
+                <rect x="422" y="96" width="66" height="36" rx="8" fill="#10b981"/><text x="455" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">A–D ✓</text>
                 <rect x="512" y="96" width="66" height="36" rx="8" fill="#e2e8f0"/><text x="545" y="118" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">N/A</text>
-                <rect x="602" y="96" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="602" y="96" width="66" height="36" rx="8" fill="#10b981"/><text x="635" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Drive ✓</text>
                 <rect x="692" y="96" width="66" height="36" rx="8" fill="#f59e0b"/><text x="725" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">WebGL</text>
-                <!-- Bar 5/10 -->
+                <!-- Bar 9/10 -->
                 <rect x="782" y="104" width="136" height="20" rx="6" fill="#e2e8f0"/>
-                <rect x="782" y="104" width="68" height="20" rx="6" fill="#f59e0b"/>
-                <text x="928" y="119" fill="#0f172a" font-size="12" font-weight="800">50%</text>
+                <rect x="782" y="104" width="122" height="20" rx="6" fill="#10b981"/>
+                <text x="928" y="119" fill="#0f172a" font-size="12" font-weight="800">90%</text>
               </g>
               <line x1="16" y1="145" x2="964" y2="145" stroke="#f1f5f9" stroke-width="1"/>
 
-              <!-- Row 2: Drunk -->
-              <g class="interactive-el" data-tip="Drunk.html (Bước đi ngẫu nhiên): Độ hoàn thiện cao nhất (có sẵn nút Monte Carlo 1.000 hạt đối chiếu Qᵗ, ẩn thông số trong &lt;details&gt;). Cần xáo trộn đáp án POE (5/5 là A) và gắn log VOTAT.">
+              <!-- Row 2: Drunk (12/12 = 100%) -->
+              <g class="interactive-el" data-tip="Drunk.html (100%): Đạt trọn vẹn 6/6 tiêu chí — đã xáo trộn đáp án POE (A–D), có chạy nhanh 1.000 hạt đối chiếu Qᵗ, ghi log VOTAT cho 8 thanh trượt + gom nét vẽ tường và nộp Google Drive.">
                 <text x="20" y="179" fill="#0f172a" font-size="13" font-weight="800">2. Drunk.html</text>
                 <text x="20" y="195" fill="#64748b" font-size="10.8">Buổi 1–3 • RW &amp; Markov</text>
                 <rect x="242" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
                 <rect x="332" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu</text>
-                <rect x="422" y="161" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5/5 A</text>
+                <rect x="422" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="455" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">A–D ✓</text>
                 <rect x="512" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="545" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1000 hạt</text>
-                <rect x="602" y="161" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="602" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="635" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Drive ✓</text>
                 <rect x="692" y="161" width="66" height="36" rx="8" fill="#10b981"/><text x="725" y="183" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Nhẹ 2D</text>
-                <!-- Bar 8/12 -->
+                <!-- Bar 12/12 -->
                 <rect x="782" y="169" width="136" height="20" rx="6" fill="#e2e8f0"/>
-                <rect x="782" y="169" width="91" height="20" rx="6" fill="#10b981"/>
-                <text x="928" y="184" fill="#0f172a" font-size="12" font-weight="800">67%</text>
+                <rect x="782" y="169" width="136" height="20" rx="6" fill="#10b981"/>
+                <text x="928" y="184" fill="#0f766e" font-size="12" font-weight="800">100%</text>
               </g>
               <line x1="16" y1="210" x2="964" y2="210" stroke="#f1f5f9" stroke-width="1"/>
 
-              <!-- Row 3: Dust (CORE) -->
-              <g class="interactive-el" data-tip="Dust.html (BỐI CẢNH LÕI PM2.5 TP.HCM): Bộ giải CFD+SPDE rất chuẩn, có 5 kịch bản TP.HCM và lớp vẽ sông/địa danh offline. Cần ưu tiên gói v1.5: xáo trộn đáp án POE (5/5 A), thêm nút chạy nhanh tổ hợp Monte Carlo tại trạm đo và ghi log VOTAT.">
+              <!-- Row 3: Dust (CORE: 10/12 = 83%) -->
+              <g class="interactive-el" data-tip="Dust.html ★ LÕI (83%): Đã hoàn tất xáo trộn đáp án POE, gắn StemLogger v1.5 cho 8 thanh trượt + la bàn + vẽ tòa nhà + nguồn di động và nộp Drive. Hạng mục còn lại: bổ sung chế độ chạy nhanh tổ hợp Monte Carlo tại trạm đo.">
                 <rect x="14" y="216" width="952" height="58" rx="10" fill="rgba(15,118,110,0.06)"/>
                 <text x="20" y="244" fill="#0f766e" font-size="13" font-weight="800">3. Dust.html ★ LÕI</text>
                 <text x="20" y="260" fill="#0f766e" font-size="10.8" font-weight="600">Buổi 4–6 • PM2.5 TP.HCM</text>
                 <rect x="242" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
                 <rect x="332" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu</text>
-                <rect x="422" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5/5 A</text>
-                <rect x="512" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="545" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
-                <rect x="602" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="422" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="455" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">A–D ✓</text>
+                <rect x="512" y="226" width="66" height="36" rx="8" fill="#f43f5e"/><text x="545" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đơn tuyến</text>
+                <rect x="602" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="635" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Drive ✓</text>
                 <rect x="692" y="226" width="66" height="36" rx="8" fill="#10b981"/><text x="725" y="248" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Offline OK</text>
-                <!-- Bar 6/12 -->
+                <!-- Bar 10/12 -->
                 <rect x="782" y="234" width="136" height="20" rx="6" fill="#e2e8f0"/>
-                <rect x="782" y="234" width="68" height="20" rx="6" fill="#2563eb"/>
-                <text x="928" y="249" fill="#0f172a" font-size="12" font-weight="800">50%</text>
+                <rect x="782" y="234" width="113" height="20" rx="6" fill="#0f766e"/>
+                <text x="928" y="249" fill="#0f766e" font-size="12" font-weight="800">83%</text>
               </g>
               <line x1="16" y1="278" x2="964" y2="278" stroke="#f1f5f9" stroke-width="1"/>
 
-              <!-- Row 4: Fire (Transfer) -->
-              <g class="interactive-el" data-tip="Fire.html (MÔ-ĐUN CHUYỂN GIAO Cháy rừng): Giàn giáo tốt, có sẵn chế độ Chỉ 2D nhẹ và 6 tình huống mẫu. Cần bổ sung phiếu POE cho KB3 (băng cản lửa 9 m), bộ đếm xác suất vượt băng và log VOTAT.">
+              <!-- Row 4: Fire (Transfer: 11/12 = 92%) -->
+              <g class="interactive-el" data-tip="Fire.html • CHUYỂN GIAO (92%): Đã bổ sung trọn bộ phiếu POE 5 câu kèm xáo trộn đáp án A–D, gắn StemLogger v1.5 cho 8 thanh trượt + gom nét cọ 2D/3D và nộp Drive. Có thể bổ sung thêm chế độ lặp Monte Carlo tự động đo xác suất vượt băng cản lửa.">
                 <text x="20" y="309" fill="#9f1239" font-size="13" font-weight="800">4. Fire.html • CHUYỂN GIAO</text>
                 <text x="20" y="325" fill="#64748b" font-size="10.8">Buổi 6 / Nâng cao • Cháy rừng</text>
                 <rect x="242" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="275" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đạt</text>
-                <rect x="332" y="291" width="66" height="36" rx="8" fill="#f43f5e"/><text x="365" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
-                <rect x="422" y="291" width="66" height="36" rx="8" fill="#f43f5e"/><text x="455" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Chưa có</text>
+                <rect x="332" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="365" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5 câu ✓</text>
+                <rect x="422" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="455" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">A–D ✓</text>
                 <rect x="512" y="291" width="66" height="36" rx="8" fill="#f59e0b"/><text x="545" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Đếm tàn</text>
-                <rect x="602" y="291" width="66" height="36" rx="8" fill="#f43f5e"/><text x="635" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Thiếu</text>
+                <rect x="602" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="635" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Drive ✓</text>
                 <rect x="692" y="291" width="66" height="36" rx="8" fill="#10b981"/><text x="725" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Chỉ 2D</text>
-                <!-- Bar 5/12 -->
+                <!-- Bar 11/12 -->
                 <rect x="782" y="299" width="136" height="20" rx="6" fill="#e2e8f0"/>
-                <rect x="782" y="299" width="57" height="20" rx="6" fill="#f43f5e"/>
-                <text x="928" y="314" fill="#0f172a" font-size="12" font-weight="800">42%</text>
+                <rect x="782" y="299" width="125" height="20" rx="6" fill="#10b981"/>
+                <text x="928" y="314" fill="#0f172a" font-size="12" font-weight="800">92%</text>
               </g>
             </svg>
           </div>
           <figcaption class="chart-caption">
-            <strong>Hình 3:</strong> Kết quả kiểm toán 4 mô phỏng chính thức (đã loại bỏ mô phỏng Oil). Toàn bộ các ô màu đỏ là danh mục đích của <strong>gói hiệu chỉnh v1.5</strong> trước Vòng Pilot 1: xáo trộn đáp án POE, tích hợp xuất nhật ký VOTAT JSON, thêm tổ hợp Monte Carlo cho <code>Dust.html</code> và phiếu POE + bộ đếm xác suất vượt băng cho <code>Fire.html</code>.
+            <strong>Hình 3:</strong> Kết quả tái kiểm toán 4 mô phỏng chính thức sau bản cập nhật <strong>v1.5</strong> (điểm sẵn sàng tăng từ 42%–67% lên <strong>83%–100%</strong>). Các hạng mục cốt lõi — xáo trộn đáp án POE phủ đủ A–D trên 4/4 app, bộ 5 câu POE cho <code>Fire.html</code> và mô-đun nhật ký JSON VOTAT gửi tự động Google Drive — đều đã đạt chuẩn; chỉ còn bổ sung chế độ chạy nhanh tổ hợp Monte Carlo cho <code>Dust.html</code> (và tùy chọn lặp tự động cho <code>Fire.html</code>) cùng tinh gọn danh mục trên <code>portal.js</code>.
           </figcaption>
         </figure>
 
@@ -1726,15 +1781,15 @@
               </tr>
               <tr>
                 <td><strong>R2. Thiên lệch công cụ đo và khoảng trống chức năng phần mềm</strong></td>
-                <td>5/5 câu POE ở <code>drunk.js</code> và <code>dust.js</code> cùng 4/5 câu ở <code>cooking.js</code> đặt đáp án đúng ở phương án A; <code>dust.js</code> chưa có chạy nhanh tổ hợp Monte Carlo; <code>Fire.html</code> chưa có phiếu POE và các ứng dụng chưa xuất nhật ký tương tác.</td>
-                <td class="center"><span class="badge b-high">Rất cao</span></td>
-                <td>Hoàn tất gói hiệu chỉnh kỹ thuật <strong>v1.5</strong> trước Vòng Pilot 1: (i) xáo trộn tự động vị trí đáp án POE; (ii) tích hợp mô-đun ghi nhật ký thao tác (xuất JSON cục bộ hoặc qua máy chủ LAN); (iii) bổ sung chế độ chạy nhanh tổ hợp Monte Carlo tại trạm đo cho <code>dust.js</code> và bộ đếm xác suất vượt băng cản lửa + phiếu POE cho <code>Fire.html</code>; (iv) dọn gọn danh mục trên <code>portal.js</code> tương ứng 4 mô phỏng chính thức.</td>
+                <td>Đã khắc phục phần lõi ở <strong>v1.5</strong> (xáo trộn đáp án POE 4/4 bằng <code>crypto.getRandomValues</code>, thêm phiếu POE 5 câu cho <code>Fire.html</code>, tích hợp <code>research-logger.js</code> xuất JSON nộp Google Drive). Điểm còn lại: <code>dust.js</code> mới chạy đơn tuyến (chưa có nút chạy nhanh tổ hợp Monte Carlo), <code>portal.js</code> còn danh mục 6 bài (kèm <code>Oil</code>/<code>Weather</code>), và ô ghi chú POE ở <code>cooking.js</code>/<code>drunk.js</code> cần thoát ký tự ngoặc kép.</td>
+                <td class="center"><span class="badge b-med">Trung bình</span><br/><small>(đã giảm từ Rất cao)</small></td>
+                <td>Kiểm thử thực tế luồng nộp Google Drive trên thiết bị học sinh; hoàn tất nốt phần tinh chỉnh nhỏ trước Vòng Pilot 1: (i) bổ sung chế độ chạy nhanh tổ hợp Monte Carlo tại trạm đo cho <code>dust.js</code> (và đếm xác suất vượt băng nhiều lượt cho <code>fire.js</code>); (ii) dọn gọn danh mục trên <code>portal.js</code> về đúng 4 mô phỏng chính thức; (iii) thoát ký tự ngoặc kép (<code>&amp;quot;</code>) cho ô ghi chú POE ở <code>cooking.js</code>/<code>drunk.js</code> và đồng bộ tên biến <code>target</code> với <code>independentVars</code>.</td>
               </tr>
               <tr>
                 <td><strong>R3. Thao tác bấm nút thụ động trên thiết bị điện tử</strong></td>
-                <td>Nhật ký tương tác ghi nhận kéo thanh trượt ngẫu hứng liên tục dưới 2 giây/lần, tỷ lệ VOTAT thấp hoặc trả lời câu hỏi cảm tính không dựa vào bảng số liệu.</td>
+                <td>Nhật ký <code>research-logger.js</code> ghi nhận học sinh chạy mô phỏng trước khi nộp phiếu POE (<code>submitted_before_first_sim_run: false</code>), tỷ lệ kiểm soát biến <code>votat_ratio</code> thấp hoặc thiếu khoảng dừng phản tư <code>strategic_pauses_ge_3s</code>.</td>
                 <td class="center"><span class="badge b-medhigh">Cao</span></td>
-                <td>Bắt buộc hoàn thành bước <strong>Dự đoán kèm lý do</strong> trên phiếu POE điện tử trước khi chạy mô phỏng; thiết kế bảng đo có cấu trúc (3 mốc <i>v</i><sub>d</sub><sup>wall</sup>, so sánh <i>M</i> = 60 với 1.000); khai thác dữ liệu nhật ký Pilot để tinh chỉnh câu hỏi dẫn dắt.</td>
+                <td>Yêu cầu hoàn thành bước <strong>Dự đoán kèm lý do</strong> trên phiếu POE điện tử (đã xáo trộn đáp án A–D tránh chọn theo thói quen) trước khi mở mô phỏng; thiết kế bảng đo có cấu trúc (3 mốc <i>v</i><sub>d</sub><sup>wall</sup>, so sánh <i>M</i> = 60 với 1.000); khai thác nhật ký JSON nộp về Google Drive ở Vòng Pilot 1 để tinh chỉnh câu hỏi dẫn dắt.</td>
               </tr>
               <tr>
                 <td><strong>R4. Đánh đồng biến thiên ngẫu nhiên với lỗi mô hình</strong></td>
@@ -1750,9 +1805,9 @@
               </tr>
               <tr>
                 <td><strong>R6. Hạn chế hạ tầng thiết bị điện tử và kết nối mạng</strong></td>
-                <td>Máy tính/máy tính bảng cấu hình yếu bị giật khi dựng hình 3D WebGL (<code>Cooking</code>, <code>Fire</code>) hoặc mất Internet khiến bản đồ nền Leaflet (<code>Dust</code>) không tải được.</td>
+                <td>Máy tính/máy tính bảng cấu hình yếu bị giật khi dựng hình 3D WebGL (<code>Cooking</code>, <code>Fire</code>); mất Internet làm bản đồ nền Leaflet (<code>Dust</code>) không tải được hoặc gián đoạn gửi nhật ký JSON lên Google Drive.</td>
                 <td class="center"><span class="badge b-med">Trung bình</span></td>
-                <td>Sử dụng chế độ 2D dự phòng nhẹ (<code>Fire.html</code> có sẵn chế độ <em>Chỉ 2D</em>, <code>Dust.html</code> có lớp vẽ sông Sài Gòn/địa danh độc lập khi ngoại tuyến); đóng gói chạy cục bộ qua máy chủ mạng LAN nội bộ (<code>server.py</code> đã có trong dự án) không phụ thuộc đường truyền Internet.</td>
+                <td>Sử dụng chế độ 2D nhẹ (<code>Fire.html</code> có sẵn chế độ <em>Chỉ 2D</em>, <code>Dust.html</code> có lớp vẽ sông Sài Gòn/địa danh độc lập khi ngoại tuyến); <code>research-logger.js</code> tự lưu nháp <code>localStorage</code> chống F5, tự thử lại 2 lần khi gửi Drive và <strong>tự động tải tệp <code>.json</code> dự phòng</strong> về máy nếu lỗi mạng hoặc quá 12 giây; hỗ trợ chạy cục bộ qua mạng LAN (<code>server.py</code>).</td>
               </tr>
               <tr>
                 <td><strong>R7. Cỡ mẫu nhỏ và nhiễu lịch trình đo lưu giữ (DP-test)</strong></td>
@@ -1792,7 +1847,7 @@
               <tr>
                 <td class="center"><strong>2</strong></td>
                 <td><strong>Hệ sinh thái ứng dụng Web mô phỏng tương tác (v2.0)</strong></td>
-                <td>Cổng web mở (<code>index.html</code>, <code>portal.js</code>) tích hợp đồng bộ 04 mô phỏng chuẩn hóa (<code>Cooking</code>, <code>Drunk</code>, <code>Dust</code>, <code>Fire</code>), tối ưu thao tác trên máy tính và máy tính bảng (không cần lập trình, không cần cài đặt, hỗ trợ chạy LAN qua <code>server.py</code>), đã vá vị trí đáp án POE, bổ sung Monte Carlo cho <code>Dust</code>/<code>Fire</code> và bộ xuất nhật ký VOTAT JSON.</td>
+                <td>Cổng web mở (<code>index.html</code>, <code>portal.js</code>) tích hợp đồng bộ 04 mô phỏng chuẩn hóa (<code>Cooking</code>, <code>Drunk</code>, <code>Dust</code>, <code>Fire</code>), tối ưu thao tác trên máy tính và máy tính bảng (không cần lập trình, hỗ trợ GitHub Pages và chạy LAN qua <code>server.py</code>), đã hoàn tất xáo trộn đáp án POE 4/4, phiếu POE 5 câu cho <code>Fire.html</code>, mô-đun nhật ký VOTAT Schema v1.5 (<code>research-logger.js</code>) nộp thẳng về Google Drive kèm tải <code>.json</code> dự phòng, và hoàn thiện bổ sung Monte Carlo cho <code>Dust</code>/<code>Fire</code>.</td>
                 <td>Chạy mượt ≥ 30 FPS trên thiết bị phổ thông; bảo đảm ổn định CFL và ghi nhận đầy đủ 100% sự kiện tương tác.</td>
               </tr>
               <tr>
@@ -1882,10 +1937,10 @@
                 </g>
 
                 <!-- Row 3 -->
-                <text x="20" y="164">3. Nâng cấp phần mềm gói v1.5</text>
-                <g class="interactive-el" data-tip="Tháng 2–3.5: Xáo trộn đáp án POE, gắn bộ ghi log VOTAT JSON, thêm Monte Carlo cho Dust.html và phiếu POE/bộ đếm vượt băng cho Fire.html.">
+                <text x="20" y="164">3. Hoàn thiện gói v1.5 (POE/Log ✓)</text>
+                <g class="interactive-el" data-tip="Tháng 2–3.5: Đã hoàn tất xáo trộn đáp án POE 4/4, phiếu POE 5 câu cho Fire.html và nhật ký VOTAT JSON nộp Google Drive; hoàn thiện nốt tổ hợp Monte Carlo cho Dust.html và tinh gọn portal.js.">
                   <rect x="355" y="148" width="212" height="24" rx="6" fill="#0284c7"/>
-                  <text x="461" y="164" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Vá v1.5 (Log + MC + POE)</text>
+                  <text x="461" y="164" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">v1.5 (POE+Log Drive ✓ · +MC)</text>
                 </g>
 
                 <!-- Row 4 -->
@@ -1934,7 +1989,7 @@
               </g>
 
               <!-- QG2 at End T4 (x=610) -->
-              <g class="interactive-el" data-tip="QG2 (Cuối Tháng 4): Đề VDUDT-4T đạt hiệu lực chuyên gia; web v1.5 chạy ổn định trên LAN; đủ 100% phiếu đồng thuận đạo đức.">
+              <g class="interactive-el" data-tip="QG2 (Cuối Tháng 4): Đề VDUDT-4T đạt hiệu lực chuyên gia; web v1.5 chạy ổn định (nộp Drive + dự phòng JSON/LAN); đủ 100% phiếu đồng thuận đạo đức.">
                 <polygon points="610,365 620,376 610,387 600,376" fill="#6366f1"/>
                 <text x="610" y="402" text-anchor="middle" fill="#4338ca" font-size="11" font-weight="800">QG2 (Sẵn sàng Pilot)</text>
               </g>
@@ -1971,13 +2026,13 @@
               <tr>
                 <td><strong>Chặng 1: Phân tích, Thiết kế học liệu &amp; Hiệu chỉnh v1.5</strong></td>
                 <td class="center">Tháng 1 – 3</td>
-                <td>Hoàn thiện khung lý luận, Conjecture Map v1.0, HLT 6 buổi; biên soạn 06 giáo án, phiếu POE điện tử, Sổ tay hướng dẫn linh hoạt 2 hướng và bản thảo đề 4 tầng VDUDT-4T. Chủ động hoàn tất gói nâng cấp kỹ thuật v1.5 (xáo trộn đáp án POE, gắn bộ ghi log VOTAT, bổ sung Monte Carlo cho <code>Dust.html</code> và phiếu POE/bộ đếm vượt băng cho <code>Fire.html</code>, tinh gọn <code>portal.js</code>).</td>
+                <td>Hoàn thiện khung lý luận, Conjecture Map v1.0, HLT 6 buổi; biên soạn 06 giáo án, phiếu POE điện tử, Sổ tay hướng dẫn linh hoạt 2 hướng và bản thảo đề 4 tầng VDUDT-4T. Về gói kỹ thuật v1.5: <strong>đã hoàn tất</strong> xáo trộn đáp án POE trên 4/4 mô phỏng, bổ sung bộ 5 câu POE cho <code>Fire.html</code> và tích hợp mô-đun nhật ký VOTAT JSON nộp tự động Google Drive (<code>research-logger.js</code>, <code>logger-config.js</code>); hoàn thiện nốt chế độ tổ hợp Monte Carlo cho <code>Dust.html</code> và tinh gọn <code>portal.js</code> còn 4 mô phỏng chính thức.</td>
                 <td><strong>QG1 (Cuối Tháng 2):</strong> Phê duyệt Conjecture Map v1.0, cấu trúc 1 bối cảnh lõi + 1 mô-đun chuyển giao và bảng đặc tả kỹ thuật v1.5.</td>
               </tr>
               <tr>
                 <td><strong>Chặng 2: Thẩm định chuyên gia &amp; Tiền thử nghiệm</strong></td>
                 <td class="center">Tháng 3,5 – 4,5</td>
-                <td>Gửi bộ đề VDUDT-4T, Rubric và bộ học liệu cho 3–5 chuyên gia thẩm định nội dung; tổ chức phòng lab nhận thức (<em>think-aloud</em>) với 4–6 học sinh THPT trên thiết bị điện tử; hoàn tất hồ sơ đồng thuận đạo đức BERA (2024) và chạy thử hạ tầng mạng LAN.</td>
+                <td>Gửi bộ đề VDUDT-4T, Rubric và bộ học liệu cho 3–5 chuyên gia thẩm định nội dung; tổ chức phòng lab nhận thức (<em>think-aloud</em>) với 4–6 học sinh THPT trên thiết bị điện tử; hoàn tất hồ sơ đồng thuận đạo đức BERA (2024), kiểm thử thực tế luồng nộp nhật ký Google Drive/tải dự phòng và chạy thử hạ tầng mạng LAN.</td>
                 <td><strong>QG2 (Cuối Tháng 4):</strong> Đề chẩn đoán đạt hiệu lực nội dung chuyên gia; hệ web v1.5 chạy ổn định ngoại tuyến qua mạng LAN; đủ 100% phiếu đồng thuận đạo đức.</td>
               </tr>
               <tr>
@@ -1999,58 +2054,117 @@
 
       <!-- REFERENCES -->
       <section class="section-card" id="sec-refs">
-        <h3><span>Tài liệu tham khảo</span> bổ sung cho Phần 5 và Phần 6</h3>
+        <h3><span>Tài liệu tham khảo</span> &amp; Liên kết kiểm chứng nguồn (Phần 5 và Phần 6)</h3>
+        <div class="ref-summary-bar">
+          <span><strong>Tổng số:</strong> 49 tài liệu</span>
+          <span>•</span>
+          <span><span class="badge b-med">Xanh lam</span> 31 liên kết trực tiếp đã đối chiếu</span>
+          <span>•</span>
+          <span><span class="badge b-ok">Xanh ngọc</span> 5 tài liệu liên quan cùng tác giả/chủ đề</span>
+          <span>•</span>
+          <span><span class="badge b-neutral">Xám</span> 13 sách in / bài chưa có URL trực tiếp (không tự tạo liên kết)</span>
+        </div>
         <ul class="ref-list">
-          <li>BERA. (2024). <em>Ethical Guidelines for Educational Research</em> (5th ed.). British Educational Research Association.</li>
-          <li>Blum, W., &amp; Leiß, D. (2007). How do students and teachers deal with modelling problems? Trong C. Haines et al. (Chủ biên), <em>Mathematical Modelling: Education, Engineering and Economics</em> (tr. 222–231). Horwood.</li>
-          <li>Bộ Giáo dục và Đào tạo. (2020). <em>Công văn số 3089/BGDĐT-GDTrH về việc triển khai thực hiện giáo dục STEM trong giáo dục trung học</em>.</li>
-          <li>Bộ Giáo dục và Đào tạo. (2021). <em>Thông tư số 22/2021/TT-BGDĐT quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông</em>.</li>
-          <li>Bộ Tài nguyên và Môi trường. (2023). <em>QCVN 05:2023/BTNMT — Quy chuẩn kỹ thuật quốc gia về chất lượng không khí xung quanh</em> (ban hành kèm Thông tư 01/2023/TT-BTNMT).</li>
-          <li>Caleon, I. S., &amp; Subramaniam, R. (2010). Do students know what they know and what they don't know? Using a four-tier diagnostic test to assess the nature of students' alternative conceptions. <em>Research in Science Education</em>, 40(3), 313–337.</li>
-          <li>Chen, Y.-C. (2022). Epistemic uncertainty and the support of productive struggle during scientific modeling for knowledge co-development. <em>Journal of Research in Science Teaching</em>, 59(3), 383–422.</li>
-          <li>Chen, Y.-C., &amp; Techawitthayachinda, R. (2021). Developing deep learning in science classrooms: Tactics to manage epistemic uncertainty during whole-class discussion. <em>Journal of Research in Science Teaching</em>, 58(8), 1083–1116.</li>
-          <li>Chevallard, Y., &amp; Bosch, M. (2014). Didactic transposition in mathematics education. Trong S. Lerman (Chủ biên), <em>Encyclopedia of Mathematics Education</em> (tr. 170–174). Springer.</li>
-          <li>Chi, M. T. H. (2005). Commonsense conceptions of emergent processes: Why some misconceptions are robust. <em>Journal of the Learning Sciences</em>, 14(2), 161–199.</li>
-          <li>Cobb, P., Confrey, J., diSessa, A., Lehrer, R., &amp; Schauble, L. (2003). Design experiments in educational research. <em>Educational Researcher</em>, 32(1), 9–13.</li>
-          <li>Creswell, J. W., &amp; Plano Clark, V. L. (2018). <em>Designing and Conducting Mixed Methods Research</em> (3rd ed.). SAGE.</li>
-          <li>Derry, S. J., Pea, R. D., Barron, B., Engle, R. A., Erickson, F., Goldman, R., ... &amp; Sherin, B. L. (2010). Conducting video research in the learning sciences. <em>Journal of the Learning Sciences</em>, 19(1), 3–53.</li>
-          <li>English, L. D. (2016). STEM education K–12: Perspectives on integration. <em>International Journal of STEM Education</em>, 3(1), 3.</li>
-          <li>Ericsson, K. A., &amp; Simon, H. A. (1993). <em>Protocol Analysis: Verbal Reports as Data</em> (Rev. ed.). MIT Press.</li>
-          <li>Garvin-Doxas, K., &amp; Klymkowsky, M. W. (2008). Understanding randomness and its impact on student learning: Lessons learned from building the Biology Concept Inventory (BCI). <em>CBE—Life Sciences Education</em>, 7(2), 227–233.</li>
-          <li>Gigerenzer, G. (2013). <em>Risk Savvy: How to Make Good Decisions</em>. Viking.</li>
-          <li>Ginsburg, H. P. (1997). <em>Entering the Child's Mind: The Clinical Interview in Psychological Research and Practice</em>. Cambridge University Press.</li>
-          <li>Gobert, J. D., Sao Pedro, M., Raziuddin, J., &amp; Baker, R. S. (2013). From log files to assessment metrics: Measuring students' science inquiry skills using educational data mining. <em>Journal of the Learning Sciences</em>, 22(4), 521–563.</li>
-          <li>Gouvea, J., &amp; Passmore, C. (2017). 'Models of' versus 'Models for': Toward an agent-based conception of modeling in the science classroom. <em>Science &amp; Education</em>, 26(1–2), 49–63.</li>
-          <li>Gravemeijer, K. (2004). Local instruction theories as means of support for teachers in reform mathematics education. <em>Mathematical Thinking and Learning</em>, 6(2), 105–128.</li>
-          <li>Gurel, D. K., Eryilmaz, A., &amp; McDermott, L. C. (2015). A review and comparison of diagnostic instruments to identify students' misconceptions in science. <em>Eurasia Journal of Mathematics, Science and Technology Education</em>, 11(5), 989–1008.</li>
-          <li>Hake, R. R. (1998). Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses. <em>American Journal of Physics</em>, 66(1), 64–74.</li>
-          <li>Kerby, D. S. (2014). The simple difference formula: An approach to teaching nonparametric correlation. <em>Comprehensive Psychology</em>, 3, Article 1.</li>
-          <li>Kutzner, M., &amp; Pearson, B. (2017). A student diffusion activity. <em>The Physics Teacher</em>, 55(2), 109–111.</li>
-          <li>Leborán, V., &amp; Rivadulla, F. (2023). Interactive learning of diffusion and the diffusion equation with mathematical software. <em>Journal of Chemical Education</em>, 100(11), 4525–4529.</li>
-          <li>Lincoln, Y. S., &amp; Guba, E. G. (1985). <em>Naturalistic Inquiry</em>. SAGE.</li>
-          <li>Makar, K., &amp; Rubin, A. (2009). A framework for thinking about informal statistical inference. <em>Statistics Education Research Journal</em>, 8(1), 82–105.</li>
-          <li>Manz, E. (2018). Designing for and analyzing productive uncertainty in science investigations. <em>Science Education</em>, 102(4), 771–795.</li>
-          <li>Marx, J. D., &amp; Cummings, K. (2007). Normalized change. <em>American Journal of Physics</em>, 75(1), 87–91.</li>
-          <li>McKenney, S., &amp; Reeves, T. C. (2019). <em>Conducting Educational Design Research</em> (2nd ed.). Routledge.</li>
-          <li>Meir, E., Perry, J., Stal, D., Maruca, S., &amp; Klopfer, E. (2005). How effective are simulated molecular-level experiments for teaching diffusion and osmosis? <em>Cell Biology Education</em>, 4(3), 235–248.</li>
-          <li>Miles, M. B., Huberman, A. M., &amp; Saldaña, J. (2020). <em>Qualitative Data Analysis: A Methods Sourcebook</em> (4th ed.). SAGE.</li>
-          <li>Nieveen, N., &amp; Folmer, E. (2013). Formative evaluation in educational design research. Trong T. Plomp &amp; N. Nieveen (Chủ biên), <em>Educational Design Research – Part A</em> (tr. 152–169). SLO.</li>
-          <li>Odom, A. L., &amp; Barrow, L. H. (1995). Development and application of a two-tier diagnostic test measuring college biology students' understanding of diffusion and osmosis after a course of instruction. <em>Journal of Research in Science Teaching</em>, 32(1), 45–61.</li>
-          <li>Perez, S., Massey-Allard, J., Butler, D., Ives, J., Bonn, D., Yee, N., &amp; Roll, I. (2017). Identifying productive inquiry in virtual labs using sequence mining. <em>Artificial Intelligence in Education (AIED 2017)</em>, 287–298.</li>
-          <li>Podolefsky, N. S., Perkins, K. K., &amp; Adams, W. K. (2010). Factors promoting engaged exploration with computer simulations. <em>Physical Review Special Topics – Physics Education Research</em>, 6(2), 020117.</li>
-          <li>Reading, C., &amp; Shaughnessy, J. M. (2004). Reasoning about variation. Trong D. Ben-Zvi &amp; J. Garfield (Chủ biên), <em>The Challenge of Developing Statistical Literacy, Reasoning and Thinking</em> (tr. 201–226). Springer.</li>
-          <li>Rezaei, J., &amp; Asghary, N. (2025). Teaching differential equations through a mathematical modelling approach. <em>International Journal of Mathematical Education in Science and Technology</em>, 56(5), 899–919.</li>
-          <li>Rutten, N., van Joolingen, W. R., &amp; van der Veen, J. T. (2012). The learning effects of computer simulations in science education. <em>Computers &amp; Education</em>, 58(1), 136–153.</li>
-          <li>Sandoval, W. (2014). Conjecture mapping: An approach to systematic educational design research. <em>Journal of the Learning Sciences</em>, 23(1), 18–36.</li>
-          <li>Smetana, L. K., &amp; Bell, R. L. (2012). Computer simulations to support science instruction and learning: A critical review of the literature. <em>International Journal of Science Education</em>, 34(9), 1337–1370.</li>
-          <li>Spiegelhalter, D., Pearson, M., &amp; Short, I. (2011). Visualizing uncertainty about the future. <em>Science</em>, 333(6048), 1393–1400.</li>
-          <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. <em>Educational Psychology Review</em>, 31(2), 261–292.</li>
-          <li>Tobler, S., Köhler, K., Sinha, T., Hafen, E., &amp; Kapur, M. (2023). Understanding randomness on a molecular level: A diagnostic tool. <em>CBE—Life Sciences Education</em>, 22(2), ar17.</li>
-          <li>van der Bles, A. M., van der Linden, S., Freeman, A. L. J., Mitchell, J., Galvao, A. B., Zaval, L., &amp; Spiegelhalter, D. J. (2019). Communicating uncertainty about facts, numbers and science. <em>Royal Society Open Science</em>, 6(5), 181870.</li>
-          <li>Weintrop, D., Beheshti, E., Horn, M., Orton, K., Jona, K., Trouille, L., &amp; Wilensky, U. (2016). Defining computational thinking for mathematics and science classrooms. <em>Journal of Science Education and Technology</em>, 25(1), 127–147.</li>
-          <li>White, R., &amp; Gunstone, R. (1992). <em>Probing Understanding</em>. Falmer Press.</li>
-          <li>Wilensky, U., &amp; Resnick, M. (1999). Thinking in levels: A dynamic systems approach to making sense of the world. <em>Journal of Science Education and Technology</em>, 8(1), 3–19.</li>
+          <li>BERA. (2024). <em>Ethical Guidelines for Educational Research</em> (5th ed.). British Educational Research Association. <a class="ref-link" href="https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online" target="_blank" rel="noopener noreferrer">Trang chính thức BERA ↗</a></li>
+          <li>Blum, W., &amp; Leiß, D. (2007). How do students and teachers deal with modelling problems? Trong C. Haines et al. (Chủ biên), <em>Mathematical Modelling: Education, Engineering and Economics</em> (tr. 222–231). Horwood. <a class="ref-link" href="https://www.researchgate.net/publication/277688905_How_do_Students_and_Teachers_Deal_with_Modelling_Problems" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Bộ Giáo dục và Đào tạo. (2020). <em>Công văn số 3089/BGDĐT-GDTrH về việc triển khai thực hiện giáo dục STEM trong giáo dục trung học</em>. <a class="ref-link" href="https://thuvienphapluat.vn/cong-van/Giao-duc/Cong-van-3089-BGDDT-BDTrH-2020-trien-khai-giao-duc-STEM-trong-giao-duc-trung-hoc-450165.aspx" target="_blank" rel="noopener noreferrer">Thư viện Pháp luật ↗</a></li>
+          <li>Bộ Giáo dục và Đào tạo. (2021). <em>Thông tư số 22/2021/TT-BGDĐT quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông</em>. <a class="ref-link" href="https://thuvienphapluat.vn/van-ban/Giao-duc/Thong-tu-22-2021-TT-BGDDT-danh-gia-hoc-sinh-trung-hoc-co-so-485242.aspx" target="_blank" rel="noopener noreferrer">Thư viện Pháp luật ↗</a></li>
+          <li>Bộ Tài nguyên và Môi trường. (2023). <em>QCVN 05:2023/BTNMT — Quy chuẩn kỹ thuật quốc gia về chất lượng không khí xung quanh</em> (ban hành kèm Thông tư 01/2023/TT-BTNMT). <a class="ref-link" href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Thong-tu-01-2023-TT-BTNMT-Quy-chuan-ky-thuat-chat-luong-moi-truong-xung-quanh-559212.aspx" target="_blank" rel="noopener noreferrer">Thư viện Pháp luật ↗</a></li>
+          <li>Caleon, I. S., &amp; Subramaniam, R. (2010). Do students know what they know and what they don't know? Using a four-tier diagnostic test to assess the nature of students' alternative conceptions. <em>Research in Science Education</em>, 40(3), 313–337. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Chen, Y.-C. (2022). Epistemic uncertainty and the support of productive struggle during scientific modeling for knowledge co-development. <em>Journal of Research in Science Teaching</em>, 59(3), 383–422. <a class="ref-link" href="https://www.researchgate.net/publication/355987065_Epistemic_uncertainty_and_the_support_of_productive_struggle_during_scientific_modeling_for_knowledge_co-development" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Chen, Y.-C., &amp; Techawitthayachinda, R. (2021). Developing deep learning in science classrooms: Tactics to manage epistemic uncertainty during whole-class discussion. <em>Journal of Research in Science Teaching</em>, 58(8), 1083–1116. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Chevallard, Y., &amp; Bosch, M. (2014). Didactic transposition in mathematics education. Trong S. Lerman (Chủ biên), <em>Encyclopedia of Mathematics Education</em> (tr. 170–174). Springer. <a class="ref-link" href="https://www.scribd.com/document/682143231/Chevallard-Bosch-2014-Didactic-Transposition-in-Mathematics-Education" target="_blank" rel="noopener noreferrer">Scribd ↗</a><a class="ref-link" href="https://www.researchgate.net/publication/416036111_Didactic_Transposition_in_Mathematics_Education" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Chi, M. T. H. (2005). Commonsense conceptions of emergent processes: Why some misconceptions are robust. <em>Journal of the Learning Sciences</em>, 14(2), 161–199. <a class="ref-link" href="https://education.asu.edu/sites/g/files/litvpz656/files/lcl/emergjlspdf_3.pdf" target="_blank" rel="noopener noreferrer">PDF toàn văn (ASU) ↗</a></li>
+          <li>Cobb, P., Confrey, J., diSessa, A., Lehrer, R., &amp; Schauble, L. (2003). Design experiments in educational research. <em>Educational Researcher</em>, 32(1), 9–13. <a class="ref-link" href="https://www.scribd.com/document/788622527/Cobb-P-Confrey-J-diSessa-A-Lehrer-R-Schauble-L-2003-Design-experiments-in-educational-research-Educational-Researcher-32-1-9-13" target="_blank" rel="noopener noreferrer">Scribd ↗</a></li>
+          <li>Creswell, J. W., &amp; Plano Clark, V. L. (2018). <em>Designing and Conducting Mixed Methods Research</em> (3rd ed.). SAGE. <span class="ref-nolink">Sách chuyên khảo SAGE</span></li>
+          <li>Derry, S. J., Pea, R. D., Barron, B., Engle, R. A., Erickson, F., Goldman, R., ... &amp; Sherin, B. L. (2010). Conducting video research in the learning sciences. <em>Journal of the Learning Sciences</em>, 19(1), 3–53. <a class="ref-link" href="https://www.researchgate.net/publication/233327668_Conducting_Video_Research_in_the_Learning_Sciences_Guidance_on_Selection_Analysis_Technology_and_Ethics" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>English, L. D. (2016). STEM education K–12: Perspectives on integration. <em>International Journal of STEM Education</em>, 3(1), 3. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Ericsson, K. A., &amp; Simon, H. A. (1993). <em>Protocol Analysis: Verbal Reports as Data</em> (Rev. ed.). MIT Press. <span class="ref-nolink">Sách chuyên khảo MIT Press</span></li>
+          <li>Garvin-Doxas, K., &amp; Klymkowsky, M. W. (2008). Understanding randomness and its impact on student learning: Lessons learned from building the Biology Concept Inventory (BCI). <em>CBE—Life Sciences Education</em>, 7(2), 227–233. <a class="ref-link" href="https://www.researchgate.net/publication/51396208_Understanding_Randomness_and_its_Impact_on_Student_Learning_Lessons_Learned_from_Building_the_Biology_Concept_Inventory_BCI" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Gigerenzer, G. (2013). <em>Risk Savvy: How to Make Good Decisions</em>. Viking. <span class="ref-nolink">Sách chuyên khảo Viking</span></li>
+          <li>Ginsburg, H. P. (1997). <em>Entering the Child's Mind: The Clinical Interview in Psychological Research and Practice</em>. Cambridge University Press. <a class="ref-link" href="https://www.scribd.com/document/309215988/1997-Entering-the-Child-s-Mind-Ginsburg" target="_blank" rel="noopener noreferrer">Scribd ↗</a></li>
+          <li>Gobert, J. D., Sao Pedro, M., Raziuddin, J., &amp; Baker, R. S. (2013). From log files to assessment metrics: Measuring students' science inquiry skills using educational data mining. <em>Journal of the Learning Sciences</em>, 22(4), 521–563. <a class="ref-link" href="https://www.opt4jdc.com/inqits/docs/GobertetalJLSfinal2013.pdf" target="_blank" rel="noopener noreferrer">PDF toàn văn ↗</a><a class="ref-link" href="https://www.researchgate.net/publication/261911660_From_log_files_to_assessment_metrics_for_science_inquiry_using_educational_data_mining" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Gouvea, J., &amp; Passmore, C. (2017). 'Models of' versus 'Models for': Toward an agent-based conception of modeling in the science classroom. <em>Science &amp; Education</em>, 26(1–2), 49–63. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Gravemeijer, K. (2004). Local instruction theories as means of support for teachers in reform mathematics education. <em>Mathematical Thinking and Learning</em>, 6(2), 105–128. <a class="ref-link" href="https://www.researchgate.net/publication/46654796_Local_Instruction_Theories_as_Means_of_Support_for_Teachers_in_Reform_Mathematics_Education" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a class="ref-link" href="https://www.scribd.com/document/708870072/Gravemeijer-2004" target="_blank" rel="noopener noreferrer">Scribd ↗</a></li>
+          <li>Gurel, D. K., Eryilmaz, A., &amp; McDermott, L. C. (2015). A review and comparison of diagnostic instruments to identify students' misconceptions in science. <em>Eurasia Journal of Mathematics, Science and Technology Education</em>, 11(5), 989–1008. <a class="ref-link" href="https://www.ejmste.com/download/a-review-and-comparison-of-diagnostic-instruments-to-identify-students-misconceptions-in-science-4429.pdf" target="_blank" rel="noopener noreferrer">PDF toàn văn (EJMSTE) ↗</a></li>
+          <li>Hake, R. R. (1998). Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses. <em>American Journal of Physics</em>, 66(1), 64–74. <a class="ref-link ref-link-rel" href="https://link.aps.org/pdf/10.1103/PhysRevPhysEducRes.16.010141" target="_blank" rel="noopener noreferrer">Bài phân tích liên quan (PRPER) ↗</a></li>
+          <li>Kerby, D. S. (2014). The simple difference formula: An approach to teaching nonparametric correlation. <em>Comprehensive Psychology</em>, 3, Article 1. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Kutzner, M., &amp; Pearson, B. (2017). A student diffusion activity. <em>The Physics Teacher</em>, 55(2), 109–111. <a class="ref-link" href="https://pubs.aip.org/aapt/pte/issue/55/2" target="_blank" rel="noopener noreferrer">Số tạp chí AIP 55(2) ↗</a></li>
+          <li>Leborán, V., &amp; Rivadulla, F. (2023). Interactive learning of diffusion and the diffusion equation with mathematical software. <em>Journal of Chemical Education</em>, 100(11), 4525–4529. <a class="ref-link" href="https://pubs.acs.org/jceda8/article/100/11/4525/319207/Interactive-Learning-of-Diffusion-and-the" target="_blank" rel="noopener noreferrer">ACS Publications ↗</a></li>
+          <li>Lincoln, Y. S., &amp; Guba, E. G. (1985). <em>Naturalistic Inquiry</em>. SAGE. <span class="ref-nolink">Sách chuyên khảo SAGE</span></li>
+          <li>Makar, K., &amp; Rubin, A. (2009). A framework for thinking about informal statistical inference. <em>Statistics Education Research Journal</em>, 8(1), 82–105. <a class="ref-link" href="https://iase-pub.org/ojs/SERJ/article/download/426/488/3677" target="_blank" rel="noopener noreferrer">PDF toàn văn (SERJ / IASE) ↗</a></li>
+          <li>Manz, E. (2018). Designing for and analyzing productive uncertainty in science investigations. <em>Science Education</em>, 102(4), 771–795. <a class="ref-link" href="https://www.researchgate.net/publication/326263510_Designing_for_and_analyzing_productive_uncertainty_in_science_investigations" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Marx, J. D., &amp; Cummings, K. (2007). Normalized change. <em>American Journal of Physics</em>, 75(1), 87–91. <a class="ref-link ref-link-rel" href="https://link.aps.org/pdf/10.1103/PhysRevPhysEducRes.16.010141" target="_blank" rel="noopener noreferrer">Bài phân tích liên quan (PRPER) ↗</a></li>
+          <li>McKenney, S., &amp; Reeves, T. C. (2019). <em>Conducting Educational Design Research</em> (2nd ed.). Routledge. <span class="ref-nolink">Sách chuyên khảo Routledge</span><a class="ref-link ref-link-rel" href="https://www.researchgate.net/publication/392021516_Educational_design_research_for_relevant_robust_scholarship" target="_blank" rel="noopener noreferrer">Bài EDR liên quan cùng tác giả ↗</a></li>
+          <li>Meir, E., Perry, J., Stal, D., Maruca, S., &amp; Klopfer, E. (2005). How effective are simulated molecular-level experiments for teaching diffusion and osmosis? <em>Cell Biology Education</em>, 4(3), 235–248. <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1200778/" target="_blank" rel="noopener noreferrer">Toàn văn PMC ↗</a></li>
+          <li>Miles, M. B., Huberman, A. M., &amp; Saldaña, J. (2020). <em>Qualitative Data Analysis: A Methods Sourcebook</em> (4th ed.). SAGE. <span class="ref-nolink">Sách chuyên khảo SAGE</span></li>
+          <li>Nieveen, N., &amp; Folmer, E. (2013). Formative evaluation in educational design research. Trong T. Plomp &amp; N. Nieveen (Chủ biên), <em>Educational Design Research – Part A</em> (tr. 152–169). SLO. <a class="ref-link" href="https://slo.nl/publish/pages/2904/educational-design-research-part-a.pdf" target="_blank" rel="noopener noreferrer">PDF toàn tập SLO (tr. 152–169) ↗</a></li>
+          <li>Odom, A. L., &amp; Barrow, L. H. (1995). Development and application of a two-tier diagnostic test measuring college biology students' understanding of diffusion and osmosis after a course of instruction. <em>Journal of Research in Science Teaching</em>, 32(1), 45–61. <a class="ref-link ref-link-rel" href="https://mlrg.org/proc3pdfs/Odom_DiffusionOsmosis.pdf" target="_blank" rel="noopener noreferrer">Bản PDF kỷ yếu MLRG (Odom) ↗</a></li>
+          <li>Perez, S., Massey-Allard, J., Butler, D., Ives, J., Bonn, D., Yee, N., &amp; Roll, I. (2017). Identifying productive inquiry in virtual labs using sequence mining. <em>Artificial Intelligence in Education (AIED 2017)</em>, 287–298. <a class="ref-link" href="https://www.researchgate.net/publication/318155591_Identifying_Productive_Inquiry_in_Virtual_Labs_Using_Sequence_Mining" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a class="ref-link" href="https://www.semanticscholar.org/paper/Identifying-Productive-Inquiry-in-Virtual-Labs-Perez-Massey-Allard/a556d9bf972840a40a3719ff40f8dc598f83017e" target="_blank" rel="noopener noreferrer">Semantic Scholar ↗</a></li>
+          <li>Podolefsky, N. S., Perkins, K. K., &amp; Adams, W. K. (2010). Factors promoting engaged exploration with computer simulations. <em>Physical Review Special Topics – Physics Education Research</em>, 6(2), 020117. <a class="ref-link ref-link-rel" href="https://www.researchgate.net/publication/242331426_Implicit_scaffolding_in_interactive_simulations_Design_strategies_to_support_multiple_educational_goals" target="_blank" rel="noopener noreferrer">Bài Implicit Scaffolding cùng nhóm ↗</a><a class="ref-link ref-link-rel" href="https://arxiv.org/pdf/1306.6544" target="_blank" rel="noopener noreferrer">arXiv PDF (Paul et al. 2013) ↗</a></li>
+          <li>Reading, C., &amp; Shaughnessy, J. M. (2004). Reasoning about variation. Trong D. Ben-Zvi &amp; J. Garfield (Chủ biên), <em>The Challenge of Developing Statistical Literacy, Reasoning and Thinking</em> (tr. 201–226). Springer. <a class="ref-link" href="https://www.researchgate.net/publication/226532861_Reasoning_About_Variation" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Rezaei, J., &amp; Asghary, N. (2025). Teaching differential equations through a mathematical modelling approach. <em>International Journal of Mathematical Education in Science and Technology</em>, 56(5), 899–919. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Rutten, N., van Joolingen, W. R., &amp; van der Veen, J. T. (2012). The learning effects of computer simulations in science education. <em>Computers &amp; Education</em>, 58(1), 136–153. <a class="ref-link" href="https://www.researchgate.net/publication/216743334_The_learning_effects_of_computer_simulations_in_science_education" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Sandoval, W. (2014). Conjecture mapping: An approach to systematic educational design research. <em>Journal of the Learning Sciences</em>, 23(1), 18–36. <a class="ref-link" href="https://computationalliteracies.net/publications/sandoval-2014-conjecture/sandoval_2014_conjecture.pdf" target="_blank" rel="noopener noreferrer">PDF toàn văn ↗</a><a class="ref-link" href="https://www.researchgate.net/publication/259694045_Conjecture_Mapping_An_Approach_to_Systematic_Educational_Design_Research" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>Smetana, L. K., &amp; Bell, R. L. (2012). Computer simulations to support science instruction and learning: A critical review of the literature. <em>International Journal of Science Education</em>, 34(9), 1337–1370. <a class="ref-link" href="https://www.researchgate.net/publication/263388491_Computer_Simulations_to_Support_Science_Instruction_and_Learning_A_critical_review_of_the_literature" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a class="ref-link" href="https://www.scribd.com/document/744177424/Smetana-Bell-2012-Computer-Simulations-to-Support-Science-Instruction-and-Learning-a-Critical-Review-of-the-Literature" target="_blank" rel="noopener noreferrer">Scribd ↗</a></li>
+          <li>Spiegelhalter, D., Pearson, M., &amp; Short, I. (2011). Visualizing uncertainty about the future. <em>Science</em>, 333(6048), 1393–1400. <a class="ref-link" href="https://www.stat.berkeley.edu/~aldous/157/Papers/spiegelhalter_visualizing.pdf" target="_blank" rel="noopener noreferrer">PDF toàn văn (UC Berkeley) ↗</a></li>
+          <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. <em>Educational Psychology Review</em>, 31(2), 261–292. <span class="ref-nolink">Chưa gắn URL trực tiếp</span></li>
+          <li>Tobler, S., Köhler, K., Sinha, T., Hafen, E., &amp; Kapur, M. (2023). Understanding randomness on a molecular level: A diagnostic tool. <em>CBE—Life Sciences Education</em>, 22(2), ar17. <a class="ref-link" href="https://www.lifescied.org/doi/10.1187/cbe.22-05-0097" target="_blank" rel="noopener noreferrer">CBE—LSE (DOI) ↗</a></li>
+          <li>van der Bles, A. M., van der Linden, S., Freeman, A. L. J., Mitchell, J., Galvao, A. B., Zaval, L., &amp; Spiegelhalter, D. J. (2019). Communicating uncertainty about facts, numbers and science. <em>Royal Society Open Science</em>, 6(5), 181870. <a class="ref-link" href="https://royalsocietypublishing.org/rsos/article/6/5/181870/95102/Communicating-uncertainty-about-facts-numbers-and" target="_blank" rel="noopener noreferrer">Royal Society (Open Access) ↗</a></li>
+          <li>Weintrop, D., Beheshti, E., Horn, M., Orton, K., Jona, K., Trouille, L., &amp; Wilensky, U. (2016). Defining computational thinking for mathematics and science classrooms. <em>Journal of Science Education and Technology</em>, 25(1), 127–147. <a class="ref-link" href="https://www.researchgate.net/publication/283155060_Defining_Computational_Thinking_for_Mathematics_and_Science_Classrooms" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
+          <li>White, R., &amp; Gunstone, R. (1992). <em>Probing Understanding</em>. Falmer Press. <span class="ref-nolink">Sách chuyên khảo Falmer Press</span></li>
+          <li>Wilensky, U., &amp; Resnick, M. (1999). Thinking in levels: A dynamic systems approach to making sense of the world. <em>Journal of Science Education and Technology</em>, 8(1), 3–19. <a class="ref-link" href="https://web.media.mit.edu/~mres/papers/levels.pdf" target="_blank" rel="noopener noreferrer">PDF toàn văn (MIT) ↗</a><a class="ref-link" href="https://www.researchgate.net/publication/226382424_Thinking_in_Levels_A_Dynamic_Systems_Approach_to_Making_Sense_of_the_World" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></li>
         </ul>
+
+        <h4>Đối chiếu vị trí trang trích dẫn từ bản thảo gốc <code>main.pdf</code></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Nội dung / Số liệu trích dẫn trong báo cáo</th>
+                <th style="width: 24%;">Vị trí trong <code>main.pdf</code></th>
+                <th style="width: 42%;">Ghi chú kiểm chứng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Định hướng Công văn 3089/BGDĐT-GDTrH (14/8/2020) &amp; Chỉ thị 16/CT-TTg</td>
+                <td>Trang 3 (PDF trang 4)</td>
+                <td>Bối cảnh triển khai giáo dục STEM bậc trung học và năng lực số.</td>
+              </tr>
+              <tr>
+                <td>Định lý Pólya trong 3D (<i>p</i><sub>3</sub> ≈ 0,3405)</td>
+                <td>Trang 17 (PDF trang 18)</td>
+                <td>Dẫn chiếu Gaunt, Nadarajah &amp; Pogány (DOI <code>10.1090/proc/16854</code>).</td>
+              </tr>
+              <tr>
+                <td>Bụi mịn PM<sub>2.5</sub> hẻm phố Q1 (200,12 vs. trung bình 21,71 µg/m³) &amp; QCVN 05:2023/BTNMT (45 µg/Nm³ từ 01/01/2026)</td>
+                <td>Trang 35 (PDF trang 36)</td>
+                <td>Dẫn chiếu QCVN 05:2023/BTNMT, Mục 1.3.10 và Bảng 1.</td>
+              </tr>
+              <tr>
+                <td>Đường bão hòa tường cây xanh Robin (<i>R</i>² = 0,9994) &amp; thí nghiệm nhân tố VIT/TLL</td>
+                <td>Trang 37 &amp; 50 (PDF trang 38 &amp; 51)</td>
+                <td>Cơ sở thiết kế thực nghiệm VOTAT ở Buổi 5 trên <code>Dust.html</code>.</td>
+              </tr>
+              <tr>
+                <td>Cháy rừng KB3 (băng cản lửa 9 m) và rẽ nhánh tắt lửa (<i>M</i><sub>f</sub> = 26%)</td>
+                <td>Trang 42 (PDF trang 43)</td>
+                <td>Cơ sở tình huống chuyển giao <code>Fire.html</code> ở Buổi 6 / Dự án nâng cao.</td>
+              </tr>
+              <tr>
+                <td>Lộ trình học tập 6 buổi (Mục 3.2) &amp; Rubric 5 tiêu chí (Mục 3.3.4)</td>
+                <td>Trang 44, 46–47 &amp; 51 (PDF trang 45, 47–48 &amp; 52)</td>
+                <td>Khung nền được mở rộng thành bảng vận hành hóa 5 tiêu chí × 5 mức ở Mục 5.5.</td>
+              </tr>
+              <tr>
+                <td>Đề cương tóm tắt Phần 5 và Phần 6 ban đầu</td>
+                <td>Trang 51–52 (PDF trang 52–53)</td>
+                <td>Khung mục tiêu được phát triển toàn văn trong báo cáo này.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <footer class="report-footer">

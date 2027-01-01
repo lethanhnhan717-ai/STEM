@@ -1,0 +1,289 @@
+% Bản độc lập (XeLaTeX / pdfLaTeX) hoặc một mục của seminar:
+%   \input{Mo_hinh_chay_rung_dan_xuat_tung_buoc}
+% Khi chèn, tệp chính cần amsmath, amssymb (hoặc unicode-math), tikz, pgfplots, hỗ trợ tiếng Việt;
+% nạp thêm hyperref để mở các liên kết. Hình và dữ liệu nằm trong tệp này.
+\csname @ifundefined\endcsname{section}{%
+  \documentclass[a4paper,12pt]{article}
+  \usepackage{iftex,amsmath}
+  \ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T5]{fontenc}
+    \usepackage[vietnamese]{babel}
+    \usepackage{lmodern,amssymb}
+  \else
+    \usepackage{fontspec,unicode-math}
+    \setmainfont{Latin Modern Roman}
+    \setsansfont{Latin Modern Sans}
+    \setmathfont{Latin Modern Math}
+  \fi
+  \usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=21mm,headheight=15pt]{geometry}
+  \usepackage{tikz,pgfplots,caption,titlesec,fancyhdr,hyperref}
+  \pgfplotsset{compat=1.18}
+  \definecolor{wfstepInk}{HTML}{1C4543}
+  \definecolor{wfstepMute}{HTML}{4A6260}
+  \hypersetup{colorlinks=true,linkcolor=wfstepInk,urlcolor=wfstepInk,
+    pdftitle={Mô hình cháy rừng từ cân bằng nhiệt và nhiên liệu}}
+  \captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+  \AtBeginDocument{\renewcommand{\figurename}{Hình}}
+  \titleformat{\subsubsection}[hang]{\Large\bfseries\color{wfstepInk}}{\thesubsubsection}{.55em}{}
+  \titlespacing*{\subsubsection}{0pt}{0pt}{5pt}
+  \titleformat{\paragraph}[block]{\large\bfseries\color{wfstepInk}}{}{0pt}{}
+  \titlespacing*{\paragraph}{0pt}{8pt}{3pt}
+  \pagestyle{fancy}\fancyhf{}
+  \fancyhead[L]{\small\sffamily\color{wfstepMute}Seminar STEM}
+  \fancyhead[R]{\small\sffamily\color{wfstepMute}Mô hình cháy rừng}
+  \fancyfoot[C]{\small\sffamily\thepage}
+  \renewcommand{\headrulewidth}{0.3pt}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{4pt plus 0.5pt minus 1pt}
+  \setlength{\intextsep}{6pt}
+  \setlength{\textfloatsep}{8pt}
+  \setlength{\abovecaptionskip}{4pt}
+  \setlength{\emergencystretch}{1.5em}
+  \raggedbottom
+  \def\WfStepPage{\clearpage}
+  \def\WfStepEnd{\end{document}}
+  \begin{document}
+  % Theo số mục trong muc_3.pdf. Khi chèn, LaTeX dùng bộ đếm của tệp chính.
+  \setcounter{section}{3}\setcounter{subsection}{1}\setcounter{subsubsection}{3}
+}{\def\WfStepPage{\par}\def\WfStepEnd{}}
+
+\definecolor{wfstepHot}{HTML}{A9471D}
+\definecolor{wfstepCool}{HTML}{116B6A}
+\definecolor{wfstepGray}{HTML}{586269}
+\def\WfStepLink#1#2{\ifcsname href\endcsname\href{#1}{#2}\else#2\fi}
+
+\subsubsection{Cháy rừng từ cân bằng nhiệt và nhiên liệu}
+\label{sec:wfstep}
+
+Trên bản đồ mô phỏng, hai ô rừng cùng nguội về gần nhiệt độ môi trường có thể đã trải qua hai diễn biến khác nhau. Một ô vừa cháy và chỉ còn ít lá khô. Ô kia chỉ nhận một ít nhiệt từ ô bên cạnh và vẫn còn nguyên thảm lá. Muốn giải thích điều học sinh nhìn thấy trên bản đồ, cần theo dõi đồng thời nhiệt độ và lượng nhiên liệu còn lại.
+
+Dean (1996) bắt đầu từ chuyển động của từng hạt, xác định đại lượng cần theo dõi, rồi dùng quy tắc Itô để suy ra phương trình cho mật độ của cả hệ. Ở bài toán cháy rừng, ta cũng bắt đầu ở quy mô cục bộ. Mỗi ô của thảm thực vật có một cân bằng nhiên liệu và một cân bằng nhiệt, theo cách thiết lập của Mandel và cộng sự (2008, mục 4). Phần nhiên liệu tiêu thụ liên kết hai cân bằng. Dạng của tốc độ cháy, thông lượng bức xạ và các tác động ngẫu nhiên sẽ được xác định bằng những giả thiết riêng.
+
+\paragraph*{Bước 1. Một ô rừng mất nhiên liệu như thế nào?}
+Xét lớp thảm thực vật sát mặt đất trên miền $\Omega\subset\mathbb{R}^{2}$. Tại $\mathbf{x}=(x,y)$ và thời điểm $t$, đặt $\theta(\mathbf{x},t)=T(\mathbf{x},t)-T_a$, với $T$ là nhiệt độ tuyệt đối (K) và $T_a$ là nhiệt độ môi trường, giả sử không đổi. Gọi $Y(\mathbf{x},t)\in[0,1]$ là lượng nhiên liệu khô còn lại so với lượng chuẩn của một ô phủ đầy nhiên liệu. Khi $Y=0$, ô vẫn có thể nhận nhiệt, nhưng nguồn nhiệt do cháy tại ô bằng không.
+
+Trong một khoảng thời gian ngắn, giả sử phần nhiên liệu bị tiêu thụ tỉ lệ với lượng đang có. Hệ số tỉ lệ phụ thuộc vào $T$. Mô phỏng chọn quy luật Arrhenius một bước có ngưỡng
+\begin{equation}
+  \frac{\mathrm dY}{\mathrm dt}=-R(T,Y),\qquad
+  R(T,Y)=\Psi(T)Y,\qquad
+  \Psi(T)=A\,e^{-T_{\mathrm{ac}}/T}\,\mathbf{1}_{\{T\ge T_{\mathrm{ign}}\}} .
+  \label{eq:wfstep-fuel}
+\end{equation}
+Ở đây $A$ có đơn vị $\mathrm{s}^{-1}$, $T_{\mathrm{ac}}$ là nhiệt độ hoạt hóa, còn $T_{\mathrm{ign}}$ là ngưỡng bật phản ứng. Dưới ngưỡng, $Y$ giữ nguyên. Nếu nhiệt độ tại ô được biết theo thời gian thì $Y(t)=Y(0)\exp[-\int_0^t\Psi(T(s))\,\mathrm ds]$. Bởi vậy, hai ô có cùng nhiệt độ ở cuối buổi mô phỏng vẫn có thể còn lượng nhiên liệu khác nhau.
+
+\paragraph*{Bước 2. Nhiên liệu đã cháy làm ô rừng nóng lên bao nhiêu?}
+Tạm xét một ô chỉ trao đổi nhiệt với không khí phía trên. Đặt $c=c_{p,\mathrm{eff}}$ là nhiệt dung riêng biểu kiến, $\rho_0$ là khối lượng riêng hiệu dụng, $H_{\mathrm{eff}}$ là nhiệt tỏa ra hữu hiệu ứng với một đơn vị khối lượng nhiên liệu chuẩn. Theo quy ước khối lượng của mô hình, tiêu thụ phần $-\mathrm dY$ cung cấp nhiệt $H_{\mathrm{eff}}(-\mathrm dY)$ trên một đơn vị khối lượng chuẩn. Giả sử công suất mất nhiệt trên một đơn vị thể tích là $h\theta$ theo định luật làm nguội Newton. Cân bằng nhiệt trong ô cho
+\begin{equation}
+ \dot\theta
+ =\underbrace{qR(T,Y)}_{\text{nhiệt do phản ứng}}
+  -\underbrace{\alpha\theta}_{\text{nhiệt mất ra môi trường}},
+ \qquad q=\frac{H_{\mathrm{eff}}}{c},\qquad
+ \alpha=\frac{h}{\rho_0 c}.
+ \label{eq:wfstep-heat}
+\end{equation}
+Với $q$ không đổi, hai cân bằng cho $\frac{\mathrm d}{\mathrm dt}(\theta+qY)=-\alpha\theta$. Trong ô cách nhiệt ($h=0$), độ tăng nhiệt đúng bằng $q$ nhân với phần nhiên liệu đã cháy. Đây là một phép kiểm tra dấu và hệ số của nguồn nhiệt.
+
+\WfStepPage
+\paragraph*{Bước 3. Từ hai ô kề nhau đến phương trình truyền nhiệt}
+Một ô dưới ngưỡng phản ứng vẫn có thể nóng dần vì nhận nhiệt qua ranh giới với ô bên cạnh. Xét hai ô vuông chung một cạnh, cạnh ô dài $\Delta x$, và lớp thảm thực vật có chiều dày không đổi. Khi $\theta_i>\theta_j$, định luật Fourier cho thông lượng nhiệt từ ô $i$ sang ô $j$ xấp xỉ $k_{ij}(\theta_i-\theta_j)/\Delta x$. Cùng một lượng nhiệt đi ra khỏi ô $i$ và đi vào ô $j$ qua cạnh chung.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.12cm,font=\small]
+  \fill[wfstepHot!10] (-4.65,0) rectangle (0,1.38);
+  \fill[wfstepCool!9] (0,0) rectangle (4.65,1.38);
+  \draw[wfstepGray,line width=.6pt] (-4.65,0) rectangle (4.65,1.38);
+  \draw[wfstepGray,dashed] (0,0)--(0,1.38);
+  \node[text=wfstepHot] at (-2.75,.95) {\bfseries Ô $i$};
+  \node[text=wfstepCool] at (2.75,.95) {\bfseries Ô $j$};
+  \node at (-2.75,.45) {nhiệt độ cao hơn};
+  \node at (2.75,.45) {nhiệt độ thấp hơn};
+  \draw[->,>=stealth,wfstepHot,line width=1.5pt] (-1.15,.72)--(1.15,.72);
+\end{tikzpicture}
+\caption{Trao đổi nhiệt qua một mặt ô. Mũi tên biểu diễn chiều truyền nhiệt. Nhiên liệu khô nằm tại chỗ ở cả hai phía.}
+\label{fig:wfstep-flux}
+\end{figure}
+
+Gọi $j\sim i$ là bốn ô chung cạnh với ô trong miền $i$, và $D_{ij}=k_{ij}/(\rho_0 c)$. Lấy công suất qua từng mặt chia cho nhiệt dung của ô, rồi cộng bốn đóng góp, ta được
+\begin{equation}
+  \left.\dot\theta_i\right|_{\text{truyền nhiệt}}
+    =\sum_{j\sim i}D_{ij}\frac{\theta_j-\theta_i}{(\Delta x)^2}
+    \quad\xrightarrow{\ \Delta x\to0\ }\quad \nabla\!\cdot\!\bigl(D_{\mathrm{th}}(T)\nabla\theta\bigr).
+  \label{eq:wfstep-diff}
+\end{equation}
+Vế phải là dạng liên tục của cân bằng thông lượng đối với trường đủ trơn. Mô hình dùng xấp xỉ bức xạ cục bộ kiểu Rosseland (Reisch và cộng sự, 2024, mục 2.1). Khi quãng truyền bức xạ ngắn so với thang biến thiên nhiệt độ, thông lượng bức xạ được lấy tỉ lệ với $-\nabla(T^4)=-4T^3\nabla T$. Cộng với dẫn nhiệt cho
+\[
+ D_{\mathrm{th}}(T)=
+ \frac{k_{\mathrm{eff}}+4\epsilon\sigma_{\mathrm{SB}}\delta T^3}{\rho_0 c}.
+\]
+$k_{\mathrm{eff}}$ là hệ số dẫn nhiệt nền, $\epsilon$ là độ phát xạ, $\sigma_{\mathrm{SB}}$ là hằng số Stefan--Boltzmann và $\delta$ là độ dài truyền bức xạ hiệu dụng. Hệ số $D_{\mathrm{th}}$ có đơn vị $\mathrm{m^2/s}$. Ở đây $\nabla T=\nabla\theta$ vì $T_a$ không đổi, còn lũy thừa $T^3$ dùng nhiệt độ tuyệt đối.
+
+\paragraph*{Bước 4. Gió và độ dốc làm vùng nóng dịch chuyển}
+Nếu một phân bố nhiệt dịch chuyển với vận tốc $\bar{\mathbf v}$ thì sau thời gian $\Delta t$, nhiệt độ tại $\mathbf{x}$ xấp xỉ giá trị trước đó tại $\mathbf{x}-\bar{\mathbf v}\Delta t$. Khai triển bậc nhất cho hạng $-\bar{\mathbf v}\cdot\nabla\theta$. Đặt $\bar{\mathbf v}=\beta_w\mathbf U_{10}+\gamma_s\nabla Z$, trong đó $\mathbf U_{10}$ là vectơ gió ở độ cao $10\,\mathrm m$, $\beta_w$ mô tả suy giảm gió gần mặt đất, $Z$ là cao độ và $\gamma_s$ điều chỉnh tác động lên dốc. Đây là vận tốc vận chuyển nhiệt hiệu dụng. Thảm lá nằm tại chỗ nên phương trình nhiên liệu chỉ chứa phản ứng cục bộ.
+
+Ghép các cân bằng ở trên cho hệ phản ứng--khuếch tán--bình lưu tất định
+\begin{equation}
+ \begin{aligned}
+ \partial_t\theta&=\nabla\!\cdot\!\bigl(D_{\mathrm{th}}(T)\nabla\theta\bigr)
+   -\bar{\mathbf v}\cdot\nabla\theta+q\Psi(T)Y-\alpha\theta,\\
+ \partial_tY&=-\Psi(T)Y,\qquad T=T_a+\theta .
+ \end{aligned}
+ \label{eq:wfstep-pde}
+\end{equation}
+Với một trường nhiệt đồng đều, $\nabla\theta=0$ nên bình lưu không làm nhiệt độ thay đổi, kể cả trên địa hình cong. Để khởi tạo mô phỏng, cho $\theta(\mathbf{x},0)=\theta_0(\mathbf{x})$ với một vùng nóng cục bộ, và $Y(\mathbf{x},0)=Y_0(\mathbf{x})$ bằng $1$ ở nơi có nhiên liệu, bằng $0$ ở vùng trống. Phần khuếch tán dùng điều kiện biên $\mathbf n\cdot D_{\mathrm{th}}\nabla\theta=0$, với $\mathbf n$ là pháp tuyến ngoài. Do $Y$ không được vận chuyển, phương trình của $Y$ chỉ cần dữ liệu ban đầu tại từng ô.
+
+\WfStepPage
+\paragraph*{Bước 5. Hiệu chỉnh cân bằng nhiệt theo độ ẩm của thảm lá}
+Độ ẩm $M_f$ được lấy đồng đều trong từng lần chạy và tính theo khối lượng khô. Khi lá ẩm hơn, cần nhiều năng lượng hơn để tăng nhiệt độ và lượng nhiệt hữu hiệu giải phóng giảm. Mô phỏng biểu diễn hai tác động đó qua $c$ và $H_{\mathrm{eff}}$. Với $M_x$ là mốc độ ẩm tại đó hệ số suy giảm bằng không, đặt $r=\min(1,M_f/M_x)$ cho $M_f\ge0$. Các quan hệ được chọn là
+\[
+ \begin{aligned}
+ c&=c_{p0}+0{,}25\,c_{pw}M_f,\qquad H_{\mathrm{eff}}=H_{\mathrm{dry}}\eta_M(r),\\
+ \eta_M(r)&=\max\{0,\,1-2{,}59r+5{,}11r^2-3{,}52r^3\}.
+ \end{aligned}
+\]
+$c_{p0}$ và $c_{pw}$ là nhiệt dung riêng nền và của nước. Mô phỏng dùng hệ số suy giảm ẩm của Rothermel (1972) để điều chỉnh $H_{\mathrm{dry}}$, còn $0{,}25$ là hệ số quy ước của mã. Qua $c$, độ ẩm cũng ảnh hưởng đến khuếch tán và tốc độ nguội. Chẳng hạn, nếu một ô tiêu thụ $1\%$ lượng nhiên liệu chuẩn và chỉ xét nhiệt phản ứng, thì $\Delta\theta=0{,}01q$ bằng $36{,}9\,\mathrm K$ ở $M_f=8\%$ và $15{,}7\,\mathrm K$ ở $M_f=26\%$.
+
+\paragraph*{Bước 6. Từ gió trung bình đến hệ phương trình ngẫu nhiên}
+Một cơn gió giật làm cả một vùng nóng dịch chuyển. Để thấy hệ quả toán học, xét riêng một phân bố nhiệt trơn $f$ trong miền, dịch đi một lượng $\sigma_w\mathbf B_w(t)$, với $\mathbf B_w=(B_1,B_2)$ gồm hai chuyển động Brown chuẩn độc lập. Áp dụng công thức Itô cho $u(\mathbf{x},t)=f(\mathbf{x}-\sigma_w\mathbf B_w(t))$ được
+\[
+ \mathrm du=-\sigma_w\nabla u\cdot\mathrm d\mathbf B_w
+          +\tfrac12\sigma_w^2\Delta u\,\mathrm dt .
+\]
+Vì vậy gió giật đồng thời tạo hạng vận chuyển ngẫu nhiên và hạng hiệu chỉnh $\tfrac12\sigma_w^2\Delta\theta$. Với $\sigma_w$ hằng theo không gian, hiệu chỉnh này được gộp đúng một lần vào $D_{\mathrm{eff}}(T)=D_{\mathrm{th}}(T)+\tfrac12\sigma_w^2$.
+
+Để mô tả những dao động cục bộ còn lại, chọn hai trường Wiener độc lập $W_T^Q,W_Y^Q$ có tương quan không gian do toán tử hiệp phương sai $Q$ quy định. Nhờ đó, hai ô gần nhau có thể cùng trải qua một dao động nhiệt. Nhiễu nhiệt có biên độ $\sigma_T\theta$, nên tự triệt tiêu ở nhiệt độ nền. Biên độ nhiễu nhiên liệu $\sigma_Y Y(1-Y)$ triệt tiêu ở hai đầu $Y=0,1$. Đây là hai giả thiết về biên độ dao động. Cuối cùng, nếu một tàn lửa mang nhiệt đến vị trí khác, nhiệt độ nhận một xung cục bộ tại lúc tàn lửa đáp. Gọi $J_{\mathrm{spot}}(\mathbf{x},t)$ là tổng các xung đã nhận đến lúc $t$. Với các ký hiệu vừa xây dựng, hệ (40)--(41) ở mục 3.1.4 của \texttt{muc\_3.pdf} có dạng Itô
+\begin{equation}
+ \begin{aligned}
+ \mathrm d\theta={}&
+ \Big[\nabla\!\cdot\!\big(D_{\mathrm{eff}}(T)\nabla\theta\big)
+      -\bar{\mathbf v}\cdot\nabla\theta+q\Psi(T)Y-\alpha\theta\Big]\mathrm dt\\
+ &+\sigma_T\theta\,\mathrm dW_T^Q
+        -\sigma_w\nabla\theta\cdot\mathrm d\mathbf B_w+\mathrm dJ_{\mathrm{spot}},\\
+ \mathrm dY={}&-\Psi(T)Y\,\mathrm dt+\sigma_Y Y(1-Y)\,\mathrm dW_Y^Q .
+ \end{aligned}
+ \label{eq:wfstep-spde}
+\end{equation}
+Hệ này trở về \eqref{eq:wfstep-pde} khi đặt ba biên độ nhiễu bằng không và tắt tàn lửa. Trong \texttt{fire.js}, hai trường nhiễu cục bộ được tạo từ $10\times8$ thành phần cosin với tham số tương quan $6\,\mathrm m$. Mã chỉ cập nhật nhiễu $Y$ ở ô đạt $T_{\mathrm{ign}}$ và có nhiên liệu ban đầu, rồi chặn giá trị vào $[0,Y_0]$. Nguồn nhiệt dùng phần nhiên liệu tiêu thụ bởi phản ứng trước khi cộng nhiễu. Chi tiết này phân biệt phần tiêu thụ sinh nhiệt với dao động ngẫu nhiên của $Y$.
+
+\WfStepPage
+\paragraph*{Đối chiếu với mô phỏng và đọc kết quả}
+Hai kịch bản \emph{Lặng gió} (KB1) và \emph{Rừng ẩm khó cháy} (KB4a) trong \texttt{Fire.html} cùng dùng nền phẳng, $Y_0=1$, một vùng nóng ban đầu dạng Gauss và cùng hệ số mất nhiệt. Gió, nhiễu và tàn lửa đều tắt. Độ ẩm là tham số duy nhất được thay đổi. Hình~\ref{fig:wfstep-runs} lấy dữ liệu từ bộ giải \texttt{stepSPDE} của \texttt{fire.js}, trên lưới $180\times120$ với $\Delta x=1\,\mathrm m$ và $\Delta t=0{,}125\,\mathrm s$.
+
+\begin{figure}[!htbp]
+\centering
+\pgfplotsset{wfstep axis/.style={width=.935\linewidth,height=5.05cm,
+   xmin=0,xmax=90,xtick={0,30,60,90},xlabel={Thời gian $t$ (s)},
+   tick label style={font=\scriptsize},label style={font=\footnotesize},
+   scaled ticks=false,axis x line*=bottom,axis y line*=left,
+   axis line style={draw=wfstepGray},tick style={draw=wfstepGray},
+   ymajorgrids,grid style={draw=black!15},clip=true}}
+\begin{minipage}[t]{.49\linewidth}
+\centering{\small\bfseries (a) Nhiệt độ cực đại toàn miền\par}\smallskip
+\begin{tikzpicture}\begin{axis}[wfstep axis,ymin=285,ymax=1235,
+  ytick={400,800,1200},ylabel={$T_{\max}$ (K)},
+  /pgf/number format/1000 sep={\,}]
+  \addplot[gray,line width=.7pt,densely dotted] coordinates {(0,400)(90,400)};
+  \addplot[wfstepHot,line width=1.25pt,no marks] coordinates {
+    (0,750.000000) (1,812.987291) (2,871.178681) (3,924.111027) (4,971.554073) (5,1013.454567)
+    (6,1049.890012) (7,1081.031618) (8,1107.115826) (9,1128.422385) (10,1145.257030) (11,1157.939130)
+    (12,1166.792446) (13,1172.137680) (14,1174.287918) (15,1173.545057) (16,1170.197208) (17,1164.517308)
+    (18,1156.762288) (19,1147.172269) (20,1135.971146) (21,1123.366373) (22,1109.549780) (23,1094.697482)
+    (24,1078.971445) (25,1062.519632) (26,1045.476805) (27,1027.965251) (28,1010.096170) (29,991.969818)
+    (30,975.394544) (31,974.937166) (32,972.936461) (33,970.533886) (34,970.597238) (35,969.381877)
+    (36,969.346283) (37,968.097219) (38,966.196616) (39,965.480576) (40,965.211222) (41,964.379424)
+    (42,965.011666) (43,964.064834) (44,962.881294) (45,962.630259) (46,961.902120) (47,962.876042)
+    (48,963.407332) (49,962.370881) (50,960.722343) (51,961.297774) (52,960.744221) (53,960.662808)
+    (54,961.846961) (55,961.434309) (56,961.035594) (57,960.004901) (58,960.554960) (59,961.107970)
+    (60,961.415524) (61,961.645438) (62,960.928746) (63,960.929817) (64,960.637716) (65,959.664095)
+    (66,961.607519) (67,961.897453) (68,960.813087) (69,960.350616) (70,959.782845) (71,960.818196)
+    (72,961.700885) (73,962.012587) (74,961.131920) (75,961.092900) (76,961.385480) (77,960.167225)
+    (78,960.532241) (79,961.522793) (80,961.690202) (81,961.826033) (82,960.454470) (83,961.359155)
+    (84,961.190475) (85,961.521377) (86,962.164717) (87,961.245153) (88,961.500211) (89,960.733709)
+    (90,960.304412)};
+  \addplot[wfstepCool,line width=1.25pt,dashed,no marks] coordinates {
+    (0,750.000000) (1,758.928970) (2,766.196754) (3,771.895683) (4,776.121029) (5,778.968983)
+    (6,780.535589) (7,780.915579) (8,780.201706) (9,778.483928) (10,775.849044) (11,772.380275)
+    (12,768.157088) (13,763.254854) (14,757.745051) (15,751.695011) (16,745.168046) (17,738.223441)
+    (18,730.916594) (19,723.299099) (20,715.418908) (21,707.320416) (22,699.044685) (23,690.629497)
+    (24,682.109634) (25,673.516880) (26,664.880407) (27,656.226697) (28,647.579896) (29,638.961731)
+    (30,630.391869) (31,621.887954) (32,613.465749) (33,605.139414) (34,596.921300) (35,588.822302)
+    (36,580.851988) (37,573.018655) (38,565.329303) (39,557.789961) (40,550.405563) (41,543.180162)
+    (42,536.116967) (43,529.218405) (44,522.486205) (45,516.623927) (46,510.917581) (47,505.311742)
+    (48,499.811898) (49,494.434156) (50,489.179341) (51,484.036080) (52,479.013226) (53,474.129857)
+    (54,469.377565) (55,464.737673) (56,460.210681) (57,455.802823) (58,451.508140) (59,447.325296)
+    (60,443.253600) (61,439.304379) (62,435.463801) (63,431.729776) (64,428.100863) (65,424.575458)
+    (66,421.151849) (67,417.828100) (68,414.601926) (69,411.470787) (70,408.432048) (71,405.482957)
+    (72,402.617925) (73,399.813455) (74,392.068854) (75,384.914408) (76,378.307465) (77,372.233167)
+    (78,366.634151) (79,361.466951) (80,356.698560) (81,352.298463) (82,348.238459) (83,344.518480)
+    (84,341.121925) (85,337.982117) (86,335.079984) (87,332.397824) (88,329.925818) (89,327.643472)
+    (90,325.534249)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering{\small\bfseries (b) Nhiên liệu tại tâm ban đầu\par}\smallskip
+\begin{tikzpicture}\begin{axis}[wfstep axis,ymin=0,ymax=1.05,
+   ytick={0,.25,.5,.75,1},yticklabels={$0$,$0{,}25$,$0{,}50$,$0{,}75$,$1$},
+   ylabel={$Y$}]
+  \addplot[wfstepHot,line width=1.25pt,no marks] coordinates {
+    (0,1.000000) (1,0.970549) (2,0.940893) (3,0.911286) (4,0.881927) (5,0.852971)
+    (6,0.824536) (7,0.796709) (8,0.769557) (9,0.743128) (10,0.717452) (11,0.692552)
+    (12,0.668438) (13,0.645115) (14,0.622580) (15,0.600827) (16,0.579846) (17,0.559622)
+    (18,0.540142) (19,0.521387) (20,0.503338) (21,0.485977) (22,0.469284) (23,0.453237)
+    (24,0.437816) (25,0.423000) (26,0.408768) (27,0.395100) (28,0.381976) (29,0.369375)
+    (30,0.357278) (31,0.345666) (32,0.334520) (33,0.323821) (34,0.313552) (35,0.303697)
+    (36,0.294237) (37,0.285157) (38,0.276441) (39,0.268075) (40,0.260043) (41,0.252331)
+    (42,0.244927) (43,0.237816) (44,0.230987) (45,0.224426) (46,0.218124) (47,0.212067)
+    (48,0.206246) (49,0.200650) (50,0.195270) (51,0.190095) (52,0.185117) (53,0.180328)
+    (54,0.175718) (55,0.171279) (56,0.167005) (57,0.162887) (58,0.158919) (59,0.155094)
+    (60,0.151406) (61,0.147848) (62,0.144415) (63,0.141101) (64,0.137900) (65,0.134809)
+    (66,0.131821) (67,0.128933) (68,0.126140) (69,0.123437) (70,0.120821) (71,0.118288)
+    (72,0.115834) (73,0.113457) (74,0.111152) (75,0.108916) (76,0.106747) (77,0.104642)
+    (78,0.102598) (79,0.100613) (80,0.098683) (81,0.096808) (82,0.094984) (83,0.093209)
+    (84,0.091483) (85,0.089801) (86,0.088977) (87,0.088977) (88,0.088977) (89,0.088977)
+    (90,0.088977)};
+  \addplot[wfstepCool,line width=1.25pt,dashed,no marks] coordinates {
+    (0,1.000000) (1,0.971012) (2,0.942706) (3,0.915103) (4,0.888219) (5,0.862063)
+    (6,0.836639) (7,0.811948) (8,0.787988) (9,0.764752) (10,0.742233) (11,0.720419)
+    (12,0.699300) (13,0.678862) (14,0.659091) (15,0.639971) (16,0.621486) (17,0.603621)
+    (18,0.586358) (19,0.569681) (20,0.553572) (21,0.538014) (22,0.522991) (23,0.508485)
+    (24,0.494479) (25,0.480958) (26,0.467904) (27,0.455302) (28,0.443136) (29,0.431391)
+    (30,0.420052) (31,0.409104) (32,0.398533) (33,0.388325) (34,0.378467) (35,0.368945)
+    (36,0.359748) (37,0.350862) (38,0.342276) (39,0.333979) (40,0.325959) (41,0.318206)
+    (42,0.310710) (43,0.303460) (44,0.296447) (45,0.289662) (46,0.283096) (47,0.276739)
+    (48,0.270585) (49,0.264625) (50,0.258852) (51,0.253258) (52,0.247836) (53,0.242579)
+    (54,0.237482) (55,0.232537) (56,0.227739) (57,0.223083) (58,0.218562) (59,0.214171)
+    (60,0.209907) (61,0.205762) (62,0.201734) (63,0.197818) (64,0.194009) (65,0.190303)
+    (66,0.186698) (67,0.183187) (68,0.179770) (69,0.176441) (70,0.173198) (71,0.171213)
+    (72,0.171213) (73,0.171213) (74,0.171213) (75,0.171213) (76,0.171213) (77,0.171213)
+    (78,0.171213) (79,0.171213) (80,0.171213) (81,0.171213) (82,0.171213) (83,0.171213)
+    (84,0.171213) (85,0.171213) (86,0.171213) (87,0.171213) (88,0.171213) (89,0.171213)
+    (90,0.171213)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\par\smallskip
+{\footnotesize
+\tikz[baseline=-.4ex]\draw[wfstepHot,line width=1.25pt](0,0)--(.55,0);~KB1 ($8\%$)
+\qquad\tikz[baseline=-.4ex]\draw[wfstepCool,line width=1.25pt,dashed](0,0)--(.55,0);~KB4a ($26\%$)
+\qquad\tikz[baseline=-.4ex]\draw[gray,line width=.8pt,densely dotted](0,0)--(.48,0);~$T_{\mathrm{ign}}=400\,\mathrm K$}
+\caption{So sánh hai độ ẩm từ cùng một trạng thái ban đầu. Mỗi đường nối các giá trị ghi cách nhau một giây mô phỏng. Đường chấm ở hình (a) là ngưỡng phản ứng đã đặt trong chương trình.}
+\label{fig:wfstep-runs}
+\end{figure}
+
+Sau $90\,\mathrm s$, KB1 có $T_{\max}=960{,}3\,\mathrm K$, nhưng chính ô ở tâm đã nguội còn $366{,}4\,\mathrm K$ và chỉ còn $8{,}9\%$ nhiên liệu ban đầu. Vùng nóng nhất lúc này đã rời tâm. Trong KB4a, đỉnh nhiệt toàn miền lần đầu thấp hơn $400\,\mathrm K$ ở mốc ghi $73\,\mathrm s$ và chỉ còn $325{,}5\,\mathrm K$ tại $90\,\mathrm s$. Ô ở tâm giữ lại $17{,}1\%$ nhiên liệu. Khi toàn miền dưới ngưỡng, $\Psi(T)=0$ ở mọi ô. Phản ứng vì thế đã dừng dù trong rừng vẫn còn nhiên liệu.
+
+Hai giá trị $T_{\max}(90\,\mathrm s)$ ở đây là kết quả chạy lại phiên bản mã đi kèm. Bảng 9 của PDF gốc ghi $1185\,\mathrm K$ cho KB1 và $322\,\mathrm K$ cho dòng gộp KB4a/b.
+
+% Phép thử ngẫu nhiên: KB4a, chỉ đổi etaSigma=1. Mulberry32,
+% hạt giống nguyên 1,...,24; lấy mẫu Y tại tâm sau 240 bước.
+% Các tứ phân vị dùng nội suy tuyến tính của thứ hạng (n-1)p.
+Để quan sát riêng ảnh hưởng của nhiễu, giữ nguyên KB4a và bật cường độ nhiễu $\eta_\sigma=1$, với tàn lửa vẫn tắt. Sau $30\,\mathrm s$, $Y$ tại tâm bằng $0{,}420$ trong lần chạy tất định. Qua 24 lần chạy ngẫu nhiên, trung vị của $Y$ là $0{,}427$, với tứ phân vị thứ nhất và thứ ba lần lượt là $0{,}379$ và $0{,}488$. Khoảng này mô tả độ phân tán giữa các lần mô phỏng cùng điều kiện ban đầu.
+
+\paragraph*{Tài liệu đối chiếu}
+{\small
+\noindent D.~S. Dean (1996). \emph{Langevin equation for the density of a system of interacting Langevin processes}. J. Phys. A, 29, L613--L617. \WfStepLink{https://arxiv.org/abs/cond-mat/9611104}{Bản mở trên arXiv.}\par
+\noindent J. Mandel và cộng sự (2008). \emph{A wildland fire model with data assimilation}, mục 4 về cân bằng năng lượng và nhiên liệu. \WfStepLink{https://doi.org/10.1016/j.matcom.2008.03.015}{DOI 10.1016/j.matcom.2008.03.015.}\par
+\noindent C. Reisch, A. Navas-Montilla và I. Özgen-Xian (2024). \emph{Analytical and numerical insights into wildfire dynamics: Exploring the advection--diffusion--reaction model}. Comput. Math. Appl., 158, 179--198, mục 2--3. \WfStepLink{https://doi.org/10.1016/j.camwa.2024.01.024}{DOI 10.1016/j.camwa.2024.01.024.}\par
+\noindent R.~C. Rothermel (1972). \emph{A Mathematical Model for Predicting Fire Spread in Wildland Fuels}, phương trình (29). \WfStepLink{https://doi.org/10.2737/INT-RP-115}{USDA Forest Service, INT-115.}\par
+\noindent G.~J. Lord, C.~E. Powell và T. Shardlow (2014). \emph{An Introduction to Computational Stochastic PDEs}. \WfStepLink{https://doi.org/10.1017/CBO9781139017329}{Cambridge University Press.}\par
+}
+\WfStepEnd

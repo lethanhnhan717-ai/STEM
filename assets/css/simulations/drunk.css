@@ -48,17 +48,15 @@
 }
 
 .context-card {
-  padding: 13px 14px;
-  border-radius: var(--radius-md);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-border);
-  border-left: 3.5px solid var(--accent);
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
 }
 
 .context-card h3 {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--text-heading);
   margin: 0 0 4px;
 }
 
@@ -336,12 +334,23 @@
 .urban-kpi-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 .urban-kpi-card {
-  padding: 14px 16px;
-  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.urban-kpi-card:last-child {
+  border-right: none;
 }
 
 .kpi-label {

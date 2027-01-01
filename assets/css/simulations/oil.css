@@ -48,21 +48,26 @@ body {
 }
 
 .controls-panel {
-  background: var(--bg-app);
+  background: var(--bg-surface);
   border-left: 1px solid var(--border);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: 0;
+  padding: 0;
 }
 
 .panel-sec {
-  padding: 14px 15px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
+  padding: 16px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.panel-sec:last-child {
+  border-bottom: none;
 }
 
 .panel-sec-title {

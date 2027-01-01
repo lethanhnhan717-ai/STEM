@@ -35,7 +35,8 @@ def inline_local_assets(html_data: str, html_dir: str = ROOT_DIR) -> str:
         rel_href = match.group(1)
         if rel_href.startswith(("http://", "https://", "//")):
             return match.group(0)
-        asset_path = os.path.normpath(os.path.join(html_dir, rel_href))
+        clean_rel = rel_href.split("?", 1)[0].split("#", 1)[0]
+        asset_path = os.path.normpath(os.path.join(html_dir, clean_rel))
         if os.path.isfile(asset_path):
             with open(asset_path, "r", encoding="utf-8") as css_file:
                 return f"<style>\n{css_file.read()}\n</style>"
@@ -45,7 +46,8 @@ def inline_local_assets(html_data: str, html_dir: str = ROOT_DIR) -> str:
         rel_src = match.group(1)
         if rel_src.startswith(("http://", "https://", "//")):
             return match.group(0)
-        asset_path = os.path.normpath(os.path.join(html_dir, rel_src))
+        clean_rel = rel_src.split("?", 1)[0].split("#", 1)[0]
+        asset_path = os.path.normpath(os.path.join(html_dir, clean_rel))
         if os.path.isfile(asset_path):
             with open(asset_path, "r", encoding="utf-8") as js_file:
                 return f"<script>\n{js_file.read()}\n</script>"

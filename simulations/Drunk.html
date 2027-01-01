@@ -6,11 +6,11 @@
   <title>Mô phỏng Bước Đi Ngẫu Nhiên</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-  <link rel="stylesheet" href="../assets/css/design-system.css" />
-  <link rel="stylesheet" href="../assets/css/simulations/drunk.css" />
-  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css?v=20270101" />
+  <link rel="stylesheet" href="../assets/css/simulations/drunk.css?v=20270101" />
+  <script src="../assets/js/theme.js?v=20270101"></script>
 </head>
 <body data-accent="drunk">
   <!-- THANH TIÊU ĐỀ TRÊN CÙNG -->
@@ -61,9 +61,9 @@
           <div class="ctrl-field">
             <label for="dimSelect">Không gian di chuyển</label>
             <select id="dimSelect">
-              <option value="1">1 chiều — Con hẻm thẳng (2 hướng)</option>
-              <option value="2" selected>2 chiều — Quảng trường phẳng (4 hướng)</option>
-              <option value="3">3 chiều — Không trung (6 hướng)</option>
+              <option value="1">1 chiều: Con hẻm thẳng (2 hướng)</option>
+              <option value="2" selected>2 chiều: Quảng trường phẳng (4 hướng)</option>
+              <option value="3">3 chiều: Không trung (6 hướng)</option>
             </select>
           </div>
 
@@ -116,7 +116,7 @@
       <!-- CỘT TRÁI: ĐIỀU KHIỂN -->
       <aside class="ds-card side-panel">
         <div id="urbanContextBox" class="context-card">
-          <h3 id="urbanContextTitle">Tình huống 1 — Đi hoàn toàn ngẫu nhiên</h3>
+          <h3 id="urbanContextTitle">Tình huống 1: Đi hoàn toàn ngẫu nhiên</h3>
           <p id="urbanContextDesc">
             Người đi chọn ngẫu nhiên một lối rẽ trống ở mỗi ngã tư, không nhớ hướng nhà và không giữ đà bước thẳng.
           </p>

@@ -1,0 +1,1299 @@
+% =============================================================================
+% PHẦN 5 & PHẦN 6: PHƯƠNG PHÁP NGHIÊN CỨU, ĐÁNH GIÁ & QUẢN TRỊ ĐỀ TÀI STEM
+% Tệp độc lập được nạp vào main.tex qua \input{sections/05_06_methodology_conclusion}
+% =============================================================================
+
+% --- Màu sắc bổ trợ cho sơ đồ, biểu đồ & nhãn trạng thái Phần 5 - 6 ---
+\definecolor{p5Navy}{HTML}{1E3A8A}
+\definecolor{p5Blue}{HTML}{2563EB}
+\definecolor{p5BlueSoft}{HTML}{EFF6FF}
+\definecolor{p5Teal}{HTML}{0F766E}
+\definecolor{p5TealSoft}{HTML}{F0FDFA}
+\definecolor{p5Indigo}{HTML}{4338CA}
+\definecolor{p5IndigoSoft}{HTML}{EEF2FF}
+\definecolor{p5Orange}{HTML}{EA580C}
+\definecolor{p5OrangeSoft}{HTML}{FFF7ED}
+\definecolor{p5Amber}{HTML}{B45309}
+\definecolor{p5AmberSoft}{HTML}{FFFBEB}
+\definecolor{p5Rose}{HTML}{BE123C}
+\definecolor{p5RoseSoft}{HTML}{FFF1F2}
+\definecolor{p5Emerald}{HTML}{059669}
+\definecolor{p5Slate}{HTML}{334155}
+\definecolor{p5Muted}{HTML}{64748B}
+\definecolor{p5Border}{HTML}{CBD5E1}
+\definecolor{p5LightBg}{HTML}{F8FAFC}
+
+% Macro huy hiệu màu gọn trong bảng LaTeX
+\newcommand{\pBadge}[3]{%
+  \tikz[baseline=(X.base)]{\node[fill=#1,draw=#2,line width=0.4pt,rounded corners=2.5pt,
+    inner xsep=4.5pt,inner ysep=1.8pt,font=\sffamily\scriptsize\bfseries,text=#2] (X) {#3};}%
+}
+\newcommand{\badgeHigh}{\pBadge{p5RoseSoft}{p5Rose}{Rất cao}}
+\newcommand{\badgeMedHigh}{\pBadge{p5AmberSoft}{p5Amber}{Cao}}
+\newcommand{\badgeTbCao}{\pBadge{p5AmberSoft}{p5Amber}{TB -- Cao}}
+\newcommand{\badgeMed}{\pBadge{p5BlueSoft}{p5Blue}{Trung bình}}
+\newcommand{\badgeOk}{\pBadge{p5TealSoft}{p5Teal}{Hiểu biết KH (SC)}}
+\newcommand{\badgeFp}{\pBadge{p5AmberSoft}{p5Amber}{Dương tính giả (FP)}}
+\newcommand{\badgeFn}{\pBadge{p5BlueSoft}{p5Blue}{Âm tính giả (FN)}}
+\newcommand{\badgeMsc}{\pBadge{p5RoseSoft}{p5Rose}{Ngộ nhận bền (MSC)}}
+\newcommand{\badgeLk}{\pBadge{p5LightBg}{p5Slate}{Thiếu kiến thức (LK)}}
+
+% =============================================================================
+% PHẦN 5: PHƯƠNG PHÁP NGHIÊN CỨU VÀ CÔNG CỤ ĐÁNH GIÁ
+% =============================================================================
+\section{PHƯƠNG PHÁP NGHIÊN CỨU VÀ CÔNG CỤ ĐÁNH GIÁ}\label{sec:phan5_methodology}
+
+% Khung tổng quan thông số nghiên cứu ở đầu Phần 5
+\begin{mdframed}[linecolor=p5Blue,linewidth=1.1pt,backgroundcolor=p5BlueSoft,
+  innertopmargin=9pt,innerbottommargin=9pt,innerleftmargin=11pt,innerrightmargin=11pt]
+{\sffamily\small\bfseries\color{p5Navy}Tổng quan thiết kế nghiên cứu sư phạm \& cấu hình bộ học liệu thực nghiệm (Phiên bản v1.5)}\\[4pt]
+\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\textbf{\color{p5Navy}DBR 2 vòng lặp} &
+\textbf{\color{p5Teal}6 buổi $\times$ 90 phút} &
+\textbf{\color{p5Indigo}5 công cụ tam giác hóa} &
+\textbf{\color{p5Amber}8 tháng -- 4 cổng QG} \\
+Conjecture Map kết hợp phương pháp hỗn hợp lồng ghép đồng thời. &
+1 bối cảnh lõi (\PMdustPmfine{} TP.HCM) + 1 mô-đun chuyển giao (Cháy rừng 2D/3D). &
+VDUDT-4T $\cdot$ Nhật ký JSON VOTAT $\to$ Drive $\cdot$ POE $\cdot$ Video $\cdot$ Phỏng vấn. &
+Không yêu cầu lập trình; triển khai linh hoạt 2 hướng Công văn 3089.
+\end{tabularx}
+\end{mdframed}
+
+\subsection{Cơ sở lý luận sư phạm định hướng nghiên cứu}\label{subsec:5_1_pedagogy}
+
+Khác với các nghiên cứu toán ứng dụng chủ yếu kiểm định tốc độ hội tụ hay sai số của bộ giải số, nghiên cứu giáo dục STEM về khuếch tán ngẫu nhiên hướng tới giải quyết đồng thời hai vấn đề cốt lõi: \emph{chuyển hóa một hệ thống tri thức toán học bậc cao thành chuỗi trải nghiệm học tập trực quan trên thiết bị điện tử mà không làm sai lệch bản chất khoa học}, và \emph{đo lường được sự chuyển dịch nhận thức của học sinh THPT từ tư duy tất định sang tư duy xác suất -- phân bố}. Do đó, thiết kế nghiên cứu và hệ thống công cụ đánh giá trong phần này được neo chặt vào bốn trụ cột lý luận sư phạm.
+
+\subsubsection{Chuyển hóa sư phạm từ tri thức bác học sang học liệu mô phỏng phổ thông}
+Theo Lý thuyết Chuyển hóa sư phạm (\emph{Didactic Transposition Theory} --- Chevallard, 1985, 1991; Chevallard \& Bosch, 2014), tri thức khoa học hàn lâm (\emph{savoir savant}) khi đi vào nhà trường (\emph{savoir enseign\'e}) cần được giải cấu trúc và tái thiết kế môi trường học tập để vừa giữ trọn bất biến bản thể luận, vừa phù hợp với trình độ nhận thức của học sinh. Ở đề tài này, tầng tri thức bác học bao gồm quá trình Wiener, giải tích It\^o, phương trình Fokker--Planck, xích Markov hấp thụ trên không gian trạng thái mở rộng, phép chiếu áp suất SOR cho hệ Navier--Stokes 2D và lược đồ Thể tích hữu hạn cho SPDE. Thay vì yêu cầu học sinh tiếp cận hình thức toán học nặng hoặc viết mã lập trình phức tạp, nghiên cứu hiện thân hóa các cơ chế toán học đó thành tương tác trực tiếp trên trình duyệt web:
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item Chuyển động Brown và động lực học Langevin 3D được trải nghiệm qua tương tác đun nước và vết đường đi của $10$ hạt đánh dấu trong \texttt{Cooking.html}.
+  \item Luật số lớn, phân bố thời gian chạm đích và đối chiếu giữa nghiệm lý thuyết ma trận $Q$ với thực nghiệm Monte Carlo ($M = 60$ và $M = 1.000$) được khảo sát trực quan trong \texttt{Drunk.html}.
+  \item Tương tác giữa đối lưu theo gió, khuếch tán xoáy, điều kiện biên Neumann/Robin (tường bê tông chắn bụi so với tường cây xanh hút bụi) và biến động ngẫu nhiên $\sigma(C)\,\mathrm{d}W$ được đặt trong bối cảnh thực tế TP.HCM của \texttt{Dust.html}.
+  \item Tính phi tuyến, điểm rẽ nhánh tắt lửa theo độ ẩm và sự thất bại của dự báo tất định trước hiện tượng nhảy tàn lửa $\mathrm{d}J_{\mathrm{spot}}$ vượt băng cản lửa $9\text{ m}$ được mở rộng trong mô-đun chuyển giao \texttt{Fire.html}.
+\end{itemize}
+
+Cách chuyển hóa này liên kết trực tiếp với các yêu cầu cần đạt của Chương trình GDPT 2018 ở ba môn học: \textbf{Toán 12} (các số đặc trưng đo mức độ phân tán, xác suất có điều kiện, công thức xác suất toàn phần), \textbf{Vật lí 12} (mô hình động học phân tử của chất và vật lí nhiệt gắn với chuyển động nhiệt của phân tử) và \textbf{Tin học 12} (Chủ đề ứng dụng mô phỏng trong giải quyết vấn đề và giáo dục).
+
+% --- HÌNH 5.1: CẦU NỐI TƯ DUY ĐA TẦNG & CHU TRÌNH 6 BƯỚC POE ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % ==================== HÀNG 1: VI MÔ (TRÁI) -> TRUNG GIAN (PHẢI) ====================
+  % --- KHỐI 1: TẦNG VI MÔ (x: 0..7.2, y: 7.45..12.50) ---
+  \filldraw[fill=p5OrangeSoft,draw=p5Orange,line width=0.9pt,rounded corners=6pt]
+    (0,7.45) rectangle (7.2,12.50);
+  \node[anchor=west,fill=p5Orange,rounded corners=3.5pt,inner xsep=6pt,inner ysep=2.8pt,
+    font=\sffamily\fontsize{6.8}{8.2}\selectfont\bfseries,text=white] at (0.22,12.08)
+    {1. TẦNG VI MÔ: HẠT \& QUỸ ĐẠO};
+
+  \node[anchor=north west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Slate] at (0.22,11.72) {%
+    \textbf{\color{primary}Động lực hạt đơn lẻ}\\[2pt]
+    $\bullet$ Chuyển động Brown 3D\\
+    $\bullet$ Bước đi ngẫu nhiên $X_t=\sum\xi_k$\\
+    $\bullet$ Quy luật căn bậc hai $\sqrt{t}$%
+  };
+
+  % Hình minh họa nhỏ: Quỹ đạo dích dắc 2D
+  \filldraw[fill=white,draw=p5Orange!55,line width=0.6pt,rounded corners=4pt]
+    (4.72,9.20) rectangle (6.95,11.68);
+  \draw[p5Muted!40,line width=0.35pt] (4.90,9.44) -- (6.78,9.44) (4.90,9.44) -- (4.90,11.44);
+  \draw[p5Orange,line width=1.15pt,line join=round]
+    (5.00,9.66) -- (5.32,10.56) -- (5.60,9.92) -- (5.92,11.10) --
+    (6.18,10.28) -- (6.46,10.84) -- (6.76,10.06);
+  \fill[p5Navy] (5.00,9.66) circle (1.6pt);
+  \fill[p5Orange] (6.76,10.06) circle (1.9pt);
+  \node[font=\sffamily\tiny,text=p5Muted] at (5.84,11.46) {Vết hạt Brown 3D};
+
+  \draw[p5Orange!35,line width=0.5pt] (0.22,8.92) -- (6.98,8.92);
+  \node[anchor=north west,text width=6.76cm,font=\sffamily\fontsize{6.8}{8.6}\selectfont,text=p5Orange!85!black] at (0.22,8.80) {%
+    \textbf{Ứng dụng:} \texttt{Cooking.html}, \texttt{Drunk.html} (1D--3D)\\
+    \textbf{Phá ngộ nhận:} M1 (hạt có chủ đích), M2 (cân bằng tĩnh), M3%
+  };
+
+  % Mũi tên 1 -> 2 (LLN)
+  \draw[->,p5Blue,line width=1.25pt] (7.28,10.00) -- (8.52,10.00);
+  \node[fill=p5BlueSoft,draw=p5Blue!50,rounded corners=2.5pt,inner xsep=3.5pt,inner ysep=1.5pt,
+    font=\sffamily\tiny\bfseries,text=p5Navy] at (7.90,10.42) {Luật số lớn};
+
+  % --- KHỐI 2: TẦNG TRUNG GIAN (x: 8.6..15.8, y: 7.45..12.50) ---
+  \filldraw[fill=p5IndigoSoft,draw=p5Indigo,line width=0.9pt,rounded corners=6pt]
+    (8.6,7.45) rectangle (15.8,12.50);
+  \node[anchor=west,fill=p5Indigo,rounded corners=3.5pt,inner xsep=6pt,inner ysep=2.8pt,
+    font=\sffamily\fontsize{6.8}{8.2}\selectfont\bfseries,text=white] at (8.82,12.08)
+    {2. TẦNG TRUNG GIAN: TẬP HỢP MẪU};
+
+  \node[anchor=north west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Slate] at (8.82,11.72) {%
+    \textbf{\color{primary}Quần thể \& Xích Markov}\\[2pt]
+    $\bullet$ Hội tụ mẫu $M=60 \to 1.000$\\
+    $\bullet$ Đối chiếu $\hat{P}_{\mathrm{home}}(t)$ với $Q^t$\\
+    $\bullet$ Tường chữ U ($\Phi_{\mathrm{Euc}}$ vs.\ $\Phi_{\mathrm{Geo}}$)%
+  };
+
+  % Hình minh họa nhỏ: Histogram + đường lý thuyết Markov
+  \filldraw[fill=white,draw=p5Indigo!45,line width=0.6pt,rounded corners=4pt]
+    (13.32,9.20) rectangle (15.55,11.68);
+  \fill[p5Indigo!45] (13.52,9.42) rectangle (13.76,9.80);
+  \fill[p5Indigo!65] (13.80,9.42) rectangle (14.04,10.22);
+  \fill[p5Indigo!85] (14.08,9.42) rectangle (14.32,10.86);
+  \fill[p5Indigo]    (14.36,9.42) rectangle (14.60,11.08);
+  \fill[p5Indigo!80] (14.64,9.42) rectangle (14.88,10.64);
+  \fill[p5Indigo!55] (14.92,9.42) rectangle (15.16,10.06);
+  \fill[p5Indigo!35] (15.20,9.42) rectangle (15.40,9.68);
+  \draw[p5Emerald,densely dashed,line width=1.05pt]
+    (13.48,9.48) .. controls (14.15,11.30) and (14.72,11.30) .. (15.42,9.50);
+  \node[font=\sffamily\tiny,text=p5Muted] at (14.44,11.46) {MC vs.\ Markov $Q^t$};
+
+  \draw[p5Indigo!30,line width=0.5pt] (8.82,8.92) -- (15.58,8.92);
+  \node[anchor=north west,text width=6.76cm,font=\sffamily\fontsize{6.8}{8.6}\selectfont,text=p5Indigo!90!black] at (8.82,8.80) {%
+    \textbf{Ứng dụng:} \texttt{Drunk.html} (Đô thị $21\times 21$ ô)\\
+    \textbf{Phá ngộ nhận:} M4 (biến thiên ngẫu nhiên $\ne$ lỗi phần mềm)%
+  };
+
+  % ==================== ĐƯỜNG DẪN CHUYỂN TẦNG 2 -> 3 (CLT) ====================
+  \draw[->,p5Teal,line width=1.25pt,rounded corners=4pt]
+    (12.20,7.45) -- (12.20,7.08) -- (3.60,7.08) -- (3.60,6.72);
+  \node[fill=p5TealSoft,draw=p5Teal!55,rounded corners=3pt,inner xsep=6pt,inner ysep=1.8pt,
+    font=\sffamily\scriptsize\bfseries,text=p5Teal] at (7.90,7.08)
+    {Giới hạn thống kê (CLT): Cầu nối Rời rạc $\to$ Liên tục};
+
+  % ==================== HÀNG 2: VĨ MÔ LÕI (TRÁI) -> CHUYỂN GIAO (PHẢI) ====================
+  % --- KHỐI 3: TẦNG VĨ MÔ - BỐI CẢNH LÕI (x: 0..7.2, y: 1.68..6.70) ---
+  \filldraw[fill=p5TealSoft,draw=p5Teal,line width=1.1pt,rounded corners=6pt]
+    (0,1.68) rectangle (7.2,6.70);
+  \node[anchor=west,fill=p5Teal,rounded corners=3.5pt,inner xsep=6pt,inner ysep=2.8pt,
+    font=\sffamily\fontsize{6.8}{8.2}\selectfont\bfseries,text=white] at (0.22,6.28)
+    {3. VĨ MÔ (BỐI CẢNH LÕI): PM2.5 TP.HCM};
+
+  \node[anchor=north west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Slate] at (0.22,5.92) {%
+    \textbf{\color{primary}Khuếch tán \& Rủi ro đô thị}\\[2pt]
+    $\bullet$ Đối lưu gió + Khuếch tán + Mưa\\
+    $\bullet$ Biên Neumann vs.\ Cây xanh Robin\\
+    $\bullet$ Nhiễu $\sigma(C)\,\mathrm{d}W$, ngưỡng $45$ \PMdustConcunit{}%
+  };
+
+  % Hình minh họa nhỏ: Dải phân vị SPDE & tín hiệu trạm AQI
+  \filldraw[fill=white,draw=p5Teal!50,line width=0.6pt,rounded corners=4pt]
+    (4.72,3.40) rectangle (6.95,5.88);
+  \fill[p5Teal!22]
+    (4.86,3.78) .. controls (5.45,4.04) and (6.05,4.84) .. (6.82,5.02) --
+    (6.82,4.26) .. controls (6.05,4.18) and (5.45,3.72) .. (4.86,3.62) -- cycle;
+  \draw[p5Teal,densely dashed,line width=0.95pt]
+    (4.86,3.70) .. controls (5.45,3.88) and (6.05,4.51) .. (6.82,4.64);
+  \draw[p5Rose,line width=0.95pt]
+    (4.86,3.71) -- (5.18,3.90) -- (5.48,3.82) -- (5.78,4.44) --
+    (6.10,4.20) -- (6.44,4.78) -- (6.82,4.54);
+  \draw[p5Amber,dotted,line width=0.8pt] (4.84,4.58) -- (6.84,4.58);
+  \node[font=\sffamily\tiny,text=p5Muted] at (5.84,5.66) {Dải bất định trạm đo};
+
+  \draw[p5Teal!35,line width=0.5pt] (0.22,3.12) -- (6.98,3.12);
+  \node[anchor=north west,text width=6.76cm,font=\sffamily\fontsize{6.8}{8.6}\selectfont,text=p5Teal!90!black] at (0.22,3.00) {%
+    \textbf{Ứng dụng:} \texttt{Dust.html} (Bản đồ TP.HCM, Buổi 4--6)\\
+    \textbf{Phá ngộ nhận:} M5 (ngụy biện trung bình), M6 (3 nguồn bất định)%
+  };
+
+  % Mũi tên 3 -> 4 (Chuyển giao)
+  \draw[->,p5Rose,densely dashed,line width=1.25pt] (7.28,4.20) -- (8.52,4.20);
+  \node[fill=p5RoseSoft,draw=p5Rose!45,rounded corners=2.5pt,inner xsep=3.5pt,inner ysep=1.5pt,
+    font=\sffamily\tiny\bfseries,text=p5Rose] at (7.90,4.62) {Chuyển giao};
+
+  % --- KHỐI 4: MÔ-ĐUN CHUYỂN GIAO / NÂNG CAO (x: 8.6..15.8, y: 1.68..6.70) ---
+  \filldraw[fill=p5RoseSoft,draw=p5Rose,densely dashed,line width=0.95pt,rounded corners=6pt]
+    (8.6,1.68) rectangle (15.8,6.70);
+  \node[anchor=west,fill=p5Rose,rounded corners=3.5pt,inner xsep=6pt,inner ysep=2.8pt,
+    font=\sffamily\fontsize{6.8}{8.2}\selectfont\bfseries,text=white] at (8.82,6.28)
+    {4. CHUYỂN GIAO: CHÁY RỪNG 2D \& 3D};
+
+  \node[anchor=north west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Slate] at (8.82,5.92) {%
+    \textbf{\color{primary}Hệ phi tuyến \& Rẽ nhánh}\\[2pt]
+    $\bullet$ Ngưỡng tắt lửa ($M_f=26\%$)\\
+    $\bullet$ Băng cản lửa $9\text{ m}$ (KB3)\\
+    $\bullet$ PDE dừng vs.\ tàn lửa $\mathrm{d}J_{\mathrm{spot}}$%
+  };
+
+  % Hình minh họa nhỏ: Băng cản lửa 9m (PDE dừng vs SPDE nhảy qua)
+  \filldraw[fill=white,draw=p5Rose!45,line width=0.6pt,rounded corners=4pt]
+    (13.32,3.40) rectangle (15.55,5.88);
+  \fill[p5Border!75] (14.28,3.54) rectangle (14.56,5.44);
+  \draw[p5Navy,densely dashed,line width=1.0pt]
+    (13.45,3.70) -- (13.85,4.20) -- (14.15,4.90) -- (14.26,3.68);
+  \draw[p5Rose,line width=1.1pt]
+    (13.45,3.70) -- (13.85,4.27) -- (14.15,5.00) -- (14.32,3.68) --
+    (14.68,3.78) -- (15.02,4.88) -- (15.42,3.74);
+  \node[font=\sffamily\tiny,text=p5Muted] at (14.44,5.66) {Vượt băng cản $9\text{ m}$};
+
+  \draw[p5Rose!35,line width=0.5pt] (8.82,3.12) -- (15.58,3.12);
+  \node[anchor=north west,text width=6.76cm,font=\sffamily\fontsize{6.8}{8.6}\selectfont,text=p5Rose!90!black] at (8.82,3.00) {%
+    \textbf{Ứng dụng:} \texttt{Fire.html} (2D \& 3D đồng bộ)\\
+    \textbf{Vai trò:} Hoạt động chuyển giao Buổi 6 \& Dự án KHKT%
+  };
+
+  % ==================== THANH ĐÁY: CHU TRÌNH 6 BƯỚC POE (y: 0.0..1.48) ====================
+  \filldraw[fill=p5LightBg,draw=p5Border,line width=0.9pt,rounded corners=6pt]
+    (0,0.0) rectangle (15.8,1.48);
+  \node[font=\sffamily\fontsize{6.2}{7.6}\selectfont\bfseries,text=p5Navy] at (7.90,1.24)
+    {CHU TRÌNH SƯ PHẠM 6 BƯỚC TRÊN THIẾT BỊ ĐIỆN TỬ (KHÔNG LẬP TRÌNH --- KHÓA CAM KẾT NHẬN THỨC POE)};
+
+  % 6 hộp bước POE: rộng 2.22cm, khoảng cách mũi tên 0.38cm -> tổng 6*2.22 + 5*0.38 = 15.22cm (x0 = 0.29)
+  \foreach \idx/\col/\title/\sub in {
+    0/p5Navy/{1. DỰ ĐOÁN}/{Chốt đáp án + lý do},
+    1/p5Blue/{2. MÔ PHỎNG}/{Thao tác VOTAT},
+    2/focalCyan!75!black/{3. QUAN SÁT}/{Đọc biểu đồ \& dừng},
+    3/p5Teal/{4. GIẢI THÍCH}/{Xung đột nhận thức},
+    4/p5Emerald/{5. KHÁI QUÁT}/{Quy luật nổi trội},
+    5/p5Amber/{6. VẬN DỤNG}/{Bản đồ nguy cơ}%
+  } {
+    \pgfmathsetmacro{\xL}{0.29 + \idx*2.60}
+    \pgfmathsetmacro{\xR}{\xL + 2.22}
+    \pgfmathsetmacro{\xC}{\xL + 1.11}
+    \fill[\col,rounded corners=3.5pt] (\xL,0.14) rectangle (\xR,0.98);
+    \node[font=\sffamily\scriptsize\bfseries,text=white] at (\xC,0.70) {\title};
+    \node[font=\sffamily\tiny,text=white!92!black] at (\xC,0.34) {\sub};
+    \ifnum\idx<5
+      \pgfmathsetmacro{\aL}{\xR + 0.05}
+      \pgfmathsetmacro{\aR}{\xR + 0.33}
+      \draw[->,p5Slate,line width=0.85pt] (\aL,0.56) -- (\aR,0.56);
+    \fi
+  }
+\end{tikzpicture}
+\caption{Lộ trình dẫn dắt học sinh vượt qua \emph{sự trượt tầng nhận thức} (level slippage) bằng cách kết nối liên hoàn bốn mô phỏng chính thức (\texttt{Cooking} $\to$ \texttt{Drunk} $\to$ \texttt{Dust} làm bối cảnh lõi, kết hợp \texttt{Fire} làm mô-đun chuyển giao) trên nền chu trình 6 bước POE.}
+\label{fig:p5_multilevel_poe}
+\end{figure}
+
+\subsubsection{Tư duy đa tầng và cơ chế phá vỡ sáu ngộ nhận cốt lõi về tính ngẫu nhiên}
+Nghiên cứu khoa học học tập chỉ ra rằng ngộ nhận về khuếch tán và quá trình ngẫu nhiên rất bền vững trước lối giảng dạy định tính truyền thống. Wilensky \& Resnick (1999) chỉ rõ nguyên nhân sâu xa là hiện tượng \textbf{trượt tầng nhận thức} (\emph{level slippage}), khi học sinh gán đặc tính của tập hợp vĩ mô cho từng hạt đơn lẻ; trong khi Chi (2005) lý giải học sinh thường nhầm khuếch tán là \textbf{quá trình trực tiếp có định hướng} (\emph{direct process}) thay vì \textbf{quá trình nổi trội} (\emph{emergent process}) hình thành từ vô số tương tác ngẫu nhiên, phi tập trung. Kế thừa các công trình chẩn đoán khái niệm của Odom \& Barrow (1995), Meir et al.\ (2005), Garvin-Doxas \& Klymkowsky (2008) và Tobler et al.\ (2023), nghiên cứu xác định sáu ngộ nhận trọng tâm (M1--M6) và thiết kế kịch bản mô phỏng tạo xung đột nhận thức tương ứng trong Bảng~\ref{tab:p5_misconceptions}.
+
+\begin{table}[htbp]
+\centering
+\caption{Sáu ngộ nhận cốt lõi về tính ngẫu nhiên -- khuếch tán (M1--M6) và kịch bản mô phỏng tạo xung đột nhận thức.}
+\label{tab:p5_misconceptions}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{} L{0.85cm} L{4.1cm} L{3.65cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Mã} & \textbf{Ngộ nhận điển hình của học sinh} & \textbf{Gốc rễ nhận thức luận} & \textbf{Kịch bản mô phỏng tạo xung đột nhận thức trong đề tài} \\
+\midrule
+\textbf{M1} &
+\textbf{Chuyển động có chủ đích / Nhân hóa hạt:} Tin rằng hạt tự ``chọn'' đi từ nơi nồng độ cao sang thấp nhờ lực đẩy có hướng. &
+Suy luận nhân quả trực tiếp và mục đích luận (\emph{teleological reasoning}). &
+\texttt{Drunk.html} (Chế độ 1 \& 2, $\beta = 0$) và \texttt{Cooking.html} (bật vết $10$ hạt): từng hạt rẽ ngẫu nhiên hoàn toàn đẳng hướng, nhưng tập hợp nhiều hạt vẫn tự lan rộng đều từ tâm. \\
+\addlinespace[3pt]
+\textbf{M2} &
+\textbf{Cân bằng tĩnh:} Cho rằng khi nhiệt độ hoặc nồng độ đã đồng đều khắp không gian, các phân tử ngừng chuyển động. &
+Đánh đồng trạng thái cân bằng vĩ mô với sự đứng yên vi mô (\emph{level slippage}). &
+\texttt{Cooking.html} (thiết lập nhiệt độ đồng đều toàn nồi): các hạt vẫn liên tục va chạm dích dắc không ngừng ngay cả khi phân lớp nhiệt đã ổn định. \\
+\addlinespace[3pt]
+\textbf{M3} &
+\textbf{Tỷ lệ tuyến tính theo thời gian:} Tin rằng tăng số bước gấp $4$ lần ($100 \to 400$) làm khoảng cách trung bình tăng gấp $4$ lần như chuyển động thẳng đều. &
+Áp đặt quy luật động học tất định $s = v\cdot t$ lên quá trình khuếch tán. &
+\texttt{Drunk.html} (Chế độ 1: đồ thị khoảng cách theo số bước): kiểm chứng trực tiếp quy luật căn bậc hai $d_{\mathrm{RMS}}(t) = \sqrt{t}$, khi tăng $4$ lần số bước khoảng cách điển hình chỉ tăng khoảng $2$ lần. \\
+\addlinespace[3pt]
+\textbf{M4} &
+\textbf{Đánh đồng biến thiên với lỗi mô hình:} Tin rằng chạy lại cùng bộ tham số phải cho kết quả trùng khít; mọi sai khác là lỗi phần mềm. &
+Thế giới quan tất định; chưa tách bạch ``tín hiệu'' với ``nhiễu nội tại''. &
+\texttt{Drunk.html} (so sánh $1$ hạt, $M = 60$ và nút chạy nhanh $M = 1.000$ đối chiếu $P_{\mathrm{home}}(t)$) và \texttt{Dust.html} ($\sigma = 0$ so với $\sigma = 0{,}30$ tại trạm đo). \\
+\addlinespace[3pt]
+\textbf{M5} &
+\textbf{Ngụy biện trung bình không gian \& Lạc quan tất định:} Căn cứ duy nhất vào trung bình toàn bản đồ hoặc nghiệm PDE để kết luận ``an toàn tuyệt đối''. &
+Bỏ qua bẫy cục bộ, đuôi phân phối và sự kiện cực đoan có xác suất khác $0$. &
+\texttt{Dust.html} (Hẻm phố Quận 1: trung bình toàn miền $21{,}71$ \PMdustConcunit{} nhưng tại trạm hẻm đạt $200{,}12$ \PMdustConcunit{}) và \texttt{Fire.html} (KB3: PDE bị chặn ở băng cản $9\text{ m}$, còn SPDE có tàn lửa nhảy vượt băng). \\
+\addlinespace[3pt]
+\textbf{M6} &
+\textbf{Nhầm lẫn các nguồn bất định:} Gộp chung ngẫu nhiên nội tại, bất định tham số môi trường và giới hạn xấp xỉ của mô hình thành khái niệm ``sai số'' mơ hồ. &
+Thiếu hiểu biết nhận thức luận về bản chất xấp xỉ của mô hình khoa học. &
+\texttt{Dust.html} (tách nhiễu gió $\sigma$, độ nhạy tường cây xanh $\PMdustVdw$, giới hạn xấp xỉ 2D, khuếch tán số Upwind và sai khác giữa nồng độ tức thời với chuẩn $24$ giờ QCVN 05:2023/BTNMT) và \texttt{Fire.html} (độ ẩm $M_f$ so với tàn lửa bay). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Quản trị tải nhận thức, giàn giáo ẩn và chu trình POE trên thiết bị điện tử}
+Theo Lý thuyết Tải nhận thức (\emph{Cognitive Load Theory} --- Sweller et al., 2019; Sweller, 2020), chủ đề khuếch tán ngẫu nhiên có tải nhận thức nội tại cao do đòi hỏi liên kết đồng thời không gian, thời gian và xác suất. Vì học sinh thực hành trực tiếp bằng tương tác mô phỏng và trả lời câu hỏi trên thiết bị điện tử (không yêu cầu viết mã lập trình), thiết kế sư phạm tránh hoàn toàn tải nhận thức ngoại lai từ cú pháp lập trình hay ký hiệu vi phân hình thức. Hai lớp giàn giáo được phối hợp song song:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Giàn giáo ẩn trên giao diện (\emph{Implicit Scaffolding} --- Podolefsky, Perkins \& Adams, 2010):} Các mô phỏng (\texttt{Cooking.html}, \texttt{Drunk.html}, \texttt{Dust.html}, \texttt{Fire.html}) sử dụng nhãn ngôn ngữ gần gũi, chế độ phân tầng từ đơn giản đến phức tạp và ẩn toàn bộ tham số kỹ thuật chuyên sâu (nhiễu $\sigma$, hệ số CFL, chỉ số Byram/Froude, lược đồ số) vào ngăn mở rộng \texttt{<details>} đóng mặc định.
+  \item \textbf{Chu trình 6 bước mở rộng từ POE (White \& Gunstone, 1992):} Mỗi hoạt động tuân thủ chặt trình tự \emph{Dự đoán (kèm giải thích lý do) $\to$ Mô phỏng $\to$ Quan sát $\to$ Giải thích $\to$ Khái quát hóa $\to$ Vận dụng} (Hình~\ref{fig:p5_multilevel_poe}). Việc yêu cầu học sinh chốt phương án dự đoán và lý do ngay trên phiếu điện tử trước khi chạy mô phỏng tạo ra cam kết nhận thức (\emph{epistemic commitment}), ngăn chặn hành vi ``bấm nút -- xem hình'' thụ động (Rutten et al., 2012; Smetana \& Bell, 2012).
+\end{enumerate}
+
+\subsubsection{Điều phối bất định sản sinh và năng lực đọc hiểu rủi ro}
+Nghiên cứu về \textbf{Bất định sản sinh (\emph{Productive Scientific Uncertainty})} của Manz (2018), Manz \& Su\'arez (2018) và Chen (2022) chỉ ra rằng cảm giác bối rối của học sinh khi quan sát kết quả thay đổi qua mỗi lần chạy là tài nguyên sư phạm quý giá cần được giáo viên dẫn dắt qua ba nhịp: \textbf{Khơi gợi (\emph{Raise})} qua câu hỏi dự đoán chạm đúng ngộ nhận $\to$ \textbf{Duy trì (\emph{Maintain})} bằng cách trì hoãn việc chốt đáp án và khuyến khích nhóm tự thiết kế phép thử đối chứng $\to$ \textbf{Thu hẹp có căn cứ (\emph{Reduce})} bằng bằng chứng số liệu lặp và phản biện giữa các nhóm (Chen \& Techawitthayachinda, 2021). Song song đó, lộ trình đưa học sinh chuyển từ góc nhìn coi mô phỏng là hình ảnh minh họa thụ động (\emph{Models of}) sang công cụ suy luận và dự báo (\emph{Models for} --- Gouvea \& Passmore, 2017), hội tụ ở \textbf{Suy luận thống kê phi hình thức} (Makar \& Rubin, 2009) và \textbf{Năng lực giao tiếp rủi ro} (Spiegelhalter, Pearson \& Short, 2011; van der Bles et al., 2019).
+
+% =============================================================================
+\subsection{Thiết kế nghiên cứu tổng thể: DBR tích hợp Bản đồ giả thuyết (Conjecture Mapping)}\label{subsec:5_2_dbr}
+
+\subsubsection{Biện luận lựa chọn phương pháp luận}
+Do mục tiêu của đề tài là phát triển, hoàn thiện và kiểm chứng một \textbf{bộ học liệu STEM tính toán kèm hướng dẫn sử dụng linh hoạt} dành cho bậc THPT, việc áp dụng ngay thiết kế thực nghiệm đối chứng ngẫu nhiên (RCT) ở giai đoạn này chưa phù hợp vì chỉ phản ánh chênh lệch điểm số đầu ra mà không giải mã được cơ chế học tập hay điểm nghẽn giao diện. Vì vậy, nghiên cứu chọn \textbf{Nghiên cứu dựa trên thiết kế giáo dục (\emph{Design-Based Research} --- DBR)} làm phương pháp luận chủ đạo (McKenney \& Reeves, 2019; Cobb et al., 2003). Thiết kế DBR vận hành theo ba pha lặp (\emph{Phân tích \& Khám phá $\to$ Thiết kế \& Xây dựng $\to$ Đánh giá \& Phản tư}) qua \textbf{hai vòng thực nghiệm sư phạm}, tích hợp chặt hai công cụ điều phối:
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Bản đồ giả thuyết (\emph{Conjecture Mapping} --- Sandoval, 2014):} Tường minh hóa hai tầng suy luận khoa học --- \emph{Giả thuyết thiết kế} (cách bộ công cụ web, cấu trúc phiếu POE điện tử, phân tầng 1 bối cảnh lõi và diễn ngôn điều phối bất định kích hoạt các tiến trình trung gian như kiểm soát từng biến VOTAT, tranh biện xung đột nhận thức và đối chiếu đa biểu diễn) và \emph{Giả thuyết lý thuyết} (cách các tiến trình trung gian đó kiến tạo năm năng lực đích).
+  \item \textbf{Phương pháp hỗn hợp lồng ghép đồng thời (\emph{Embedded Concurrent Mixed-Methods} --- Creswell \& Plano Clark, 2018):} Thu thập và đối chiếu song song dữ liệu định lượng (bài test chẩn đoán 4 tầng, nhật ký thao tác mô phỏng trên thiết bị điện tử, điểm Rubric) với dữ liệu định tính (lập luận dự đoán POE, băng ghi hình nhóm, phỏng vấn lâm sàng) để khắc phục giới hạn suy rộng thống kê của quy mô lớp học $n = 20\text{--}40$ học sinh.
+\end{itemize}
+
+% --- HÌNH 5.2: CONJECTURE MAP & KIẾN TRÚC DBR TAM GIÁC HÓA ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % ==================== TIÊU ĐỀ 3 CỘT ====================
+  \fill[p5Navy,rounded corners=4pt] (0.0,9.25) rectangle (4.55,9.95);
+  \node[font=\sffamily\scriptsize\bfseries,text=white] at (2.275,9.60)
+    {1. HIỆN THÂN THIẾT KẾ};
+
+  \fill[p5Teal,rounded corners=4pt] (5.625,9.25) rectangle (10.175,9.95);
+  \node[font=\sffamily\scriptsize\bfseries,text=white] at (7.90,9.60)
+    {2. TIẾN TRÌNH TRUNG GIAN};
+
+  \fill[p5Indigo,rounded corners=4pt] (11.25,9.25) rectangle (15.80,9.95);
+  \node[font=\sffamily\scriptsize\bfseries,text=white] at (13.525,9.60)
+    {3. NĂNG LỰC ĐÍCH};
+
+  % Nhãn giả thuyết trên hành lang mũi tên
+  \node[font=\sffamily\tiny\bfseries,text=p5Navy,align=center] at (5.088,9.60)
+    {Giả thuyết\\thiết kế};
+  \node[font=\sffamily\tiny\bfseries,text=p5Teal,align=center] at (10.713,9.60)
+    {Giả thuyết\\lý thuyết};
+
+  % ==================== CỘT 1: 4 HỢP PHẦN HIỆN THÂN (x: 0..4.55, cao 1.50cm) ====================
+  \foreach \idx/\yB/\yT/\hd/\bd in {
+    1/7.48/8.98/{Công cụ \& Học liệu số}/{4 mô phỏng web, giàn giáo ẩn, 1 bối cảnh lõi PM2.5 + chuyển giao Fire},
+    2/5.76/7.26/{Cấu trúc Nhiệm vụ POE}/{Phiếu dự đoán điện tử khóa cam kết, bảng đo độ nhạy có hướng dẫn},
+    3/4.04/5.54/{Cấu trúc Tham gia Linh hoạt}/{Nhóm cộng tác 3--4 HS; Sổ tay 2 hướng triển khai Công văn 3089},
+    4/2.32/3.82/{Diễn ngôn Điều phối Bất định}/{Kịch bản GV 3 nhịp: Khơi gợi $\to$ Duy trì $\to$ Thu hẹp có căn cứ}%
+  } {
+    \filldraw[fill=p5BlueSoft,draw=p5Blue,line width=0.8pt,rounded corners=4.5pt]
+      (0.0,\yB) rectangle (4.55,\yT);
+    \node[anchor=west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Slate]
+      at (0.16,{0.5*(\yB+\yT)}) {\textbf{\color{p5Navy}\hd}\\[1.5pt]{\fontsize{6.6}{8.1}\selectfont \bd}};
+  }
+
+  % ==================== CỘT 2: 4 TIẾN TRÌNH TRUNG GIAN (x: 5.625..10.175, cao 1.50cm) ====================
+  \foreach \idx/\yB/\yT/\hd/\bd in {
+    1/7.48/8.98/{Thực nghiệm VOTAT \& Phản tư}/{Thay đổi từng biến độc lập + Khoảng dừng phản tư $\ge 3\text{ s}$},
+    2/5.76/7.26/{Đối chiếu Đa biểu diễn \& Mẫu}/{Quỹ đạo hạt $\leftrightarrow$ Phân bố $\leftrightarrow$ Tổ hợp ($M=60 \to 1.000$)},
+    3/4.04/5.54/{Xung đột Nhận thức \& Phản biện}/{Giải mã chênh lệch giữa dự đoán ban đầu và dữ liệu mô phỏng},
+    4/2.32/3.82/{Kiến tạo Bản đồ Nguy cơ}/{Báo cáo xác suất vượt ngưỡng QCVN \& giới hạn mô hình 2D}%
+  } {
+    \filldraw[fill=p5TealSoft,draw=p5Teal,line width=0.8pt,rounded corners=4.5pt]
+      (5.625,\yB) rectangle (10.175,\yT);
+    \node[anchor=west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Slate]
+      at (5.785,{0.5*(\yB+\yT)}) {\textbf{\color{p5Teal}\hd}\\[1.5pt]{\fontsize{6.6}{8.1}\selectfont \bd}};
+  }
+
+  % ==================== CỘT 3: 5 NĂNG LỰC ĐÍCH (x: 11.25..15.80, từ y=2.32 đến y=8.98) ====================
+  \foreach \idx/\yB/\yT/\txt in {
+    1/7.82/8.98/{\textbf{(1) Hiểu tính biến thiên}\\{\fontsize{6.6}{8.0}\selectfont Giải mã vi mô--vĩ mô (Phá M1--M4)}},
+    2/6.445/7.605/{\textbf{(2) Hiểu 3 nguồn bất định}\\{\fontsize{6.6}{8.0}\selectfont Nội tại, tham số, mô hình (Phá M5--M6)}},
+    3/5.07/6.23/{\textbf{(3) Năng lực mô hình hóa}\\{\fontsize{6.6}{8.0}\selectfont Sử dụng mô phỏng như \emph{Model for}}},
+    4/3.695/4.855/{\textbf{(4) Tư duy tính toán (CT-MS)}\\{\fontsize{6.6}{8.0}\selectfont Kiểm soát biến VOTAT \& đa biểu diễn}},
+    5/2.32/3.48/{\textbf{(5) Giao tiếp rủi ro xác suất}\\{\fontsize{6.6}{8.0}\selectfont Lưu giữ bền vững qua DP-test (+4 tuần)}}%
+  } {
+    \filldraw[fill=p5IndigoSoft,draw=p5Indigo,line width=0.8pt,rounded corners=4.5pt]
+      (11.25,\yB) rectangle (15.80,\yT);
+    \node[anchor=west,text width=4.22cm,font=\sffamily\scriptsize,text=p5Indigo!90!black]
+      at (11.41,{0.5*(\yB+\yT)}) {\txt};
+  }
+
+  % ==================== MŨI TÊN KẾT NỐI GIỮA CÁC CỘT ====================
+  \foreach \yM in {8.23, 6.51, 4.79, 3.07} {
+    \draw[->,p5Slate,line width=0.95pt] (4.58,\yM) -- (5.59,\yM);
+  }
+  \draw[->,p5Slate,line width=0.95pt] (10.21,8.23) -- (11.21,8.40);
+  \draw[->,p5Slate,line width=0.95pt] (10.21,6.68) -- (11.21,7.02);
+  \draw[->,p5Slate,line width=0.95pt] (10.21,6.32) -- (11.21,5.65);
+  \draw[->,p5Slate,line width=0.95pt] (10.21,4.79) -- (11.21,4.28);
+  \draw[->,p5Slate,line width=0.95pt] (10.21,3.07) -- (11.21,2.90);
+
+  % ==================== KHỐI ĐÁY: TAM GIÁC HÓA 5 NGUỒN DỮ LIỆU & HỒI CỨU DBR ====================
+  \filldraw[fill=p5AmberSoft,draw=p5Amber,line width=0.9pt,rounded corners=5.5pt]
+    (0.0,0.0) rectangle (15.80,1.58);
+  \node[font=\sffamily\fontsize{6.1}{7.6}\selectfont\bfseries,text=p5Amber!90!black] at (7.90,1.32)
+    {TAM GIÁC HÓA 5 NGUỒN DỮ LIỆU \& PHÂN TÍCH HỒI CỨU DBR (VÒNG PILOT 1 $\to$ HIỆU CHỈNH v2.0 $\to$ VÒNG CHÍNH THỨC 2)};
+
+  % 5 thẻ nguồn dữ liệu: rộng 2.92cm, gap 0.20cm -> tổng 5*2.92 + 4*0.20 = 15.40cm (x0 = 0.20)
+  \foreach \idx/\lbl in {
+    0/{1. Test 4 tầng\\(Pre/Post/DP)},
+    1/{2. Nhật ký JSON\\(VOTAT/Pause)},
+    2/{3. Hồ sơ POE \&\\Bản đồ nguy cơ},
+    3/{4. Video thảo luận\\nhóm tiêu điểm},
+    4/{5. Phỏng vấn\\lâm sàng}%
+  } {
+    \pgfmathsetmacro{\xL}{0.20 + \idx*3.12}
+    \pgfmathsetmacro{\xR}{\xL + 2.92}
+    \pgfmathsetmacro{\xC}{\xL + 1.46}
+    \filldraw[fill=white,draw=p5Amber!65,line width=0.6pt,rounded corners=3pt]
+      (\xL,0.16) rectangle (\xR,1.02);
+    \node[font=\sffamily\tiny\bfseries,text=p5Amber!95!black,align=center] at (\xC,0.59) {\lbl};
+  }
+
+  % Mũi tên vòng phản hồi hồi cứu DBR
+  \draw[->,p5Amber,line width=1.1pt] (13.525,2.30) -- (13.525,1.61);
+  \node[anchor=west,font=\sffamily\tiny\bfseries,text=p5Amber] at (13.62,1.96) {Thu thập};
+  \draw[->,p5Amber,line width=1.1pt] (2.275,1.60) -- (2.275,2.29);
+  \node[anchor=west,font=\sffamily\tiny\bfseries,text=p5Amber] at (2.37,1.96) {Hồi cứu \& hiệu chỉnh v2.0};
+\end{tikzpicture}
+\caption{Bản đồ giả thuyết (\emph{Conjecture Map} --- Sandoval, 2014) tường minh hóa chuỗi suy luận hai tầng của nghiên cứu DBR: bốn hợp phần thiết kế hiện thân kích hoạt bốn tiến trình trung gian (Giả thuyết thiết kế), qua đó kiến tạo năm năng lực đích (Giả thuyết lý thuyết), được kiểm chứng và hiệu chỉnh qua hai vòng thực nghiệm bằng năm nguồn dữ liệu tam giác hóa.}
+\label{fig:p5_conjecture_map}
+\end{figure}
+
+\subsubsection{Hệ thống bốn câu hỏi nghiên cứu (RQ1--RQ4)}
+Trên cơ sở Bản đồ giả thuyết ở Hình~\ref{fig:p5_conjecture_map}, đề tài đặt ra bốn câu hỏi nghiên cứu gắn kết chặt chẽ giữa thiết kế sư phạm, tiến trình nhận thức và kết quả đầu ra:
+\begin{description}[leftmargin=1.2em,style=nextline,itemsep=4pt]
+  \item[\color{p5Navy}RQ1 --- Thiết kế học liệu \& Tính khả thi triển khai linh hoạt:]
+  Lộ trình học tập giả định (HLT) gồm $6$ buổi theo kiến trúc \emph{một bối cảnh lõi kèm mô-đun chuyển giao} cùng bộ hướng dẫn sử dụng cần được hiệu chỉnh qua các vòng DBR như thế nào để bảo đảm tính phù hợp, tính nhất quán và khả năng triển khai linh hoạt ở trường THPT?
+  \item[\color{p5Navy}RQ2 --- Chuyển đổi khái niệm về biến thiên \& bất định:]
+  Việc tương tác mô phỏng và thảo luận POE tác động như thế nào đến sự suy giảm sáu ngộ nhận cốt lõi (M1--M6) và mức độ phát triển hiểu biết của học sinh về tính biến thiên vi mô--vĩ mô cũng như phân loại các nguồn bất định?
+  \item[\color{p5Teal}RQ3 --- Tiến trình trung gian: Mô hình hóa \& Tư duy tính toán mô phỏng:]
+  Học sinh thực thi các chiến lược khám phá trên thiết bị điện tử (kiểm soát từng biến VOTAT, khoảng dừng phản tư chiến lược, chuyển đổi biểu diễn từ quỹ đạo sang phân bố và bản đồ nhiệt) như thế nào trong quá trình xây dựng lập luận khoa học?
+  \item[\color{p5Teal}RQ4 --- Vận dụng giao tiếp rủi ro \& Sổ tay điều phối của giáo viên:]
+  Học sinh vận dụng kết quả tổ hợp Monte Carlo và nhận thức về giới hạn mô hình để lập bản đồ nguy cơ và giao tiếp rủi ro ra sao, đồng thời kịch bản hướng dẫn điều phối bất định sản sinh hỗ trợ giáo viên triển khai hiệu quả ở mức độ nào?
+\end{description}
+
+\subsubsection{Khung đánh giá hình thành hai vòng lặp (Nieveen \& Folmer, 2013)}
+Bảng~\ref{tab:p5_formative_eval} trình bày ma trận đánh giá hình thành xuyên suốt các pha của DBR nhằm nâng cấp dần chất lượng can thiệp từ tính hợp lệ nội dung đến tính hiệu quả thực chứng.
+
+\begin{table}[htbp]
+\centering
+\caption{Khung đánh giá hình thành qua các pha và vòng lặp DBR (theo Nieveen \& Folmer, 2013).}
+\label{tab:p5_formative_eval}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{} L{3.1cm} L{3.7cm} L{3.7cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Giai đoạn / Vòng lặp} & \textbf{Kỹ thuật đánh giá hình thành} & \textbf{Tiêu chí chất lượng trọng tâm} & \textbf{Đối tượng \& Đầu ra quyết định} \\
+\midrule
+\textbf{Pha 1: Phân tích \& Khám phá} &
+Rà soát lý luận, đối chiếu GDPT 2018, kiểm toán $4$ mô phỏng web và tự sàng lọc (\emph{Screening}). &
+\textbf{Tính phù hợp} (nhu cầu sư phạm, độ chuẩn xác toán học) \& \textbf{Tính nhất quán} ban đầu. &
+Nhóm nghiên cứu \& $2$ giáo viên phổ thông cố vấn. Đầu ra: HLT v1.0, Conjecture Map v1.0, danh mục chỉnh sửa phần mềm trước thử nghiệm. \\
+\addlinespace[3pt]
+\textbf{Pha 2a: Thẩm định chuyên gia \& Tiền thử nghiệm} &
+Thẩm định chuyên gia (\emph{Expert Appraisal}) + Phỏng vấn nói thành lời (\emph{Walkthrough / Cognitive Lab}). &
+\textbf{Hiệu lực nội dung} (bài test 4 tầng, phiếu POE, hướng dẫn sử dụng) \& \textbf{Tính dễ sử dụng} trên thiết bị điện tử. &
+$3$--$5$ chuyên gia (Toán ứng dụng, Giáo dục STEM/Vật lí, Tin học) + $4$--$6$ học sinh THPT thử thao tác trực tiếp. Đầu ra: Chốt học liệu \& hệ web v1.5. \\
+\addlinespace[3pt]
+\textbf{Pha 2b: Vòng Pilot 1 (\emph{Micro-evaluation})} &
+Dạy thử nghiệm trọn bộ $6$ buổi trên nhóm nhỏ; phân tích hồi cứu (\emph{Retrospective Analysis}) giữa HLT dự kiến và thực tế lớp học. &
+\textbf{Tính khả thi thực tiễn} (thời lượng, nhịp thảo luận, thao tác trên thiết bị) \& \textbf{Tính hiệu quả kỳ vọng}. &
+$1$ nhóm $15$--$20$ học sinh THPT. Đầu ra: Hiệu chỉnh phiếu POE, hoàn thiện Sổ tay hướng dẫn sử dụng linh hoạt $2$ hướng, đóng băng học liệu \& phần mềm v2.0. \\
+\addlinespace[3pt]
+\textbf{Pha 3: Vòng Chính thức 2 (\emph{Field Tryout})} &
+Triển khai phiên bản chuẩn hóa v2.0; thu thập đủ $5$ nguồn dữ liệu + bài kiểm tra lưu giữ sau $4$ tuần (\emph{Delayed Post-test}). &
+\textbf{Tính khả thi thực tế} \& \textbf{Tính hiệu quả thực chứng} (chuyển đổi khái niệm, mô hình hóa, giao tiếp rủi ro). &
+$1$--$2$ nhóm/lớp mới gồm $25$--$40$ học sinh THPT (không trùng mẫu Pilot). Đầu ra: Bộ học liệu \& hướng dẫn v2.0 + Nguyên tắc thiết kế \& Lý thuyết dạy học cục bộ. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\subsection{Khách thể, kiến trúc phân tầng học liệu và hướng dẫn triển khai linh hoạt}\label{subsec:5_3_participants_hlt}
+
+\subsubsection{Khách thể thực nghiệm và chuẩn mực đạo đức nghiên cứu}
+Khách thể nghiên cứu là học sinh \textbf{lớp 11 và lớp 12} ($16$--$18$ tuổi) được chọn có chủ đích với quy mô \textbf{$15$--$20$ học sinh ở Vòng Pilot 1} và \textbf{$25$--$40$ học sinh ở Vòng Chính thức 2}, làm việc theo nhóm cộng tác $3$--$4$ học sinh trên máy tính bảng hoặc máy tính cá nhân kết nối ứng dụng web. Vì khách thể dưới $18$ tuổi, quy trình nghiên cứu tuân thủ chặt Hướng dẫn đạo đức nghiên cứu giáo dục lần thứ 5 của BERA (2024): (1) thu thập \textbf{đồng thuận kép có đầy đủ thông tin} từ phụ huynh/người giám hộ (\emph{informed consent}) và sự đồng ý tự nguyện từ chính học sinh (\emph{assent}), trong khi ban giám hiệu chỉ giữ vai trò cấp phép tiếp cận; (2) bảo đảm \textbf{quyền rút dữ liệu vô điều kiện} mà không ảnh hưởng đến quyền tham gia học tập hay điểm số môn học; và (3) \textbf{ẩn danh hóa toàn bộ dữ liệu} bằng mã định danh giả (như \texttt{HS01\_V2}), góc quay video chỉ tập trung vào màn hình thiết bị và bàn làm việc nhóm, lưu trữ bảo mật nội bộ.
+
+\subsubsection{Kiến trúc ``1 Bối cảnh lõi + 1 Mô-đun nâng cao/chuyển giao'' (Không yêu cầu lập trình)}
+Để kiểm soát tải nhận thức ngoại lai và tránh dàn trải bối cảnh trong quỹ thời lượng $6$ buổi ($90$ phút/buổi), học liệu được cấu trúc xoay quanh \textbf{một trục bối cảnh lõi thống nhất} --- dẫn từ chuyển động hạt vi mô (\texttt{Cooking.html}, \texttt{Drunk.html}) đến bài toán môi trường trọng tâm là \textbf{phát tán bụi mịn \PMdustPmfine{} tại TP.HCM} (\texttt{Dust.html}) --- kết hợp với \textbf{mô-đun nâng cao và chuyển giao} về \textbf{cháy rừng 2D \& 3D} (\texttt{Fire.html}), được tổng hợp chi tiết tại Bảng~\ref{tab:p5_hlt_6sessions}. Học sinh thực hiện toàn bộ nhiệm vụ bằng cách tương tác trực quan với mô phỏng, thu thập số liệu hiển thị và trả lời câu hỏi trên thiết bị điện tử mà không cần viết mã nguồn lập trình.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} L{1.55cm} L{2.25cm} L{3.25cm} L{3.75cm} L{3.95cm} @{}}
+\caption{Kiến trúc Lộ trình học tập giả định (HLT) 6 buổi chính thức và mô-đun mở rộng/chuyển giao trên thiết bị điện tử.}\label{tab:p5_hlt_6sessions}\\
+\toprule
+\textbf{Buổi (90')} & \textbf{Chủ đề HLT} & \textbf{Mô phỏng trên thiết bị điện tử} & \textbf{Mục tiêu toán -- khoa học (GDPT 2018)} & \textbf{Hoạt động tương tác \& Sản phẩm học sinh} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\footnotesize\emph{(Tiếp theo Bảng~\ref{tab:p5_hlt_6sessions})}}\\
+\toprule
+\textbf{Buổi (90')} & \textbf{Chủ đề HLT} & \textbf{Mô phỏng trên thiết bị điện tử} & \textbf{Mục tiêu toán -- khoa học (GDPT 2018)} & \textbf{Hoạt động tương tác \& Sản phẩm học sinh} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r@{}}{\footnotesize\emph{(Xem tiếp ở trang sau)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{Buổi 1} &
+\emph{Một hạt đi đâu?} &
+\texttt{Cooking.html} (Nồi nước $\leftrightarrow$ Buồng hạt 3D) \& \texttt{Drunk.html} (Chế độ 1: 1D/2D, $N=1$) &
+Mô hình động học phân tử và chuyển động Brown (Vật lí 12); quỹ đạo ngẫu nhiên rời rạc $X_t = \sum \xi_k$; phá ngộ nhận M1, M2. &
+Trả lời phiếu dự đoán POE trên thiết bị trước khi bật 3D; so sánh $3$ lần chạy liên tiếp với $N=1$ cùng tham số để nhận diện ngẫu nhiên nội tại. \\
+\addlinespace[3pt]
+
+\textbf{Buổi 2} &
+\emph{Vì sao kết quả khác nhau?} &
+\texttt{Drunk.html} (Chế độ 1: 1D/2D/3D, $N = 10\text{--}50$) &
+Kỳ vọng $\mathbb{E}[X_t] = 0$ so với khoảng cách căn quân phương $d_{\mathrm{RMS}}(t) = \sqrt{t}$; phương sai và độ lệch chuẩn (Toán 12); định lý P\'olya; phá M3, M4. &
+Thí nghiệm kiểm soát từng biến (VOTAT) tăng số bước $100 \to 400$ để đo tỷ lệ tăng khoảng cách; ghi bảng so sánh biến thiên giữa các nhóm trên phiếu số. \\
+\addlinespace[3pt]
+
+\textbf{Buổi 3} &
+\emph{Từ hạt đến phân bố} &
+\texttt{Drunk.html} (Chế độ 2: Đô thị 2D --- Quảng trường \& Tường chữ U; $M=60$ vs.\ $1.000$) &
+Luật số lớn ($\hat{P}_{\mathrm{home}}(t) \to P_{\mathrm{home}}(t)$); phân bố thời gian chạm đích (Histogram); tác động của vật cản và thông tin đường đi ($\Phi_{\mathrm{Euc}}$ vs.\ $\Phi_{\mathrm{Geo}}$). &
+Đối chiếu đường thực nghiệm $M=60$ với nút chạy nhanh $M=1.000$; khảo sát bẫy chữ U khi đổi từ ``đường chim bay'' sang ``đường vòng''; nộp phiếu phân tích phân bố. \\
+\addlinespace[3pt]
+
+\textbf{Buổi 4} &
+\emph{Khuếch tán hình thành thế nào?} &
+Đối chiếu bản đồ nhiệt từ \texttt{Drunk.html} sang \texttt{Dust.html} (miền thoáng, gió yếu, $\sigma = 0$) &
+Cầu nối rời rạc $\to$ liên tục (Định luật Fick / PDE); trường nồng độ vĩ mô như giới hạn thống kê của tập hợp hạt vi mô. &
+Dự đoán hình dạng đám mây bụi khi tăng gấp đôi hệ số khuếch tán $K$; hoàn thành sơ đồ kết nối tầng vi mô -- trung gian -- vĩ mô trên phiếu điện tử. \\
+\addlinespace[3pt]
+
+\textbf{Buổi 5} &
+\emph{Khi môi trường thay đổi \& Bất định tham số} &
+\texttt{Dust.html} (\textbf{Bối cảnh lõi TP.HCM:} Hẻm phố Quận 1, Cảng Cát Lái, Mưa rào, Xe di động) &
+Đối lưu -- khuếch tán -- rửa trôi; biên tường bê tông (Neumann) vs.\ tường cây xanh (Robin, $\PMdustVdw$); thí nghiệm nhân tố VIT và cuốn bụi mặt đường; phá M5, M6. &
+Thực nghiệm VOTAT đo đường bão hòa tường cây xanh tại $\PMdustVdw \in \{0{,}10;\ 0{,}25;\ 0{,}80\}$; phân tích nghịch lý trung bình toàn thành phố ($21{,}71$) vs.\ trạm hẻm Q1 ($200{,}12$ \PMdustConcunit{}). \\
+\addlinespace[3pt]
+
+\textbf{Buổi 6} &
+\emph{Bản đồ nguy cơ \& Ra quyết định} &
+\texttt{Dust.html} ($\sigma > 0$, chạy tổ hợp Monte Carlo) + \textbf{Chuyển giao ngắn:} \texttt{Fire.html} (KB3: Băng cản $9\text{ m}$) &
+Xác suất vượt ngưỡng QCVN 05:2023/BTNMT ($45\ \mu\mathrm{g}/\mathrm{Nm}^3$ từ 01/01/2026); dải phân vị; thất bại của dự báo tất định trước tàn lửa bay; giao tiếp rủi ro. &
+Xây dựng \textbf{Bản đồ nguy cơ và Khuyến nghị cộng đồng} (báo cáo rủi ro bằng xác suất vượt ngưỡng, nêu rõ giới hạn mô hình 2D và chuẩn $24$ giờ); phản biện nhóm. \\
+\addlinespace[3pt]
+
+\textbf{Mở rộng / Chuyển giao} &
+\emph{Dự án nâng cao hệ phi tuyến} &
+\texttt{Fire.html} (trọn bộ $6$ kịch bản KB1--KB5: Đồi dốc, Hẻm núi chữ V, Rẽ nhánh tắt lửa $M_f=26\%$ hoặc $h=8$) &
+Phi tuyến khuếch tán bức xạ, ngưỡng bén lửa $400\text{ K}$, rẽ nhánh tắt lửa sớm, cường độ tuyến lửa Byram $I_B$ và tàn lửa bay vượt địa hình. &
+Dành cho lớp nâng cao, nhóm học sinh hoàn thành sớm hoặc phát triển đề tài Nghiên cứu khoa học kỹ thuật học sinh. \\
+\end{longtable}
+}
+
+\subsubsection{Thiết kế học liệu và hướng dẫn sử dụng linh hoạt theo hai hướng của Công văn 3089/BGDĐT-GDTrH}
+Đề tài định vị sản phẩm sư phạm là \textbf{bộ học liệu mô-đun hóa kèm Sổ tay hướng dẫn sử dụng}, cho phép giáo viên và nhà trường chủ động lựa chọn phương thức triển khai phù hợp với kế hoạch giáo dục thực tế theo Công văn 3089/BGDĐT-GDTrH:
+
+\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\begin{mdframed}[linecolor=p5Blue,linewidth=0.9pt,backgroundcolor=p5BlueSoft,
+  innertopmargin=8pt,innerbottommargin=8pt,innerleftmargin=9pt,innerrightmargin=9pt]
+{\sffamily\footnotesize\bfseries\color{p5Navy}HƯỚNG TRIỂN KHAI 1 $\cdot$ NGOẠI KHÓA / CHUYÊN ĐỀ}\\[3pt]
+{\small\bfseries Hoạt động trải nghiệm STEM (CLB STEM / Chuyên đề liên môn)}\\[3pt]
+{\footnotesize Thực hiện trọn vẹn chuỗi \textbf{$6$ buổi $\times$ $90$ phút} theo đúng lộ trình HLT (kèm mô-đun chuyển giao \texttt{Fire.html} ở cuối khóa hoặc mở rộng thành đề tài KHKT). Phù hợp với Câu lạc bộ STEM, hoạt động trải nghiệm hướng nghiệp hoặc chuyên đề học tập liên môn Toán -- Vật lí -- Tin học.}
+\end{mdframed}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{mdframed}[linecolor=p5Teal,linewidth=0.9pt,backgroundcolor=p5TealSoft,
+  innertopmargin=8pt,innerbottommargin=8pt,innerleftmargin=9pt,innerrightmargin=9pt]
+{\sffamily\footnotesize\bfseries\color{p5Teal}HƯỚNG TRIỂN KHAI 2 $\cdot$ CHÍNH KHÓA GDPT 2018}\\[3pt]
+{\small\bfseries Bài học STEM chính khóa (Tích hợp phân mảnh vào môn học)}\\[3pt]
+{\footnotesize Sổ tay đóng gói từng cặp buổi thành bài học STEM độc lập ($2$--$3$ tiết): \emph{Vật lí 12} dùng \texttt{Cooking.html}; \emph{Toán 12} dùng \texttt{Drunk.html}; \emph{Tin học 12 / STEM liên môn} dùng \texttt{Dust.html}. Giáo viên có thể tùy chọn quy đổi điểm Rubric vào cột \textbf{đánh giá thường xuyên} theo Điều 6 Thông tư 22/2021/TT-BGDĐT.}
+\end{mdframed}
+\end{minipage}
+\par\vspace{6pt}
+
+% =============================================================================
+\subsection{Hệ thống năm công cụ thu thập dữ liệu tam giác hóa}\label{subsec:5_4_instruments}
+
+Nhằm nắm bắt toàn diện cả kết quả lĩnh hội khái niệm lẫn quá trình tương tác thực tế của học sinh trên thiết bị điện tử, nghiên cứu triển khai \textbf{tam giác hóa đa phương pháp} gồm năm công cụ bổ trợ nhau:
+
+\subsubsection{Bài kiểm tra chẩn đoán 4 tầng (VDUDT-4T: Pre-test, Post-test và Delayed Post-test)}
+Để khắc phục nhược điểm đoán mò hoặc chọn đúng đáp án nhưng sai cơ chế của trắc nghiệm thông thường, đề tài xây dựng \textbf{Bài kiểm tra chẩn đoán 4 tầng về Biến thiên, Khuếch tán và Bất định (VDUDT-4T)} gồm $12$--$15$ câu hỏi bao phủ đều sáu ngộ nhận M1--M6, theo chuẩn của Caleon \& Subramaniam (2010) và Gurel, Eryilmaz \& McDermott (2015). Mỗi câu hỏi gồm $4$ tầng: \textbf{Tầng 1} (dự báo/nhận định hiện tượng), \textbf{Tầng 2} (mức tự tin Tầng 1: \emph{Chắc chắn / Không chắc chắn}), \textbf{Tầng 3} (lựa chọn cơ chế giải thích), và \textbf{Tầng 4} (mức tự tin Tầng 3). Bài kiểm tra thực hiện ở $3$ mốc: \textbf{Pre-test} (trước Buổi 1), \textbf{Post-test} (sau Buổi 6) và \textbf{Delayed Post-test (DP-test)} sau $4$ tuần bằng biến thể đồng đẳng bối cảnh (có thể tổ chức linh hoạt trực tuyến có giám sát hoặc bố trí lệch lịch kiểm tra học kỳ/nghỉ hè nhằm bảo đảm tỷ lệ thu hồi mẫu và đo độ bền chuyển đổi khái niệm). Quy tắc phân loại chẩn đoán được chuẩn hóa tại Bảng~\ref{tab:p5_vdudt4t}.
+
+\begin{table}[htbp]
+\centering
+\caption{Quy tắc phân loại chẩn đoán nhận thức của Bài kiểm tra 4 tầng VDUDT-4T.}
+\label{tab:p5_vdudt4t}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{} c c c c L{3.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Tầng 1} & \textbf{Tầng 2} & \textbf{Tầng 3} & \textbf{Tầng 4} & \textbf{Phân loại chẩn đoán} & \textbf{Ý nghĩa sư phạm} \\
+\midrule
+Đúng & Chắc chắn & Đúng & Chắc chắn & \badgeOk &
+Nắm vững cơ chế nổi trội/xác suất; đủ nền tảng chuyển giao. \\
+\addlinespace[2pt]
+Đúng & Chắc chắn & Sai & Chắc chắn & \badgeFp &
+Chọn đúng kết quả nhưng dựa trên cơ chế sai (ví dụ: đoán đúng bụi lan ra nhưng tin hạt tự đẩy nhau). \\
+\addlinespace[2pt]
+Sai & Chắc chắn & Đúng & Chắc chắn & \badgeFn &
+Hiểu cơ chế nhưng nhầm đơn vị, đọc lệch trục biểu đồ hoặc sơ suất diễn đạt. \\
+\addlinespace[2pt]
+Sai & Chắc chắn & Sai & Chắc chắn & \badgeMsc &
+Niềm tin thay thế sai lệch có hệ thống --- mục tiêu trực tiếp của xung đột POE. \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}L{6.2cm}}{Bất kỳ tổ hợp còn lại có ít nhất một tầng chọn \emph{Không chắc chắn}} & \badgeLk &
+Còn mơ hồ hoặc phỏng đoán; cần bổ sung giàn giáo trực quan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Nhật ký tương tác mô phỏng trên thiết bị điện tử (Clickstream \& VOTAT Analytics)}
+Do học sinh không lập trình mà khám phá qua giao diện web, dữ liệu quá trình trọng yếu để đo lường tư duy tính toán và thực hành thí nghiệm được thu thập tự động qua mô-đun \textbf{nhật ký tương tác ẩn danh Schema v1.5} (\texttt{research-logger.js} và \texttt{logger-config.js}) tích hợp đồng bộ trên cả bốn mô phỏng và cổng \texttt{portal.js} (Hình~\ref{fig:p5_logger_pipeline}). Hệ thống đồng bộ mã học sinh ẩn danh một lần duy nhất giữa cổng và \texttt{iframe} (chặn email và họ tên thật theo chuẩn BERA, 2024), tự lưu nháp vào \texttt{localStorage} chống mất dữ liệu khi tải lại trang, và cho phép \textbf{nộp trực tiếp tệp JSON về Google Drive của giáo viên} qua Google Apps Script (phân thư mục tự động theo đợt, buổi và mô phỏng; dùng \texttt{text/plain} tránh lỗi CORS, tự động thử lại và kích hoạt tải tệp \texttt{.json} dự phòng nếu mất mạng). Các quy tắc làm sạch dữ liệu được cài đặt sẵn gồm: ghi thanh trượt trên \texttt{change}/debounce $400\text{ ms}$ (không ghi nhiễu \texttt{input}), gom mỗi nét vẽ cọ hoặc kéo la bàn thành một sự kiện duy nhất trên \texttt{pointerup}, và loại trừ thời gian ẩn tab qua \texttt{visibilitychange}. Tham chiếu phương pháp phân tích chuỗi hành vi phòng thí nghiệm ảo của Gobert et al.\ (2013) và Perez et al.\ (2017), nghiên cứu trích xuất bốn chỉ báo khách quan:
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Tỷ lệ kiểm soát từng biến --- VOTAT (\emph{Vary-One-Thing-At-A-Time}):} Tính trực tiếp qua trường \texttt{changed\_vars\_since\_last\_run} và \texttt{votat\_ratio}, đo tỷ phần các lượt thử liên tiếp mà học sinh chỉ thay đổi đúng một biến độc lập mục tiêu (như giữ cố định gió và địa hình hẻm Quận 1, chỉ thay đổi $\PMdustVdw$ qua $3$ mốc; hoặc giữ cố định $\beta$, $\gamma$ khi đổi $\Phi_{\mathrm{Euc}} \leftrightarrow \Phi_{\mathrm{Geo}}$).
+  \item \textbf{Khoảng dừng phản tư chiến lược (\emph{Strategic Pauses}):} Tần suất các khoảng dừng hoạt động thực tế (đã loại trừ thời gian chuyển tab \texttt{total\_hidden\_ms}) từ $3$ giây trở lên (\texttt{strategic\_pauses\_ge\_3s}) ngay sau khi chạy mô phỏng để quan sát biểu đồ hoặc trước khi chỉnh tham số tiếp theo (ngưỡng chi tiết tiếp tục được hiệu chuẩn theo phân bố Vòng Pilot 1).
+  \item \textbf{Tần suất chuyển tầng, mở giàn giáo và đối chiếu mô hình:} Số lần học sinh chủ động chuyển giữa góc nhìn cá thể và phân bố tập hợp (\texttt{view\_switches}), mở ngăn thông số nâng cao \texttt{<details>} (\texttt{advanced\_panel\_opens}), bật lớp vector gió/bản đồ nhiệt hoặc kích hoạt chạy nhanh tổ hợp Monte Carlo (\texttt{mc\_batch\_runs}).
+  \item \textbf{Chỉ số tái lặp khám phá biến thiên:} Số lần lặp lại cùng một cấu hình tham số (\texttt{repeat\_same\_param\_runs}) khi $\sigma > 0$ để khảo sát độ phân tán giữa các quỹ đạo.
+\end{itemize}
+
+% --- HÌNH 5.3: SƠ ĐỒ KIẾN TRÚC THU THẬP NHẬT KÝ TƯƠNG TÁC SCHEMA v1.5 ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % 4 Khối luồng xử lý ngang: rộng 3.45cm, khoảng cách mũi tên 0.66cm -> 4*3.45 + 3*0.66 = 15.78cm
+  % Khối A: Tương tác HS
+  \filldraw[fill=p5BlueSoft,draw=p5Blue,line width=0.85pt,rounded corners=5pt]
+    (0.0,0.0) rectangle (3.45,2.75);
+  \fill[p5Navy,rounded corners=3pt] (0.18,2.18) rectangle (3.27,2.58);
+  \node[font=\sffamily\tiny\bfseries,text=white] at (1.725,2.38) {1. THIẾT BỊ HỌC SINH};
+  \node[anchor=north west,text width=3.10cm,font=\sffamily\scriptsize,text=p5Slate] at (0.17,2.06) {%
+    $\bullet$ 4 Web App \& Portal\\
+    $\bullet$ Đồng bộ 1 mã ẩn danh BERA (\texttt{HS07\_V2})\\
+    $\bullet$ Xáo trộn POE phủ đủ 4 đáp án A--D%
+  };
+
+  \draw[->,p5Blue,line width=1.1pt] (3.51,1.38) -- (4.05,1.38);
+
+  % Khối B: Bộ lọc Data Hygiene
+  \filldraw[fill=p5TealSoft,draw=p5Teal,line width=0.85pt,rounded corners=5pt]
+    (4.11,0.0) rectangle (7.56,2.75);
+  \fill[p5Teal,rounded corners=3pt] (4.29,2.18) rectangle (7.38,2.58);
+  \node[font=\sffamily\tiny\bfseries,text=white] at (5.835,2.38) {2. BỘ LỌC DATA HYGIENE};
+  \node[anchor=north west,text width=3.10cm,font=\sffamily\scriptsize,text=p5Slate] at (4.28,2.06) {%
+    $\bullet$ Slider: \texttt{change} / phím $400\text{ ms}$ (bỏ \texttt{input})\\
+    $\bullet$ Gom nét cọ \& la bàn trên \texttt{pointerup}\\
+    $\bullet$ Trừ \texttt{total\_hidden\_ms}%
+  };
+
+  \draw[->,p5Teal,line width=1.1pt] (7.62,1.38) -- (8.16,1.38);
+
+  % Khối C: Đóng gói Schema v1.5
+  \filldraw[fill=p5IndigoSoft,draw=p5Indigo,line width=0.85pt,rounded corners=5pt]
+    (8.22,0.0) rectangle (11.67,2.75);
+  \fill[p5Indigo,rounded corners=3pt] (8.40,2.18) rectangle (11.49,2.58);
+  \node[font=\sffamily\tiny\bfseries,text=white] at (9.945,2.38) {3. JSON SCHEMA v1.5};
+  \node[anchor=north west,text width=3.10cm,font=\sffamily\scriptsize,text=p5Slate] at (8.39,2.06) {%
+    $\bullet$ Chỉ số \texttt{votat\_ratio}\\
+    $\bullet$ Dừng phản tư $\ge 3\text{ s}$\\
+    $\bullet$ Cam kết POE trước chạy thử \& lưu nháp F5%
+  };
+
+  \draw[->,p5Indigo,line width=1.1pt] (11.73,1.38) -- (12.27,1.38);
+
+  % Khối D: Đồng bộ Drive & Dự phòng
+  \filldraw[fill=p5AmberSoft,draw=p5Amber,line width=0.85pt,rounded corners=5pt]
+    (12.33,0.0) rectangle (15.78,2.75);
+  \fill[p5Amber,rounded corners=3pt] (12.51,2.18) rectangle (15.60,2.58);
+  \node[font=\sffamily\tiny\bfseries,text=white] at (14.055,2.38) {4. LƯU TRỮ \& PHÂN TÍCH};
+  \node[anchor=north west,text width=3.10cm,font=\sffamily\scriptsize,text=p5Slate] at (12.50,2.06) {%
+    $\bullet$ POST \texttt{text/plain} $\to$ Google Drive GV\\
+    $\bullet$ Tự tải \texttt{.json} dự phòng khi quá $12\text{ s}$\\
+    $\bullet$ Đầu vào Python / R%
+  };
+\end{tikzpicture}
+\caption{Kiến trúc đường ống thu thập nhật ký tương tác ẩn danh (\texttt{research-logger.js} --- Schema v1.5): kết hợp bộ lọc chống nhiễu thao tác thời gian thực $60\text{ FPS}$ với cơ chế nộp tự động về Google Drive và sao lưu ngoại tuyến.}
+\label{fig:p5_logger_pipeline}
+\end{figure}
+
+\subsubsection{Hồ sơ POE điện tử, Băng ghi hình lớp học và Phỏng vấn lâm sàng}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Hồ sơ học tập POE điện tử và Sản phẩm Bản đồ nguy cơ:} Gồm $06$ Phiếu học tập cấu trúc theo chu trình POE thực hiện trực tiếp trên thiết bị điện tử --- trong đó cả $04$ mô phỏng (\texttt{Cooking}, \texttt{Drunk}, \texttt{Dust} và mô-đun chuyển giao \texttt{Fire}) đều tích hợp bộ $5$ câu dự đoán có \textbf{xáo trộn ngẫu nhiên đáp án phủ đủ 4 phương án A--D} bằng \texttt{crypto.getRandomValues}, lưu thứ tự hiển thị (\texttt{displayed\_\allowbreak options\_\allowbreak order}), ghi chú lập luận và cờ kiểm soát cam kết nhận thức trước thí nghiệm (\texttt{submitted\_\allowbreak before\_\allowbreak first\_\allowbreak sim\_\allowbreak run}) --- cùng sản phẩm tổng hợp Buổi 6 là \textbf{Báo cáo Bản đồ nguy cơ và Khuyến nghị cộng đồng}.
+  \item \textbf{Băng ghi hình thảo luận nhóm và điều phối lớp học:} Áp dụng quy trình chọn lọc sự kiện và phân tích video của Derry et al.\ (2010), ghi hình $2$--$3$ nhóm tiêu điểm xuyên suốt $6$ buổi và các phiên thảo luận toàn lớp nhằm phân tích cách học sinh thương lượng ý nghĩa khi gặp hiện tượng phản trực giác và cách giáo viên vận hành ba nhịp điều phối bất định (\emph{Khơi gợi -- Duy trì -- Thu hẹp}).
+  \item \textbf{Phỏng vấn lâm sàng kết hợp Nói thành lời (\emph{Clinical Interview \& Think-Aloud}):} Áp dụng phương pháp phỏng vấn lâm sàng (Ginsburg, 1997) kết hợp kỹ thuật nói thành lời (Ericsson \& Simon, 1993) trong $15$--$20$ phút sau Buổi 6 với $6$--$8$ học sinh được chọn phân tầng theo mức tiến bộ. Học sinh thao tác trực tiếp trên tình huống mới (tường chữ U ở \texttt{Drunk.html}, trạm Cát Lái ở \texttt{Dust.html} hoặc băng cản lửa ở \texttt{Fire.html}) và diễn giải thành lời cách đánh giá rủi ro.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Ma trận tam giác hóa ánh xạ năm công cụ thu thập dữ liệu vào bốn câu hỏi nghiên cứu (RQ1--RQ4).}
+\label{tab:p5_triangulation}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{} L{3.6cm} Y Y Y Y Y @{}}
+\toprule
+\textbf{Câu hỏi nghiên cứu} &
+\textbf{Test 4 tầng (VDUDT-4T)} &
+\textbf{Nhật ký thiết bị (VOTAT)} &
+\textbf{Hồ sơ POE \& Bản đồ} &
+\textbf{Video nhóm tiêu điểm} &
+\textbf{Phỏng vấn lâm sàng} \\
+\midrule
+\textbf{RQ1} (Thiết kế HLT \& Tính khả thi linh hoạt) &
+--- &
+$\checkmark$\par{\scriptsize(thời lượng, nghẽn)} &
+$\checkmark$\par{\scriptsize(mức hoàn thành)} &
+$\checkmark$\par{\scriptsize(nhịp dạy GV)} &
+$\checkmark$\par{\scriptsize(tải nhận thức)} \\
+\addlinespace[4pt]
+\textbf{RQ2} (Hiểu biết biến thiên \& bất định) &
+\textbf{$\checkmark$ Chủ đạo}\par{\scriptsize(SC/MSC, DP-test)} &
+$\checkmark$\par{\scriptsize(tái lặp $\sigma>0$)} &
+$\checkmark$\par{\scriptsize(lập luận POE)} &
+$\checkmark$\par{\scriptsize(xung đột NT)} &
+$\checkmark$\par{\scriptsize(chuyển bản thể)} \\
+\addlinespace[4pt]
+\textbf{RQ3} (Mô hình hóa \& CT mô phỏng) &
+$\checkmark$\par{\scriptsize(đọc biểu đồ)} &
+\textbf{$\checkmark$ Chủ đạo}\par{\scriptsize(VOTAT, Pause)} &
+$\checkmark$\par{\scriptsize(bảng độ nhạy)} &
+$\checkmark$\par{\scriptsize(đa biểu diễn)} &
+$\checkmark$\par{\scriptsize(think-aloud)} \\
+\addlinespace[4pt]
+\textbf{RQ4} (Giao tiếp rủi ro \& Điều phối GV) &
+$\checkmark$\par{\scriptsize(câu hỏi ngưỡng)} &
+--- &
+\textbf{$\checkmark$ Chủ đạo}\par{\scriptsize(Bản đồ nguy cơ)} &
+\textbf{$\checkmark$ Chủ đạo}\par{\scriptsize(3 nhịp GV)} &
+$\checkmark$\par{\scriptsize(giới hạn 2D)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\subsection{Khung đánh giá năng lực STEM (Rubric 5 tiêu chí $\times$ 5 mức độ)}\label{subsec:5_5_rubric}
+
+Kế thừa khung $5$ tiêu chí tại Mục~3.3.4, Bảng~\ref{tab:p5_rubric_5x5} (trình bày trên trang ngang để bảo đảm độ thoáng chữ và khả năng đối chiếu song song giữa các mức độ) được chuẩn hóa cho môi trường \textbf{tương tác mô phỏng trên thiết bị điện tử (không yêu cầu lập trình)}, neo vào các khung năng lực quốc tế tương ứng và chỉ định rõ minh chứng hành vi để đảm bảo độ nhất quán khi chấm.
+
+\begin{mdframed}[linecolor=p5Teal,linewidth=0.95pt,backgroundcolor=p5TealSoft,
+  innertopmargin=8pt,innerbottommargin=8pt,innerleftmargin=10pt,innerrightmargin=10pt]
+{\sffamily\small\bfseries\color{p5Teal}Ghi chú sử dụng linh hoạt cho giáo viên phổ thông (Thông tư 22/2021/TT-BGDĐT)}\\[3pt]
+{\footnotesize Bảng Rubric được công bố công khai cho học sinh ngay đầu khóa học. Trong nghiên cứu thực nghiệm, điểm Rubric được chấm ẩn danh và tách bạch hoàn toàn khỏi điểm sổ học bạ. Khi giáo viên triển khai đại trà ở nhà trường, có thể sử dụng linh hoạt bảng Rubric này để nhận xét định tính (ở CLB STEM) hoặc quy đổi thành điểm \textbf{đánh giá thường xuyên} (ở Bài học STEM chính khóa, kết hợp điểm quá trình qua phiếu POE với điểm sản phẩm nhóm và tự đánh giá/đánh giá đồng đẳng).}
+\end{mdframed}
+
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{Khung đánh giá năng lực STEM tính toán gồm 5 tiêu chí $\times$ 5 mức độ dành cho môi trường tương tác mô phỏng trên thiết bị điện tử.}
+\label{tab:p5_rubric_5x5}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{} L{3.1cm} L{2.85cm} L{2.95cm} L{3.25cm} L{3.65cm} >{\raggedright\arraybackslash}X L{2.25cm} @{}}
+\toprule
+\textbf{Tiêu chí \& Khung tham chiếu} &
+\textbf{Mức 1} {\normalfont(Chưa hình thành)} &
+\textbf{Mức 2} {\normalfont(Bước đầu)} &
+\textbf{Mức 3} {\normalfont(Đạt yêu cầu)} &
+\textbf{Mức 4} {\normalfont(Thành thạo)} &
+\textbf{Mức 5} {\normalfont(Xuất sắc)} &
+\textbf{Minh chứng} \\
+\midrule
+
+\textbf{1. Hiểu về tính biến thiên}\par\vspace{2pt}
+{\color{darkgray}Reading \& Shaughnessy (2004); Wilensky \& Resnick (1999)} &
+Cho rằng mọi lần chạy cùng tham số phải giống hệt nhau; quy kết sai khác là lỗi phần mềm (M4). &
+Nhận ra quỹ đạo khác nhau nhưng giải thích cảm tính hoặc quy về yếu tố ngoài mô hình. &
+Giải thích được sự khác biệt giữa các lần thử bằng bản chất ngẫu nhiên của từng bước hoặc va chạm vi mô. &
+Liên kết rõ sự hỗn loạn ở tầng vi mô với quy luật ổn định dần của phân bố vĩ mô (histogram, $d_{\mathrm{RMS}}$, Luật số lớn khi tăng $M$). &
+Vận dụng chặt chẽ tín hiệu -- nhiễu, độ lệch chuẩn và sự hội tụ mẫu để biện luận giữa đường lý thuyết $P_{\mathrm{home}}(t)$ và mẫu Monte Carlo. &
+Test 4 tầng (M1--M4); Phiếu POE B1--B3; Log tái lặp; Phỏng vấn. \\
+\addlinespace[4pt]
+
+\textbf{2. Hiểu về sự bất định}\par\vspace{2pt}
+{\color{darkgray}Makar \& Rubin (2009); van der Bles et al.\ (2019)} &
+Coi kết quả mô phỏng là chính xác tuyệt đối $100\%$; không thấy rủi ro hay giới hạn mô hình. &
+Thừa nhận có sai số nhưng gộp chung mọi nguồn bất định thành nhận định mơ hồ. &
+Đánh giá được độ tin cậy cơ bản của dự báo và chỉ ra ít nhất một yếu tố thực tế mà mô hình bỏ qua. &
+Phân biệt rõ ba nguồn bất định: nội tại (nhiễu $\sigma$), tham số (gió, độ ẩm, $\PMdustVdw$) và mô hình (xấp xỉ 2D, khuếch tán số, chuẩn $24$ giờ). &
+Định lượng bất định trực tiếp (dải phân vị, xác suất vượt ngưỡng) kết hợp đánh giá phê phán bất định gián tiếp về mức tin cậy của chính mô hình. &
+Test 4 tầng (M5--M6); Phiếu B5--B6; Báo cáo nhóm; Phỏng vấn. \\
+\addlinespace[4pt]
+
+\textbf{3. Năng lực mô hình hóa}\par\vspace{2pt}
+{\color{darkgray}Blum \& Lei\ss{} (2007); Gouvea \& Passmore (2017)} &
+Không kết nối được hiện tượng thực tế với các biến số hay giả định của mô phỏng. &
+Liệt kê được các biến đầu vào rời rạc (gió, nguồn, vật cản) nhưng chưa nối được cơ chế tác động. &
+Ánh xạ bài toán thực tế thành cấu hình mô phỏng hợp lý (đặt nguồn, tòa nhà, trạm đo) và diễn giải đúng tham số. &
+Vận dụng mô phỏng như \emph{``Model for''}: chủ động kiểm định giả định (Neumann vs.\ Robin, $\Phi_{\mathrm{Euc}}$ vs.\ $\Phi_{\mathrm{Geo}}$, VIT vs.\ tái lơ lửng) và đối chiếu thực tiễn. &
+Thiết lập chuỗi thực nghiệm tối ưu, phân tích quan hệ phi tuyến/bão hòa ($C_{\mathrm{canyon}}(v_d)$ hoặc ngưỡng tắt lửa) và đề xuất mở rộng giả định mô hình có căn cứ. &
+Cấu hình kịch bản B3--B6; Phiếu độ nhạy; Báo cáo nhóm. \\
+\addlinespace[4pt]
+
+\textbf{4. Tư duy tính toán mô phỏng (CT-MS)}\par\vspace{2pt}
+{\color{darkgray}Weintrop et al.\ (2016)} &
+Thao tác thụ động (``bấm nút -- xem hình''), kéo đồng loạt nhiều thanh trượt không chủ đích. &
+Đọc được số liệu hiển thị nhưng lúng túng khi chọn biến cần cố định hay thay đổi để kiểm chứng giả thuyết. &
+Thực hiện đúng chiến lược kiểm soát từng biến (VOTAT) trên thiết bị điện tử và lập bảng số liệu hợp lệ. &
+Phân rã bài toán phức hợp thành các thí nghiệm nhân tố độc lập; khai thác khoảng dừng phản tư và đối chiếu đa biểu diễn (2D/3D, vector gió, histogram). &
+Làm chủ toàn diện kịch bản thử nghiệm tính toán; phát hiện ảnh hưởng của kích thước mẫu ($M=60$ vs.\ $1.000$), điều kiện biên và đề xuất kịch bản kiểm chứng mới. &
+Log Clickstream (VOTAT, Pause, chuyển lớp); Video nhóm; Phỏng vấn. \\
+\addlinespace[4pt]
+
+\textbf{5. Giao tiếp rủi ro}\par\vspace{2pt}
+{\color{darkgray}Spiegelhalter et al.\ (2011); Gigerenzer (2013)} &
+Đưa ra dự báo khẳng định tuyệt đối cảm tính (``chắc chắn an toàn'' hoặc ``chắc chắn ô nhiễm''). &
+Có cảnh báo rủi ro nhưng mô tả định tính chung chung, thiếu dẫn chứng biểu đồ hay số liệu mô phỏng. &
+Trình bày được bản đồ nguy cơ và đề xuất giải pháp ứng phó (tường cây xanh, dời trạm đo, băng cản lửa) có căn cứ cơ bản. &
+Kết hợp biểu đồ (heatmap, histogram, đồ thị chuỗi thời gian) với ngôn ngữ xác suất hoặc tần suất tự nhiên để truyền đạt rủi ro rõ ràng. &
+Thuyết trình và phản biện sắc bén: diễn giải xác suất vượt ngưỡng (đối chiếu QCVN 05:2023/BTNMT), phân biệt điểm nóng cục bộ với trung bình toàn miền và đề xuất phương án theo kịch bản. &
+Báo cáo Bản đồ nguy cơ \& Phiên phản biện nhóm B6. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+% =============================================================================
+\subsection{Chiến lược phân tích dữ liệu và kiểm soát độ tin cậy khoa học}\label{subsec:5_6_analysis}
+
+\subsubsection{Phân tích định lượng phù hợp với cỡ mẫu lớp học ($n = 20\text{--}40$)}
+Với quy mô mẫu nhỏ và thang đo thứ bậc/phân loại, nghiên cứu sử dụng tổ hợp bốn kỹ thuật thống kê phi tham số và đo lường chuyển đổi khái niệm chuẩn mực:
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{Kiểm định dấu hạng Wilcoxon (\emph{Wilcoxon Signed-Rank Test}) và kích thước hiệu ứng $r_{\mathrm{rb}}$:} So sánh cặp điểm Pre--Post và Post--Delayed trên tổng điểm Hiểu biết khoa học (SC) và từng tiêu chí Rubric. Kích thước hiệu ứng được báo cáo bằng hệ số tương quan nhị phân hạng bắt cặp $r_{\mathrm{rb}}$ (Kerby, 2014), diễn giải theo ngưỡng quy chuẩn giáo dục khoa học: nhỏ ($0{,}10\text{--}0{,}29$), trung bình ($0{,}30\text{--}0{,}49$) và lớn ($\ge 0{,}50$).
+  \item \textbf{Độ tăng chuẩn hóa Hake ($g$) kết hợp Độ thay đổi chuẩn hóa Marx--Cummings ($c_i$):} Đánh giá mức tiến bộ cấp tập thể có kiểm soát điểm nền qua công thức của Hake (1998), đồng thời tính song song độ thay đổi chuẩn hóa cấp cá nhân $c_i \in [-1,\ +1]$ theo Marx \& Cummings (2007) --- dùng mẫu số $\mathrm{Pre}_i$ khi $\mathrm{Post}_i < \mathrm{Pre}_i$ và loại bỏ trường hợp trần/sàn cực trị --- nhằm khắc phục tính bất đối xứng của $g$ ở mức cá thể:
+  \begin{equation}
+  g = \frac{\overline{\mathrm{Post}} - \overline{\mathrm{Pre}}}{100\% - \overline{\mathrm{Pre}}},
+  \qquad
+  c_i =
+  \begin{cases}
+    \dfrac{\mathrm{Post}_i - \mathrm{Pre}_i}{100\% - \mathrm{Pre}_i}, & \text{khi } \mathrm{Post}_i > \mathrm{Pre}_i,\\[8pt]
+    0, & \text{khi } \mathrm{Post}_i = \mathrm{Pre}_i \notin \{0\%,\ 100\%\},\\[4pt]
+    \dfrac{\mathrm{Post}_i - \mathrm{Pre}_i}{\mathrm{Pre}_i}, & \text{khi } \mathrm{Post}_i < \mathrm{Pre}_i.
+  \end{cases}
+  \label{eq:p5_hake_marx}
+  \end{equation}
+  \item \textbf{Kiểm định McNemar chính xác (\emph{Exact McNemar Test}):} Thực hiện trên bảng $2\times 2$ bắt cặp cho từng ngộ nhận M1--M6 (chuyển dịch giữa trạng thái \emph{Ngộ nhận bền vững MSC} và \emph{Hiểu biết khoa học SC}) để chỉ rõ ngộ nhận nào được phá vỡ hiệu quả và ngộ nhận nào còn kháng cự.
+  \item \textbf{Tương quan hạng Spearman ($\rho$):} Kiểm chứng mối liên hệ giữa các chỉ báo hành vi từ nhật ký thiết bị điện tử (tỷ lệ VOTAT, tần suất khoảng dừng phản tư, số lần đối chiếu Monte Carlo) với độ thay đổi chuẩn hóa $c_i$ và điểm Rubric, trực tiếp kiểm định \emph{Giả thuyết lý thuyết} của Conjecture Map.
+\end{enumerate}
+
+\subsubsection{Phân tích định tính, phân tích hồi cứu và tiêu chuẩn độ tin cậy}
+Dữ liệu định tính (giải thích lý do POE, báo cáo Bản đồ nguy cơ, bản gỡ băng thảo luận và phỏng vấn lâm sàng) được mã hóa hai chu kỳ (Miles, Huberman \& Salda\~na, 2020), kết hợp mã hóa diễn dịch (theo các nút Conjecture Map, M1--M6, thực hành CT-MS và $3$ nhịp điều phối bất định) với mã hóa quy nạp để phát hiện các chiến lược lập luận nảy sinh mới. Song song, \textbf{Phân tích hồi cứu (\emph{Retrospective Analysis} --- Cobb et al., 2003; Gravemeijer, 2004)} đối chiếu quỹ đạo tư duy dự kiến trong HLT với diễn biến thực tế từng buổi để lập cơ sở tường minh cho vòng hiệu chỉnh giữa Pilot 1 và Vòng Chính thức 2.
+
+\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\begin{mdframed}[linecolor=p5Blue,linewidth=0.9pt,backgroundcolor=p5BlueSoft,
+  innertopmargin=8pt,innerbottommargin=8pt,innerleftmargin=9pt,innerrightmargin=9pt]
+{\sffamily\footnotesize\bfseries\color{p5Navy}ĐỘ TIN CẬY NHÁNH ĐỊNH LƯỢNG}\\[3pt]
+{\small\bfseries Chuẩn kiểm định VDUDT-4T \& Chấm chéo Rubric}\\[3pt]
+{\footnotesize Độ tin cậy nội tại tính bằng KR-20 / Cronbach's $\alpha$ (mục tiêu $\ge 0{,}70$), kiểm soát tỷ lệ trung bình FP và FN dưới $10\%$. Độ đồng thuận liên giám khảo trên $25\%$--$30\%$ mẫu chấm độc lập đo bằng \textbf{Weighted Kappa bậc hai ($\kappa_w \ge 0{,}75$)} kèm tỷ lệ đồng thuận trực tiếp và phân bố tần suất điểm nhằm tránh nghịch lý tỷ lệ phổ biến.}
+\end{mdframed}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{mdframed}[linecolor=p5Teal,linewidth=0.9pt,backgroundcolor=p5TealSoft,
+  innertopmargin=8pt,innerbottommargin=8pt,innerleftmargin=9pt,innerrightmargin=9pt]
+{\sffamily\footnotesize\bfseries\color{p5Teal}ĐỘ TIN CẬY NHÁNH ĐỊNH TÍNH}\\[3pt]
+{\small\bfseries Bốn chuẩn tin cậy Lincoln \& Guba (1985)}\\[3pt]
+{\footnotesize \textbf{Tính khả tín} (tam giác hóa $5$ nguồn dữ liệu \& phản biện đồng nghiệp), \textbf{Tính có thể chuyển giao} (mô tả dày bối cảnh trường học và năng lực nền), \textbf{Tính ổn định} và \textbf{Tính có thể xác nhận} (lưu trữ \emph{nhật ký kiểm toán thiết kế --- audit trail} cho mọi chỉnh sửa học liệu và phần mềm qua hai vòng DBR).}
+\end{mdframed}
+\end{minipage}
+\par\vspace{6pt}
+
+\newpage
+% =============================================================================
+% PHẦN 6: ĐÓNG GÓP, QUẢN TRỊ RỦI RO VÀ LỘ TRÌNH THỰC HIỆN
+% =============================================================================
+\section{ĐÓNG GÓP, QUẢN TRỊ RỦI RO VÀ LỘ TRÌNH THỰC HIỆN}\label{sec:phan6_management}
+
+\subsection{Đóng góp mới của đề tài}\label{subsec:6_1_contributions}
+
+Tổng quan các nghiên cứu quốc tế về dạy học bước đi ngẫu nhiên, khuếch tán (Kutzner \& Pearson, 2017; Lebor\'an \& Rivadulla, 2023) và mô hình hóa phương trình vi phân (Spooner, 2024; Fulford, 2024; Rezaei \& Asghary, 2025) cho thấy dù đã có nhiều hoạt động mô phỏng rời rạc (chủ yếu ở bậc đại học), vẫn còn thiếu các nghiên cứu thiết kế và đánh giá thực nghiệm một quỹ đạo học tập STEM tính toán tích hợp dành cho học sinh THPT kết nối liền mạch từ ngẫu nhiên cấp độ hạt, khuếch tán vĩ mô đến dự báo rủi ro dựa trên bất định. Trên khoảng trống đó, đề tài xác lập ba tầng đóng góp mới có cơ sở khoa học rõ ràng:
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{Đóng góp về lý luận chuyển hóa sư phạm và giáo dục STEM tích hợp:} Xây dựng và kiểm chứng thực nghiệm một \textbf{Lý thuyết dạy học cục bộ (\emph{Local Instruction Theory})} kèm bộ nguyên tắc thiết kế cho việc sư phạm hóa cầu nối \emph{Bước đi ngẫu nhiên $\to$ Khuếch tán $\to$ Dự báo bất định} ở bậc THPT mà không đòi hỏi học sinh viết mã lập trình hay giải phương trình vi phân hình thức. Cách tiếp cận này trực tiếp nâng cao vai trò cốt lõi của Toán học và mô hình hóa dữ liệu trong giáo dục STEM tích hợp (English, 2016).
+  \item \textbf{Đóng góp về chuyển dịch nhận thức luận:} Định vị \textbf{sự bất định là một đối tượng khoa học trung tâm cần phân loại, định lượng và diễn giải} thay vì ``nhiễu cần loại bỏ'', qua đó kết nối ba mảng kiến thức vốn giảng dạy tách rời (Xác suất -- Thống kê, Vật lí nhiệt/Môi trường và Tư duy tính toán) thành năng lực đọc hiểu và giao tiếp rủi ro cho học sinh phổ thông.
+  \item \textbf{Đóng góp về bộ học liệu mở và công cụ ứng dụng linh hoạt tại Việt Nam:} Cung cấp trọn bộ học liệu mô-đun hóa, Sổ tay hướng dẫn sử dụng thích ứng linh hoạt với cả hai hình thức của Công văn 3089/BGDĐT-GDTrH (\emph{Hoạt động trải nghiệm/CLB STEM} và \emph{Bài học STEM chính khóa}) cùng hệ sinh thái web mô phỏng chạy trực tiếp trên trình duyệt điện tử (không cần cài đặt, vận hành được trên mạng LAN nội bộ), gắn chặt với địa bàn TP.HCM và quy chuẩn quốc gia \textbf{QCVN 05:2023/BTNMT} (ngưỡng \PMdustPmfine{} trung bình $24$ giờ $45\ \mu\mathrm{g}/\mathrm{Nm}^3$ áp dụng từ 01/01/2026).
+\end{enumerate}
+
+% =============================================================================
+\subsection{Quản trị rủi ro thực hiện}\label{subsec:6_2_risks}
+
+Từ kết quả kiểm toán trực tiếp mã nguồn phiên bản cập nhật \textbf{v1.5} của bốn mô phỏng chính thức (\texttt{Cooking.html} / \texttt{cooking.js}, \texttt{Drunk.html} / \texttt{drunk.js}, \texttt{Dust.html} / \texttt{dust.js}, \texttt{Fire.html} / \texttt{fire.js}) cùng mô-đun nhật ký dùng chung (\texttt{research-logger.js}, \texttt{logger-config.js}) và cổng \texttt{portal.js}, Hình~\ref{fig:p6_readiness_audit} phản ánh mức độ sẵn sàng hiện tại sau khi đã hoàn thiện xáo trộn đáp án POE trên $4/4$ ứng dụng, bổ sung phiếu dự đoán POE cho cháy rừng và tích hợp nhật ký JSON gửi tự động về Google Drive, đồng thời chỉ rõ các hạng mục hoàn thiện cuối trước Vòng Pilot 1.
+
+% --- HÌNH 6.1: MA TRẬN KIỂM TOÁN v1.5 (TIKZ) + BIỂU ĐỒ SO SÁNH ĐIỂM SẴN SÀNG (PGFPLOTS) ---
+\begin{figure}[htbp]
+\centering
+% Panel (a): Ma trận kiểm toán 4 mô phỏng x 6 tiêu chí
+{\sffamily\footnotesize\bfseries\color{primary}(a) Ma trận kiểm toán độ sẵn sàng sư phạm \& kỹ thuật của 4 mô phỏng chính thức (Gói mã nguồn v1.5)}\\[3pt]
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Chú giải màu
+  \fill[p5Emerald,rounded corners=1.8pt] (0.1,4.88) rectangle (0.42,5.16);
+  \node[anchor=west,font=\sffamily\scriptsize,text=p5Slate] at (0.48,5.02) {Đạt chuẩn (2đ)};
+
+  \fill[focalOrange!90!black,rounded corners=1.8pt] (3.2,4.88) rectangle (3.52,5.16);
+  \node[anchor=west,font=\sffamily\scriptsize,text=p5Slate] at (3.58,5.02) {Cần tinh chỉnh nhẹ (1đ)};
+
+  \fill[p5Rose,rounded corners=1.8pt] (7.2,4.88) rectangle (7.52,5.16);
+  \node[anchor=west,font=\sffamily\scriptsize,text=p5Slate] at (7.58,5.02) {Bổ sung trước Pilot (0đ)};
+
+  \fill[p5Border,rounded corners=1.8pt] (11.5,4.88) rectangle (11.82,5.16);
+  \node[anchor=west,font=\sffamily\scriptsize,text=p5Muted] at (11.88,5.02) {Không áp dụng (N/A)};
+
+  % Khung nền bảng
+  \filldraw[fill=white,draw=p5Border,line width=0.8pt,rounded corners=5pt]
+    (0.0,0.0) rectangle (15.8,4.70);
+  \fill[p5LightBg] (0.04,3.88) rectangle (15.76,4.66);
+  \draw[p5Border,line width=0.7pt] (0.0,3.88) -- (15.8,3.88);
+
+  % Tiêu đề cột: Cột tên 0..4.0; 6 cột tiêu chí tại tâm 4.85, 6.50, 8.15, 9.80, 11.45, 13.10; Điểm tại 14.80
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=p5Navy] at (0.22,4.27) {MÔ PHỎNG (4 APP)};
+  \node[font=\sffamily\tiny\bfseries,text=p5Slate,align=center] at (4.85,4.27) {Giàn giáo ẩn\\\& Không code};
+  \node[font=\sffamily\tiny\bfseries,text=p5Slate,align=center] at (6.50,4.27) {Phiếu dự đoán\\POE tích hợp};
+  \node[font=\sffamily\tiny\bfseries,text=p5Slate,align=center] at (8.15,4.27) {Xáo trộn POE\\(A--D đều)};
+  \node[font=\sffamily\tiny\bfseries,text=p5Slate,align=center] at (9.80,4.27) {Tổ hợp\\Monte Carlo};
+  \node[font=\sffamily\tiny\bfseries,text=p5Slate,align=center] at (11.45,4.27) {Log VOTAT\\$\to$ Drive};
+  \node[font=\sffamily\tiny\bfseries,text=p5Slate,align=center] at (13.10,4.27) {Chế độ nhẹ\\\& Dự phòng};
+  \node[font=\sffamily\tiny\bfseries,text=p5Navy,align=center] at (14.80,4.27) {SẴN SÀNG\\(v1.5)};
+
+  % Tô nổi dòng bối cảnh lõi Dust.html (y: 0.98..1.94)
+  \fill[p5TealSoft] (0.04,0.98) rectangle (15.76,1.94);
+
+  % Đường kẻ ngang giữa 4 dòng
+  \foreach \yL in {2.91, 1.94, 0.97} {
+    \draw[p5Border!70,line width=0.45pt] (0.10,\yL) -- (15.70,\yL);
+  }
+
+  % Hàm vẽ ô trạng thái (rộng 1.36cm, cao 0.54cm)
+  % Dòng 1: Cooking.html (yC = 3.39)
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=primary] at (0.22,3.52) {1. Cooking.html};
+  \node[anchor=west,font=\sffamily\tiny,text=p5Muted] at (0.22,3.20) {Buổi 1 $\cdot$ Nhiệt học 3D};
+  \foreach \xC/\bg/\fg/\txt in {
+    4.85/p5Emerald/white/{Đạt},
+    6.50/p5Emerald/white/{5 câu},
+    8.15/p5Emerald/white/{A--D $\checkmark$},
+    9.80/p5Border!70/p5Slate/{N/A},
+    11.45/p5Emerald/white/{Drive $\checkmark$},
+    13.10/focalOrange!90!black/white/{WebGL}%
+  } {
+    \fill[\bg,rounded corners=3pt] (\xC-0.66,3.12) rectangle (\xC+0.66,3.66);
+    \node[font=\sffamily\tiny\bfseries,text=\fg] at (\xC,3.39) {\txt};
+  }
+  \node[font=\sffamily\footnotesize\bfseries,text=p5Emerald] at (14.80,3.39) {90\%};
+
+  % Dòng 2: Drunk.html (yC = 2.42)
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=primary] at (0.22,2.55) {2. Drunk.html};
+  \node[anchor=west,font=\sffamily\tiny,text=p5Muted] at (0.22,2.23) {Buổi 1--3 $\cdot$ RW \& Markov};
+  \foreach \xC/\bg/\fg/\txt in {
+    4.85/p5Emerald/white/{Đạt},
+    6.50/p5Emerald/white/{5 câu},
+    8.15/p5Emerald/white/{A--D $\checkmark$},
+    9.80/p5Emerald/white/{1.000 hạt},
+    11.45/p5Emerald/white/{Drive $\checkmark$},
+    13.10/p5Emerald/white/{Nhẹ 2D}%
+  } {
+    \fill[\bg,rounded corners=3pt] (\xC-0.66,2.15) rectangle (\xC+0.66,2.69);
+    \node[font=\sffamily\tiny\bfseries,text=\fg] at (\xC,2.42) {\txt};
+  }
+  \node[font=\sffamily\footnotesize\bfseries,text=p5Teal] at (14.80,2.42) {100\%};
+
+  % Dòng 3: Dust.html - LÕI (yC = 1.46)
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=p5Teal] at (0.22,1.59) {3. Dust.html (LÕI)};
+  \node[anchor=west,font=\sffamily\tiny\bfseries,text=p5Teal] at (0.22,1.27) {Buổi 4--6 $\cdot$ PM2.5 TP.HCM};
+  \foreach \xC/\bg/\fg/\txt in {
+    4.85/p5Emerald/white/{Đạt},
+    6.50/p5Emerald/white/{5 câu},
+    8.15/p5Emerald/white/{A--D $\checkmark$},
+    9.80/p5Rose/white/{Đơn tuyến},
+    11.45/p5Emerald/white/{Drive $\checkmark$},
+    13.10/p5Emerald/white/{Offline OK}%
+  } {
+    \fill[\bg,rounded corners=3pt] (\xC-0.66,1.19) rectangle (\xC+0.66,1.73);
+    \node[font=\sffamily\tiny\bfseries,text=\fg] at (\xC,1.46) {\txt};
+  }
+  \node[font=\sffamily\footnotesize\bfseries,text=p5Teal] at (14.80,1.46) {83\%};
+
+  % Dòng 4: Fire.html - CHUYỂN GIAO (yC = 0.49)
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=p5Rose] at (0.22,0.62) {4. Fire.html (MỞ RỘNG)};
+  \node[anchor=west,font=\sffamily\tiny,text=p5Muted] at (0.22,0.30) {Buổi 6 / KHKT $\cdot$ Cháy rừng};
+  \foreach \xC/\bg/\fg/\txt in {
+    4.85/p5Emerald/white/{Đạt},
+    6.50/p5Emerald/white/{5 câu $\checkmark$},
+    8.15/p5Emerald/white/{A--D $\checkmark$},
+    9.80/focalOrange!90!black/white/{Đếm tàn},
+    11.45/p5Emerald/white/{Drive $\checkmark$},
+    13.10/p5Emerald/white/{Chỉ 2D}%
+  } {
+    \fill[\bg,rounded corners=3pt] (\xC-0.66,0.22) rectangle (\xC+0.66,0.76);
+    \node[font=\sffamily\tiny\bfseries,text=\fg] at (\xC,0.49) {\txt};
+  }
+  \node[font=\sffamily\footnotesize\bfseries,text=p5Emerald] at (14.80,0.49) {92\%};
+\end{tikzpicture}
+
+\vspace{6pt}
+% Panel (b): Biểu đồ cột PGFPlots so sánh mức sẵn sàng trước và sau gói nâng cấp v1.5
+{\sffamily\footnotesize\bfseries\color{primary}(b) Bước nhảy điểm sẵn sàng trước và sau gói nâng cấp kỹ thuật -- sư phạm v1.5}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=4pt,
+  bar width=13pt,
+  width=14.6cm,
+  height=4.3cm,
+  ymin=0, ymax=118,
+  ytick={0,25,50,75,100},
+  ylabel={Điểm sẵn sàng (\%)},
+  ylabel style={font=\sffamily\scriptsize,text=primary},
+  symbolic x coords={Cooking,Drunk,Dust (Lõi),Fire (Mở rộng)},
+  xtick=data,
+  xticklabel style={font=\sffamily\scriptsize\bfseries,text=p5Slate},
+  yticklabel style={font=\sffamily\scriptsize,text=darkgray},
+  enlarge x limits=0.18,
+  ymajorgrids=true,
+  grid style={p5Border!60,line width=0.35pt},
+  axis lines*=left,
+  axis line style={darkgray,line width=0.5pt},
+  nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+  every node near coord/.append style={font=\sffamily\tiny\bfseries,yshift=1pt},
+  legend style={
+    at={(0.5,1.03)},anchor=south,legend columns=2,
+    draw=none,fill=none,font=\sffamily\scriptsize,
+    /tikz/every even column/.append style={column sep=14pt}
+  }
+]
+  \addplot[fill=p5Border!85,draw=p5Muted,text=p5Slate]
+    coordinates {(Cooking,50) (Drunk,67) (Dust (Lõi),50) (Fire (Mở rộng),42)};
+  \addplot[fill=p5Teal!85,draw=p5Teal!95!black,text=p5Teal!90!black]
+    coordinates {(Cooking,90) (Drunk,100) (Dust (Lõi),83) (Fire (Mở rộng),92)};
+  \legend{Trước gói nâng cấp (v1.0),Sau gói cập nhật hiện hành (v1.5)}
+\end{axis}
+\end{tikzpicture}
+\caption{Kết quả kiểm toán bốn mô phỏng chính thức sau bản cập nhật \textbf{v1.5}: (a) trạng thái chi tiết trên $6$ tiêu chí sư phạm -- kỹ thuật; (b) tổng điểm sẵn sàng tăng từ $42\%$--$67\%$ lên \textbf{$83\%$--$100\%$}. Các hạng mục lõi (xáo trộn đáp án POE A--D trên $4/4$ ứng dụng, bộ $5$ câu POE cho \texttt{Fire.html} và nhật ký JSON VOTAT nộp tự động Google Drive) đều đã hoàn tất.}
+\label{fig:p6_readiness_audit}
+\end{figure}
+
+Bảng~\ref{tab:p6_risk_matrix} hệ thống hóa bảy rủi ro trọng yếu (R1--R7), dấu hiệu nhận diện sớm từ dữ liệu lớp học/nhật ký điện tử và phương án kiểm soát tương ứng.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{} L{2.95cm} L{4.05cm} >{\centering\arraybackslash}p{2.05cm} L{6.00cm} @{}}
+\caption{Bảng quản trị bảy rủi ro trọng yếu (R1--R7) và phương án phòng ngừa trong quá trình thực hiện đề tài.}\label{tab:p6_risk_matrix}\\
+\toprule
+\textbf{Rủi ro tiềm ẩn} & \textbf{Dấu hiệu nhận diện sớm} & \textbf{Mức ảnh hưởng} & \textbf{Biện pháp kiểm soát và phương án xử lý} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\footnotesize\emph{(Tiếp theo Bảng~\ref{tab:p6_risk_matrix})}}\\
+\toprule
+\textbf{Rủi ro tiềm ẩn} & \textbf{Dấu hiệu nhận diện sớm} & \textbf{Mức ảnh hưởng} & \textbf{Biện pháp kiểm soát và phương án xử lý} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\footnotesize\emph{(Xem tiếp ở trang sau)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{R1. Quá tải nhận thức và nặng toán hình thức} &
+Học sinh lúng túng trước thuật ngữ mô hình, bỏ trống phần giải thích lý do trong phiếu POE hoặc mất tập trung khi chuyển nhiều bối cảnh. &
+\badgeHigh &
+Chuyển toàn bộ chứng minh It\^o, Fokker--Planck và kiểm chuẩn thuật toán SOR vào phụ lục dành cho giáo viên/nghiên cứu viên; cố định \textbf{1 bối cảnh lõi} (\PMdustPmfine{} nối từ Brown và Random Walk) trong $6$ buổi và tách \texttt{Fire.html} thành mô-đun chuyển giao/nâng cao; giữ nguyên cơ chế ẩn tham số kỹ thuật trong \texttt{<details>}. \\
+\addlinespace[4pt]
+
+\textbf{R2. Thiên lệch công cụ đo và khoảng trống chức năng phần mềm} &
+Đã khắc phục phần lõi ở \textbf{v1.5} (xáo trộn đáp án POE $4/4$ bằng \texttt{crypto.\allowbreak getRandomValues}, thêm phiếu POE $5$ câu cho \texttt{Fire.html}, tích hợp \texttt{research-logger.js} xuất JSON nộp Google Drive). Điểm còn lại: \texttt{dust.js} mới chạy đơn tuyến (chưa có nút chạy nhanh tổ hợp Monte Carlo), \texttt{portal.js} còn danh mục $6$ bài (kèm \texttt{Oil}/\texttt{Weather}), và ô ghi chú POE ở \texttt{cooking.js} / \texttt{drunk.js} cần thoát ký tự ngoặc kép. &
+\badgeMed\par\vspace{2pt}{\scriptsize(giảm từ Rất cao)} &
+Kiểm thử thực tế luồng nộp Google Drive trên thiết bị học sinh; hoàn tất nốt phần tinh chỉnh nhỏ trước Vòng Pilot 1: (i) bổ sung chế độ chạy nhanh tổ hợp Monte Carlo tại trạm đo cho \texttt{dust.js} (và đếm xác suất vượt băng nhiều lượt cho \texttt{fire.js}); (ii) dọn gọn danh mục trên \texttt{portal.js} về đúng $4$ mô phỏng chính thức; (iii) thoát ký tự ngoặc kép (\texttt{\&quot;}) cho ô ghi chú POE ở \texttt{cooking.js} / \texttt{drunk.js}. \\
+\addlinespace[4pt]
+
+\textbf{R3. Thao tác bấm nút thụ động trên thiết bị điện tử} &
+Nhật ký \texttt{research-logger.js} ghi nhận học sinh chạy mô phỏng trước khi nộp phiếu POE (\texttt{submitted\_\allowbreak before\_\allowbreak first\_\allowbreak sim\_\allowbreak run: false}), tỷ lệ \texttt{votat\_ratio} thấp hoặc thiếu khoảng dừng phản tư \texttt{strategic\_\allowbreak pauses\_\allowbreak ge\_3s}. &
+\badgeMedHigh &
+Yêu cầu hoàn thành bước \textbf{Dự đoán kèm lý do} trên phiếu POE điện tử (đã xáo trộn đáp án A--D tránh chọn theo thói quen) trước khi mở mô phỏng; thiết kế bảng đo có cấu trúc ($3$ mốc $\PMdustVdw$, so sánh $M=60$ với $1.000$); khai thác nhật ký JSON nộp về Google Drive ở Vòng Pilot 1 để tinh chỉnh câu hỏi dẫn dắt. \\
+\addlinespace[4pt]
+
+\textbf{R4. Đánh đồng biến thiên ngẫu nhiên với lỗi mô hình} &
+Học sinh kết luận mô phỏng ``bị lỗi'' khi hai lần chạy cùng thông số cho đường đồ thị hay nồng độ khác nhau (ngộ nhận M4). &
+\badgeMedHigh &
+Bố trí hoạt động đối chiếu tường minh ở Buổi 1--3: chạy lặp cùng tham số ở $N=1$, $M=60$ và $M=1.000$ trên \texttt{Drunk.html} để quan sát sự ổn định vĩ mô nổi trội, rồi đối chiếu $\sigma = 0$ với $\sigma > 0$ trên \texttt{Dust.html}. \\
+\addlinespace[4pt]
+
+\textbf{R5. Giáo viên áp dụng vội vàng triệt tiêu bất định sản sinh} &
+Giáo viên giải thích trước hoặc chốt đáp án đúng ngay khi học sinh tranh cãi, làm gián đoạn quá trình tự khám phá. &
+\badgeTbCao &
+Biên soạn \textbf{Sổ tay hướng dẫn sử dụng \& Điều phối bất định} đi kèm kịch bản gợi mở theo $3$ nhịp (\emph{Khơi gợi -- Duy trì -- Thu hẹp}) và bảng dự đoán các tình huống ngộ nhận thường gặp của học sinh để giáo viên áp dụng linh hoạt. \\
+\addlinespace[4pt]
+
+\textbf{R6. Hạn chế hạ tầng thiết bị điện tử và kết nối mạng} &
+Máy tính/máy tính bảng cấu hình yếu bị giật khi dựng hình 3D WebGL (\texttt{Cooking}, \texttt{Fire}); mất Internet làm bản đồ nền Leaflet (\texttt{Dust}) không tải được hoặc gián đoạn gửi nhật ký JSON lên Google Drive. &
+\badgeMed &
+Sử dụng chế độ 2D nhẹ (\texttt{Fire.html} có sẵn chế độ \emph{Chỉ 2D}, \texttt{Dust.html} có lớp vẽ sông Sài Gòn/địa danh độc lập khi ngoại tuyến); \texttt{research-logger.js} tự lưu nháp \texttt{localStorage} chống F5, tự thử lại $2$ lần khi gửi Drive và \textbf{tự động tải tệp \texttt{.json} dự phòng} về máy nếu lỗi mạng hoặc quá $12$ giây; hỗ trợ chạy cục bộ qua mạng LAN (\texttt{server.py}). \\
+\addlinespace[4pt]
+
+\textbf{R7. Cỡ mẫu nhỏ và nhiễu lịch trình đo lưu giữ (DP-test)} &
+Cỡ mẫu $n = 20\text{--}40$ hạn chế suy rộng thống kê; mốc đo nhắc lại sau $4$ tuần có nguy cơ rơi vào kỳ thi học kỳ hoặc nghỉ hè gây hao hụt mẫu. &
+\badgeMed &
+Dùng thống kê phi tham số kèm kích thước hiệu ứng ($r_{\mathrm{rb}}$, $g$, $c_i$) kết hợp tam giác hóa $5$ nguồn bằng chứng quá trình và tránh suy rộng quá phạm vi mẫu; chủ động lên lịch Vòng 2 đầu/giữa học kỳ và chuẩn bị phương án làm \textbf{Delayed Post-test} trực tuyến có giám sát để giữ tỷ lệ hoàn thành cao. \\
+\end{longtable}
+}
+
+% =============================================================================
+\subsection{Hệ thống sản phẩm dự kiến và chuẩn chất lượng đầu ra}\label{subsec:6_3_deliverables}
+
+Sản phẩm đầu ra của đề tài được tổ chức thành \textbf{năm nhóm đồng bộ} (Bảng~\ref{tab:p6_deliverables}), nhấn mạnh tính sẵn sàng chuyển giao cho nhà giáo dục và giáo viên THPT.
+
+\begin{table}[htbp]
+\centering
+\caption{Năm nhóm sản phẩm dự kiến của đề tài và tiêu chí nghiệm thu chất lượng.}
+\label{tab:p6_deliverables}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{} c L{3.6cm} >{\raggedright\arraybackslash}X L{4.1cm} @{}}
+\toprule
+\textbf{STT} & \textbf{Nhóm sản phẩm dự kiến} & \textbf{Quy cách chi tiết \& Thành phần cấu thành} & \textbf{Tiêu chí nghiệm thu chất lượng} \\
+\midrule
+\textbf{1} &
+\textbf{Bộ học liệu STEM \& Sổ tay hướng dẫn sử dụng linh hoạt (v2.0)} &
+$06$ giáo án chi tiết ($90$ phút/buổi), $06$ phiếu học tập POE điện tử, $01$ mô-đun chuyển giao nâng cao (\texttt{Fire.html}), và \textbf{Sổ tay hướng dẫn sử dụng cho giáo viên} thiết kế song song hai kịch bản triển khai (CLB STEM / Chuyên đề liên môn và Bài học STEM chính khóa theo Công văn 3089) kèm kịch bản điều phối bất định. &
+Đạt đồng thuận chuyên gia về tính phù hợp GDPT 2018 và được kiểm chứng tính khả thi thực tiễn qua Vòng Pilot 1. \\
+\addlinespace[3pt]
+\textbf{2} &
+\textbf{Hệ sinh thái ứng dụng Web mô phỏng tương tác (v2.0)} &
+Cổng web mở (\texttt{index.html}, \texttt{portal.js}) tích hợp đồng bộ $04$ mô phỏng chuẩn hóa (\texttt{Cooking}, \texttt{Drunk}, \texttt{Dust}, \texttt{Fire}), tối ưu thao tác trên máy tính và máy tính bảng (không cần lập trình, hỗ trợ GitHub Pages và chạy LAN qua \texttt{server.py}), đã hoàn tất xáo trộn đáp án POE $4/4$, phiếu POE $5$ câu cho \texttt{Fire.html}, mô-đun nhật ký VOTAT Schema v1.5 (\texttt{research-logger.js}) nộp thẳng về Google Drive kèm tải \texttt{.json} dự phòng, và hoàn thiện bổ sung Monte Carlo cho \texttt{Dust}/\texttt{Fire}. &
+Chạy mượt $\ge 30\text{ FPS}$ trên thiết bị phổ thông; bảo đảm ổn định CFL và ghi nhận đầy đủ $100\%$ sự kiện tương tác. \\
+\addlinespace[3pt]
+\textbf{3} &
+\textbf{Bộ công cụ chẩn đoán và Đánh giá năng lực} &
+Bài kiểm tra chẩn đoán 4 tầng VDUDT-4T (bộ Pre/Post và biến thể đồng đẳng cho Delayed Post-test kèm bảng quyết định SC/LK/FP/FN/MSC), Rubric $5$ tiêu chí $\times$ $5$ mức độ tương thích Thông tư 22/2021/TT-BGDĐT và kịch bản phỏng vấn lâm sàng. &
+Độ tin cậy nội tại KR-20 / $\alpha \ge 0{,}70$; tỷ lệ FP và FN $< 10\%$; độ đồng thuận chấm Rubric liên giám khảo $\kappa_w \ge 0{,}75$. \\
+\addlinespace[3pt]
+\textbf{4} &
+\textbf{Nguyên tắc thiết kế \& Lý thuyết dạy học cục bộ} &
+Bản đồ giả thuyết (\emph{Conjecture Map}) sau kiểm chứng thực nghiệm và bộ $5$--$7$ Nguyên tắc thiết kế theo logic \emph{CIMO (Context -- Intervention -- Mechanism -- Outcome)} cho dạy học STEM dựa trên mô phỏng ngẫu nhiên. &
+Chứng minh được chuỗi liên kết thực nghiệm giữa thiết kế học liệu, hành vi tương tác (VOTAT/POE) và tiến bộ năng lực học sinh. \\
+\addlinespace[3pt]
+\textbf{5} &
+\textbf{Báo cáo thực nghiệm sư phạm \& Bài báo khoa học} &
+Toàn văn báo cáo tổng kết đề tài/seminar, bộ dữ liệu thực nghiệm ẩn danh và $01$--$02$ bản thảo bài báo khoa học gửi tạp chí chuyên ngành giáo dục hoặc hội thảo giáo dục STEM/Toán học. &
+Tuân thủ chuẩn báo cáo nghiên cứu phương pháp hỗn hợp và quy tắc đạo đức BERA (2024). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\subsection{Lộ trình thực hiện 8 tháng và bốn cổng kiểm soát chất lượng}\label{subsec:6_4_roadmap}
+
+Kế hoạch thực hiện kéo dài \textbf{8 tháng} (phân chia hài hòa giữa $4$ tháng thiết kế -- chuẩn bị học liệu và $4$ tháng thực nghiệm hai vòng DBR -- hoàn thiện công bố), gắn với \textbf{bốn Cổng kiểm soát chất lượng (\emph{Quality Gates} QG1--QG4)} như minh họa trên biểu đồ Gantt Hình~\ref{fig:p6_gantt_roadmap} và chi tiết hóa tại Bảng~\ref{tab:p6_roadmap_phases}.
+
+% --- HÌNH 6.2: BIỂU ĐỒ GANTT LỘ TRÌNH 8 THÁNG & 4 CỔNG QG1-QG4 ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Bố cục trục ngang: Cột tác vụ x: 0..5.65; Lưới 8 tháng x: 5.80..15.80 (1.25cm / tháng)
+  % Nền hai giai đoạn
+  \fill[p5BlueSoft!65] (5.80,1.25) rectangle (10.80,7.25);
+  \fill[p5TealSoft!75] (10.80,1.25) rectangle (15.80,7.25);
+
+  % Nhãn Giai đoạn trên cùng
+  \fill[p5Navy,rounded corners=3pt] (5.84,7.40) rectangle (10.76,7.90);
+  \node[font=\sffamily\fontsize{6.0}{7.4}\selectfont\bfseries,text=white] at (8.30,7.65)
+    {GĐ I: THIẾT KẾ \& THẨM ĐỊNH (T1--T4)};
+
+  \fill[p5Teal,rounded corners=3pt] (10.84,7.40) rectangle (15.76,7.90);
+  \node[font=\sffamily\fontsize{6.0}{7.4}\selectfont\bfseries,text=white] at (13.30,7.65)
+    {GĐ II: THỰC NGHIỆM \& CÔNG BỐ (T5--T8)};
+
+  % Tiêu đề tháng T1..T8 & lưới dọc
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=p5Navy] at (0.10,7.00) {HẠNG MỤC CÔNG VIỆC CHÍNH};
+  \foreach \m in {1,...,8} {
+    \pgfmathsetmacro{\xL}{5.80 + (\m-1)*1.25}
+    \pgfmathsetmacro{\xC}{\xL + 0.625}
+    \node[font=\sffamily\scriptsize\bfseries,text=p5Slate] at (\xC,7.00) {T\m};
+    \draw[p5Border,densely dashed,line width=0.45pt] (\xL,1.25) -- (\xL,6.78);
+  }
+  \draw[p5Slate!65,line width=0.9pt] (10.80,1.25) -- (10.80,7.25);
+  \draw[p5Border,line width=0.6pt] (15.80,1.25) -- (15.80,6.78);
+  \draw[p5Slate!65,line width=0.8pt] (0.0,6.78) -- (15.80,6.78);
+
+  % 8 dòng công việc (khoảng cách dòng 0.68cm: y = 6.32, 5.64, 4.96, 4.28, 3.60, 2.92, 2.24, 1.56)
+  % Công thức tọa độ x theo tháng t (0..8): x = 5.80 + t * 1.25
+  \foreach \yR/\task/\tStart/\tEnd/\barCol/\barTxt in {
+    6.32/{1. Lý luận, Conjecture Map \& HLT}/0.0/2.0/p5Navy/{T1--T2},
+    5.64/{2. Giáo án, Phiếu POE, Sổ tay 2 hướng}/0.5/3.0/p5Blue/{T1,5--T3},
+    4.96/{3. Gói kỹ thuật v1.5 (POE/Log $\checkmark$ + MC)}/1.0/3.5/focalCyan!80!black/{T2--T3,5},
+    4.28/{4. Thẩm định chuyên gia \& Lab HS}/2.5/4.5/p5Indigo/{T3,5--T4,5},
+    3.60/{5. Vòng Pilot 1 (15--20 HS) \& Hồi cứu}/3.5/6.0/p5Teal/{Pilot 1 $\to$ v2.0},
+    2.92/{6. Vòng Chính thức 2 (25--40 HS) + PV}/5.1/7.0/p5Emerald/{Chính thức 2},
+    2.24/{7. Đo lưu giữ Delayed Post-test (+4 tuần)}/6.6/7.4/p5Amber/{DP},
+    1.56/{8. Xử lý thống kê, Báo cáo \& Bài báo}/6.4/8.0/p5Rose/{T7,5--T8}%
+  } {
+    \draw[p5Border!45,line width=0.35pt] (0.0,\yR-0.34) -- (15.80,\yR-0.34);
+    \node[anchor=west,text width=5.55cm,font=\sffamily\scriptsize,text=p5Slate] at (0.08,\yR) {\task};
+    \pgfmathsetmacro{\xS}{5.80 + \tStart*1.25}
+    \pgfmathsetmacro{\xE}{5.80 + \tEnd*1.25}
+    \pgfmathsetmacro{\xM}{0.5*(\xS+\xE)}
+    \fill[\barCol,rounded corners=2.8pt] (\xS,\yR-0.20) rectangle (\xE,\yR+0.20);
+    \node[font=\sffamily\tiny\bfseries,text=white] at (\xM,\yR) {\barTxt};
+  }
+
+  % Đường trục 4 Cổng Kiểm soát Chất lượng (QG1..QG4) ở đáy
+  \draw[p5Slate!70,line width=1.1pt] (5.80,0.78) -- (15.80,0.78);
+  \node[anchor=west,font=\sffamily\scriptsize\bfseries,text=p5Navy] at (0.08,0.78)
+    {CỔNG CHẤT LƯỢNG (QUALITY GATES)};
+
+  % QG1 (Cuối T2 -> x = 8.30), QG2 (Cuối T4 -> x = 10.80), QG3 (Cuối T6 -> x = 13.30), QG4 (Cuối T8 -> x = 15.32)
+  \foreach \xQ/\xL/\colQ/\topLbl/\botLbl in {
+    8.30/8.30/p5Navy/QG1/{Chốt v1.0},
+    10.80/10.80/p5Indigo/QG2/{Sẵn sàng Pilot},
+    13.30/13.30/p5Teal/QG3/{Đóng băng v2.0},
+    15.55/15.30/p5Rose/QG4/{Nghiệm thu}%
+  } {
+    \draw[\colQ,densely dotted,line width=0.7pt] (\xQ,0.96) -- (\xQ,1.25);
+    \node[diamond,fill=\colQ,inner sep=2.2pt] at (\xQ,0.78) {};
+    \node[anchor=north,font=\sffamily\tiny\bfseries,text=\colQ,align=center] at (\xL,0.56)
+      {\topLbl\\[-1pt]\botLbl};
+  }
+\end{tikzpicture}
+\caption{Biểu đồ Gantt lộ trình $8$ tháng chia hai giai đoạn cân đối, gắn bốn Cổng kiểm soát chất lượng (QG1--QG4) nhằm chặn lỗi kỹ thuật trước khi đưa học liệu vào lớp học và bảo đảm đủ quỹ thời gian cho bài kiểm tra lưu giữ Delayed Post-test.}
+\label{fig:p6_gantt_roadmap}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Chi tiết bốn chặng triển khai trong 8 tháng và điều kiện qua bốn Cổng kiểm soát chất lượng (QG1--QG4).}
+\label{tab:p6_roadmap_phases}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{} L{3.1cm} >{\centering\arraybackslash}p{1.95cm} >{\raggedright\arraybackslash}X L{4.15cm} @{}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Thời gian} & \textbf{Nội dung triển khai trọng tâm} & \textbf{Cổng kiểm soát chất lượng (QG)} \\
+\midrule
+\textbf{Chặng 1: Phân tích, Thiết kế học liệu \& Hiệu chỉnh v1.5} &
+Tháng 1 -- 3 &
+Hoàn thiện khung lý luận, Conjecture Map v1.0, HLT $6$ buổi; biên soạn $06$ giáo án, phiếu POE điện tử, Sổ tay hướng dẫn linh hoạt $2$ hướng và bản thảo đề 4 tầng VDUDT-4T. Về gói kỹ thuật v1.5: \textbf{đã hoàn tất} xáo trộn đáp án POE trên $4/4$ mô phỏng, bổ sung bộ $5$ câu POE cho \texttt{Fire.html} và tích hợp mô-đun nhật ký VOTAT JSON nộp tự động Google Drive (\texttt{research-logger.js}, \texttt{logger-config.js}); hoàn thiện nốt chế độ tổ hợp Monte Carlo cho \texttt{Dust.html} và tinh gọn \texttt{portal.js} còn $4$ mô phỏng chính thức. &
+\textbf{QG1 (Cuối Tháng 2):} Phê duyệt Conjecture Map v1.0, cấu trúc $1$ bối cảnh lõi + $1$ mô-đun chuyển giao và bảng đặc tả kỹ thuật v1.5. \\
+\addlinespace[3pt]
+\textbf{Chặng 2: Thẩm định chuyên gia \& Tiền thử nghiệm} &
+Tháng 3,5 -- 4,5 &
+Gửi bộ đề VDUDT-4T, Rubric và bộ học liệu cho $3$--$5$ chuyên gia thẩm định nội dung; tổ chức phòng lab nhận thức (\emph{think-aloud}) với $4$--$6$ học sinh THPT trên thiết bị điện tử; hoàn tất hồ sơ đồng thuận đạo đức BERA (2024), kiểm thử thực tế luồng nộp nhật ký Google Drive/tải dự phòng và chạy thử hạ tầng mạng LAN. &
+\textbf{QG2 (Cuối Tháng 4):} Đề chẩn đoán đạt hiệu lực nội dung chuyên gia; hệ web v1.5 chạy ổn định ngoại tuyến qua mạng LAN; đủ $100\%$ phiếu đồng thuận đạo đức. \\
+\addlinespace[3pt]
+\textbf{Chặng 3: Vòng Pilot 1 \& Đóng băng phiên bản v2.0} &
+Tháng 4,5 -- 6 &
+Triển khai thử nghiệm trọn $6$ buổi trên $15$--$20$ học sinh ($2$ buổi/tuần trong $3$ tuần); thu thập đủ $5$ nguồn dữ liệu, hiệu chuẩn ngưỡng phân tích VOTAT/Pause và thực hiện \emph{Phân tích hồi cứu} để hiệu chỉnh dứt điểm phiếu POE, Sổ tay giáo viên và phần mềm sang phiên bản v2.0. &
+\textbf{QG3 (Cuối Tháng 6 --- Freeze):} Đóng băng hoàn toàn mã nguồn và học liệu v2.0 trước khi triển khai vòng chính thức. \\
+\addlinespace[3pt]
+\textbf{Chặng 4: Vòng Chính thức 2, DP-test \& Công bố} &
+Tháng 6 -- 8 &
+Thực nghiệm chính thức phiên bản v2.0 trên $25$--$40$ học sinh mới ($3$ tuần); thực hiện phỏng vấn lâm sàng $6$--$8$ học sinh; tổ chức bài đo lưu giữ \textbf{Delayed Post-test} sau $4$ tuần (bố trí linh hoạt trực tuyến có giám sát hoặc khớp lịch học kỳ); chấm chéo Rubric ($\kappa_w$), xử lý thống kê phi tham số + mã hóa định tính, viết báo cáo tổng kết và bài báo khoa học. &
+\textbf{QG4 (Cuối Tháng 8):} Đạt các ngưỡng tin cậy ($\alpha \ge 0{,}70$, FP/FN $< 10\%$, $\kappa_w \ge 0{,}75$) và nghiệm thu đủ $5$ nhóm sản phẩm đầu ra. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Đối chiếu liên kết nội bộ với các phần lý thuyết và mô hình trước của báo cáo}
+Để bảo đảm tính thống nhất xuyên suốt toàn văn báo cáo, Bảng~\ref{tab:p6_internal_trace} tổng hợp ánh xạ giữa các kịch bản thực nghiệm sư phạm ở Phần~5--6 với các định lý, mô hình toán học và kết quả kiểm chuẩn số đã trình bày tại Phần~1--4.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu các tham số và kịch bản thực nghiệm sư phạm (Phần 5--6) với các mục nền tảng trong báo cáo.}
+\label{tab:p6_internal_trace}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\linewidth}{@{} L{5.3cm} L{3.7cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Nội dung / Số liệu sử dụng ở Phần 5 \& Phần 6} & \textbf{Mục / Tham chiếu nội bộ} & \textbf{Vai trò kiểm chứng trong thiết kế nghiên cứu} \\
+\midrule
+Định hướng Công văn 3089/BGDĐT-GDTrH \& Chỉ thị 16/CT-TTg &
+Phần~1 (Mở đầu \& Bối cảnh) &
+Cơ sở pháp lý thiết kế Sổ tay triển khai linh hoạt theo $2$ hướng (CLB STEM \& Bài học chính khóa). \\
+\addlinespace[2pt]
+Định lý P\'olya trong 3D ($p_3 \approx 0{,}3405$) \& hội tụ Markov $Q^t$ &
+Phần~2 \& Mục~3.1 (Bảng~\ref{tab:rw311-cases}) &
+Cơ sở câu hỏi dự đoán POE và hoạt động đối chiếu $M=60$ vs.\ $1.000$ trên \texttt{Drunk.html} (Buổi 2--3). \\
+\addlinespace[2pt]
+Bụi mịn \PMdustPmfine{} hẻm phố Quận 1 ($200{,}12$ vs.\ trung bình $21{,}71$ \PMdustConcunit{}) \& QCVN 05:2023/BTNMT ($45\ \mu\mathrm{g}/\mathrm{Nm}^3$) &
+Mục~\ref{subsec:pm25_spde} (Bảng~\ref{tab:pm25_scenarios}, Hình~\ref{fig:pm25_canyon_transect}) &
+Tình huống xung đột nhận thức phá vỡ ngộ nhận trung bình không gian (M5) ở Buổi 5--6. \\
+\addlinespace[2pt]
+Đường bão hòa tường cây xanh Robin ($R^2 = 0{,}9994$) \& nhân tố VIT/tái lơ lửng &
+Mục~\ref{subsec:pm25_spde} \& Phần~\ref{sec:pm25_implementation} (Bảng~\ref{tab:pm25_robin}, Hình~\ref{fig:pm25_robin_sens}) &
+Nhiệm vụ thực hành kiểm soát từng biến (VOTAT) trọng tâm ở Buổi 5 trên \texttt{Dust.html}. \\
+\addlinespace[2pt]
+Cháy rừng KB3 (băng cản lửa $9\text{ m}$) và rẽ nhánh tắt lửa ($M_f = 26\%$) &
+Mục Cháy rừng (Bảng~\ref{tab:wf_scenarios}, Hình~\ref{fig:wf_plots}) &
+Hoạt động chuyển giao ngắn ở Buổi 6 và mô-đun dự án KHKT nâng cao trên \texttt{Fire.html}. \\
+\bottomrule
+\end{tabularx}
+\end{table}

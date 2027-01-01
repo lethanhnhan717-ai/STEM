@@ -461,7 +461,7 @@
                 touchZoom: false,
                 attributionControl: true
             });
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
                 attribution: '&copy; OpenStreetMap &copy; CARTO • TP.HCM GIS',
                 subdomains: 'abcd',
                 maxZoom: 16
@@ -2001,9 +2001,9 @@
         simCtx.save();
 
         // 1. Major Highways
-        simCtx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
-        simCtx.lineWidth = 1.8;
-        simCtx.setLineDash([6, 4]);
+        simCtx.strokeStyle = 'rgba(183, 140, 71, 0.55)';
+        simCtx.lineWidth = 2.0;
+        simCtx.setLineDash([7, 5]);
         for (let h = 0; h < HCM_HIGHWAYS.length; h++) {
             const pts = HCM_HIGHWAYS[h].gridPts;
             simCtx.beginPath();
@@ -2028,11 +2028,11 @@
             if (k === 0) simCtx.moveTo(px, py);
             else simCtx.lineTo(px, py);
         }
-        simCtx.strokeStyle = 'rgba(14, 165, 233, 0.44)';
-        simCtx.lineWidth = 7.0;
+        simCtx.strokeStyle = 'rgba(50, 184, 232, 0.88)';
+        simCtx.lineWidth = 4.0;
         simCtx.stroke();
-        simCtx.strokeStyle = 'rgba(56, 189, 248, 0.82)';
-        simCtx.lineWidth = 2.8;
+        simCtx.strokeStyle = 'rgba(220, 248, 255, 0.82)';
+        simCtx.lineWidth = 1.2;
         simCtx.stroke();
 
         // 3. Tàu Hủ - Bến Nghé Canal
@@ -2044,33 +2044,37 @@
             if (k === 0) simCtx.moveTo(px, py);
             else simCtx.lineTo(px, py);
         }
-        simCtx.strokeStyle = 'rgba(56, 189, 248, 0.52)';
-        simCtx.lineWidth = 2.0;
+        simCtx.strokeStyle = 'rgba(50, 184, 232, 0.82)';
+        simCtx.lineWidth = 1.8;
         simCtx.stroke();
 
-        // 4. District Labels
+        simCtx.restore();
+    }
+
+    function drawHcmLabels2D(width, height) {
         if (showHcmLabels) {
+            simCtx.save();
             for (let i = 0; i < HCM_LANDMARKS.length; i++) {
                 const lm = HCM_LANDMARKS[i];
                 const lx = (lm.gx / (NX - 1)) * width;
                 const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height;
 
                 simCtx.beginPath();
-                simCtx.arc(lx, ly, lm.major ? 3.0 : 2.0, 0, Math.PI * 2);
-                simCtx.fillStyle = lm.major ? 'rgba(226, 232, 240, 0.88)' : 'rgba(148, 163, 184, 0.6)';
+                simCtx.arc(lx, ly, lm.major ? 2.8 : 2.0, 0, Math.PI * 2);
+                simCtx.fillStyle = '#527b78';
                 simCtx.fill();
 
-                simCtx.font = lm.major ? '700 10.5px Inter, sans-serif' : '500 9.5px Inter, sans-serif';
+                simCtx.font = lm.major ? '800 11px Inter, sans-serif' : '700 10px Inter, sans-serif';
                 simCtx.textAlign = 'center';
-                simCtx.strokeStyle = 'rgba(2, 6, 23, 0.88)';
-                simCtx.lineWidth = 3.0;
+                simCtx.lineJoin = 'round';
+                simCtx.strokeStyle = 'rgba(255, 251, 239, 0.96)';
+                simCtx.lineWidth = 5.5;
                 simCtx.strokeText(lm.name, lx, ly - 6);
-                simCtx.fillStyle = lm.major ? '#f8fafc' : '#cbd5e1';
+                simCtx.fillStyle = lm.major ? '#183b3a' : '#385553';
                 simCtx.fillText(lm.name, lx, ly - 6);
             }
+            simCtx.restore();
         }
-
-        simCtx.restore();
     }
 
     function drawBuildings2D(width, height) {
@@ -2497,6 +2501,9 @@
                 }
             }
         }
+
+        // Draw map names above roads, heat, buildings and wind particles.
+        drawHcmLabels2D(width, height);
 
         // 7. Trajectories, Draft Polyline, Building Tool Previews & Sources
         drawTrajectoriesAndSources2D(width, height);

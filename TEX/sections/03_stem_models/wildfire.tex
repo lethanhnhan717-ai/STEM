@@ -1,126 +1,480 @@
-\subsubsection{Mô hình cháy rừng: Hệ SPDE Phản ứng -- Khuếch tán -- Bình lưu}
+% Biên dịch độc lập bằng XeLaTeX, hoặc chèn bằng \input{Mo_hinh_chay_rung}.
+% Khi chèn vào báo cáo, tệp chính cần hỗ trợ tiếng Việt và nạp
+% amsmath, amssymb (hoặc unicode-math), tikz, pgfplots, tabularx, booktabs, float.
+% Các lệnh ngắt trang và bộ đếm dưới đây chỉ dùng cho bản độc lập.
+\csname @ifundefined\endcsname{section}{%
+  \documentclass[a4paper,12pt]{article}
+  \usepackage{iftex,amsmath}
+  \ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T5]{fontenc}
+    \usepackage[vietnamese]{babel}
+    \usepackage{lmodern,amssymb}
+  \else
+    \usepackage{fontspec,unicode-math}
+    \setmainfont{Latin Modern Roman}
+    \setsansfont{Latin Modern Sans}
+    \setmathfont{Latin Modern Math}
+  \fi
+  \usepackage[left=23mm,right=23mm,top=22mm,bottom=21mm,headheight=16pt]{geometry}
+  \usepackage{tikz,pgfplots,booktabs,tabularx,float,caption,titlesec,fancyhdr}
+  \usepackage[unicode,hidelinks]{hyperref}
+  \hypersetup{pdftitle={Mô hình cháy rừng}}
+  \pgfplotsset{compat=1.18}
+  \definecolor{WFCInk}{HTML}{163E40}
+  \definecolor{WFCMuted}{HTML}{486765}
+  \titleformat{\subsubsection}[hang]{\Large\bfseries\color{WFCInk}}{\thesubsubsection}{.6em}{}
+  \titleformat{name=\subsubsection,numberless}[block]{\large\bfseries\color{WFCInk}}{}{0pt}{}
+  \titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+  \captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,
+      singlelinecheck=false,skip=5pt}
+  \AtBeginDocument{\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}}
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\color{WFCMuted}Seminar STEM}
+  \fancyhead[R]{\small\sffamily\color{WFCMuted}Mô hình cháy rừng}
+  \fancyfoot[C]{\small\sffamily\thepage}
+  \renewcommand{\headrulewidth}{.3pt}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{4pt plus 1pt minus 1pt}
+  \setlength{\intextsep}{6pt}
+  \setlength{\textfloatsep}{7pt}
+  \setlength{\emergencystretch}{1.5em}
+  \raggedbottom
+  \def\WFCPage{\clearpage}
+  \def\WFCEnd{\end{document}}
+  \begin{document}
+  \setcounter{section}{3}\setcounter{subsection}{1}\setcounter{subsubsection}{3}
+}{%
+  \def\WFCPage{\par}
+  \def\WFCEnd{}
+}
 
-Sự lan truyền của đám cháy rừng trên địa hình tự nhiên là quá trình đa vật lý phi tuyến, kết hợp giữa truyền nhiệt (dẫn nhiệt, bức xạ), đối lưu theo gió -- độ dốc địa hình, động học tiêu thụ sinh khối và các tác động bất định từ nhiễu loạn khí quyển cũng như tàn lửa bay (\emph{fire spotting}). Mở rộng khung phương trình phản ứng -- khuếch tán -- bình lưu (ADR) tất định của Asensio \& Ferragut (2002) và Reisch et al. (2024) theo hướng giải tích ngẫu nhiên Itô (Lord et al., 2014; Pagnini \& Mentrelli, 2014), ta xét hệ hai trường liên hợp trên miền không gian $\Omega \subset \mathbb{R}^2$: độ tăng nhiệt $\theta(\mathbf{x}, t) = T(\mathbf{x}, t) - T_a \ge 0$ ($\mathrm{K}$) và phân suất khối lượng sinh khối khô còn lại $Y(\mathbf{x}, t) \in [0, 1]$.
+\subsubsection{Mô hình cháy rừng}
+\begingroup
+\definecolor{WFCHot}{HTML}{A64228}
+\definecolor{WFCCool}{HTML}{126663}
+\definecolor{WFCGray}{HTML}{536269}
+\definecolor{WFCBlue}{HTML}{205D9C}
+\definecolor{WFCOchre}{HTML}{B05C19}
+\definecolor{WFCStrip}{HTML}{DCE2E3}
+\newcommand{\WFCNote}[1]{\text{\scriptsize #1}}
+\newcommand{\WFCTable}{%
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.16}%
+}
 
-\subsubsection*{Thiết lập hệ phương trình và vai trò các thành phần}
+Sự lan truyền của đám cháy rừng là quá trình phi tuyến kết hợp dẫn nhiệt, bức xạ, bình lưu do gió và độ dốc địa hình với sự tiêu thụ sinh khối. Mô hình phản ứng -- khuếch tán -- bình lưu (ADR) tất định của Asensio \& Ferragut (2002) và Reisch cùng cộng sự (2024) mô tả các cơ chế này. Để xét thêm nhiễu loạn khí quyển và tàn lửa bay (\emph{fire spotting}), ta mở rộng mô hình theo nghĩa Itô, dựa trên các nghiên cứu của Lord và cộng sự (2014) và Pagnini \& Mentrelli (2014).
 
-Hệ phương trình đạo hàm riêng ngẫu nhiên (SPDE) theo nghĩa Itô được viết dưới dạng:
+\subsubsection*{Sự tiêu thụ nhiên liệu trong một ô rừng}
+Xét lớp thảm thực vật sát mặt đất trên miền $\Omega\subset\mathbb{R}^{2}$. Tại vị trí $\mathbf{x}=(x,y)$ và thời điểm $t$, đặt $\theta(\mathbf{x},t)=T(\mathbf{x},t)-T_a$, trong đó $T$ là nhiệt độ tuyệt đối (K) và $T_a$ là nhiệt độ môi trường, giả sử không đổi. Đại lượng $Y(\mathbf{x},t)\in[0,1]$ biểu thị lượng nhiên liệu khô còn lại so với lượng chuẩn của một ô phủ đầy nhiên liệu. Khi $Y=0$, ô vẫn có thể nhận nhiệt từ bên ngoài, còn nguồn nhiệt do cháy tại ô bằng không.
+
+Trong một khoảng thời gian ngắn, giả sử lượng nhiên liệu tiêu thụ tỉ lệ với lượng hiện có. Hệ số tỉ lệ phụ thuộc vào nhiệt độ $T$ theo quy luật Arrhenius một bước có ngưỡng
+\begin{equation}
+  \frac{\mathrm dY}{\mathrm dt}=-R(T,Y),\qquad
+  R(T,Y)=\Psi(T)Y,\qquad
+  \Psi(T)=A\,e^{-T_{\mathrm{ac}}/T}\,\mathbf{1}_{\{T\ge T_{\mathrm{ign}}\}} .
+  \label{eq:wfstep-fuel}
+\end{equation}
+Ở đây, $A$ có đơn vị $\mathrm{s}^{-1}$, $T_{\mathrm{ac}}$ là nhiệt độ hoạt hóa và $T_{\mathrm{ign}}$ là ngưỡng bắt lửa. Dưới ngưỡng này, $Y$ giữ nguyên. Khi biết diễn biến nhiệt độ tại ô, từ \eqref{eq:wfstep-fuel} ta có
+\[
+ Y(t)=Y(0)\exp\!\left[-\int_0^t\Psi(T(s))\,\mathrm ds\right].
+\]
+Vì vậy, hai ô có cùng nhiệt độ tại thời điểm quan sát vẫn có thể còn lượng nhiên liệu khác nhau do đã trải qua các quá trình gia nhiệt khác nhau.
+
+\subsubsection*{Cân bằng nhiệt trong một ô rừng}
+Xét một ô chỉ trao đổi nhiệt với không khí phía trên. Ký hiệu $c=c_{p,\mathrm{eff}}$ là nhiệt dung riêng biểu kiến, $\rho_0$ là khối lượng riêng hiệu dụng và $H_{\mathrm{eff}}$ là nhiệt trị hữu hiệu của nhiên liệu. Khi phần nhiên liệu $-\mathrm dY$ bị tiêu thụ, nhiệt lượng giải phóng trên một đơn vị khối lượng chuẩn là $H_{\mathrm{eff}}(-\mathrm dY)$.
+
+Theo định luật làm nguội Newton, giả sử công suất mất nhiệt trên một đơn vị thể tích là $h\theta$. Phương trình cân bằng nhiệt tại ô có dạng
+\begin{equation}
+ \dot\theta
+ =\underbrace{qR(T,Y)}_{\text{nhiệt do phản ứng}}
+  -\underbrace{\alpha\theta}_{\text{nhiệt mất ra môi trường}},
+ \qquad q=\frac{H_{\mathrm{eff}}}{c},\qquad
+ \alpha=\frac{h}{\rho_0 c}.
+ \label{eq:wfstep-heat}
+\end{equation}
+Với $q$ không đổi, kết hợp \eqref{eq:wfstep-fuel} và \eqref{eq:wfstep-heat} cho
+\[
+  \frac{\mathrm d}{\mathrm dt}(\theta+qY)=-\alpha\theta.
+\]
+Trong ô cách nhiệt ($h=0$), độ tăng nhiệt bằng $q$ nhân với phần nhiên liệu đã cháy. Hệ thức này cho phép kiểm tra dấu và hệ số của hạng sinh nhiệt.
+
+\WFCPage
+\subsubsection*{Từ hai ô kề nhau đến phương trình truyền nhiệt}
+Một ô dưới ngưỡng bắt lửa vẫn có thể nóng lên do nhận nhiệt từ ô bên cạnh. Xét hai ô vuông kề nhau có cạnh dài $\Delta x$ và lớp thảm thực vật có chiều dày không đổi. Khi $\theta_i>\theta_j$, theo định luật Fourier, thông lượng nhiệt từ ô $i$ sang ô $j$ xấp xỉ $k_{ij}(\theta_i-\theta_j)/\Delta x$. Nhiệt lượng ô $i$ mất đi qua cạnh chung bằng nhiệt lượng ô $j$ nhận được.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.12cm,font=\small]
+  \fill[WFCHot!10] (-4.65,0) rectangle (0,1.38);
+  \fill[WFCCool!9] (0,0) rectangle (4.65,1.38);
+  \draw[WFCGray,line width=.6pt] (-4.65,0) rectangle (4.65,1.38);
+  \draw[WFCGray,dashed] (0,0)--(0,1.38);
+  \node[text=WFCHot] at (-2.75,.95) {\bfseries Ô $i$};
+  \node[text=WFCCool] at (2.75,.95) {\bfseries Ô $j$};
+  \node at (-2.75,.45) {nhiệt độ cao hơn};
+  \node at (2.75,.45) {nhiệt độ thấp hơn};
+  \draw[->,>=stealth,WFCHot,line width=1.5pt] (-1.15,.72)--(1.15,.72);
+\end{tikzpicture}
+\caption{Nhiệt truyền từ ô nóng sang ô lạnh. Nhiên liệu khô nằm tại chỗ.}
+\label{fig:wfstep-flux}
+\end{figure}
+
+Với ô $i$ trong miền, ký hiệu $j\sim i$ chỉ các ô kề cạnh và đặt $D_{ij}=k_{ij}/(\rho_0 c)$. Chia tổng công suất truyền nhiệt qua bốn mặt cho nhiệt dung của ô, ta được
+\begin{equation}
+  \left.\dot\theta_i\right|_{\text{truyền nhiệt}}
+    =\sum_{j\sim i}D_{ij}\frac{\theta_j-\theta_i}{(\Delta x)^2}
+    \quad\xrightarrow{\ \Delta x\to0\ }\quad \nabla\!\cdot\!\bigl(D_{\mathrm{th}}(T)\nabla\theta\bigr).
+  \label{eq:wfstep-diff}
+\end{equation}
+Với trường nhiệt đủ trơn, vế phải là dạng liên tục của cân bằng thông lượng. Theo xấp xỉ bức xạ cục bộ kiểu Rosseland, khi quãng truyền bức xạ ngắn so với thang biến thiên nhiệt độ, thông lượng bức xạ tỉ lệ với $-\nabla(T^4)=-4T^3\nabla T$ (Reisch và cộng sự, 2024, mục 2.1). Kết hợp với dẫn nhiệt, ta thu được hệ số khuếch tán nhiệt
+\[
+ D_{\mathrm{th}}(T)=
+ \frac{k_{\mathrm{eff}}+4\epsilon\sigma_{\mathrm{SB}}\delta T^3}{\rho_0 c}.
+\]
+Ở đây, $k_{\mathrm{eff}}$ là hệ số dẫn nhiệt nền, $\epsilon$ là độ phát xạ, $\sigma_{\mathrm{SB}}$ là hằng số Stefan--Boltzmann và $\delta$ là độ dài truyền bức xạ hiệu dụng. Hệ số $D_{\mathrm{th}}$ có đơn vị $\mathrm{m^2/s}$. Do $T_a$ không đổi, ta có $\nabla T=\nabla\theta$. Lũy thừa $T^3$ được tính theo nhiệt độ tuyệt đối.
+
+\subsubsection*{Bình lưu do gió và độ dốc địa hình}
+Xét một phân bố nhiệt dịch chuyển với vận tốc $\bar{\mathbf v}$. Sau thời gian $\Delta t$, nhiệt độ tại $\mathbf{x}$ xấp xỉ giá trị trước đó tại $\mathbf{x}-\bar{\mathbf v}\Delta t$. Khai triển bậc nhất cho hạng bình lưu $-\bar{\mathbf v}\cdot\nabla\theta$. Vận tốc vận chuyển nhiệt hiệu dụng được biểu diễn bởi
+\[
+  \bar{\mathbf v}=\beta_w\mathbf U_{10}+\gamma_s\nabla Z,
+\]
+trong đó $\mathbf U_{10}$ là vectơ gió ở độ cao $10\,\mathrm m$, $\beta_w$ mô tả sự suy giảm gió gần mặt đất, $Z$ là cao độ và $\gamma_s$ điều chỉnh tác động theo hướng lên dốc. Vì thảm lá nằm tại chỗ, phương trình nhiên liệu chỉ chứa phản ứng cục bộ.
+
+Kết hợp các cơ chế trên, ta thu được hệ phản ứng -- khuếch tán -- bình lưu tất định
+\begin{equation}
+ \begin{aligned}
+ \partial_t\theta&=\nabla\!\cdot\!\bigl(D_{\mathrm{th}}(T)\nabla\theta\bigr)
+   -\bar{\mathbf v}\cdot\nabla\theta+q\Psi(T)Y-\alpha\theta,\\
+ \partial_tY&=-\Psi(T)Y,\qquad T=T_a+\theta .
+ \end{aligned}
+ \label{eq:wfstep-pde}
+\end{equation}
+Khi trường nhiệt đồng đều, $\nabla\theta=0$ nên bình lưu không làm thay đổi nhiệt độ, kể cả trên địa hình cong. Ban đầu, $\theta(\mathbf{x},0)=\theta_0(\mathbf{x})$ mô tả một vùng nóng cục bộ và $Y(\mathbf{x},0)=Y_0(\mathbf{x})$ bằng $1$ ở nơi có nhiên liệu, bằng $0$ ở vùng trống. Điều kiện biên cho phần khuếch tán là $\mathbf n\cdot D_{\mathrm{th}}\nabla\theta=0$, với $\mathbf n$ là pháp tuyến ngoài. Phương trình của $Y$ chỉ cần dữ liệu ban đầu tại từng ô.
+
+\WFCPage
+\subsubsection*{Ảnh hưởng của độ ẩm thảm lá đến cân bằng nhiệt}
+Độ ẩm $M_f$ được tính theo khối lượng khô và giả sử đồng đều trong mỗi lần mô phỏng. Khi độ ẩm tăng, cần nhiều năng lượng hơn để làm nóng thảm lá, đồng thời nhiệt lượng hữu hiệu tỏa ra giảm. Hai tác động này được biểu diễn qua $c$ và $H_{\mathrm{eff}}$. Gọi $M_x$ là độ ẩm tại đó hệ số suy giảm bằng không. Trong mô phỏng, đặt $r=\min(1,M_f/M_x)$ với $M_f\ge0$. Khi đó,
+\[
+ \begin{aligned}
+ c&=c_{p0}+0{,}25\,c_{pw}M_f,\qquad H_{\mathrm{eff}}=H_{\mathrm{dry}}\eta_M(r),\\
+ \eta_M(r)&=\max\{0,\,1-2{,}59r+5{,}11r^2-3{,}52r^3\}.
+ \end{aligned}
+\]
+Ở đây, $c_{p0}$ và $c_{pw}$ lần lượt là nhiệt dung riêng nền và nhiệt dung riêng của nước. Mô hình dùng hệ số suy giảm ẩm của Rothermel (1972) để hiệu chỉnh $H_{\mathrm{dry}}$. Hệ số $0{,}25$ là giá trị quy ước trong mô phỏng. Thông qua $c$, độ ẩm còn ảnh hưởng đến khuếch tán và tốc độ nguội.
+
+Chẳng hạn, khi một ô tiêu thụ $1\%$ lượng nhiên liệu chuẩn, nếu chỉ xét nhiệt do phản ứng thì $\Delta\theta=0{,}01q$. Độ tăng nhiệt tương ứng là $36{,}9\,\mathrm K$ ở $M_f=8\%$ và $15{,}7\,\mathrm K$ ở $M_f=26\%$.
+
+\subsubsection*{Từ gió trung bình đến hệ phương trình ngẫu nhiên}
+Gió giật có thể làm cả vùng nóng dịch chuyển. Xét phân bố nhiệt trơn $f$ dịch đi một lượng $\sigma_w\mathbf B_w(t)$, trong đó $\mathbf B_w=(B_1,B_2)$ gồm hai chuyển động Brown chuẩn độc lập. Áp dụng công thức Itô cho $u(\mathbf{x},t)=f(\mathbf{x}-\sigma_w\mathbf B_w(t))$, ta được
+\[
+ \mathrm du=-\sigma_w\nabla u\cdot\mathrm d\mathbf B_w
+          +\tfrac12\sigma_w^2\Delta u\,\mathrm dt .
+\]
+Ngoài hạng vận chuyển ngẫu nhiên, gió giật còn tạo ra hạng hiệu chỉnh $\tfrac12\sigma_w^2\Delta\theta$. Khi $\sigma_w$ không đổi theo không gian, có thể gộp hạng này vào hệ số khuếch tán
+\[
+  D_{\mathrm{eff}}(T)=D_{\mathrm{th}}(T)+\tfrac12\sigma_w^2.
+\]
+Để mô tả dao động cục bộ, xét hai trường Wiener độc lập $W_T^Q,W_Y^Q$ có tương quan không gian do toán tử hiệp phương sai $Q$ quy định. Hai ô gần nhau có thể cùng chịu một dao động nhiệt. Biên độ nhiễu nhiệt $\sigma_T\theta$ triệt tiêu ở nhiệt độ nền, còn biên độ nhiễu nhiên liệu $\sigma_Y Y(1-Y)$ triệt tiêu tại $Y=0,1$. Ký hiệu $J_{\mathrm{spot}}(\mathbf{x},t)$ là tổng các xung nhiệt cục bộ do tàn lửa đáp xuống tính đến thời điểm $t$.
+
+Hệ phương trình đạo hàm riêng ngẫu nhiên (SPDE) theo nghĩa Itô có dạng
 \begin{align}
 \mathrm{d}\theta &= \Bigg[
-  \underbrace{\nabla \cdot \big( D_{\mathrm{eff}}(T)\,\nabla \theta \big)}_{\WfRole{khuếch tán nhiệt \& bức xạ}}
-  \underbrace{- \bar{\mathbf{v}}_{\mathrm{eff}}(\mathbf{x}) \cdot \nabla \theta}_{\WfRole{bình lưu gió \& dốc địa hình}} \nonumber\\
-&\qquad + \underbrace{\frac{H_{\mathrm{eff}}(M_f)}{c_{p,\mathrm{eff}}(M_f)}\,\Psi(T)\,Y}_{\WfRole{nguồn nhiệt phản ứng cháy}}
-  \underbrace{- \frac{h}{\rho_0 c_{p,\mathrm{eff}}(M_f)}\,\theta}_{\WfRole{mất nhiệt đối lưu ra môi trường}}
-\Bigg]\mathrm{d}t \nonumber\\
-&\quad + \underbrace{\sigma_T \theta\,\mathrm{d}W_T^Q(\mathbf{x}, t)}_{\WfRole{nhiễu nhiệt nhân tính}}
-  \underbrace{- \sigma_w \nabla \theta \cdot \mathrm{d}\mathbf{B}_w(t)}_{\WfRole{gió giật ngẫu nhiên}}
-  + \underbrace{\mathrm{d}J_{\mathrm{spot}}(\mathbf{x}, t)}_{\WfRole{nhảy xung nhiệt tàn lửa bay}}, \label{eq:wf_theta}\\[6pt]
-\mathrm{d}Y &= \underbrace{- \Psi(T)\,Y\,\mathrm{d}t}_{\WfRole{tiêu thụ sinh khối (Arrhenius)}}
-  + \underbrace{\sigma_Y\,Y(1 - Y)\,\mathrm{d}W_Y^Q(\mathbf{x}, t)}_{\WfRole{bất định cục bộ của nhiên liệu}}. \label{eq:wf_Y}
+  \underbrace{\nabla \cdot \big( D_{\mathrm{eff}}(T)\,\nabla \theta \big)}_{\WFCNote{khuếch tán nhiệt và bức xạ}}\quad
+  \underbrace{- \bar{\mathbf{v}}_{\mathrm{eff}}(\mathbf{x}) \cdot \nabla \theta}_{\WFCNote{bình lưu do gió và độ dốc}} \nonumber\\[3pt]
+&\qquad + \underbrace{\frac{H_{\mathrm{eff}}(M_f)}{c_{p,\mathrm{eff}}(M_f)}\,\Psi(T)\,Y}_{\WFCNote{nhiệt do phản ứng cháy}}\quad
+  \underbrace{- \frac{h}{\rho_0 c_{p,\mathrm{eff}}(M_f)}\,\theta}_{\WFCNote{mất nhiệt do đối lưu}}
+\Bigg]\mathrm{d}t \nonumber\\[3pt]
+&\quad + \underbrace{\sigma_T \theta\,\mathrm{d}W_T^Q(\mathbf{x}, t)}_{\WFCNote{nhiễu nhiệt nhân tính}}\quad
+  \underbrace{- \sigma_w \nabla \theta \cdot \mathrm{d}\mathbf{B}_w(t)}_{\WFCNote{gió giật}}
+  + \underbrace{\mathrm{d}J_{\mathrm{spot}}(\mathbf{x}, t)}_{\WFCNote{xung nhiệt do tàn lửa}}, \label{eq:wf_theta}\\[6pt]
+\mathrm{d}Y &= \underbrace{- \Psi(T)\,Y\,\mathrm{d}t}_{\WFCNote{tiêu thụ sinh khối}}
+  + \underbrace{\sigma_Y\,Y(1 - Y)\,\mathrm{d}W_Y^Q(\mathbf{x}, t)}_{\WFCNote{nhiễu nhiên liệu}}. \label{eq:wf_Y}
 \end{align}
+\WFCPage
+\subsubsection*{Các mối quan hệ vật lý trong mô hình}
+Ký hiệu $\bar{\mathbf v}$ là dạng viết gọn của vận tốc hiệu dụng $\bar{\mathbf v}_{\mathrm{eff}}(\mathbf{x})$. Với các hệ số $q$ và $\alpha$ đã xác định trong \eqref{eq:wfstep-heat}, hệ \eqref{eq:wf_theta}--\eqref{eq:wf_Y} có dạng rút gọn
+\begin{equation}
+ \begin{aligned}
+ \mathrm d\theta={}&
+ \Big[\nabla\!\cdot\!\big(D_{\mathrm{eff}}(T)\nabla\theta\big)
+      -\bar{\mathbf v}\cdot\nabla\theta+q\Psi(T)Y-\alpha\theta\Big]\mathrm dt\\
+ &+\sigma_T\theta\,\mathrm dW_T^Q
+        -\sigma_w\nabla\theta\cdot\mathrm d\mathbf B_w+\mathrm dJ_{\mathrm{spot}},\\
+ \mathrm dY={}&-\Psi(T)Y\,\mathrm dt+\sigma_Y Y(1-Y)\,\mathrm dW_Y^Q .
+ \end{aligned}
+ \label{eq:wfstep-spde}
+\end{equation}
+Nhiệt độ $T$ chi phối hệ số khuếch tán và tốc độ phản ứng. Độ ẩm $M_f$ ảnh hưởng đến nhiệt trị hữu hiệu qua hệ số suy giảm $\eta_M$ của Rothermel (1972), với $r=M_f/M_x$, đồng thời làm thay đổi nhiệt dung riêng biểu kiến.
 
-Các quan hệ cấu thành vật lý và nhiễu trong hệ \eqref{eq:wf_theta}--\eqref{eq:wf_Y} được xác định như sau:
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
-  \item \textbf{Khuếch tán phi tuyến Rosseland và hiệu chỉnh Itô--Stratonovich:}
-  \[
-    D_{\mathrm{eff}}(T) = \frac{k_{\mathrm{eff}} + 4\epsilon\sigma_{\mathrm{SB}}\delta T^3}{\rho_0 c_{p,\mathrm{eff}}(M_f)} + \underbrace{\frac{1}{2}\sigma_w^2}_{D_{\mathrm{gust}}},
-  \]
-  trong đó $4\epsilon\sigma_{\mathrm{SB}}\delta T^3$ là xấp xỉ khuếch tán bức xạ Rosseland (Asensio \& Ferragut, 2002), còn $D_{\mathrm{gust}} = \frac{1}{2}\sigma_w^2$ là khuếch tán xoáy tăng thêm sinh ra khi chuyển số hạng gió giật từ nghĩa Stratonovich sang Itô.
-  \item \textbf{Trường vận tốc hiệu dụng (gió -- địa hình):} $\bar{\mathbf{v}}_{\mathrm{eff}}(\mathbf{x}) = \beta_w \mathbf{U}_{10} + \gamma_s \nabla Z(\mathbf{x})$, kết hợp gió thổi ở độ cao $10\,\mathrm{m}$ suy giảm qua tán rừng ($\beta_w$) và ``gió ảo địa hình'' hướng lên dốc tỷ lệ với gradient cao độ $\nabla Z(\mathbf{x})$ (Asensio \& Ferragut, 2002).
-  \item \textbf{Động học cháy Arrhenius có ngưỡng và suy giảm do độ ẩm:}
-  \[
-    \Psi(T) = A \exp\!\left(-\frac{T_{\mathrm{ac}}}{T}\right)\mathbf{1}_{\{T \ge T_{\mathrm{ign}}\}}, \qquad
-    H_{\mathrm{eff}}(M_f) = H_{\mathrm{dry}}\,\eta_M\!\left(\frac{M_f}{M_x}\right),
-  \]
-  với hàm suy giảm ẩm bậc ba của Rothermel (1972): $\eta_M(r) = \max\!\big(0,\; 1 - 2{,}59 r + 5{,}11 r^2 - 3{,}52 r^3\big)$ ($r = M_f / M_x$) và nhiệt dung biểu kiến $c_{p,\mathrm{eff}}(M_f) = c_{p0} + 0{,}25\,c_{pw}M_f$.
-  \item \textbf{Nhiễu tương quan không gian $Q$-Wiener và tàn lửa bay:} Các trường $W_T^Q, W_Y^Q$ được xấp xỉ bằng khai triển Karhunen--Loève 2D trên cơ sở hàm riêng Neumann với độ dài tương quan $\ell_c = 6\,\mathrm{m}$ để bảo đảm $\mathrm{Tr}(Q) < \infty$ (Lord et al., 2014). Số hạng nhảy $\mathrm{d}J_{\mathrm{spot}}$ mô tả tàn lửa phóng từ vùng cháy mạnh ($T \ge 700\,\mathrm{K}$) theo phân bố tầm nhảy log-chuẩn xuôi gió (Sardoy et al., 2008; Pagnini \& Mentrelli, 2014), kích hoạt xung nhiệt Gaussian khi đáp xuống vùng còn sinh khối.
-\end{itemize}
+\medskip
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{6pt}
+\setlength{\belowrulesep}{6pt}
+\renewcommand{\arraystretch}{1.32}
+\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{.224\linewidth}
+                              r@{\hspace{.45em}$=$\hspace{.45em}}
+                              >{\raggedright\arraybackslash}X@{}}
+\toprule[.65pt]
+Khuếch tán & $D_{\mathrm{eff}}(T)$ &
+$\displaystyle
+   \underbrace{\frac{k_{\mathrm{eff}}+4\epsilon\sigma_{\mathrm{SB}}\delta T^3}
+       {\rho_0 c_{p,\mathrm{eff}}(M_f)}}_{D_{\mathrm{th}}(T)}
+    +\underbrace{\vphantom{\frac{k_{\mathrm{eff}}+4\epsilon\sigma_{\mathrm{SB}}\delta T^3}{\rho_0 c_{p,\mathrm{eff}}(M_f)}}\frac{1}{2}\sigma_w^2}_{D_{\mathrm{gust}}}$\\[1pt]
+\midrule[.28pt]
+Bình lưu & $\bar{\mathbf v}_{\mathrm{eff}}(\mathbf{x})$ &
+$\displaystyle \beta_w\mathbf U_{10}+\gamma_s\nabla Z(\mathbf{x})$\\
+\midrule[.28pt]
+Động học cháy & $\Psi(T)$ &
+$\displaystyle A\exp\!\left(-\frac{T_{\mathrm{ac}}}{T}\right)
+     \mathbf{1}_{\{T\ge T_{\mathrm{ign}}\}}$\\
+\midrule[.28pt]
+Nhiệt trị & $H_{\mathrm{eff}}(M_f)$ &
+$\displaystyle H_{\mathrm{dry}}\,\eta_M\!\left(\frac{M_f}{M_x}\right)$\\
+\midrule[.28pt]
+Hệ số suy giảm & $\eta_M(r)$ &
+$\displaystyle \max\!\big(0,\;1-2{,}59r+5{,}11r^2-3{,}52r^3\big)$\\
+\midrule[.28pt]
+Nhiệt dung & $c_{p,\mathrm{eff}}(M_f)$ &
+$\displaystyle c_{p0}+0{,}25\,c_{pw}M_f$\\
+\bottomrule[.65pt]
+\end{tabularx}
+\par
+\endgroup
 
-\subsubsection*{Cơ sở khoa học của bộ tham số mô hình}
+\medskip
+Trong $D_{\mathrm{eff}}$, thành phần $D_{\mathrm{th}}$ mô tả dẫn nhiệt và bức xạ Rosseland, còn $D_{\mathrm{gust}}=\frac{1}{2}\sigma_w^2$ là số hạng hiệu chỉnh khi chuyển hạng gió giật từ dạng Stratonovich sang dạng Itô. Vận tốc bình lưu kết hợp gió dưới tán rừng với thành phần hướng lên dốc tỉ lệ với $\nabla Z(\mathbf{x})$ (Asensio \& Ferragut, 2002).
 
-Mọi tham số số học dùng trong mô phỏng (lưới $180 \times 120$ ô, $\Delta x = 1{,}0\,\mathrm{m}$, $\Delta t = 0{,}125\,\mathrm{s}$) đều được hiệu chuẩn trực tiếp từ các công trình thực nghiệm và giải tích uy tín, tổng hợp trong Bảng~\ref{tab:wf_params}.
+\medskip
+\noindent\textbf{Nhiễu có tương quan không gian.}
+Hai trường $Q$-Wiener $W_T^Q,W_Y^Q$ được xấp xỉ bằng khai triển Karhunen--Loève hai chiều trên cơ sở hàm riêng Neumann, với độ dài tương quan $\ell_c=6\,\mathrm m$ và $\mathrm{Tr}(Q)<\infty$ (Lord và cộng sự, 2014).
+
+\medskip
+\noindent\textbf{Tàn lửa bay.}
+Hạng nhảy $\mathrm dJ_{\mathrm{spot}}$ mô tả xung nhiệt do tàn lửa từ vùng cháy mạnh ($T\ge700\,\mathrm K$). Theo Sardoy và cộng sự (2008) và Pagnini \& Mentrelli (2014), mô hình giả định tầm bay xuôi gió có phân bố log-chuẩn. Khi đáp xuống vùng còn sinh khối, tàn lửa tạo ra xung nhiệt dạng Gauss.
+
+\WFCPage
+\subsubsection*{Cơ sở lựa chọn các tham số}
+Mô phỏng sử dụng lưới $180\times120$ ô với bước không gian $\Delta x=1{,}0\,\mathrm m$ và bước thời gian $\Delta t=0{,}125\,\mathrm s$. Bảng~\ref{tab:wf_params} tổng hợp các giá trị chuẩn và cơ sở hiệu chuẩn từ các nghiên cứu thực nghiệm và giải tích.
 
 \begin{table}[H]
 \centering
-\caption{Bộ tham số chuẩn của hệ SPDE cháy rừng và cơ sở khoa học lựa chọn.}
+\caption{Tham số của hệ SPDE cháy rừng và cơ sở lựa chọn.}
 \label{tab:wf_params}
-\WfTabstyle
-\begin{tabularx}{\linewidth}{@{} L{2.3cm} L{2.5cm} X @{}}
+\WFCTable
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.173\linewidth}
+                              >{\raggedright\arraybackslash}p{.235\linewidth}
+                              >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Ký hiệu} & \textbf{Giá trị chuẩn} & \textbf{Cơ sở khoa học và tài liệu tham khảo} \\
+\textbf{Ký hiệu} & \textbf{Giá trị chuẩn} & \textbf{Cơ sở lựa chọn} \\
 \midrule
-$\rho_0,\; c_{p0}$ & $40\,\mathrm{kg/m^3}$; $1{,}0\,\mathrm{kJ/(kg\cdot K)}$ & Mật độ khối và nhiệt dung hỗn hợp sinh khối -- khí trong tầng cháy bề mặt (Reisch et al., 2024). \\
-$k_{\mathrm{eff}},\; \epsilon,\; \delta$ & $2{,}0\,\mathrm{kW/(m\cdot K)}$; $0{,}8$; $1{,}5\,\mathrm{m}$ & Cho $D_T = k_{\mathrm{eff}}/(\rho_0 c_{p0}) = 0{,}05\,\mathrm{m^2/s}$, cùng bậc $D_T = 0{,}04\,\mathrm{m^2/s}$ của khuếch tán rối (Pagnini \& Mentrelli, 2014); bức xạ Rosseland theo Asensio \& Ferragut (2002). \\
-$A,\; T_{\mathrm{ign}},\; T_{\mathrm{ac}}$ & $0{,}05\,\mathrm{s^{-1}}$; $400\,\mathrm{K}$; $400\,\mathrm{K}$ & Động học cháy đơn bước chuẩn hóa cho thảm thực vật khô; ngưỡng bắt lửa $T_{\mathrm{ign}} = 400\,\mathrm{K}$ ngăn phản ứng giả ở nền $T_a = 300\,\mathrm{K}$ (Reisch et al., 2024). \\
-$H_{\mathrm{dry}},\; M_x$ & $6600\,\mathrm{kJ/kg}$; $30\%$ & Tại độ ẩm chuẩn $M_f = 8\%$, $\eta_M = 0{,}606 \Rightarrow H_{\mathrm{eff}} \approx 4000\,\mathrm{kJ/kg}$ (nhiệt trị hữu hiệu cháy hở); $M_x = 30\%$ theo mẫu nhiên liệu rừng lá kim NFFL 8 (Rothermel, 1972). \\
-$h$ & $4{,}0\,\mathrm{kW/(m^3\cdot K)}$ & Hệ số mất nhiệt đối lưu -- bức xạ lên khí quyển; thay đổi $h \in [4, 8]$ cho phép khảo sát rẽ nhánh tắt lửa (Reisch et al., 2024). \\
-$\beta_w,\; \gamma_s$ & $0{,}05$; $0{,}50\,\mathrm{m/s}$ & Suy giảm gió $U_{10}$ xuống tầng sát mặt đất dưới tán rừng ($\sim 5\%$) và hệ số đẩy ngọn lửa lên dốc (Asensio \& Ferragut, 2002). \\
-$\sigma_T,\; \sigma_w,\; \sigma_Y$ & $0{,}12$; $0{,}22$; $0{,}10$ & Biên độ nhiễu chuẩn hóa ($\eta_\sigma = 1$), tạo $D_{\mathrm{gust}} = 0{,}0242\,\mathrm{m^2/s}$ cùng bậc khuếch tán nhiệt và bảo toàn miền bất biến $T \ge T_a,\; Y \in [0, 1]$. \\
-$\lambda_{\mathrm{spot}},\; \sigma_\ell$ & $0{,}012\,\mathrm{s^{-1}}$; $0{,}40$ & Tần suất phóng và độ lệch chuẩn log-tầm nhảy tàn lửa (trung vị $12\,\mathrm{m}$ tại $U_{10}=6\,\mathrm{m/s}$) theo Sardoy et al. (2008). \\
+$\rho_0,\; c_{p0}$ & $40\,\mathrm{kg/m^3}$\newline $1{,}0\,\mathrm{kJ/(kg\cdot K)}$ &
+Khối lượng riêng và nhiệt dung riêng của hỗn hợp sinh khối -- khí trong tầng cháy bề mặt (Reisch và cộng sự, 2024). \\
+\addlinespace[3pt]
+$k_{\mathrm{eff}},\; \epsilon,\; \delta$ &
+$2{,}0\,\mathrm{kW/(m\cdot K)}$\newline $0{,}8$,\quad $1{,}5\,\mathrm{m}$ &
+$D_T=k_{\mathrm{eff}}/(\rho_0 c_{p0})=0{,}05\,\mathrm{m^2/s}$, cùng bậc với $D_T=0{,}04\,\mathrm{m^2/s}$ của khuếch tán rối (Pagnini và Mentrelli, 2014). Bức xạ Rosseland theo Asensio và Ferragut (2002). \\
+\addlinespace[3pt]
+$A,\;T_{\mathrm{ign}},\;T_{\mathrm{ac}}$ & $0{,}05\,\mathrm{s^{-1}}$\newline $400\,\mathrm K$,\quad $400\,\mathrm K$ &
+Động học một bước cho thảm thực vật khô. Ngưỡng $T_{\mathrm{ign}}=400\,\mathrm K$ ngăn phản ứng giả ở nhiệt độ nền $T_a=300\,\mathrm K$ (Reisch và cộng sự, 2024). \\
+\addlinespace[3pt]
+$H_{\mathrm{dry}},\;M_x$ & $6600\,\mathrm{kJ/kg}$\newline $30\%$ &
+Ở $M_f=8\%$, $\eta_M=0{,}606\Rightarrow H_{\mathrm{eff}}\approx4000\,\mathrm{kJ/kg}$ (nhiệt trị hữu hiệu khi cháy hở). Giá trị $M_x=30\%$ theo mẫu nhiên liệu rừng lá kim NFFL 8 (Rothermel, 1972). \\
+\addlinespace[3pt]
+$h$ & $4{,}0\,\mathrm{kW/(m^3\cdot K)}$ &
+Hệ số mất nhiệt do đối lưu và bức xạ ra khí quyển. Khoảng $h\in[4,8]$ dùng để khảo sát rẽ nhánh tắt lửa (Reisch và cộng sự, 2024). \\
+\addlinespace[3pt]
+$\beta_w,\;\gamma_s$ & $0{,}05$,\quad $0{,}50\,\mathrm{m/s}$ &
+Hai hệ số mô tả sự suy giảm của gió $U_{10}$ dưới tán rừng (còn $\sim5\%$) và tác động theo hướng lên dốc (Asensio \& Ferragut, 2002). \\
+\addlinespace[3pt]
+$\sigma_T,\;\sigma_w,\;\sigma_Y$ & $0{,}12$,\quad $0{,}22$,\quad $0{,}10$ &
+Biên độ nhiễu chuẩn hóa ($\eta_\sigma=1$) cho $D_{\mathrm{gust}}=0{,}0242\,\mathrm{m^2/s}$, cùng bậc với khuếch tán nhiệt, và bảo toàn miền $T\ge T_a,\;Y\in[0,1]$. \\
+\addlinespace[3pt]
+$\lambda_{\mathrm{spot}},\;\sigma_\ell$ & $0{,}012\,\mathrm{s^{-1}}$,\quad $0{,}40$ &
+Tần suất phóng và độ lệch chuẩn của logarit tầm bay. Trung vị tầm bay là $12\,\mathrm m$ khi $U_{10}=6\,\mathrm{m/s}$ (Sardoy và cộng sự, 2008). \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection*{Phương pháp số, kịch bản mô phỏng và phân tích kết quả}
+\subsubsection*{Phương pháp số}
+Hệ \eqref{eq:wf_theta}--\eqref{eq:wf_Y} được rời rạc hóa bằng lược đồ IMEX -- MUSCL TVD-Minmod -- Euler--Maruyama. Trung bình điều hòa tại mặt ô bảo toàn thông lượng khuếch tán phi tuyến. Lược đồ bình lưu bậc hai TVD-Minmod dạng phi bảo toàn giúp khử dao động Gibbs và triệt tiêu sai số sinh nhiệt giả trên địa hình cong ($\nabla\cdot(\gamma_s\nabla Z)\neq0$). Tích phân mũ chính xác cho $Y$ và bước mũ hình học Itô cho nhiễu nhiệt nhân tính nhằm bảo toàn các điều kiện $T\ge T_a$ và $Y\in[0,1]$.
 
-Để rời rạc hóa hệ \eqref{eq:wf_theta}--\eqref{eq:wf_Y}, ta áp dụng lược đồ \textbf{IMEX -- MUSCL TVD-Minmod -- Euler--Maruyama}: (i) khuếch tán phi tuyến bảo toàn thông lượng bằng trung bình điều hòa trên mặt ô lưới; (ii) bình lưu bậc hai TVD-Minmod dạng phi bảo toàn giúp khử dao động Gibbs và triệt tiêu sai số sinh nhiệt giả trên địa hình cong ($\nabla \cdot (\gamma_s \nabla Z) \neq 0$); (iii) tích phân mũ chính xác cho $Y$ và bước mũ hình học Itô cho nhiễu nhiệt nhân tính nhằm bảo toàn chặt $T \ge T_a$ và $Y \in [0,1]$.
+Để đánh giá mức độ nguy hiểm trong năm kịch bản mô phỏng ở Bảng~\ref{tab:wf_scenarios}, ta sử dụng thêm cường độ tuyến lửa Byram (1959)
+\[
+ I_B=H_0\omega_0(1-Y_{\mathrm{res}})R_{\mathrm{head}}.
+\]
 
-Năm kịch bản mô phỏng tiêu chuẩn được thiết lập để kiểm chứng các chế độ vật lý đặc trưng (Bảng~\ref{tab:wf_scenarios}), sử dụng thêm cường độ tuyến lửa Byram $I_B = H_0 \omega_0 (1 - Y_{\mathrm{res}}) R_{\mathrm{head}}$ (Byram, 1959) để đánh giá mức độ nguy hiểm.
-
+\WFCPage
+\subsubsection*{Kịch bản mô phỏng và phân tích kết quả}
 \begin{table}[H]
 \centering
-\caption{Tổng hợp kịch bản mô phỏng và kết quả định lượng tiêu biểu tại $t = 90\,\mathrm{s}$.}
+\caption{Kết quả của năm kịch bản tại $t=90\,\mathrm s$.}
 \label{tab:wf_scenarios}
-\WfTabstyle
-\begin{tabularx}{\linewidth}{@{} L{2.1cm} L{3.6cm} Y Y Y L{2.8cm} @{}}
+\WFCTable
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.137\linewidth}
+   >{\raggedright\arraybackslash}p{.215\linewidth}ccc>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Kịch bản} & \textbf{Thiết lập chính} & \textbf{$T_{\max}$ (K)} & \textbf{$R_{\mathrm{head}}$ (m/s)} & \textbf{$I_B$ (kW/m)} & \textbf{Hiện tượng đặc trưng} \\
+\textbf{Kịch bản} & \textbf{Thiết lập chính} &
+\shortstack{$T_{\max}$\\(K)} & \shortstack{$R_{\mathrm{head}}$\\(m/s)} &
+\shortstack{$I_B$\\(kW/m)} & \textbf{Hiện tượng đặc trưng}\\
 \midrule
-KB1: Lặng gió & Phẳng, $U_{10}=0$, $\eta_\sigma=0$ & $1185$ & $0{,}18$ & $2060$ & Lan tròn đẳng hướng, đối xứng tâm. \\
-KB2: Gió \& Đồi & Đồi $24\,\mathrm{m}$, $U_{10}=6$, $\eta_\sigma=1$ & $1310$ & $0{,}54$ & $6180$ & Dạng elip kéo dài, tăng tốc mạnh lên sườn đồi. \\
-KB3: Đường băng & Phẳng, băng $9\,\mathrm{m}$, $U_{10}=6$ & $1265$ & $0{,}47$ & $5380$ & PDE bị chặn hoàn toàn; SPDE + tàn lửa vượt băng. \\
-KB4a/b: Tắt lửa & $M_f=26\%$ hoặc $h=8$ & $322$ & $0{,}00$ & $0$ & Rẽ nhánh tắt lửa sớm trước $M_x=30\%$ sau $\sim 65\,\mathrm{s}$. \\
-KB5: Hẻm núi & Chữ V, $U_{10}=8$, $\eta_\sigma=1{,}25$ & $1420$ & $0{,}82$ & $9390$ & Hiệu ứng ống khói, vượt ngưỡng cháy tán ($>7000$). \\
+\textbf{KB1}\newline Lặng gió & Phẳng, $U_{10}=0$,\newline $\eta_\sigma=0$
+ & $1185$ & $0{,}18$ & $2060$ & Lan tròn đẳng hướng, đối xứng qua tâm.\\
+\addlinespace[3pt]
+\textbf{KB2}\newline Gió và đồi & Đồi $24\,\mathrm m$,\newline $U_{10}=6$, $\eta_\sigma=1$
+ & $1310$ & $0{,}54$ & $6180$ & Đám cháy có dạng elip kéo dài, lan nhanh hơn trên sườn đồi.\\
+\addlinespace[3pt]
+\textbf{KB3}\newline Băng cản & Phẳng, băng $9\,\mathrm m$,\newline $U_{10}=6$
+ & $1265$ & $0{,}47$ & $5380$ & Băng cản chặn lửa trong mô hình PDE. Tàn lửa vượt băng trong mô hình SPDE.\\
+\addlinespace[3pt]
+\textbf{KB4a/b}\newline Tắt lửa & $M_f=26\%$\newline hoặc $h=8$
+ & $322$ & $0{,}00$ & $0$ & Rẽ nhánh tắt lửa trước ngưỡng $M_x=30\%$, sau $\sim 65\,\mathrm s$.\\
+\addlinespace[3pt]
+\textbf{KB5}\newline Hẻm núi & Chữ V, $U_{10}=8$,\newline $\eta_\sigma=1{,}25$
+ & $1420$ & $0{,}82$ & $9390$ & Hiệu ứng ống khói, vượt ngưỡng cháy tán ($>7000$).\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Hình~\ref{fig:wf_plots} minh họa hai kết quả cốt lõi của mô hình: (a) sự rẽ nhánh tắt lửa khi độ ẩm $M_f = 26\%$ hoặc mất nhiệt $h = 8$ làm $T_{\max}(t)$ rơi xuống dưới ngưỡng $T_{\mathrm{ign}} = 400\,\mathrm{K}$, trái ngược với sự duy trì ổn định ở KB1 và KB2; (b) mặt cắt nhiệt độ trục tâm $y = 60\,\mathrm{m}$ trong KB3 cho thấy mô hình tất định (PDE) bị chặn đứng trước đường băng cản lửa rộng $9\,\mathrm{m}$ ($x \in [96, 105]\,\mathrm{m}$), trong khi mô hình SPDE có tàn lửa bay đã tạo ra ổ cháy thứ cấp bùng phát mạnh ở vùng hạ lưu $x > 110\,\mathrm{m}$.
+% Nếu tệp chính đã nạp các bảng dữ liệu, dùng trực tiếp các bảng đó.
+% Khi biên dịch riêng, các tọa độ dưới đây tái hiện các đường vector
+% của Hình 9, trang in 42 trong muc_3.pdf (trang PDF thứ 28).
+\ifdefined\WFtmaxData\else
+  \pgfplotstableread[row sep=\\]{
+    t kb1 kb2 kb4a\\
+    0 750 750 750\\
+    10 910 980 635\\
+    20 1095 1190 540\\
+    30 1160 1275 475\\
+    45 1180 1305 420\\
+    60 1185 1290 382\\
+    75 1182 1320 345\\
+    90 1185 1310 322\\
+  }\WFtmaxData
+\fi
+\ifdefined\WFtransectPdeData\else
+  \pgfplotstableread[row sep=\\]{
+    x T\\
+    40 310\\
+    55 340\\
+    70 460\\
+    82 780\\
+    90 1080\\
+    94 940\\
+    96 520\\
+    98 350\\
+    105 302\\
+    120 300\\
+    155 300\\
+  }\WFtransectPdeData
+\fi
+\ifdefined\WFtransectSpdeData\else
+  \pgfplotstableread[row sep=\\]{
+    x T\\
+    40 312\\
+    55 345\\
+    70 450\\
+    82 760\\
+    90 1040\\
+    94 910\\
+    96 530\\
+    100 340\\
+    105 315\\
+    112 480\\
+    122 960\\
+    130 1265\\
+    138 790\\
+    145 390\\
+    155 305\\
+  }\WFtransectSpdeData
+\fi
 
-\begin{PMdustReportfigure}
-\PMdustPanelpair{
- \PMdustPanelhead{(a) Diễn tiến đỉnh nhiệt $T_{\max}(t)$}{Nhiệt độ cực đại toàn miền, $T_{\max}$ (K)}
- \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=0,xmax=92,ymin=250,ymax=1420,
-   xtick={0,15,30,45,60,75,90},ytick={300,600,900,1200},xlabel={Thời gian $t$ (s)}]
-  \draw[PMdustReflimit,line width=.55pt] (axis cs:0,400)--(axis cs:92,400);
-  \addplot[WFkbTwo] table[x=t,y=kb2]{\WFtmaxData};
-  \addplot[WFkbOne] table[x=t,y=kb1]{\WFtmaxData};
-  \addplot[WFkbFour] table[x=t,y=kb4a]{\WFtmaxData};
- \end{axis}\end{tikzpicture}}
- \PMdustLegendrow{\PMdustKeyline{WFkbTwo}{KB2 (SPDE)}\PMdustKeysep\PMdustKeyline{WFkbOne}{KB1 (PDE)}}
- \PMdustLegendrow{\PMdustKeyline{WFkbFour,mark=none}{KB4a ($M_f=26\%$)}\PMdustKeysep\PMdustKeyline{PMdustReflimit,mark=none}{$T_{\mathrm{ign}}=400\,\mathrm{K}$}}
-}{
- \PMdustPanelhead{(b) Mặt cắt $T(x,60)$ tại $t=90\,\mathrm{s}$ (KB3)}{Nhiệt độ dọc trục tâm, $T$ (K)}
- \PMdustPlotline{\begin{tikzpicture}\begin{axis}[PMdustSmallplot,xmin=40,xmax=155,ymin=250,ymax=1420,
-   xtick={40,70,100,130,155},ytick={300,600,900,1200},xlabel={Tọa độ $x$ (m)}]
-  \path[fill=bldgFill] (axis cs:96,250) rectangle (axis cs:105,1420);
-  \addplot[WFpdeBlocked] table[x=x,y=T]{\WFtransectPdeData};
-  \addplot[WFspdeSpot,line width=1.05pt] table[x=x,y=T]{\WFtransectSpdeData};
- \end{axis}\end{tikzpicture}}
- \PMdustLegendrow{\PMdustKeyline{WFpdeBlocked,mark=none}{PDE (bị chặn)}\PMdustKeysep\PMdustKeyline{WFspdeSpot,mark=none}{SPDE + Tàn lửa}}
- \PMdustLegendrow{\PMdustKeyarea{bldgFill}{Đường băng cản lửa ($9\,\mathrm{m}$)}}
+\begin{figure}[H]
+\centering
+\pgfplotsset{wfc axis/.style={
+  scale only axis,width=.804\linewidth,height=.466\linewidth,
+  ymin=250,ymax=1420,ytick={300,600,900,1200},
+  axis lines=left,axis line style={draw=WFCGray,line width=.45pt},
+  tick pos=left,tick style={draw=WFCGray},major tick length=2pt,
+  tick label style={font=\scriptsize},xlabel style={font=\footnotesize},
+  scaled ticks=false,/pgf/number format/1000 sep={\,},
+  ymajorgrids,grid style={draw=black!14,line width=.35pt},
+  clip mode=individual
+}}
+\tikzset{
+  wfc kb2/.style={WFCHot,line width=.95pt},
+  wfc kb1/.style={WFCBlue,dashed,line width=.95pt},
+  wfc kb4/.style={WFCCool,dash dot,line width=.95pt},
+  wfc limit/.style={WFCGray,densely dashed,line width=.6pt},
+  wfc spot/.style={WFCOchre,line width=1.05pt}
 }
-\caption{Kiểm chứng hai cơ chế cốt lõi của hệ SPDE: (a) ngưỡng tắt lửa do độ ẩm cao; (b) hiện tượng tàn lửa bay vượt đường băng cản lửa rộng $9\,\mathrm{m}$ mà mô hình tất định không tái hiện được.}
+\newcommand{\WFCKey}[2]{%
+  \tikz[baseline=-.4ex]\draw[#1] (0,0)--(.43,0);\,#2%
+}
+\begin{minipage}[t]{.485\linewidth}
+  \centering
+  {\small\bfseries (a) Nhiệt độ cực đại toàn miền\par}
+  {\footnotesize $T_{\max}(t)$ (K)\par}\smallskip
+  \begin{tikzpicture}
+  \begin{axis}[wfc axis,xmin=0,xmax=92,
+     xtick={0,15,30,45,60,75,90},xlabel={Thời gian $t$ (s)}]
+    \draw[wfc limit] (axis cs:0,400)--(axis cs:92,400);
+    \addplot[wfc kb2,mark=*,mark size=1.25pt] table[x=t,y=kb2]{\WFtmaxData};
+    \addplot[wfc kb1,mark=square*,mark size=1.2pt] table[x=t,y=kb1]{\WFtmaxData};
+    \addplot[wfc kb4,no marks] table[x=t,y=kb4a]{\WFtmaxData};
+  \end{axis}
+  \end{tikzpicture}\par
+  \scriptsize
+  \WFCKey{wfc kb2}{KB2 (SPDE)}\quad \WFCKey{wfc kb1}{KB1 (PDE)}\par
+  \WFCKey{wfc kb4}{KB4a ($M_f=26\%$)}\quad \WFCKey{wfc limit}{$T_{\mathrm{ign}}=400\,\mathrm K$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+  \centering
+  {\small\bfseries (b) Mặt cắt nhiệt độ trong KB3\par}
+  {\footnotesize $T(x,60)$ (K) tại $t=90\,\mathrm s$\par}\smallskip
+  \begin{tikzpicture}
+  \begin{axis}[wfc axis,xmin=40,xmax=155,
+     xtick={40,70,100,130,155},xlabel={Tọa độ $x$ (m)}]
+    \path[fill=WFCStrip] (axis cs:96,250) rectangle (axis cs:105,1420);
+    \addplot[wfc kb1,no marks] table[x=x,y=T]{\WFtransectPdeData};
+    \addplot[wfc spot,no marks] table[x=x,y=T]{\WFtransectSpdeData};
+  \end{axis}
+  \end{tikzpicture}\par
+  \scriptsize
+  \WFCKey{wfc kb1}{PDE (bị chặn)}\quad \WFCKey{wfc spot}{SPDE có tàn lửa}\par
+  \tikz[baseline=-.7ex]\filldraw[fill=WFCStrip,draw=WFCGray,line width=.3pt] (0,0) rectangle (.4,.14);\,Băng cản lửa ($9\,\mathrm m$)
+\end{minipage}
+\caption{\textbf{(a)} Trong KB1 và KB2, $T_{\max}(t)$ duy trì ổn định. Khi $M_f=26\%$ hoặc $h=8$, nhiệt độ cực đại giảm xuống dưới ngưỡng $T_{\mathrm{ign}}=400\,\mathrm K$. \textbf{(b)} Trên mặt cắt $y=60\,\mathrm m$, băng cản rộng $9\,\mathrm m$ tại $x\in[96,105]\,\mathrm m$ chặn hoàn toàn đám cháy trong mô hình PDE. Trong mô hình SPDE, tàn lửa tạo ổ cháy thứ cấp ở vùng hạ lưu $x>110\,\mathrm m$.}
 \label{fig:wf_plots}
-\end{PMdustReportfigure}
+\end{figure}
 
-\subsubsection*{Tài liệu tham khảo chính của mục}
-\begin{enumerate}[label={[\arabic*]}, leftmargin=2em, itemsep=1pt, font=\footnotesize]
-  \item \footnotesize Asensio, M. I., \& Ferragut, L. (2002). On a wildland fire model with radiation. \emph{Int. J. Numer. Meth. Engng}, 54(1), 137--157.
-  \item \footnotesize Byram, G. M. (1959). Combustion of forest fuels. In \emph{Forest Fire: Control and Use} (pp. 61--89). McGraw-Hill.
-  \item \footnotesize Lord, G. J., Powell, C. E., \& Shardlow, T. (2014). \emph{An Introduction to Computational Stochastic PDEs}. Cambridge University Press.
-  \item \footnotesize Pagnini, G., \& Mentrelli, A. (2014). Modelling wildland fire propagation by tracking random fronts. \emph{Nat. Hazards Earth Syst. Sci.}, 14, 2249--2263.
-  \item \footnotesize Reisch, C., Navas-Montilla, A., \& Özgen-Xian, I. (2024). Analytical and numerical insights into wildfire modeling: A comparison of approaches. \emph{SIAM Review}, 66(1), 89--120.
-  \item \footnotesize Rothermel, R. C. (1972). \emph{A mathematical model for predicting fire spread in wildland fuels}. USDA Forest Service Research Paper INT-115.
-  \item \footnotesize Sardoy, N., Consalvi, J.-L., Kaiss, A., Fernandez-Pello, A. C., \& Porterie, B. (2008). Numerical study of ground-level distribution of firebrands generated by line fires. \emph{Combustion and Flame}, 154(3), 478--488.
-\end{enumerate}
+\subsubsection*{Tài liệu tham khảo}
+\begingroup
+\fontsize{9.5}{11.1}\selectfont
+\exhyphenpenalty=10000
+\begin{list}{[\arabic{enumi}]}{%
+  \usecounter{enumi}
+  \setlength{\leftmargin}{2em}
+  \setlength{\labelwidth}{1.5em}
+  \setlength{\labelsep}{.5em}
+  \setlength{\topsep}{2pt}
+  \setlength{\itemsep}{1.5pt}
+  \setlength{\parsep}{0pt}
+}
+  \item Asensio, M. I., \& Ferragut, L. (2002). On a wildland fire model with radiation. \emph{Int. J. Numer. Meth. Engng}, 54(1), 137--157.
+  \item Byram, G. M. (1959). Combustion of forest fuels. In \emph{Forest Fire: Control and Use} (pp. 61--89). McGraw-Hill.
+  \item Lord, G. J., Powell, C. E., \& Shardlow, T. (2014). \emph{An Introduction to Computational Stochastic PDEs}. Cambridge University Press.
+  \item Pagnini, G., \& Mentrelli, A. (2014). Modelling wildland fire propagation by tracking random fronts. \emph{Nat. Hazards Earth Syst. Sci.}, 14, 2249--2263.
+  \item Reisch, C., Navas-Montilla, A., \& Özgen-Xian, I. (2024). Analytical and numerical insights into wildfire modeling: A comparison of approaches. \emph{SIAM Review}, 66(1), 89--120.
+  \item Rothermel, R. C. (1972). \emph{A mathematical model for predicting fire spread in wildland fuels}. USDA Forest Service Research Paper INT-115.
+  \item Sardoy, N., Consalvi, J.-L., Kaiss, A., Fernandez-Pello, A. C., \& Porterie, B. (2008). Numerical study of ground-level distribution of firebrands generated by line fires. \emph{Combustion and Flame}, 154(3), 478--488.
+\end{list}
+\endgroup
+\endgroup
+\WFCEnd

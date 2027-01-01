@@ -6,10 +6,10 @@
   <title>Mô phỏng Đun Nước &amp; Chuyển Động Hạt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/design-system.css" />
-  <link rel="stylesheet" href="../assets/css/simulations/cooking.css" />
-  <script src="../assets/js/theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600&family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/design-system.css?v=20270101" />
+  <link rel="stylesheet" href="../assets/css/simulations/cooking.css?v=20270101" />
+  <script src="../assets/js/theme.js?v=20270101"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
@@ -39,13 +39,12 @@
     <div id="macro-view">
       <div class="macro-card">
         <div class="macro-head">
-          <span class="macro-pill">Thí nghiệm vĩ mô · Chuyển sang 3D bất cứ lúc nào</span>
           <h2>Đun nóng nồi nước &amp; quan sát bên trong</h2>
           <p class="macro-instruction">Bật bếp để cấp nhiệt cho đáy nồi, hoặc nhấp trực tiếp vào lòng nước để phóng to vào buồng phân tử 3D.</p>
         </div>
 
         <div class="macro-stage">
-          <div class="stove-container" onclick="enterMicroView()">
+          <div class="stove-container" role="button" tabindex="0" aria-label="Phóng to vào buồng phân tử nước 3D" onclick="enterMicroView()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();enterMicroView();}">
             <div class="pot">
               <div class="pot-rim"></div>
               <div class="pot-handle-left"></div>
@@ -73,13 +72,13 @@
 
         <div class="macro-controls">
           <button type="button" class="ds-btn ds-btn-primary macro-btn-lg" id="toggle-stove-btn" onclick="toggleStove(event)">Bật bếp đun</button>
-          <button type="button" class="ds-btn macro-btn-lg" onclick="enterMicroView()">Phóng to buồng hạt 3D →</button>
+          <button type="button" class="ds-btn macro-btn-lg" onclick="enterMicroView()">Phóng to buồng hạt 3D</button>
         </div>
       </div>
     </div>
 
     <!-- NÚT QUAY LẠI KHI ĐANG Ở 3D -->
-    <button type="button" class="ds-btn back-btn" id="back-btn" onclick="returnToMacroView()">← Quay lại nồi nước</button>
+    <button type="button" class="ds-btn back-btn" id="back-btn" onclick="returnToMacroView()">Quay lại nồi nước</button>
 
     <!-- MÔ PHỎNG 3D MICRO VIEW -->
     <div id="micro-view">
@@ -117,17 +116,17 @@
         <div class="quiz-actions-bar">
           <button type="button" class="ds-btn ds-btn-primary" id="btn-submit-quiz" onclick="submitQuiz()">Nộp dự đoán</button>
           <button type="button" class="ds-btn" id="btn-reset-quiz" onclick="resetQuiz()">Làm lại</button>
-          <button type="button" class="ds-btn ds-btn-subtle" id="btn-go-sim" onclick="startSimFromQuiz()">Mở mô phỏng 3D kiểm chứng →</button>
+          <button type="button" class="ds-btn ds-btn-subtle" id="btn-go-sim" onclick="startSimFromQuiz()">Mở mô phỏng 3D kiểm chứng</button>
         </div>
       </div>
     </div>
 
     <!-- BẢNG ĐIỀU KHIỂN THAM SỐ MÔ PHỎNG 3D -->
     <aside class="controls-panel" id="controls-panel">
-      <div class="panel-peek-tab" id="panel-peek-tab" onclick="toggleControlsPanel()" title="Mở hoặc thu gọn bảng điều khiển">
+      <button type="button" class="panel-peek-tab" id="panel-peek-tab" onclick="toggleControlsPanel()" title="Mở hoặc thu gọn bảng điều khiển" aria-label="Mở hoặc thu gọn bảng điều khiển">
         <span class="peek-tab-label">Điều khiển</span>
-        <span class="peek-tab-arrow" id="peek-tab-arrow">◀</span>
-      </div>
+        <span class="peek-tab-arrow" id="peek-tab-arrow" aria-hidden="true">◀</span>
+      </button>
 
       <div class="controls-panel-inner">
         <div class="panel-header-row">

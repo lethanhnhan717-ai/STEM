@@ -35,14 +35,26 @@
 .dust-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 .side-sec {
-  padding: 14px 16px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
   gap: 11px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.side-sec:last-child {
+  border-bottom: none;
 }
 
 .sec-head {
@@ -476,7 +488,7 @@
   height: 510px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--canvas-stage);
+  background: #f6f1e5;
   border: 1px solid var(--border);
   user-select: none;
 }
@@ -486,7 +498,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  filter: contrast(1.06) brightness(0.88) saturate(0.82);
+  filter: saturate(0.85) contrast(0.98);
 }
 
 #simCanvas {
@@ -507,9 +519,9 @@
   max-width: 68%;
   padding: 5px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(15, 20, 28, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e6edf3;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid rgba(78, 110, 102, 0.3);
+  color: #183b3a;
   font-size: 11.5px;
   display: flex;
   align-items: center;
@@ -532,9 +544,9 @@
   z-index: 20;
   padding: 5px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(15, 20, 28, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #cbd5e1;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid rgba(78, 110, 102, 0.3);
+  color: #385553;
   font-size: 11.5px;
   font-family: var(--font-mono);
   display: flex;
@@ -543,7 +555,7 @@
 }
 
 .map-overlay-right strong {
-  color: #fbbf24;
+  color: #a46217;
 }
 
 .map-aqi-legend {
@@ -555,9 +567,9 @@
   z-index: 20;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(15, 20, 28, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
+  background: rgba(255, 250, 240, 0.95);
+  border: 1px solid rgba(78, 110, 102, 0.3);
+  color: #183b3a;
   font-size: 11px;
   display: flex;
   align-items: center;
@@ -622,36 +634,37 @@
   border-color: rgba(185, 28, 28, 0.45);
 }
 
-/* Trên nền tối của bản đồ hoặc giao diện tối, tăng độ sáng chữ AQI */
-.map-aqi-legend .aqi-good,
+/* Keep chart badges bright in dark mode while the map legend stays on a light card. */
 [data-theme="dark"] .aqi-good {
   color: #4ade80;
 }
 
-.map-aqi-legend .aqi-mod,
 [data-theme="dark"] .aqi-mod {
   color: #facc15;
 }
 
-.map-aqi-legend .aqi-poor,
 [data-theme="dark"] .aqi-poor {
   color: #fb923c;
 }
 
-.map-aqi-legend .aqi-bad,
 [data-theme="dark"] .aqi-bad {
   color: #f87171;
 }
 
-.map-aqi-legend .aqi-vbad,
 [data-theme="dark"] .aqi-vbad {
   color: #c084fc;
 }
 
-.map-aqi-legend .aqi-haz,
 [data-theme="dark"] .aqi-haz {
   color: #fca5a5;
 }
+
+.map-aqi-legend .aqi-good { color: #15803d; }
+.map-aqi-legend .aqi-mod { color: #a16207; }
+.map-aqi-legend .aqi-poor { color: #c2410c; }
+.map-aqi-legend .aqi-bad { color: #b91c1c; }
+.map-aqi-legend .aqi-vbad { color: #7e22ce; }
+.map-aqi-legend .aqi-haz { color: #991b1b; }
 
 /* Hàng phân tích dưới cùng */
 .bottom-analytics {
@@ -769,12 +782,12 @@
 
 .leaflet-control-attribution {
   font-size: 9px !important;
-  background: rgba(15, 23, 42, 0.72) !important;
-  color: #94a3b8 !important;
+  background: rgba(255, 250, 240, 0.88) !important;
+  color: #667c7e !important;
 }
 
 .leaflet-control-attribution a {
-  color: #93c5fd !important;
+  color: #267d7a !important;
 }
 
 /* ============================================================================

@@ -1,0 +1,10 @@
+{
+  "name": "stem-studio",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "build:api": "npm --prefix server run build",
+    "start:api": "npm --prefix server run start"
+  }
+}
