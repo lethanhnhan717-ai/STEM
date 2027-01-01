@@ -9,7 +9,6 @@ Thumbs.db
 skills-lock.json
 web/node_modules/
 web/dist/
-web/public/
 server/node_modules/
 server/dist/
 

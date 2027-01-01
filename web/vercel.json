@@ -3,6 +3,6 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/studio/:path*", "destination": "/index.html" }
+    { "source": "/((?!assets/|mockups/).*)", "destination": "/index.html" }
   ]
 }
