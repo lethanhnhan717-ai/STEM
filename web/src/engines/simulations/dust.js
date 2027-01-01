@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import osm from './hcm-osm.json';
 
 (function () {
     "use strict";
@@ -394,60 +395,6 @@ import L from 'leaflet';
         return { ...lm, gx: g.fx, gy: g.fy };
     });
 
-    // "Nhãn nổi" base map: one tinted area per district, as the Voronoi cell of its label point.
-    // These are approximations for reading the map, not administrative boundaries.
-    const DISTRICT_COLORS = {
-        "Quận 1": '#e9b5bb', "Quận 3": '#e8c4cf', "Quận 4": '#c8dfbf', "Quận 5": '#f0cba1', "Quận 6": '#d5bfcd',
-        "Quận 7": '#c7ddbd', "Quận 8": '#f2dba0', "Quận 10": '#c8dfbf', "Quận 11": '#f5e1aa', "Quận 12": '#f1b6ad',
-        "Q. Bình Thạnh": '#c9d8ea', "Q. Tân Bình": '#f3dc9d', "Q. Tân Phú": '#d8c6dc', "Q. Phú Nhuận": '#f2d9c4',
-        "Q. Gò Vấp": '#d9c5dd', "Q. Bình Tân": '#d6c3d8', "TP. Thủ Đức": '#f5d89c', "H. Nhà Bè": '#f0b8ac',
-        "H. Bình Chánh": '#f5dc9e'
-    };
-
-    // Keep the part of the polygon that is closer to seed a than to seed b.
-    function clipToNearer(polygon, a, b) {
-        const side = ([x, y]) => (x - a.gx) ** 2 + (y - a.gy) ** 2 - (x - b.gx) ** 2 - (y - b.gy) ** 2;
-        const out = [];
-        polygon.forEach((p, i) => {
-            const q = polygon[(i + 1) % polygon.length];
-            const sp = side(p), sq = side(q);
-            if (sp <= 0) out.push(p);
-            if (sp * sq < 0) {
-                const t = sp / (sp - sq);
-                out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
-            }
-        });
-        return out;
-    }
-
-    const districtSeeds = HCM_LANDMARKS.filter(lm => DISTRICT_COLORS[lm.name]);
-    const DISTRICT_CELLS = districtSeeds.map(seed => ({
-        color: DISTRICT_COLORS[seed.name],
-        points: districtSeeds.reduce(
-            (polygon, other) => other === seed ? polygon : clipToNearer(polygon, seed, other),
-            [[0, 0], [NX - 1, 0], [NX - 1, NY - 1], [0, NY - 1]]
-        )
-    }));
-
-    function traceDistrict(cell, width, height) {
-        simCtx.beginPath();
-        cell.points.forEach(([gx, gy], i) => {
-            const px = (gx / (NX - 1)) * width;
-            const py = ((NY - 1 - gy) / (NY - 1)) * height;
-            if (i === 0) simCtx.moveTo(px, py);
-            else simCtx.lineTo(px, py);
-        });
-        simCtx.closePath();
-    }
-
-    function drawDistrictFills2D(width, height) {
-        DISTRICT_CELLS.forEach(cell => {
-            traceDistrict(cell, width, height);
-            simCtx.fillStyle = cell.color;
-            simCtx.fill();
-        });
-    }
-
     const SAIGON_RIVER_LATLON = [
         [10.880, 106.692], [10.860, 106.706], [10.842, 106.712],
         [10.828, 106.710], [10.818, 106.726], [10.824, 106.738],
@@ -457,33 +404,6 @@ import L from 'leaflet';
         [10.752, 106.768], [10.742, 106.788],
         [10.715, 106.765], [10.685, 106.758], [10.660, 106.762]
     ].map(pt => latLonToGrid(pt[0], pt[1]));
-
-    const TAU_HU_CANAL = [
-        [10.768, 106.707], [10.762, 106.690], [10.752, 106.670],
-        [10.746, 106.650], [10.732, 106.625], [10.718, 106.595]
-    ].map(pt => latLonToGrid(pt[0], pt[1]));
-
-    const HCM_HIGHWAYS = [
-        {
-            name: "QL1A (Vành đai Tây - Bắc)",
-            pts: [[10.670, 106.590], [10.725, 106.596], [10.775, 106.592], [10.825, 106.605], [10.858, 106.635], [10.865, 106.725], [10.875, 106.790]]
-        },
-        {
-            name: "Xa lộ Hà Nội - Võ Văn Kiệt",
-            pts: [[10.735, 106.605], [10.752, 106.665], [10.770, 106.702], [10.798, 106.722], [10.812, 106.755], [10.848, 106.778], [10.875, 106.805]]
-        },
-        {
-            name: "Đại lộ Nguyễn Văn Linh",
-            pts: [[10.702, 106.595], [10.722, 106.655], [10.728, 106.705], [10.744, 106.742], [10.758, 106.786]]
-        },
-        {
-            name: "Phạm Văn Đồng - Trường Sơn",
-            pts: [[10.814, 106.658], [10.822, 106.692], [10.830, 106.728], [10.858, 106.760]]
-        }
-    ].map(hw => ({
-        name: hw.name,
-        gridPts: hw.pts.map(p => latLonToGrid(p[0], p[1]))
-    }));
 
     function findNearestLandmark(gx, gy) {
         let best = HCM_LANDMARKS[0];
@@ -2048,67 +1968,64 @@ import L from 'leaflet';
     // ============================================================================
     // 10. 2D RENDERER (GIS + HEATMAP + 2.5D BUILDINGS + CFD VECTORS + VEHICLES)
     // ============================================================================
-    function drawHcmGisOverlay2D(width, height) {
-        simCtx.save();
+    // Base map in the OpenStreetMap style, from data/hcm-osm.json (© OpenStreetMap contributors, ODbL).
+    // It is drawn with the same linear lat/lon mapping as the simulation grid, then cached as a bitmap.
+    const baseMapCanvas = document.createElement('canvas');
 
-        // 0. District borders
-        simCtx.strokeStyle = 'rgba(117, 111, 93, 0.75)';
-        simCtx.lineWidth = 1.4;
-        simCtx.lineJoin = 'round';
-        DISTRICT_CELLS.forEach(cell => {
-            traceDistrict(cell, width, height);
-            simCtx.stroke();
-        });
-
-        // 1. Major Highways
-        simCtx.strokeStyle = 'rgba(183, 140, 71, 0.4)';
-        simCtx.lineWidth = 2.0;
-        simCtx.setLineDash([7, 5]);
-        for (let h = 0; h < HCM_HIGHWAYS.length; h++) {
-            const pts = HCM_HIGHWAYS[h].gridPts;
-            simCtx.beginPath();
-            for (let k = 0; k < pts.length; k++) {
-                const px = (pts[k].fx / (NX - 1)) * width;
-                const py = ((NY - 1 - pts[k].fy) / (NY - 1)) * height;
-                if (k === 0) simCtx.moveTo(px, py);
-                else simCtx.lineTo(px, py);
+    function paintBaseMap(ctx, width, height) {
+        const unit = width / 1000;
+        const trace = (coords) => {
+            for (let k = 0; k < coords.length; k += 2) {
+                const px = ((coords[k] - LON_MIN) / (LON_MAX - LON_MIN)) * width;
+                const py = ((LAT_MAX - coords[k + 1]) / (LAT_MAX - LAT_MIN)) * height;
+                if (k === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
             }
-            simCtx.stroke();
-        }
-        simCtx.setLineDash([]);
+        };
+        const fill = (rings, color) => {
+            ctx.beginPath();
+            rings.forEach(trace);
+            ctx.fillStyle = color;
+            ctx.fill('evenodd');
+        };
+        const stroke = (lines, color, lineWidth) => {
+            ctx.beginPath();
+            lines.forEach(trace);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lineWidth * unit;
+            ctx.stroke();
+        };
 
-        // 2. Saigon River
-        simCtx.lineCap = 'round';
-        simCtx.lineJoin = 'round';
-        simCtx.beginPath();
-        for (let k = 0; k < SAIGON_RIVER_LATLON.length; k++) {
-            const pt = SAIGON_RIVER_LATLON[k];
-            const px = (pt.fx / (NX - 1)) * width;
-            const py = ((NY - 1 - pt.fy) / (NY - 1)) * height;
-            if (k === 0) simCtx.moveTo(px, py);
-            else simCtx.lineTo(px, py);
-        }
-        simCtx.strokeStyle = 'rgba(50, 184, 232, 0.88)';
-        simCtx.lineWidth = 4.0;
-        simCtx.stroke();
-        simCtx.strokeStyle = 'rgba(220, 248, 255, 0.82)';
-        simCtx.lineWidth = 1.2;
-        simCtx.stroke();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.fillStyle = '#f2efe9';
+        ctx.fillRect(0, 0, width, height);
+        osm.park.forEach(ring => fill([ring], '#cdebb0'));
+        fill([osm.airport[0]], '#e4e2e8');
+        stroke(osm.runway, '#bbbbcc', 5);
+        osm.water.forEach(rings => fill(rings, '#aad3df'));
+        stroke(osm.river, '#aad3df', 3.5);
+        stroke(osm.canal, '#aad3df', 2);
 
-        // 3. Tàu Hủ - Bến Nghé Canal
-        simCtx.beginPath();
-        for (let k = 0; k < TAU_HU_CANAL.length; k++) {
-            const pt = TAU_HU_CANAL[k];
-            const px = (pt.fx / (NX - 1)) * width;
-            const py = ((NY - 1 - pt.fy) / (NY - 1)) * height;
-            if (k === 0) simCtx.moveTo(px, py);
-            else simCtx.lineTo(px, py);
-        }
-        simCtx.strokeStyle = 'rgba(50, 184, 232, 0.82)';
-        simCtx.lineWidth = 1.8;
-        simCtx.stroke();
+        // Each road class: darker casing first, then its fill, so junctions merge cleanly.
+        const roads = [
+            [osm.minor, '#d4d0c8', '#ffffff', 1.1],
+            [osm.secondary, '#c9cc8a', '#f7fabf', 1.6],
+            [osm.primary, '#d9ad6c', '#fcd6a4', 2.2],
+            [osm.major, '#d8788a', '#f4a6b0', 2.8]
+        ];
+        roads.forEach(([lines, casing, , size]) => stroke(lines, casing, size + 1.1));
+        roads.forEach(([lines, , color, size]) => stroke(lines, color, size));
+    }
 
-        simCtx.restore();
+    function drawBaseMap2D(width, height) {
+        const { width: pixelWidth, height: pixelHeight } = simCtx.canvas;
+        if (baseMapCanvas.width !== pixelWidth || baseMapCanvas.height !== pixelHeight) {
+            baseMapCanvas.width = pixelWidth;
+            baseMapCanvas.height = pixelHeight;
+            paintBaseMap(baseMapCanvas.getContext('2d'), pixelWidth, pixelHeight);
+        }
+        simCtx.drawImage(baseMapCanvas, 0, 0, width, height);
     }
 
     function drawHcmLabels2D(width, height) {
@@ -2121,22 +2038,30 @@ import L from 'leaflet';
                 const covered = sources.some(src => src.type === 'static' && Math.hypot(src.x - lm.gx, src.y - lm.gy) < 5);
                 const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height - (covered ? 22 : 0);
 
-                simCtx.font = lm.major ? '900 14px Inter, sans-serif' : '800 12px Inter, sans-serif';
+                simCtx.font = lm.major ? '700 13px Inter, sans-serif' : '600 11px Inter, sans-serif';
                 simCtx.textAlign = 'center';
                 simCtx.lineJoin = 'round';
                 simCtx.textBaseline = 'middle';
-                simCtx.strokeStyle = '#fffdf6';
-                simCtx.lineWidth = 6;
-                simCtx.shadowColor = 'rgba(33, 59, 59, 0.35)';
-                simCtx.shadowBlur = 3;
-                simCtx.shadowOffsetY = 1;
+                simCtx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                simCtx.lineWidth = 3.5;
                 simCtx.strokeText(lm.name, lx, ly);
-                simCtx.shadowColor = 'transparent';
-                simCtx.fillStyle = lm.major ? '#183b3a' : '#385553';
+                simCtx.fillStyle = lm.major ? '#333333' : '#555555';
                 simCtx.fillText(lm.name, lx, ly);
             }
             simCtx.restore();
         }
+    
+        simCtx.save();
+        simCtx.font = '10px Inter, sans-serif';
+        simCtx.textAlign = 'right';
+        simCtx.textBaseline = 'middle';
+        simCtx.lineJoin = 'round';
+        simCtx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        simCtx.lineWidth = 3;
+        simCtx.strokeText('© OpenStreetMap contributors', width - 10, 50);
+        simCtx.fillStyle = '#444444';
+        simCtx.fillText('© OpenStreetMap contributors', width - 10, 50);
+        simCtx.restore();
     }
 
     function drawBuildings2D(width, height) {
@@ -2156,24 +2081,24 @@ import L from 'leaflet';
                 const px = i * cellW;
 
                 // 2.5D South-East shadow
-                simCtx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+                simCtx.fillStyle = 'rgba(90, 74, 60, 0.28)';
                 simCtx.fillRect(px + 2.5, py + 2.5, Math.ceil(cellW), Math.ceil(cellH));
 
                 // Architectural roof fill (emerald-slate tint when Robin green wall is active)
-                simCtx.fillStyle = isRobin ? '#133836' : '#1e293b';
+                simCtx.fillStyle = isRobin ? '#b7cdb4' : '#cbbcae';
                 simCtx.fillRect(px, py, Math.ceil(cellW), Math.ceil(cellH));
 
                 // Subtle diagonal roof hatch
                 if ((i + j) % 2 === 0) {
-                    simCtx.fillStyle = isRobin ? 'rgba(52, 211, 153, 0.18)' : 'rgba(148, 163, 184, 0.18)';
+                    simCtx.fillStyle = isRobin ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.22)';
                     simCtx.fillRect(px + 1, py + 1, Math.max(1.5, cellW * 0.45), Math.max(1.5, cellH * 0.45));
                 }
             }
         }
 
         // 2. Crisp Perimeter Facade Edges (Highlights ∂B_b wall boundary condition)
-        simCtx.strokeStyle = isRobin ? '#34d399' : '#94a3b8';
-        simCtx.lineWidth = isRobin ? 2.0 : 1.6;
+        simCtx.strokeStyle = isRobin ? '#3f7d55' : '#8c7665';
+        simCtx.lineWidth = isRobin ? 1.8 : 1.3;
         simCtx.beginPath();
         for (let j = 1; j < NY - 1; j++) {
             const row = j * NX;
@@ -2484,19 +2409,20 @@ import L from 'leaflet';
                 data[pIdx]     = colorLUT[lutIdx];
                 data[pIdx + 1] = colorLUT[lutIdx + 1];
                 data[pIdx + 2] = colorLUT[lutIdx + 2];
-                data[pIdx + 3] = colorLUT[lutIdx + 3];
+                // Background-level air (about 15 µg/m³) stays clear so the map shows through.
+                data[pIdx + 3] = colorLUT[lutIdx + 3] * Math.min(1, Math.max(0, (cVal - 15) / 20));
             }
         }
         offCtx.putImageData(heatmapImgData, 0, 0);
 
         simCtx.save();
-        drawDistrictFills2D(width, height);
+        drawBaseMap2D(width, height);
         simCtx.imageSmoothingEnabled = true;
         simCtx.imageSmoothingQuality = 'high';
+        // Keep streets readable through the pollution layer.
+        simCtx.globalAlpha = 0.72;
         simCtx.drawImage(offscreenCanvas, 0, 0, width, height);
-
-        // 2. GIS Overlay
-        drawHcmGisOverlay2D(width, height);
+        simCtx.globalAlpha = 1;
 
         // 3. Optional AQI Threshold Contours
         if (showContours) {
