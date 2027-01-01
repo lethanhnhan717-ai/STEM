@@ -1899,6 +1899,14 @@ details.ds-advanced > summary:hover {
   flex-direction: column;
   align-items: stretch;
   margin-top: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+/* Some palettes use pill-shaped controls, which overflow a stacked list. */
+.ds-settings-panel .ds-palette-btn {
+  border-radius: 8px;
 }
 
 .ds-settings-panel .ds-palette-picker .ds-palette-label {

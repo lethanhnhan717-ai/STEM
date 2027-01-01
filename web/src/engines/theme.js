@@ -5,10 +5,10 @@ const STEM_THEME_KEY = 'stem_ui_theme';
 const STEM_PALETTE_KEY = 'stem_ui_palette';
 
 const STEM_PALETTES = [
-  { id: 'claude', label: 'Claude', swatch: '#cc785c', note: 'Kem ấm & chữ Serif biên tập' },
-  { id: 'notion', label: 'Notion', swatch: '#0075de', note: 'Giấy sáng & chữ Inter tối giản' },
-  { id: 'pinterest', label: 'Pinterest', swatch: '#e60023', note: ' Bo góc 16px & đỏ điểm nhấn' },
-  { id: 'starbucks', label: 'Starbucks', swatch: '#006241', note: 'Xanh rừng, kem ấm & nút viên nang' }
+  { id: 'claude', label: 'Đất nung', swatch: '#cc785c', note: 'Kem ấm & chữ Serif biên tập' },
+  { id: 'notion', label: 'Xanh dương', swatch: '#0075de', note: 'Giấy sáng & chữ Inter tối giản' },
+  { id: 'pinterest', label: 'Đỏ', swatch: '#e60023', note: 'Bo góc 16px & đỏ điểm nhấn' },
+  { id: 'starbucks', label: 'Xanh lá', swatch: '#006241', note: 'Xanh rừng, kem ấm & nút viên nang' }
 ];
 
 const VALID_PALETTE_IDS = new Set(STEM_PALETTES.map((p) => p.id));
