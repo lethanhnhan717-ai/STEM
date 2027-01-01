@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bản đồ bụi mịn TP.HCM · 14 mẫu</title>
+<title>Bản đồ bụi mịn TP.HCM · 15 mẫu</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #e9e7e1; color: #1f2a2e; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
@@ -22,7 +22,7 @@
 <body>
 <main>
   <header>
-    <h1>Bản đồ bụi mịn PM2.5 · 14 mẫu</h1>
+    <h1>Bản đồ bụi mịn PM2.5 · 15 mẫu</h1>
     <p>Hình vẽ minh họa, số liệu giả định. Cùng một bố cục để so sánh phong cách.</p>
   </header>
   <nav id="nav"></nav>
@@ -280,9 +280,85 @@ function render(s) {
   </svg>`;
 }
 
-document.getElementById('nav').innerHTML = styles.map(s => `<a href="#${s.id}">${s.name}</a>`).join('');
-document.getElementById('gallery').innerHTML = styles.map(s =>
-  `<section id="${s.id}"><h2>${s.name}</h2><p>${s.note}</p><div class="card">${render(s)}</div></section>`).join('');
+// Style 15: the familiar look of a consumer web map (dense streets, named yellow arteries, pins, floating controls).
+const gmaps = { id: 'gmaps', name: '15. Kiểu Google Maps', note: 'Phố dày, đường chính màu vàng có tên, ghim đỏ, ô tìm kiếm và nút phóng to như bản đồ trên điện thoại.' };
+
+function renderGoogle() {
+  const halo = 'stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"';
+  const label = (x, y, value, size, color, weight = 500, anchor = 'middle') =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${color}" ${halo}>${value}</text>`;
+  const card = (x, y, w, h, r = 8) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" filter="url(#g-shadow)"/>`;
+  let seed = 11; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // Every district gets its own slightly rotated street grid, which is what makes the map read as a city.
+  const blocks = districts.map(([name, points, x, y], i) => {
+    const big = /H\.|Thủ Đức/.test(name), gap = big ? 27 : 13, turn = Math.round(random() * 60 - 30);
+    let lines = '';
+    for (let k = -260; k <= 260; k += gap) {
+      const j = random() * 4 - 2;
+      lines += `M-260,${k + j} C-90,${k - j * 3} 90,${k + j * 3} 260,${k - j} M${k + j},-260 C${k - j * 3},-90 ${k + j * 3},90 ${k - j},260 `;
+    }
+    return `<clipPath id="g-d${i}"><polygon points="${points}"/></clipPath>
+      <g clip-path="url(#g-d${i})"><polygon points="${points}" fill="${big ? '#f1f3f4' : '#e8eaed'}"/>
+      <path transform="translate(${x} ${y}) rotate(${turn})" d="${lines}" fill="none" stroke="#fff" stroke-width="${big ? 1.6 : 2.2}"/></g>`;
+  }).join('');
+
+  const parks = [
+    'M470,108 q30,-22 62,-4 q14,22 -14,34 q-40,8 -48,-30z', 'M690,436 q26,-8 38,16 l-8,34 q-26,12 -38,-14z',
+    'M790,130 q50,-26 82,6 q6,34 -34,44 q-52,2 -48,-50z', 'M196,482 q38,-14 60,10 q-2,30 -34,34 q-34,-6 -26,-44z',
+    'M566,352 h18 v14 h-18z', 'M652,300 q24,-10 30,12 q-8,22 -28,12z'
+  ].map(d => `<path d="${d}" fill="#c3ecb2"/>`).join('');
+  const airport = `<path d="M372,196 L470,178 L488,224 L392,248 Z" fill="#dfe2e6"/>${path('M386,232 L474,196', '#fff', 7)}${path('M400,240 L478,208', '#fff', 4)}`;
+
+  const arterials = streets.map(d => path(d, '#d5d8dc', 5.5)).join('') + streets.map(d => path(d, '#fff', 3.8)).join('');
+  const highways = roads.map(d => path(d, '#f5b63b', 8.5)).join('') + roads.map(d => path(d, '#fde293', 6)).join('');
+  const water = path(river, '#90daee', 22) + canals.map(d => path(d, '#90daee', 5.5)).join('');
+
+  const named = [[0, 'Quốc lộ 1A', '18%'], [1, 'Đường Lê Đức Anh', '50%'], [2, 'Đại lộ Nguyễn Văn Linh', '24%'], [3, 'Xa lộ Hà Nội', '74%'], [4, 'Võ Văn Kiệt', '14%']]
+    .map(([i, name, at]) => `<path id="g-r${i}" d="${roads[i]}" fill="none"/><text font-size="9.5" font-weight="600" fill="#6b5a1e" stroke="#fde293" stroke-width="3" paint-order="stroke" dy="3"><textPath href="#g-r${i}" startOffset="${at}">${name}</textPath></text>`).join('');
+  const shields = [[110, 98, '1A'], [188, 356, '1A'], [876, 166, '52'], [778, 568, '50']]
+    .map(([x, y, n]) => `<rect x="${x - 11}" y="${y - 8}" width="22" height="16" rx="3" fill="#188038" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${n}</text>`).join('');
+
+  const poi = (x, y, color, glyph, name, textColor) => `<circle cx="${x}" cy="${y}" r="8" fill="${color}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" fill="#fff">${glyph}</text>${label(x + 12, y + 3.5, name, 10, textColor, 600, 'start')}`;
+  const pois = poi(438, 214, '#5c7cfa', '✈', 'Sân bay Tân Sơn Nhất', '#3b5bdb') + poi(486, 118, '#188038', '♣', 'CV Gò Vấp', '#137333') +
+    poi(566, 388, '#1a73e8', '★', 'Chợ Bến Thành', '#1967d2') + poi(474, 418, '#e8710a', '⌂', 'Chợ Lớn', '#b06000') + poi(520, 572, '#d93025', '✚', 'BV Nhà Bè', '#c5221f');
+
+  const heat = sources.map(src => {
+    const a = src.angle * Math.PI / 180, { x, y } = src;
+    return [[0.62, 96, 34, '#fbbc04', 0.42], [0.4, 64, 22, '#fa7b17', 0.5], [0.18, 34, 14, '#d93025', 0.6]].map(([k, rx, ry, color, opacity]) =>
+      `<ellipse cx="${x - Math.cos(a) * src.len * k}" cy="${y - Math.sin(a) * src.len * k}" rx="${rx * 1.25}" ry="${ry * 1.2}" fill="${color}" fill-opacity="${opacity}" transform="rotate(${src.angle} ${x - Math.cos(a) * src.len * k} ${y - Math.sin(a) * src.len * k})" filter="url(#g-blur)"/>`).join('');
+  }).join('');
+
+  const names = districts.map(([name, , x, y]) => label(...(name === 'Tân Bình' ? [x - 14, y + 30] : [x, y]), name, /Thủ Đức/.test(name) ? 17 : 12, '#3c4043', /Thủ Đức/.test(name) ? 700 : 600)).join('');
+  const badges = [[x => x, 278, 150, 86, '#fbbc04'], [x => x, 600, 408, 45, '#f9ab00'], [x => x, 300, 425, 22, '#188038'], [x => x, 742, 352, 118, '#d93025'], [x => x, 566, 514, 92, '#fa7b17'], [x => x, 780, 262, 18, '#188038']]
+    .map(([, x, y, v, color]) => `<circle cx="${x}" cy="${y}" r="13" fill="${color}" stroke="#fff" stroke-width="2.5" filter="url(#g-shadow)"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${v}</text>`).join('');
+  const pins = sources.map(src => `<g transform="translate(${src.x} ${src.y})" filter="url(#g-shadow)">
+      <path d="M0,0 C-3,-10 -13,-16 -13,-27 a13,13 0 1 1 26,0 C13,-16 3,-10 0,0Z" fill="#ea4335" stroke="#b31412" stroke-width="1"/><circle cy="-27" r="4.5" fill="#b31412"/></g>
+      ${label(src.x + 17, src.y - 24, src.name, 11.5, '#a50e0e', 700, 'start')}${label(src.x + 17, src.y - 11, src.level + ' µg/m³', 10.5, '#5f6368', 500, 'start')}`).join('');
+
+  const keys = legend.map(([name, color], i) => `<rect x="${700 + i * 56}" y="40" width="53" height="6" fill="${color}"/><text x="${726 + i * 56}" y="60" text-anchor="middle" font-size="10" fill="#5f6368">${name}</text>`).join('');
+
+  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${gmaps.name}">
+    <defs>
+      <filter id="g-blur" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="11"/></filter>
+      <filter id="g-shadow" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-opacity="0.3"/></filter>
+    </defs>
+    <rect width="1000" height="600" fill="#f8f9fa"/>
+    ${blocks}${parks}${airport}${arterials}${water}${highways}${heat}${named}${shields}${names}${pois}${badges}${pins}
+    <circle cx="${station.x}" cy="${station.y}" r="17" fill="#1a73e8" opacity="0.18"/><circle cx="${station.x}" cy="${station.y}" r="7" fill="#1a73e8" stroke="#fff" stroke-width="3"/>
+    ${label(716, 190, 'S. Sài Gòn', 11, '#1c6f99', 500)}
+    ${card(16, 16, 300, 44, 22)}<path d="M36,32 h16 M36,38 h16 M36,44 h16" stroke="#5f6368" stroke-width="2" stroke-linecap="round"/><text x="66" y="43" font-size="14" fill="#5f6368">Tìm quận, huyện ở TP.HCM</text><circle cx="288" cy="36" r="6.5" fill="none" stroke="#1a73e8" stroke-width="2.2"/><path d="M293,41 l6,6" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round"/>
+    ${['Chất lượng không khí', 'Gió', 'Nguồn thải'].reduce((out, name, i) => { const x = [330, 492, 572][i], w = [152, 70, 104][i]; return out + card(x, 22, w, 32, 16) + `<text x="${x + w / 2}" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="${i ? '#3c4043' : '#1a73e8'}">${name}</text>`; }, '')}
+    ${card(946, 466, 38, 74)}<path d="M956,485 h18 M965,476 v18 M956,521 h18" stroke="#5f6368" stroke-width="2.4"/><path d="M952,503 h26" stroke="#e8eaed"/>
+    ${card(946, 418, 38, 38, 19)}<circle cx="965" cy="437" r="7" fill="none" stroke="#1a73e8" stroke-width="2"/><circle cx="965" cy="437" r="2.5" fill="#1a73e8"/>
+    ${card(16, 516, 68, 68)}<rect x="22" y="522" width="56" height="42" rx="4" fill="#c3ecb2"/><path d="M22,548 q20,-22 32,-4 t24,-12" fill="none" stroke="#90daee" stroke-width="6"/><text x="50" y="578" text-anchor="middle" font-size="11" font-weight="600" fill="#3c4043">Lớp</text>
+    ${card(690, 16, 296, 52)}<text x="700" y="32" font-size="10" font-weight="700" fill="#3c4043">PM2.5 (µg/m³)</text>${keys}
+  </svg>`;
+}
+
+document.getElementById('nav').innerHTML = [gmaps, ...styles].map(s => `<a href="#${s.id}">${s.name}</a>`).join('');
+document.getElementById('gallery').innerHTML = [gmaps, ...styles].map(s =>
+  `<section id="${s.id}"><h2>${s.name}</h2><p>${s.note}</p><div class="card">${s === gmaps ? renderGoogle() : render(s)}</div></section>`).join('');
 </script>
 </body>
 </html>
