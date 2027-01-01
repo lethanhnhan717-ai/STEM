@@ -1981,13 +1981,13 @@ import osmStreets from './hcm-streets.json';
             land: '#384254', park: '#2e4d55', airport: '#39496b', runway: '#556182', water: '#243a7e',
             street: '#566075', minor: '#626d84', secondary: '#6d7990', casing: '#2f394b', primary: '#7d8aa2', major: '#8b98b0',
             halo: '#273044', name: '#eef1f6', subName: '#d3d9e4', credit: '#aab4c6',
-            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: '#22f3ff', windFast: '#ff5fd2', windEdge: 'rgba(8, 14, 30, 0.85)'
+            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: 'rgba(241, 245, 249, 0.55)', windHead: 'rgba(255,255,255,0.82)', arrow: '#22f3ff', arrowFast: '#ff5fd2', arrowEdge: 'rgba(8, 14, 30, 0.85)'
         },
         light: {
             land: '#f2efe8', park: '#cfe6c4', airport: '#dde1ec', runway: '#c2c8d8', water: '#a9cdf0',
             street: '#d9d5cc', minor: '#ffffff', secondary: '#ffffff', casing: '#cfc9bd', primary: '#ffffff', major: '#fbe3a0',
             halo: '#ffffff', name: '#26303f', subName: '#4d586a', credit: '#6b7384',
-            marketInk: '#7a5a10', airportInk: '#2456a6', wind: '#0a2fb8', windFast: '#c0117f', windEdge: '#ffffff'
+            marketInk: '#7a5a10', airportInk: '#2456a6', wind: 'rgba(51, 65, 85, 0.5)', windHead: 'rgba(30,41,59,0.8)', arrow: '#0a2fb8', arrowFast: '#c0117f', arrowEdge: '#ffffff'
         }
     };
 
@@ -2219,7 +2219,7 @@ import osmStreets from './hcm-streets.json';
         simCtx.save();
         simCtx.lineCap = 'round';
         simCtx.lineJoin = 'round';
-        simCtx.strokeStyle = mapColors().windEdge;
+        simCtx.strokeStyle = mapColors().arrowEdge;
         simCtx.lineWidth = lineWidth + 2.4;
         simCtx.stroke(path);
         simCtx.strokeStyle = color;
@@ -2257,8 +2257,8 @@ import osmStreets from './hcm-streets.json';
                 traceArrow(ratio > 1.22 ? fast : normal, px - dirX * 3, py - dirY * 3, px + dirX * arrowLen, py + dirY * arrowLen, 7);
             }
         }
-        strokeArrows(normal, mapColors().wind, 2.4);
-        strokeArrows(fast, mapColors().windFast, 2.8);
+        strokeArrows(normal, mapColors().arrow, 2.4);
+        strokeArrows(fast, mapColors().arrowFast, 2.8);
         simCtx.restore();
     }
 
@@ -2509,7 +2509,8 @@ import osmStreets from './hcm-streets.json';
 
         // 6. Tracer Wind Particles advected by ACTUAL CFD Flow Field u(x,y)!
         if (showParticles) {
-            const tracers = new Path2D();
+            simCtx.strokeStyle = params.lambda >= 0.15 ? 'rgba(125, 211, 252, 0.78)' : mapColors().wind;
+            simCtx.lineWidth = params.lambda >= 0.15 ? 1.8 : 1.4;
 
             for (let p = 0; p < particles.length; p++) {
                 const pt = particles[p];
@@ -2522,11 +2523,17 @@ import osmStreets from './hcm-streets.json';
                 const py = ((NY - 1 - pt.y) / (NY - 1)) * height;
 
                 if (spd > 0.03 && !isObstacleCell(Math.round(pt.x), Math.round(pt.y))) {
-                    const tailScale = Math.min(22, Math.max(9, spd * 5.5));
+                    const tailScale = Math.min(18, Math.max(4, spd * 4.8));
                     const tx = px - (localUx / spd) * tailScale;
                     const ty = py + (localUy / spd) * tailScale;
 
-                    traceArrow(tracers, tx, ty, px, py, 5);
+                    simCtx.beginPath();
+                    simCtx.moveTo(tx, ty);
+                    simCtx.lineTo(px, py);
+                    simCtx.stroke();
+
+                    simCtx.fillStyle = mapColors().windHead;
+                    simCtx.fillRect(px - 1, py - 1, 2, 2);
                 }
 
                 if (isRunning) {
@@ -2551,7 +2558,6 @@ import osmStreets from './hcm-streets.json';
                     }
                 }
             }
-            strokeArrows(tracers, mapColors().wind, 2);
         }
 
         // Draw map names above roads, heat, buildings and wind particles.
