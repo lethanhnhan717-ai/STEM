@@ -4,20 +4,23 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx scripts/sync-legacy.ts && vite --host 0.0.0.0",
-    "build": "tsx scripts/sync-legacy.ts && tsc --noEmit && vite build",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "easyqrcodejs": "^4.6.2",
     "globe.gl": "^2.46.2",
+    "leaflet": "^1.9.4",
+    "plotly.js-dist-min": "^2.32.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.128.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "tsx": "^4.23.18",
     "typescript": "^7.1.2",
     "vite": "^7.0.0"
   }

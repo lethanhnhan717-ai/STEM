@@ -1,0 +1,171 @@
+/* ============================================================================
+ * Stylesheet: Mô phỏng Vết Dầu Loang Trên Biển (simulations/Oil.html)
+ * Phụ thuộc: assets/css/design-system.css
+ * ============================================================================ */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.oil-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 324px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.oil-workspace.sidebar-collapsed {
+  grid-template-columns: 1fr 0px;
+}
+
+.oil-workspace.sidebar-collapsed .controls-panel {
+  display: none;
+}
+
+.oil-stage {
+  position: relative;
+  background: var(--canvas-stage);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+}
+
+.placing-mode {
+  cursor: crosshair !important;
+}
+
+.controls-panel {
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.panel-sec {
+  padding: 16px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.panel-sec:last-child {
+  border-bottom: none;
+}
+
+.panel-sec-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.btn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-pair .ds-btn {
+  width: 100%;
+}
+
+.control-item {
+  margin-bottom: 11px;
+}
+
+.control-item:last-child {
+  margin-bottom: 0;
+}
+
+.control-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.ctrl-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+#instruction {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: none;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background: var(--overlay-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--overlay-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.35s ease;
+}
+
+@media (max-width: 760px) {
+  html,
+  body {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .oil-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: 58vh auto;
+  }
+
+  .controls-panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}

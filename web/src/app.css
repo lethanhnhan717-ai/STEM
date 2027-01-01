@@ -1,0 +1,2 @@
+/* The page styles lay out direct children of <body>; keep React's mount node out of the box tree. */
+#root { display: contents; }

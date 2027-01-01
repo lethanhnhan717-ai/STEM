@@ -1,0 +1,638 @@
+/* ============================================================================
+ * Stylesheet dùng chung cho Phòng Học LAN (Teacher Dashboard & Student View)
+ * Phụ thuộc: assets/css/design-system.css
+ * ============================================================================ */
+
+.hidden {
+  display: none !important;
+}
+
+.cl-page {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cl-student-page {
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 14px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ============================================================================
+ * 1. THANH ĐIỀU HƯỚNG & KẾT NỐI
+ * ============================================================================ */
+.cl-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cl-ip-box {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cl-ip-box code {
+  font-family: var(--font-mono);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.cl-conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* ============================================================================
+ * 2. THẺ KPI, THANH CÔNG CỤ GIÁO VIÊN & ĐỒ THỊ PHÂN TÍCH
+ * ============================================================================ */
+.cl-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cl-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cl-kpi-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-xl);
+}
+
+.cl-kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cl-kpi-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cl-kpi-num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-kpi-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cl-toolbar {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cl-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cl-chart-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cl-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cl-card-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.cl-card-head h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 2px 0 0;
+  color: var(--text-primary);
+}
+
+.cl-q-topic {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.cl-q-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cl-q-grid .span-2 {
+  grid-column: span 2;
+}
+
+.cl-score-plot {
+  width: 100%;
+  height: 220px;
+}
+
+.cl-q-plot {
+  width: 100%;
+  height: 195px;
+}
+
+.cl-ans-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin: 0;
+}
+
+.cl-ans-note b {
+  color: var(--success);
+}
+
+/* ============================================================================
+ * 3. TAB MÔ PHỎNG MẪU CỦA GIÁO VIÊN & ĐỒNG BỘ HỌC SINH
+ * ============================================================================ */
+.cl-broadcast-bar {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cl-broadcast-bar h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--text-primary);
+}
+
+.cl-broadcast-bar p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.cl-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.cl-sim-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.cl-sim-sidebar {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cl-sim-stage {
+  padding: 16px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.cl-ctrl-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.cl-ctrl-field select {
+  width: 100%;
+}
+
+.cl-ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3px;
+}
+
+.cl-ctrl-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cl-two-plots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-height: 460px;
+}
+
+/* Nồi nước vĩ mô trong Phòng học LAN */
+.cl-macro-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+  text-align: center;
+}
+
+.pot-container {
+  position: relative;
+  width: 210px;
+  height: 170px;
+  margin: 0 auto;
+}
+
+.pot-body {
+  position: absolute;
+  bottom: 32px;
+  left: 20px;
+  width: 170px;
+  height: 120px;
+  background: linear-gradient(90deg, #8b96a8, #b8c2d1, #8b96a8);
+  border: 2.5px solid #6b7688;
+  border-radius: 0 0 38px 38px;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .pot-body {
+  background: linear-gradient(90deg, #4b5565, #6e7b8f, #4b5565);
+  border-color: #5c677a;
+}
+
+.water-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 78%;
+  background: rgba(29, 78, 216, 0.28);
+  border-top: 1.5px solid rgba(29, 78, 216, 0.4);
+  transition: all 0.35s ease;
+}
+
+[data-theme="dark"] .water-fill {
+  background: rgba(56, 189, 248, 0.34);
+}
+
+.pot-fire {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  opacity: 0.14;
+  transition: opacity 0.25s;
+}
+
+.pot-fire.active {
+  opacity: 1;
+}
+
+.fire-flame {
+  width: 13px;
+  height: 22px;
+  background: linear-gradient(to top, #dc2626, #f59e0b);
+  border-radius: 50% 50% 20% 20%;
+  animation: flameFlicker 0.4s infinite alternate ease-in-out;
+}
+
+.fire-flame:nth-child(2) {
+  animation-delay: 0.14s;
+  height: 26px;
+}
+
+.fire-flame:nth-child(3) {
+  animation-delay: 0.26s;
+}
+
+@keyframes flameFlicker {
+  from {
+    transform: scaleY(0.92);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+.cl-three-box {
+  flex: 1;
+  min-height: 460px;
+  position: relative;
+  background: var(--canvas-stage);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cl-three-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+}
+
+.cl-three-hint {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 20, 28, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e6edf3;
+  font-size: 11.5px;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * 4. BẢNG DANH SÁCH BÀI LÀM HỌC SINH & MODAL QR
+ * ============================================================================ */
+.cl-table-wrap {
+  overflow-x: auto;
+}
+
+.cl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.cl-table thead {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.cl-table th {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.cl-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.cl-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+.cl-center {
+  text-align: center;
+}
+
+.cl-ans-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.cl-ans-ok {
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.cl-ans-err {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.cl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.cl-modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 390px;
+  width: 100%;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.cl-qr-frame {
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #dfe3eb;
+  border-radius: var(--radius-md);
+}
+
+.cl-url-box {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.cl-url-box span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.cl-url-box code {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+/* ============================================================================
+ * 5. GIAO DIỆN HỌC SINH TRÊN ĐIỆN THOẠI (JOIN SCREEN & STICKY SUBMIT)
+ * ============================================================================ */
+.cl-join-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-app);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 55;
+}
+
+.cl-join-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  max-width: 430px;
+  width: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cl-join-card h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.cl-join-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.cl-join-card input[type="text"] {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  font-size: 14.5px;
+  border-radius: var(--radius-md);
+}
+
+.cl-join-card .ds-btn {
+  min-height: 46px;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
+
+.cl-sticky-submit {
+  position: sticky;
+  bottom: 10px;
+  z-index: 30;
+  padding: 13px 16px;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cl-notice-bar {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .cl-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cl-q-grid,
+  .cl-sim-grid,
+  .cl-two-plots {
+    grid-template-columns: 1fr;
+  }
+
+  .cl-q-grid .span-2 {
+    grid-column: span 1;
+  }
+}

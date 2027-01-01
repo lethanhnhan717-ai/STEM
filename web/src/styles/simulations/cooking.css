@@ -1,0 +1,617 @@
+/* ============================================================================
+ * Stylesheet: Mô phỏng Đun Nước & Chuyển Động Hạt (simulations/Cooking.html)
+ * Phụ thuộc: assets/css/design-system.css
+ * ============================================================================ */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================================
+ * 1. MÀN HÌNH NỒI ĐUN NƯỚC (MACRO VIEW)
+ * ============================================================================ */
+#macro-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg-app);
+  transition: opacity 0.25s ease;
+}
+
+.macro-card {
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.macro-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.macro-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--text-heading);
+}
+
+.macro-instruction {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+  line-height: 1.58;
+  max-width: 460px;
+}
+
+.macro-stage {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 38px 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stove-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 36px 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stove-container:hover {
+  transform: translateY(-2px);
+}
+
+.pot {
+  position: relative;
+  width: 288px;
+  height: 182px;
+  background: linear-gradient(90deg, #94a3b8 0%, #e2e8f0 24%, #cbd5e1 52%, #e2e8f0 78%, #94a3b8 100%);
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  border: 2px solid #64748b;
+  border-top: none;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.22), inset 0 -6px 12px rgba(15, 23, 42, 0.12);
+  overflow: visible;
+}
+
+.pot-rim {
+  position: absolute;
+  top: -7px;
+  left: -8px;
+  right: -8px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f1f5f9, #94a3b8);
+  border: 1.5px solid #64748b;
+  z-index: 3;
+}
+
+[data-theme="dark"] .pot {
+  background: linear-gradient(90deg, #334155 0%, #64748b 25%, #475569 55%, #64748b 80%, #334155 100%);
+  border-color: #475569;
+}
+
+[data-theme="dark"] .pot-rim {
+  background: linear-gradient(180deg, #94a3b8, #475569);
+  border-color: #64748b;
+}
+
+.pot-handle-left,
+.pot-handle-right {
+  position: absolute;
+  top: 28px;
+  width: 34px;
+  height: 24px;
+  border: 5px solid #475569;
+  border-radius: 10px;
+}
+
+.pot-handle-left {
+  left: -34px;
+  border-right: none;
+}
+
+.pot-handle-right {
+  right: -34px;
+  border-left: none;
+}
+
+.water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 138px;
+  border-bottom-left-radius: 34px;
+  border-bottom-right-radius: 34px;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.24) 0%, rgba(3, 105, 161, 0.36) 100%);
+  border-top: 2px solid rgba(14, 165, 233, 0.45);
+  transition: background 0.22s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.water-surface-line {
+  position: absolute;
+  top: 6px;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+}
+
+[data-theme="dark"] .water {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.24) 0%, rgba(2, 132, 199, 0.42) 100%);
+  border-top-color: rgba(56, 189, 248, 0.55);
+}
+
+.water:hover {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.34) 0%, rgba(3, 105, 161, 0.46) 100%);
+}
+
+.water-text {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #0f172a;
+  line-height: 1.4;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] .water-text {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.68);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.water-text span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.stove {
+  width: 266px;
+  height: 30px;
+  background: linear-gradient(180deg, #334155, #1e293b);
+  border-radius: 10px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+}
+
+.stove-knob {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+  border: 1.5px solid #475569;
+}
+
+.fire {
+  position: absolute;
+  bottom: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 184px;
+  height: 34px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.fire.active {
+  opacity: 1;
+}
+
+.flame {
+  width: 18px;
+  height: 26px;
+  background: linear-gradient(to top, #c2410c 0%, #f97316 55%, #fde047 100%);
+  border-radius: 50% 50% 24% 24%;
+  animation: flicker 0.42s infinite alternate;
+}
+
+.flame:nth-child(2) {
+  animation-delay: 0.12s;
+  height: 34px;
+}
+
+.flame:nth-child(3) {
+  animation-delay: 0.22s;
+  height: 32px;
+}
+
+.flame:nth-child(4) {
+  animation-delay: 0.3s;
+  height: 24px;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scaleY(0.9) skewX(-1.5deg);
+  }
+  100% {
+    transform: scaleY(1.09) skewX(1.5deg);
+  }
+}
+
+.macro-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.macro-btn-lg {
+  padding: 10px 18px;
+  font-size: 13.5px;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================================
+ * 2. MÀN HÌNH 3D MICRO & BẢNG ĐIỀU KHIỂN TRƯỢT
+ * ============================================================================ */
+#micro-view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: var(--canvas-stage);
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+}
+
+.back-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 20;
+  display: none;
+  box-shadow: var(--shadow-md);
+}
+
+.controls-panel {
+  --panel-translate-x: 0px;
+  --panel-scale: 1;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 306px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 25;
+  display: none;
+  transform-origin: top right;
+  transform: scale(var(--panel-scale)) translateX(var(--panel-translate-x));
+  transition: transform 0.28s ease;
+  overflow: visible;
+}
+
+.controls-panel.collapsed {
+  --panel-translate-x: calc(100% + 14px);
+}
+
+.controls-panel.pinned {
+  border-color: var(--accent-border);
+}
+
+.panel-peek-tab {
+  position: absolute;
+  left: -34px;
+  top: 18px;
+  width: 34px;
+  padding: 10px 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 7px 0 0 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+}
+
+.panel-peek-tab:hover {
+  background: var(--bg-subtle);
+}
+
+.peek-tab-label {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.peek-tab-arrow {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.controls-panel-inner {
+  padding: 14px 16px;
+  max-height: calc(100vh - 82px);
+  overflow-y: auto;
+}
+
+.panel-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header-row h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.panel-header-tools {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-icon-panel {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 3px 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-icon-panel:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-icon-panel.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.panel-hint-bar {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+
+.thermal-gradient-panel {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.thermal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.thermal-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermal-badge.cool {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.thermal-badge.hot {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.thermal-bar-container {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+
+.thermal-bar-fill {
+  height: 100%;
+  width: 2%;
+  background: linear-gradient(90deg, #2563eb, #d97706, #dc2626);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.control-item {
+  margin-bottom: 10px;
+}
+
+.control-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.ctrl-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.panel-btn-stack .ds-btn {
+  width: 100%;
+}
+
+.legend {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ============================================================================
+ * 3. PHIẾU DỰ ĐOÁN (QUIZ VIEW)
+ * ============================================================================ */
+#quiz-view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow-y: auto;
+  background: var(--bg-app);
+  z-index: 15;
+}
+
+.quiz-progress-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  text-align: right;
+}
+
+.quiz-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quiz-score-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--success);
+  margin-bottom: 2px;
+}
+
+.quiz-score-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 3px;
+}
+
+.quiz-score-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.quiz-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 760px) {
+  .macro-card {
+    padding: 20px;
+  }
+
+  .pot {
+    width: 230px;
+    height: 155px;
+  }
+
+  .controls-panel {
+    --panel-scale: 0.9;
+  }
+}
