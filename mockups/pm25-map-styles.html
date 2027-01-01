@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ bụi mịn TP.HCM · 4 mẫu</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e7e1; color: #1f2a2e; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0 0 20px; color: #5d6769; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  nav a { padding: 8px 14px; border-radius: 99px; background: #fff; color: inherit; text-decoration: none; font-size: 13px; font-weight: 600; }
+  section { margin-bottom: 36px; scroll-margin-top: 16px; }
+  h2 { margin: 0 0 2px; font-size: 18px; }
+  section > p { margin: 0 0 12px; color: #5d6769; font-size: 13px; }
+  .card { border-radius: 20px; overflow: hidden; box-shadow: 0 18px 44px rgba(30, 40, 45, 0.16); }
+  svg { display: block; width: 100%; height: auto; font-family: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Bản đồ bụi mịn PM2.5 · 4 mẫu</h1>
+    <p>Hình vẽ minh họa, số liệu giả định. Cùng một bố cục để so sánh phong cách.</p>
+  </header>
+  <nav id="nav"></nav>
+  <div id="gallery"></div>
+</main>
+<script>
+// One hand-drawn geography in a 1000 x 600 space, shared by every style.
+const districts = [
+  ['H. Hóc Môn', '194,50 304,53 333,82 342,144 293,184 224,176 171,153 159,104', 238, 112],
+  ['Quận 12', '304,53 432,42 500,48 545,89 516,153 449,164 405,185 342,144 333,82', 425, 104],
+  ['Gò Vấp', '405,185 449,164 516,153 556,170 578,203 542,239 496,229 459,251 414,226', 492, 198],
+  ['Bình Thạnh', '556,170 600,160 652,192 676,262 660,320 627,335 599,331 573,300 577,262 542,239 578,203', 615, 245],
+  ['Tân Bình', '342,144 405,185 414,226 459,251 444,301 395,314 351,275 293,272 293,184', 362, 238],
+  ['Tân Phú', '293,184 293,272 351,275 395,314 375,377 305,386 257,339 270,272 224,176', 315, 327],
+  ['Bình Tân', '224,176 270,272 257,339 305,386 375,377 379,457 331,477 259,455 213,434 183,391 205,352 170,270', 262, 420],
+  ['H. Bình Chánh', '183,391 213,434 259,455 331,477 379,457 423,496 470,513 503,576 423,604 331,586 248,547 195,563 137,513 103,452', 282, 535],
+  ['Phú Nhuận', '496,229 542,239 577,262 573,300 530,314 487,289 459,251', 522, 265],
+  ['Quận 10', '444,301 459,251 487,289 530,314 507,350 460,363 421,344 395,314', 461, 322],
+  ['Quận 11', '395,314 421,344 460,363 440,402 398,411 375,377', 415, 378],
+  ['Quận 3', '530,314 573,300 599,331 578,365 535,374 507,350', 553, 339],
+  ['Quận 1', '578,365 599,331 627,335 648,379 621,404 586,395 535,374', 596, 370],
+  ['Quận 5', '460,363 507,350 535,374 524,414 476,424 440,402', 487, 390],
+  ['Quận 6', '398,411 440,402 476,424 470,465 423,496 379,457 375,377', 424, 447],
+  ['Quận 8', '476,424 524,414 586,395 621,404 639,436 613,474 563,453 531,487 470,465', 536, 447],
+  ['Quận 4', '621,404 648,379 689,398 639,436', 648, 408],
+  ['Quận 7', '639,436 689,398 737,414 763,461 726,499 713,553 666,536 613,474', 688, 464],
+  ['H. Nhà Bè', '613,474 666,536 713,553 747,590 711,618 617,618 565,584 503,576 470,513 531,487 563,453', 585, 545],
+  ['TP. Thủ Đức', '545,89 596,82 650,112 709,79 781,104 844,74 904,120 937,196 881,268 849,330 788,355 737,414 689,398 648,379 627,335 660,320 676,262 652,192 600,160 556,170 516,153', 780, 215]
+];
+const river = 'M503,-20 C489,39 527,52 551,89 C575,126 520,152 555,174 C590,196 650,150 676,190 C702,230 728,262 700,292 C672,322 636,296 650,265 C668,226 720,300 682,353 C650,398 626,386 640,412 C654,440 752,454 769,507 C786,560 749,561 803,579 C857,597 903,572 1020,626';
+const canals = ['M662,395 C610,425 560,395 520,420 S430,455 370,470 S300,505 250,520', 'M650,265 C600,262 585,300 550,292 S480,255 440,270'];
+const roads = [
+  'M-20,120 C180,110 240,70 420,75 S700,60 1020,150',
+  'M150,-20 C190,160 150,260 190,380 S250,540 240,620',
+  'M-20,470 C180,430 330,530 520,505 S760,470 830,420 S930,330 1020,320',
+  'M330,120 C410,220 500,270 580,350 C660,300 720,210 900,170',
+  'M190,300 C330,330 430,380 590,372 S690,390 730,470 S750,560 770,620'
+];
+const streets = [
+  'M260,180 L640,420', 'M300,420 L620,240', 'M410,140 L470,470', 'M230,250 L560,230', 'M360,340 L700,330',
+  'M520,190 L520,520', 'M300,240 L420,520', 'M600,300 L560,560', 'M700,130 L820,330', 'M640,120 L900,250'
+];
+const sources = [
+  { name: 'KCN Tân Bình', x: 352, y: 208, angle: 38, len: 190, level: 145 },
+  { name: 'Cảng Cát Lái', x: 826, y: 392, angle: 30, len: 210, level: 158 },
+  { name: 'KCN Hiệp Phước', x: 668, y: 552, angle: 22, len: 220, level: 132 }
+];
+const towers = [[612, 282, 20, 40], [636, 294, 16, 56], [657, 284, 18, 32], [628, 352, 22, 28], [704, 358, 18, 46], [728, 368, 22, 30]];
+const station = { x: 590, y: 352, value: '45.5' };
+const legend = [['Tốt', '#3cb878'], ['Trung bình', '#f2c230'], ['Kém', '#f28a2e'], ['Xấu', '#e2483f'], ['Rất xấu', '#9a4fd0']];
+
+const styles = [
+  { id: 'may', name: '1. Mây mềm', note: 'Sáng, sạch, bụi lan như đám mây. Dễ đọc khi chiếu lên màn hình lớp.',
+    land: '#f6f3ec', water: '#a8d5e8', park: '#d3e8c5', road: '#ffffff', casing: '#e2d9c8', ink: '#33434a', halo: '#f6f3ec',
+    border: '#d3cab9', panel: '#ffffff', tower: ['#fbfaf7', '#d9d3c7', '#c7c0b2'], plume: ['#c2382f', '#f07b32', '#f7c948'], glow: false },
+  { id: 'dem', name: '2. Đêm thành phố', note: 'Nền tối, luồng bụi phát sáng. Nổi bật điểm nóng nhất.',
+    land: '#0f1a24', water: '#16374f', park: '#14302a', road: '#2b3d4e', casing: '#17242f', ink: '#d7e5ee', halo: '#0f1a24',
+    border: '#253646', panel: '#172431', tower: ['#3d5468', '#2a3c4c', '#1f2f3d'], plume: ['#ff4d6d', '#ff8a3d', '#ffd166'], glow: true },
+  { id: 'pastel', name: '3. Ghép màu', note: 'Mỗi quận một màu, giống tranh ghép. Hợp với học sinh.',
+    land: '#eef2e6', water: '#7fc4dc', park: '#b8dca0', road: '#ffffff', casing: '#ffffff', ink: '#2f3a3f', halo: '#ffffff',
+    border: '#ffffff', panel: '#ffffff', tower: ['#ffffff', '#c9c4d6', '#aba5bd'], plume: ['#b0265f', '#e8542f', '#ff9f1c'], glow: false,
+    fills: ['#f7d6c4', '#f3c6cf', '#dcd0ee', '#cde3f2', '#fbe6b0', '#d6ebc8', '#e8d3e8', '#f6e3b8', '#fbd9d0', '#cfe9dc'] },
+  { id: 'giay', name: '4. Bản vẽ tay', note: 'Giấy ngà, nét mực, đường đồng mức. Kiểu sổ ghi chép khoa học.',
+    land: '#f4ead5', water: '#b9d3cd', park: '#dcdcb2', road: '#f4ead5', casing: '#8a765a', ink: '#3b3024', halo: '#f4ead5',
+    border: '#a8957a', panel: '#fbf4e4', tower: ['#f4ead5', '#d8c7a6', '#c3ae88'], plume: ['#8f2d1f', '#b9522a', '#d0912f'], glow: false, contour: true }
+];
+
+const path = (d, stroke, width, extra = '') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const text = (x, y, value, s, size = 13, weight = 700, anchor = 'middle') =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${s.ink}" stroke="${s.halo}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${value}</text>`;
+
+function plume(s, src) {
+  // The plume leaves its source towards the north-west, widening as it goes.
+  const { x, y, angle, len } = src;
+  const shape = (l, w) => `M0,0 C${-l * 0.25},${-w} ${-l * 0.8},${-w * 1.25} ${-l},0 C${-l * 0.8},${w * 1.25} ${-l * 0.25},${w} 0,0 Z`;
+  const layers = [[1, 42, s.plume[2]], [0.72, 28, s.plume[1]], [0.42, 15, s.plume[0]]];
+  return `<g transform="translate(${x} ${y}) rotate(${angle})">` + layers.map(([k, w, color]) => s.contour
+    ? `<path d="${shape(len * k, w)}" fill="${color}" fill-opacity="0.2" stroke="${color}" stroke-width="1.4" stroke-dasharray="${k === 1 ? '5 4' : 'none'}"/>`
+    : `<path d="${shape(len * k, w)}" fill="${color}" fill-opacity="${s.glow ? 0.62 : 0.55}" filter="url(#${s.id}-blur)"/>`
+  ).join('') + '</g>';
+}
+
+function tower(s, [x, y, w, h]) {
+  const [top, front, side] = s.tower, d = 8, line = `stroke="${s.contour ? s.casing : 'none'}" stroke-width="1"`;
+  return `<path d="M${x},${y + 4} l${w + d + 12},6 l-6,8 l-${w + 6},-4 Z" fill="#000" opacity="0.13"/>
+    <rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${front}" ${line}/>
+    <path d="M${x + w},${y - h} l${d},-${d * 0.6} v${h} l-${d},${d * 0.6} Z" fill="${side}" ${line}/>
+    <path d="M${x},${y - h} l${d},-${d * 0.6} h${w} l-${d},${d * 0.6} Z" fill="${top}" ${line}/>`;
+}
+
+function render(s) {
+  const land = districts.map(([, points], i) =>
+    `<polygon points="${points}" fill="${s.fills ? s.fills[i % s.fills.length] : s.land}" stroke="${s.border}" stroke-width="${s.fills ? 4 : 1.2}" stroke-linejoin="round" ${s.fills || s.glow ? '' : 'stroke-dasharray="6 5"'}/>`).join('');
+  const parks = [[505, 120, 34, 20], [400, 210, 44, 17], [716, 450, 24, 34], [820, 160, 48, 30], [230, 500, 40, 26]]
+    .map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${s.park}" opacity="0.9"/>`).join('');
+  const minor = streets.map(d => path(d, s.road, 2.2, 'opacity="0.75"')).join('') ;
+  const major = roads.map(d => path(d, s.casing, 8)).join('') + roads.map(d => path(d, s.road, 4.5)).join('');
+  const water = path(river, s.water, 17) + canals.map(d => path(d, s.water, 5)).join('');
+  const markers = sources.map(src => `
+    <circle cx="${src.x}" cy="${src.y}" r="17" fill="${s.plume[1]}" opacity="0.25"><animate attributeName="r" values="11;21;11" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="${src.x}" cy="${src.y}" r="9" fill="${s.panel}" stroke="${s.plume[0]}" stroke-width="4"/>
+    ${text(src.x + 16, src.y + 4, src.name, s, 12, 800, 'start')}
+    ${text(src.x + 16, src.y + 18, src.level + ' µg/m³', s, 11, 600, 'start')}`).join('');
+  const wind = Array.from({ length: 26 }, (_, i) => {
+    const x = 60 + (i * 173) % 900, y = 70 + (i * 97) % 470;
+    return path(`M${x},${y} l-14,-11`, s.ink, 1.6, 'opacity="0.18"');
+  }).join('');
+  const names = districts.map(([name, , x, y]) => text(x, y, name, s, /Thủ Đức/.test(name) ? 17 : 12.5, 750)).join('');
+  const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${s.contour ? 4 : 14}" fill="${s.panel}" stroke="${s.contour ? s.casing : 'none'}" opacity="0.96" filter="url(#${s.id}-shadow)"/>`;
+  const keys = legend.map(([label, color], i) =>
+    `<circle cx="${40 + i * 98}" cy="566" r="6" fill="${color}"/>` + `<text x="${52 + i * 98}" y="570" font-size="12" font-weight="600" fill="${s.ink}">${label}</text>`).join('');
+
+  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${s.name}">
+    <defs>
+      <filter id="${s.id}-blur" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="${s.glow ? 9 : 7}"/></filter>
+      <filter id="${s.id}-shadow" x="-30%" y="-50%" width="160%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-opacity="0.16"/></filter>
+    </defs>
+    <rect width="1000" height="600" fill="${s.land}"/>
+    ${land}${parks}${minor}${major}${water}
+    ${sources.map(src => plume(s, src)).join('')}
+    ${wind}${towers.map(t => tower(s, t)).join('')}${names}${markers}
+    <circle cx="${station.x}" cy="${station.y}" r="7" fill="#2f8fe0" stroke="#fff" stroke-width="3"/>
+    ${box(486, 280, 140, 40)}<text x="500" y="297" font-size="11" fill="${s.ink}" opacity="0.7">Trạm Quận 1</text><text x="500" y="313" font-size="14" font-weight="800" fill="${s.ink}">${station.value} µg/m³</text>
+    ${box(18, 18, 232, 58)}<text x="34" y="40" font-size="12" fill="${s.ink}" opacity="0.7">PM2.5 cao nhất hiện tại</text><text x="34" y="65" font-size="22" font-weight="850" fill="${s.plume[0]}">158 µg/m³</text>
+    ${box(840, 18, 142, 58)}<path d="M875,62 L857,34 M857,34 l1,13 M857,34 l12,5" fill="none" stroke="${s.ink}" stroke-width="2.4" stroke-linecap="round"/><text x="892" y="42" font-size="12" fill="${s.ink}" opacity="0.7">Gió</text><text x="892" y="62" font-size="16" font-weight="800" fill="${s.ink}">2.2 m/s</text>
+    ${box(18, 544, 510, 44)}${keys}
+  </svg>`;
+}
+
+document.getElementById('nav').innerHTML = styles.map(s => `<a href="#${s.id}">${s.name}</a>`).join('');
+document.getElementById('gallery').innerHTML = styles.map(s =>
+  `<section id="${s.id}"><h2>${s.name}</h2><p>${s.note}</p><div class="card">${render(s)}</div></section>`).join('');
+</script>
+</body>
+</html>
