@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bản đồ bụi mịn TP.HCM · 4 mẫu</title>
+<title>Bản đồ bụi mịn TP.HCM · 14 mẫu</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #e9e7e1; color: #1f2a2e; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
@@ -22,7 +22,7 @@
 <body>
 <main>
   <header>
-    <h1>Bản đồ bụi mịn PM2.5 · 4 mẫu</h1>
+    <h1>Bản đồ bụi mịn PM2.5 · 14 mẫu</h1>
     <p>Hình vẽ minh họa, số liệu giả định. Cùng một bố cục để so sánh phong cách.</p>
   </header>
   <nav id="nav"></nav>
@@ -90,6 +90,130 @@ const styles = [
     border: '#a8957a', panel: '#fbf4e4', tower: ['#f4ead5', '#d8c7a6', '#c3ae88'], plume: ['#8f2d1f', '#b9522a', '#d0912f'], glow: false, contour: true }
 ];
 
+// Ten more directions: each changes how the pollution itself is shown, not only the colours.
+const base = { land: '#f7f7f4', water: '#bfdbe8', park: '#dcebd0', road: '#ffffff', casing: '#dedbd2', ink: '#2c373d', halo: '#f7f7f4',
+  border: '#d5d2c8', panel: '#ffffff', tower: ['#ffffff', '#d8d6d0', '#c2c0ba'], plume: ['#c2382f', '#f07b32', '#f7c948'], glow: false };
+const dark = { ...base, land: '#101418', water: '#17303f', park: '#132420', road: '#28323a', casing: '#1a2127', ink: '#e4edf2', halo: '#101418',
+  border: '#2a343d', panel: '#1b232a', tower: ['#46525c', '#313b44', '#252d35'] };
+styles.push(
+  { ...base, id: 'luoi', mode: 'grid', name: '5. Ô lưới mô phỏng', note: 'Mỗi ô là một điểm tính toán. Học sinh thấy được mô hình chia lưới.' },
+  { ...base, id: 'toong', mode: 'hex', name: '6. Tổ ong', note: 'Ô lục giác, gọn như bản đồ dữ liệu trên báo.', land: '#eef1f3', halo: '#eef1f3', park: '#d9e6dc' },
+  { ...dark, id: 'hat', mode: 'dots', name: '7. Hạt bụi', note: 'Càng nhiều chấm, bụi càng đậm. Gợi đúng cảm giác hạt mịn.' },
+  { ...base, id: 'dangtri', mode: 'iso', name: '8. Đường đẳng trị', note: 'Nền trắng, đường nối các điểm cùng nồng độ, kiểu bản đồ khí tượng.',
+    land: '#ffffff', halo: '#ffffff', park: '#eef5e8', casing: '#ececec', water: '#d3e7f2', border: '#dddddd' },
+  { ...base, id: 'quan', mode: 'choro', name: '9. Tô màu theo quận', note: 'Nhìn một cái biết quận nào đang xấu.', border: '#ffffff' },
+  { ...dark, id: 'kythuat', mode: 'hatch', name: '10. Bản thiết kế', note: 'Xanh kỹ thuật, nét trắng, vùng bụi gạch chéo.', land: '#14467a', halo: '#14467a', water: '#2b6aa6',
+    park: '#1a5684', road: '#6fa0cc', casing: '#14467a', ink: '#eef6ff', border: '#7fb0dd', panel: '#1b5591', tower: ['#5f95c6', '#3a72a8', '#2c5f92'], plume: ['#ffb38a', '#ffd27d', '#ffeeb0'] },
+  { ...dark, id: 'neon', mode: 'neon', name: '11. Neon', note: 'Nền đen, viền phát sáng. Hợp làm ảnh bìa.', land: '#08070f', halo: '#08070f', water: '#0d2b45',
+    road: '#241c3d', casing: '#120f20', border: '#221b38', panel: '#15112a', park: '#0c1f1c', plume: ['#ff2d95', '#ff9f1c', '#2de2e6'] },
+  { ...base, id: 'mauNuoc', mode: 'water', name: '12. Màu nước', note: 'Mảng màu loang, mềm, giống tranh minh họa sách.', land: '#fbf7ef', halo: '#fbf7ef', water: '#93c6d9', park: '#b9d8a8', road: '#fbf7ef', casing: '#e6dccb' },
+  { ...base, id: 'cot', mode: 'columns', tilt: true, name: '13. Cột bụi 3D', note: 'Bản đồ nghiêng, cột càng cao thì nồng độ càng lớn.', land: '#e8edf0', halo: '#e8edf0', park: '#cfe2c9', border: '#c6d0d6' },
+  { ...base, id: 'game', mode: 'pixel', name: '14. Pixel game', note: 'Ô vuông to, màu tươi như trò chơi. Hợp khởi động bài học.', land: '#a9d68b', halo: '#f4ffe9', water: '#4fa8e0',
+    park: '#7fbf63', road: '#f3e2b3', casing: '#c9a96a', ink: '#23331c', border: '#8cc270', panel: '#fffbe8', tower: ['#ffe9c7', '#e0a56b', '#b97f49'], plume: ['#d6336c', '#f76707', '#ffd43b'] }
+);
+
+// Illustrative concentration field: a plume to the north-west of each source over a clean background.
+function concentration(x, y) {
+  let value = 12;
+  for (const src of sources) {
+    const a = -src.angle * Math.PI / 180, dx = x - src.x, dy = y - src.y;
+    const along = -(dx * Math.cos(a) - dy * Math.sin(a)), across = dx * Math.sin(a) + dy * Math.cos(a);
+    const t = Math.max(0, along) / (src.len * 1.15);
+    if (t > 1) continue;
+    const width = 13 + 38 * t, back = along < 0 ? Math.exp(-((along / 14) ** 2)) : 1;
+    value = Math.max(value, src.level * (1 - 0.7 * t) * Math.exp(-((across / width) ** 2)) * back);
+  }
+  return value;
+}
+const levelColor = c => c > 130 ? '#9a4fd0' : c > 100 ? '#e2483f' : c > 65 ? '#f28a2e' : c > 35 ? '#f2c230' : '#3cb878';
+const project = (s, x, y) => {
+  if (!s.tilt) return [x, y];
+  const a = -12 * Math.PI / 180, dx = x - 500, dy = y - 300;
+  return [500 + (dx * Math.cos(a) - dy * Math.sin(a)) * 1.02, 325 + (dx * Math.sin(a) + dy * Math.cos(a)) * 0.68];
+};
+const inside = (x, y, pts) => pts.reduce((hit, [x1, y1], i) => {
+  const [x2, y2] = pts[(i + 1) % pts.length];
+  return (y1 > y) !== (y2 > y) && x < x1 + (x2 - x1) * (y - y1) / (y2 - y1) ? !hit : hit;
+}, false);
+const cells = (step, draw) => {
+  let out = '';
+  for (let y = 0; y < 600; y += step) for (let x = 0; x < 1000; x += step) out += draw(x, y, concentration(x + step / 2, y + step / 2));
+  return out;
+};
+
+// Marching squares: the boundary of the area above one threshold.
+function isoline(threshold, step = 6) {
+  let d = '';
+  for (let y = 0; y < 600; y += step) for (let x = 0; x < 1000; x += step) {
+    const corners = [[x, y], [x + step, y], [x + step, y + step], [x, y + step]];
+    const v = corners.map(([cx, cy]) => concentration(cx, cy) - threshold);
+    const cross = [];
+    corners.forEach(([x1, y1], i) => {
+      const [x2, y2] = corners[(i + 1) % 4], a = v[i], b = v[(i + 1) % 4];
+      if (a > 0 !== b > 0) { const t = a / (a - b); cross.push(`${(x1 + (x2 - x1) * t).toFixed(1)},${(y1 + (y2 - y1) * t).toFixed(1)}`); }
+    });
+    for (let i = 0; i + 1 < cross.length; i += 2) d += `M${cross[i]}L${cross[i + 1]}`;
+  }
+  return d;
+}
+
+function pollution(s) {
+  if (s.mode === 'grid' || s.mode === 'pixel') {
+    const step = s.mode === 'grid' ? 12 : 20;
+    return cells(step, (x, y, c) => c < 28 ? '' : `<rect x="${x + 0.5}" y="${y + 0.5}" width="${step - 1}" height="${step - 1}" fill="${levelColor(c)}" fill-opacity="${s.mode === 'pixel' ? 0.92 : Math.min(0.85, 0.3 + c / 220)}"/>`);
+  }
+  if (s.mode === 'hex') {
+    const r = 11, w = r * Math.sqrt(3);
+    let out = '';
+    for (let row = 0; row * r * 1.5 < 610; row++) for (let col = 0; col * w < 1010; col++) {
+      const x = col * w + (row % 2) * w / 2, y = row * r * 1.5, c = concentration(x, y);
+      if (c < 28) continue;
+      const pts = [0, 1, 2, 3, 4, 5].map(k => `${x + (r - 1) * Math.sin(k * Math.PI / 3)},${y + (r - 1) * Math.cos(k * Math.PI / 3)}`).join(' ');
+      out += `<polygon points="${pts}" fill="${levelColor(c)}" fill-opacity="0.82"/>`;
+    }
+    return out;
+  }
+  if (s.mode === 'dots') {
+    let seed = 7; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let out = '';
+    for (let i = 0; i < 26000; i++) {
+      const x = random() * 1000, y = random() * 600, c = concentration(x, y);
+      if (random() * 150 < c - 16) out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1 + random() * 1.4).toFixed(1)}" fill="${levelColor(c)}"/>`;
+    }
+    return out;
+  }
+  if (s.mode === 'iso' || s.mode === 'neon' || s.mode === 'hatch') {
+    const colors = s.mode === 'iso' ? ['#3cb878', '#d9a400', '#f28a2e', '#e2483f'] : [s.plume[2], s.plume[1], s.plume[0], s.plume[0]];
+    const lines = [28, 55, 85, 115].map((level, i) => {
+      const d = isoline(level);
+      return (s.mode === 'neon' ? path(d, colors[i], 7, `opacity="0.7" filter="url(#${s.id}-blur)"`) : '') + path(d, colors[i], s.mode === 'iso' ? 2.2 : 2);
+    }).join('');
+    const hatch = s.mode !== 'hatch' ? '' : `<pattern id="${s.id}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="${s.plume[1]}" stroke-width="2"/></pattern>` +
+      cells(6, (x, y, c) => c < 55 ? '' : `<rect x="${x}" y="${y}" width="6" height="6" fill="url(#${s.id}-hatch)"/>`);
+    return hatch + lines;
+  }
+  if (s.mode === 'water') return `<g filter="url(#${s.id}-paint)">${sources.map(src => plume({ ...s, mode: undefined }, src)).join('')}</g>`;
+  return sources.map(src => plume(s, src)).join('');
+}
+
+function districtFills(s) {
+  return districts.map(([, points]) => {
+    const pts = points.split(' ').map(pair => pair.split(',').map(Number));
+    let worst = 12;
+    for (let y = 0; y < 600; y += 10) for (let x = 0; x < 1000; x += 10) if (inside(x, y, pts)) worst = Math.max(worst, concentration(x, y));
+    return `<polygon points="${points}" fill="${levelColor(worst)}" fill-opacity="${worst > 35 ? 0.8 : 0.35}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+  }).join('');
+}
+
+function columns(s) {
+  return districts.map(([, , x, y]) => [x, y + 22]).concat(sources.map(src => [src.x - 45, src.y - 30]))
+    .map(([x, y]) => [x, y, concentration(x, y)]).sort((a, b) => project(s, a[0], a[1])[1] - project(s, b[0], b[1])[1])
+    .map(([x, y, c]) => {
+      const [px, py] = project(s, x, y), h = 6 + c * 0.75, color = levelColor(c);
+      return `<path d="M${px - 8},${py - h} v${h} l8,4 v-${h} Z" fill="${color}"/><path d="M${px},${py - h + 4} v${h} l8,-4 v-${h} Z" fill="${color}" style="filter:brightness(0.72)"/><path d="M${px - 8},${py - h} l8,-4 l8,4 l-8,4 Z" fill="${color}" style="filter:brightness(1.18)"/>`;
+    }).join('');
+}
+
 const path = (d, stroke, width, extra = '') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 const text = (x, y, value, s, size = 13, weight = 700, anchor = 'middle') =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${s.ink}" stroke="${s.halo}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${value}</text>`;
@@ -114,37 +238,41 @@ function tower(s, [x, y, w, h]) {
 }
 
 function render(s) {
-  const land = districts.map(([, points], i) =>
+  const land = s.mode === 'choro' ? districtFills(s) : districts.map(([, points], i) =>
     `<polygon points="${points}" fill="${s.fills ? s.fills[i % s.fills.length] : s.land}" stroke="${s.border}" stroke-width="${s.fills ? 4 : 1.2}" stroke-linejoin="round" ${s.fills || s.glow ? '' : 'stroke-dasharray="6 5"'}/>`).join('');
   const parks = [[505, 120, 34, 20], [400, 210, 44, 17], [716, 450, 24, 34], [820, 160, 48, 30], [230, 500, 40, 26]]
     .map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${s.park}" opacity="0.9"/>`).join('');
   const minor = streets.map(d => path(d, s.road, 2.2, 'opacity="0.75"')).join('') ;
   const major = roads.map(d => path(d, s.casing, 8)).join('') + roads.map(d => path(d, s.road, 4.5)).join('');
   const water = path(river, s.water, 17) + canals.map(d => path(d, s.water, 5)).join('');
-  const markers = sources.map(src => `
+  const markers = sources.map(({ name, level, x, y }) => { const [px, py] = project(s, x, y); const src = { name, level, x: px, y: py }; return `
     <circle cx="${src.x}" cy="${src.y}" r="17" fill="${s.plume[1]}" opacity="0.25"><animate attributeName="r" values="11;21;11" dur="2.4s" repeatCount="indefinite"/></circle>
     <circle cx="${src.x}" cy="${src.y}" r="9" fill="${s.panel}" stroke="${s.plume[0]}" stroke-width="4"/>
     ${text(src.x + 16, src.y + 4, src.name, s, 12, 800, 'start')}
-    ${text(src.x + 16, src.y + 18, src.level + ' µg/m³', s, 11, 600, 'start')}`).join('');
+    ${text(src.x + 16, src.y + 18, src.level + ' µg/m³', s, 11, 600, 'start')}`; }).join('');
   const wind = Array.from({ length: 26 }, (_, i) => {
     const x = 60 + (i * 173) % 900, y = 70 + (i * 97) % 470;
     return path(`M${x},${y} l-14,-11`, s.ink, 1.6, 'opacity="0.18"');
   }).join('');
-  const names = districts.map(([name, , x, y]) => text(x, y, name, s, /Thủ Đức/.test(name) ? 17 : 12.5, 750)).join('');
+  const names = districts.map(([name, , x, y]) => text(...project(s, x, y), name, s, /Thủ Đức/.test(name) ? 17 : 12.5, 750)).join('');
   const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${s.contour ? 4 : 14}" fill="${s.panel}" stroke="${s.contour ? s.casing : 'none'}" opacity="0.96" filter="url(#${s.id}-shadow)"/>`;
   const keys = legend.map(([label, color], i) =>
     `<circle cx="${40 + i * 98}" cy="566" r="6" fill="${color}"/>` + `<text x="${52 + i * 98}" y="570" font-size="12" font-weight="600" fill="${s.ink}">${label}</text>`).join('');
 
+  const transform = s.tilt ? 'transform="translate(500 325) scale(1.02 0.68) rotate(-12) translate(-500 -300)"' : '';
+  const [sx, sy] = project(s, station.x, station.y);
+  const grid = s.mode !== 'hatch' ? '' : cells(25, (x, y) => `<rect x="${x}" y="${y}" width="25" height="25" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>`);
   return `<svg viewBox="0 0 1000 600" role="img" aria-label="${s.name}">
     <defs>
       <filter id="${s.id}-blur" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="${s.glow ? 9 : 7}"/></filter>
+      <filter id="${s.id}-paint" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter>
       <filter id="${s.id}-shadow" x="-30%" y="-50%" width="160%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-opacity="0.16"/></filter>
     </defs>
     <rect width="1000" height="600" fill="${s.land}"/>
-    ${land}${parks}${minor}${major}${water}
-    ${sources.map(src => plume(s, src)).join('')}
-    ${wind}${towers.map(t => tower(s, t)).join('')}${names}${markers}
-    <circle cx="${station.x}" cy="${station.y}" r="7" fill="#2f8fe0" stroke="#fff" stroke-width="3"/>
+    <g ${transform}>${s.mode === 'water' ? `<g filter="url(#${s.id}-paint)">${land}${parks}${water}</g>${minor}${major}` : `${grid}${land}${parks}${minor}${major}${water}`}
+    ${s.mode === 'columns' || s.mode === 'choro' ? '' : pollution(s)}${s.tilt ? '' : wind}</g>
+    ${s.mode === 'columns' ? columns(s) : towers.map(t => tower(s, t)).join('')}${names}${markers}
+    <circle cx="${sx}" cy="${sy}" r="7" fill="#2f8fe0" stroke="#fff" stroke-width="3"/>
     ${box(486, 280, 140, 40)}<text x="500" y="297" font-size="11" fill="${s.ink}" opacity="0.7">Trạm Quận 1</text><text x="500" y="313" font-size="14" font-weight="800" fill="${s.ink}">${station.value} µg/m³</text>
     ${box(18, 18, 232, 58)}<text x="34" y="40" font-size="12" fill="${s.ink}" opacity="0.7">PM2.5 cao nhất hiện tại</text><text x="34" y="65" font-size="22" font-weight="850" fill="${s.plume[0]}">158 µg/m³</text>
     ${box(840, 18, 142, 58)}<path d="M875,62 L857,34 M857,34 l1,13 M857,34 l12,5" fill="none" stroke="${s.ink}" stroke-width="2.4" stroke-linecap="round"/><text x="892" y="42" font-size="12" fill="${s.ink}" opacity="0.7">Gió</text><text x="892" y="62" font-size="16" font-weight="800" fill="${s.ink}">2.2 m/s</text>
