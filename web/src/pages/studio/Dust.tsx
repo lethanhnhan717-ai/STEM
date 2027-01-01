@@ -559,16 +559,6 @@ export default function Dust() {
               {/* Thanh công cụ trên bản đồ */}
               {" "}
               <div className="map-toolbar">
-                <div className="ds-tabs">
-                  <button id="view2DBtn" type="button" className="ds-tab active">
-                    Bản đồ 2D
-                  </button>
-                  {" "}
-                  <button id="view3DBtn" type="button" className="ds-tab">
-                    {"Khối bụi & Nhà 3D"}
-                  </button>
-                </div>
-                {" "}
                 <div className="quick-modes">
                   <button type="button" data-mode="station" className="toolbar-mode-btn active-station">
                     Trạm đo
@@ -639,37 +629,26 @@ export default function Dust() {
                   </strong>
                 </div>
                 {" "}
-                <div className="map-aqi-legend">
-                  <span className="aqi-title">
-                    Mức PM2.5 (µg/m³):
-                  </span>
+                <div className="ds-tabs map-view-switch">
+                  <button id="view2DBtn" type="button" className="ds-tab active">
+                    Bản đồ 2D
+                  </button>
                   {" "}
-                  <div className="aqi-chips">
-                    <span className="aqi-chip aqi-good">
-                      0–25 Tốt
-                    </span>
-                    {" "}
-                    <span className="aqi-chip aqi-mod">
-                      26–50 Trung bình
-                    </span>
-                    {" "}
-                    <span className="aqi-chip aqi-poor">
-                      51–100 Kém
-                    </span>
-                    {" "}
-                    <span className="aqi-chip aqi-bad">
-                      101–150 Xấu
-                    </span>
-                    {" "}
-                    <span className="aqi-chip aqi-vbad">
-                      151–250 Rất xấu
-                    </span>
-                    {" "}
-                    <span className="aqi-chip aqi-haz">
-                      {">250 Nguy hại"}
-                    </span>
-                  </div>
+                  <button id="view3DBtn" type="button" className="ds-tab">
+                    {"Khối bụi & Nhà 3D"}
+                  </button>
                 </div>
+                {" "}
+              </div>
+              {" "}
+              {/* Thang màu PM2.5 nằm dưới bản đồ để không che đường phố */}
+              <div className="aqi-scale" aria-label="Thang mức PM2.5 (µg/m³)">
+                <div className="aqi-good"><b>0–25</b><span>Tốt</span></div>
+                <div className="aqi-mod"><b>26–50</b><span>Trung bình</span></div>
+                <div className="aqi-poor"><b>51–100</b><span>Kém</span></div>
+                <div className="aqi-bad"><b>101–150</b><span>Xấu</span></div>
+                <div className="aqi-vbad"><b>151–250</b><span>Rất xấu</span></div>
+                <div className="aqi-haz"><b>&gt; 250</b><span>Nguy hại</span></div>
               </div>
             </div>
             {" "}
@@ -751,6 +730,11 @@ export default function Dust() {
                 <p id="stationHealthAdvice" className="station-advice">
                   {" Chất lượng không khí ở mức chấp nhận được theo chuẩn QCVN 05:2023. "}
                 </p>
+              </div>
+              {" "}
+              <div className="ds-card hot-card">
+                <h3>Nơi bẩn nhất lúc này</h3>
+                <ol id="hotspotList" className="hot-list" />
               </div>
               {" "}
               <div className="ds-card chart-card">

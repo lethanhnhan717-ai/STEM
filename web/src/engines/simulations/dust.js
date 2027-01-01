@@ -1775,6 +1775,9 @@ import osmStreets from './hcm-streets.json';
         clearAllBuildings(true);
 
         const presetNameEl = document.getElementById('activePresetName');
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-preset') === presetKey);
+        });
 
         if (presetKey === 'industrial') {
             params.K = 0.28;
@@ -3040,7 +3043,7 @@ import osmStreets from './hcm-streets.json';
 
         chartCtx.strokeStyle = pal.grid;
         chartCtx.lineWidth = 1;
-        chartCtx.font = '10px JetBrains Mono, monospace';
+        chartCtx.font = '10px ' + getComputedStyle(chartCanvas).fontFamily;
         chartCtx.fillStyle = pal.muted;
         chartCtx.textAlign = 'right';
 
@@ -3067,10 +3070,13 @@ import osmStreets from './hcm-streets.json';
         chartCtx.closePath();
 
         const areaGrad = chartCtx.createLinearGradient(0, padT, 0, padT + plotH);
-        areaGrad.addColorStop(0, 'rgba(37, 99, 235, 0.20)');
-        areaGrad.addColorStop(1, 'rgba(37, 99, 235, 0.01)');
+        areaGrad.addColorStop(0, pal.accent);
+        areaGrad.addColorStop(1, 'transparent');
+        chartCtx.save();
+        chartCtx.globalAlpha = 0.18;
         chartCtx.fillStyle = areaGrad;
         chartCtx.fill();
+        chartCtx.restore();
 
         chartCtx.beginPath();
         for (let i = 0; i < historySmooth.length; i++) {
@@ -3079,7 +3085,7 @@ import osmStreets from './hcm-streets.json';
             if (i === 0) chartCtx.moveTo(x, y);
             else chartCtx.lineTo(x, y);
         }
-        chartCtx.strokeStyle = '#d97706';
+        chartCtx.strokeStyle = pal.muted;
         chartCtx.lineWidth = 1.6;
         chartCtx.setLineDash([4, 3]);
         chartCtx.stroke();
@@ -3960,7 +3966,20 @@ import osmStreets from './hcm-streets.json';
             meterMarker.style.left = `${Math.max(2, Math.min(98, pct)).toFixed(1)}%`;
         }
 
+        renderHotspots();
         renderLineChart();
+    }
+
+    function renderHotspots() {
+        const list = document.getElementById('hotspotList');
+        if (!list) return;
+        const top = HCM_LANDMARKS.map(lm => {
+            const g = latLonToGrid(lm.lat, lm.lon);
+            return { name: lm.name, value: sampleConcentration(g.x, g.y) };
+        }).sort((a, b) => b.value - a.value).slice(0, 3);
+        list.innerHTML = top.map(p =>
+            `<li><span>${p.name}</span><b class="${getAqiInfo(p.value).badgeClass}">${p.value.toFixed(1)}</b></li>`
+        ).join('');
     }
 
     function animate() {

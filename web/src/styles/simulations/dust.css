@@ -850,8 +850,7 @@
 
 /* Dark glass panels over the dark street map. */
 .map-overlay-left,
-.map-overlay-right,
-.map-aqi-legend {
+.map-overlay-right {
   background: rgba(30, 38, 54, 0.82) !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
   color: #e4e8ef !important;
@@ -859,11 +858,253 @@
 }
 
 .map-overlay-left *,
-.map-overlay-right :not(strong):not(b):not(#domainMaxVal),
-.map-aqi-legend .aqi-title {
+.map-overlay-right :not(strong):not(b):not(#domainMaxVal) {
   color: #e4e8ef !important;
 }
 
-.map-aqi-legend .ds-badge {
-  filter: brightness(1.7) saturate(1.15);
+/* ============================================================================
+ * 4. BỐ CỤC "TRẠM QUAN TRẮC": điều khiển | bản đồ | số đo. Màu lấy theo theme.
+ * ============================================================================ */
+.dust-page {
+  max-width: none;
+  padding: 10px;
+}
+
+.dust-grid {
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.dust-grid.sidebar-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dust-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 10px;
+  align-items: start;
+}
+
+.bottom-analytics {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* The mode buttons already sit in the sidebar. */
+.dust-grid:not(.sidebar-collapsed) .quick-modes {
+  display: none;
+}
+
+.map-panel {
+  position: relative;
+  padding: 6px;
+  gap: 6px;
+}
+
+/* Layer options float over the map so the map gets their height. */
+.map-toolbar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.map-viewport {
+  width: min(100%, max(360px, calc((100vh - 132px) * 1.161)));
+}
+
+.map-overlay-right {
+  top: auto;
+  bottom: 10px;
+}
+
+.map-view-switch {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 25;
+  background: var(--bg-surface);
+}
+
+.map-overlay-left {
+  top: auto;
+  bottom: 10px;
+}
+
+.preset-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* PM2.5 level colours, readable on both light and dark surfaces */
+.aqi-good { --aqi: #16a34a; }
+.aqi-mod { --aqi: #ca8a04; }
+.aqi-poor { --aqi: #ea580c; }
+.aqi-bad { --aqi: #dc2626; }
+.aqi-vbad { --aqi: #9333ea; }
+.aqi-haz { --aqi: #9f1239; }
+
+[data-theme="dark"] .aqi-good { --aqi: #4ade80; }
+[data-theme="dark"] .aqi-mod { --aqi: #facc15; }
+[data-theme="dark"] .aqi-poor { --aqi: #fb923c; }
+[data-theme="dark"] .aqi-bad { --aqi: #f87171; }
+[data-theme="dark"] .aqi-vbad { --aqi: #c084fc; }
+[data-theme="dark"] .aqi-haz { --aqi: #fb7185; }
+
+.aqi-scale {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+}
+
+.aqi-scale > div {
+  border-top: 5px solid var(--aqi);
+  padding: 2px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.aqi-scale b {
+  margin-right: 5px;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.aqi-scale span {
+  color: var(--text-muted);
+}
+
+.station-reading {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.reading-num strong {
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.station-reading:has(.aqi-good) strong { color: #16a34a; }
+.station-reading:has(.aqi-mod) strong { color: #ca8a04; }
+.station-reading:has(.aqi-poor) strong { color: #ea580c; }
+.station-reading:has(.aqi-bad) strong { color: #dc2626; }
+.station-reading:has(.aqi-vbad) strong { color: #9333ea; }
+.station-reading:has(.aqi-haz) strong { color: #9f1239; }
+
+#chartCanvas {
+  font-family: var(--font-mono);
+}
+
+.hot-card {
+  padding: 14px 16px;
+}
+
+.hot-card h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.hot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hot-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.hot-list li:last-child {
+  border-bottom: none;
+}
+
+.hot-list b {
+  font-family: var(--font-mono);
+  color: var(--aqi);
+}
+
+/* Narrow sidebar: keep badges on one line and let button pairs shrink. */
+.badge-pair {
+  white-space: nowrap;
+}
+
+.dust-sidebar .sub-row-2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.dust-sidebar .sec-head {
+  flex-wrap: wrap;
+}
+
+.dust-sidebar .sub-row-2 > button {
+  white-space: normal;
+  padding-inline: 6px;
+}
+
+@media (max-width: 600px) {
+  /* The same text is in the sidebar; on a phone it only covers the map. */
+  .map-overlay-left {
+    display: none !important;
+  }
+
+  .aqi-scale {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Keep the top bar on one row so the map gets the height. */
+@media (max-width: 1599px) {
+  .ds-brand-sub {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Everything on one screen: the side columns scroll on their own. */
+  .dust-sidebar,
+  .bottom-analytics {
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+  }
+
+  .bottom-analytics > * {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1199px) {
+  .map-toolbar {
+    position: static;
+  }
+
+  .dust-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1080px) {
+  .dust-grid,
+  .dust-grid.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
