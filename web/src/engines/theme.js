@@ -69,13 +69,12 @@ function mountStemPalettePickers() {
   const toggles = document.querySelectorAll('[data-theme-toggle]');
   const activePalette = getStemPalette();
 
-  toggles.forEach((toggleBtn) => {
+  toggles.forEach((toggleBtn, index) => {
     if (toggleBtn._stemPaletteMounted) return;
     toggleBtn._stemPaletteMounted = true;
 
-    const inNarrowSidebar = Boolean(toggleBtn.closest('.sidebar, .brand-row'));
     const picker = document.createElement('div');
-    picker.className = inNarrowSidebar ? 'ds-palette-picker is-compact' : 'ds-palette-picker';
+    picker.className = 'ds-palette-picker';
     picker.setAttribute('role', 'group');
     picker.setAttribute('aria-label', 'Chọn phong cách thiết kế');
 
@@ -92,17 +91,38 @@ function mountStemPalettePickers() {
       picker.appendChild(btn);
     });
 
-    const brandRow = toggleBtn.closest('.brand-row');
-    if (brandRow && brandRow.parentNode) {
-      picker.style.marginTop = '8px';
-      picker.style.width = '100%';
-      picker.style.justifyContent = 'space-between';
-      picker.classList.remove('is-compact');
-      brandRow.insertAdjacentElement('afterend', picker);
-    } else if (toggleBtn.parentNode) {
-      toggleBtn.parentNode.insertBefore(picker, toggleBtn);
-    }
+    mountStemSettings(toggleBtn, picker, index);
   });
+}
+
+// A "Cài đặt" button that opens the appearance options. The native popover handles Esc and outside clicks.
+function mountStemSettings(toggleBtn, picker, index) {
+  const panel = document.createElement('div');
+  panel.id = `stemSettings${index}`;
+  panel.className = 'ds-settings-panel';
+  panel.setAttribute('popover', 'auto');
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Cài đặt giao diện');
+  const title = document.createElement('strong');
+  title.textContent = 'Phong cách giao diện';
+  panel.append(title, picker);
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ds-theme-toggle';
+  button.textContent = 'Cài đặt';
+  button.setAttribute('popovertarget', panel.id);
+
+  // Popovers sit in the top layer, so place the panel under its button by hand.
+  panel.addEventListener('toggle', (e) => {
+    if (e.newState !== 'open') return;
+    const rect = button.getBoundingClientRect();
+    const left = Math.min(rect.left, window.innerWidth - panel.offsetWidth - 8);
+    panel.style.left = `${Math.max(8, left)}px`;
+    panel.style.top = `${rect.bottom + 6}px`;
+  });
+
+  toggleBtn.before(button, panel);
 }
 
 function broadcastStemAppearance() {
@@ -277,6 +297,7 @@ Object.assign(window, {
   updateStemThemeButtons,
   updateStemPaletteButtons,
   mountStemPalettePickers,
+  mountStemSettings,
   broadcastStemAppearance,
   applyStemTheme,
   applyStemPalette,
