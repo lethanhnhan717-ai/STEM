@@ -1981,13 +1981,13 @@ import osmStreets from './hcm-streets.json';
             land: '#384254', park: '#2e4d55', airport: '#39496b', runway: '#556182', water: '#243a7e',
             street: '#566075', minor: '#626d84', secondary: '#6d7990', casing: '#2f394b', primary: '#7d8aa2', major: '#8b98b0',
             halo: '#273044', name: '#eef1f6', subName: '#d3d9e4', credit: '#aab4c6',
-            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: 'rgba(241, 245, 249, 0.55)', windHead: 'rgba(255,255,255,0.82)', arrow: '#22f3ff', arrowFast: '#ff5fd2', arrowEdge: 'rgba(8, 14, 30, 0.85)'
+            marketInk: '#f3dc86', airportInk: '#8fbaff', wind: 'rgba(241, 245, 249, 0.55)', windHead: 'rgba(255,255,255,0.82)', arrow: '#22f3ff', arrowFast: '#ff5fd2'
         },
         light: {
             land: '#f2efe8', park: '#cfe6c4', airport: '#dde1ec', runway: '#c2c8d8', water: '#a9cdf0',
             street: '#d9d5cc', minor: '#ffffff', secondary: '#ffffff', casing: '#cfc9bd', primary: '#ffffff', major: '#fbe3a0',
             halo: '#ffffff', name: '#26303f', subName: '#4d586a', credit: '#6b7384',
-            marketInk: '#7a5a10', airportInk: '#2456a6', wind: 'rgba(51, 65, 85, 0.5)', windHead: 'rgba(30,41,59,0.8)', arrow: '#0a2fb8', arrowFast: '#c0117f', arrowEdge: '#ffffff'
+            marketInk: '#7a5a10', airportInk: '#2456a6', wind: 'rgba(51, 65, 85, 0.5)', windHead: 'rgba(30,41,59,0.8)', arrow: '#0a2fb8', arrowFast: '#c0117f'
         }
     };
 
@@ -2214,16 +2214,14 @@ import osmStreets from './hcm-streets.json';
         path.lineTo(tipX - head * Math.cos(angle + 0.55), tipY - head * Math.sin(angle + 0.55));
     }
 
-    // A wide contrasting edge first, then the colour, so arrows read over roads and dust alike.
-    function strokeArrows(path, color, lineWidth) {
+    // Thin and see-through: the arrow field is a backdrop for the moving wind particles.
+    function strokeArrows(path, color) {
         simCtx.save();
         simCtx.lineCap = 'round';
         simCtx.lineJoin = 'round';
-        simCtx.strokeStyle = mapColors().arrowEdge;
-        simCtx.lineWidth = lineWidth + 2.4;
-        simCtx.stroke(path);
+        simCtx.globalAlpha = 0.45;
         simCtx.strokeStyle = color;
-        simCtx.lineWidth = lineWidth;
+        simCtx.lineWidth = 1.3;
         simCtx.stroke(path);
         simCtx.restore();
     }
@@ -2249,16 +2247,16 @@ import osmStreets from './hcm-streets.json';
 
                 const px = (i / (NX - 1)) * width;
                 const ratio = spd / baseRef;
-                const arrowLen = Math.min(24, Math.max(10, 14 * ratio));
+                const arrowLen = Math.min(17, Math.max(7, 10 * ratio));
                 const dirX = vx / spd;
                 const dirY = -vy / spd; // Canvas Y inverted
 
                 // Wind squeezed between buildings gets the second colour.
-                traceArrow(ratio > 1.22 ? fast : normal, px - dirX * 3, py - dirY * 3, px + dirX * arrowLen, py + dirY * arrowLen, 7);
+                traceArrow(ratio > 1.22 ? fast : normal, px - dirX * 2, py - dirY * 2, px + dirX * arrowLen, py + dirY * arrowLen, 4.5);
             }
         }
-        strokeArrows(normal, mapColors().arrow, 2.4);
-        strokeArrows(fast, mapColors().arrowFast, 2.8);
+        strokeArrows(normal, mapColors().arrow);
+        strokeArrows(fast, mapColors().arrowFast);
         simCtx.restore();
     }
 
