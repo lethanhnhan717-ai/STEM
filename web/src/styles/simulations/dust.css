@@ -1088,7 +1088,7 @@
   .bottom-analytics {
     position: sticky;
     top: 10px;
-    max-height: calc(100vh - 84px);
+    max-height: calc(100vh - 20px);
     overflow-y: auto;
   }
 
@@ -1125,28 +1125,30 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.ds-topbar {
-  background: transparent;
+/* No top bar: its contents sit at the head of the control column. */
+.dust-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 12px 12px 0;
   border-bottom: 1px solid var(--text-primary);
-  margin: 0 16px;
-  padding-inline: 0;
 }
 
-.ds-brand-dot {
-  display: none;
-}
-
-.ds-brand-title {
-  font-size: 22px;
+.dust-title {
+  margin: 0;
+  font-size: 20px;
   font-weight: 800;
+  color: var(--text-heading);
 }
 
-.ds-topbar .ds-tabs {
+.dust-head .ds-tabs {
   background: none;
   border: none;
+  padding: 0;
 }
 
-.ds-topbar .ds-tab.active {
+.dust-head .ds-tab.active {
   background: none;
   border-color: transparent;
   box-shadow: none;
@@ -1154,12 +1156,14 @@ body {
   font-weight: 800;
 }
 
-.ds-topbar-actions > button {
-  background: none;
-  border-color: transparent;
-  box-shadow: none;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.dust-head .ds-tab {
+  padding-inline: 0;
+  margin-right: 14px;
+}
+
+.is-embedded .dust-title,
+.is-embedded .dust-head .ds-theme-toggle {
+  display: none;
 }
 
 .dust-grid {
@@ -1405,4 +1409,9 @@ body {
 
 .dust-grid.sidebar-collapsed {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Embedded in the hub: the site menu has its own settings button. */
+.is-embedded .dust-head button[popovertarget] {
+  display: none;
 }

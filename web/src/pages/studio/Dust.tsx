@@ -14,24 +14,20 @@ const engines = [
 export default function Dust() {
   useLegacyPage({"title": "Mô phỏng Bụi Mịn PM2.5 Tại TP.HCM", "accent": "dust", "className": ""}, engines);
 
+  const embedded = window.self !== window.top;
+
   return (
-    <>
-      {/* THANH TIÊU ĐỀ TRÊN CÙNG (GỌN, KHÔNG CHỨA PHƯƠNG TRÌNH) */}
-      <header className="ds-topbar">
-        <div className="ds-brand">
-          <span className="ds-brand-dot" />
+    <div className={embedded ? 'dust-root is-embedded' : 'dust-root'}>
+      {/* ==================== VIEW 1: BẢN ĐỒ MÔ PHỎNG ==================== */}
+      <div id="simViewContainer" className="dust-page">
+        <main className="dust-grid" id="dustGrid">
+          {/* CỘT TRÁI: CÔNG CỤ BẢN ĐỒ & THỜI TIẾT */}
           {" "}
-          <h1 className="ds-brand-title">
-            Bụi Mịn PM2.5 Tại TP.HCM
-          </h1>
-          {" "}
-          <p className="ds-brand-sub">
-            Khảo sát phát tán khói bụi theo hướng gió, xe cộ, cao ốc và mưa rào
-          </p>
-        </div>
-        {" "}
-        <div className="ds-topbar-actions">
-          <div className="ds-tabs">
+          <aside className="dust-sidebar">
+            {/* Đầu cột: tên trang, hai tab và các nút chung (thay cho thanh tiêu đề) */}
+            <div className="dust-head">
+              <h1 className="dust-title">Bụi mịn PM2.5 tại TP.HCM</h1>
+              <div className="ds-tabs">
             <button id="tabBtnSim" type="button" onClick={() => { legacy.switchDustTab('sim'); }} className="ds-tab active">
               Bản đồ mô phỏng
             </button>
@@ -46,29 +42,12 @@ export default function Dust() {
               </span>
             </button>
           </div>
-          {" "}
-          <button type="button" id="btnToggleDustSidebar" className="ds-sidebar-toggle" onClick={() => { legacy.toggleDustSidebar(); }} title="Thu gọn hoặc mở cột công cụ bên trái">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <line x1="9" y1="3" x2="9" y2="21" />
-            </svg>
-            {" "}
-            <span>
-              Bảng điều khiển
-            </span>
-          </button>
-          {" "}
-          <button type="button" className="ds-theme-toggle" data-theme-toggle="" data-theme-compact="">
-            Tối
-          </button>
-        </div>
-      </header>
-      {/* ==================== VIEW 1: BẢN ĐỒ MÔ PHỎNG ==================== */}
-      <div id="simViewContainer" className="dust-page">
-        <main className="dust-grid" id="dustGrid">
-          {/* CỘT TRÁI: CÔNG CỤ BẢN ĐỒ & THỜI TIẾT */}
-          {" "}
-          <aside className="dust-sidebar">
+              <div className="ds-topbar-actions">
+                <button type="button" className="ds-theme-toggle" data-theme-toggle="" data-theme-compact="">
+                  Tối
+                </button>
+              </div>
+            </div>
             {/* THẺ 1: CÔNG CỤ TƯƠNG TÁC & KỊCH BẢN */}
             {" "}
             <section className="ds-card side-sec">
@@ -630,6 +609,9 @@ export default function Dust() {
                 </div>
                 {" "}
                 <div className="ds-tabs map-view-switch">
+                  <button type="button" id="btnToggleDustSidebar" className="ds-tab" onClick={() => { legacy.toggleDustSidebar(); }} title="Ẩn hoặc hiện cột điều khiển" aria-label="Ẩn hoặc hiện cột điều khiển">
+                    ☰
+                  </button>
                   <button id="view2DBtn" type="button" className="ds-tab active">
                     Bản đồ 2D
                   </button>
@@ -768,6 +750,9 @@ export default function Dust() {
       <div id="quizViewContainer" className="ds-quiz-container hidden">
         <div className="ds-quiz-header">
           <div>
+            <button type="button" onClick={() => { legacy.switchDustTab('sim'); }} className="ds-btn ds-btn-sm">
+              ← Về bản đồ
+            </button>
             <h2>
               Phiếu dự đoán: Bụi mịn PM2.5 tại TP.HCM
             </h2>
@@ -827,6 +812,6 @@ export default function Dust() {
         </div>
       </div>
       <div id="dustToast" className="ds-toast" />
-    </>
+    </div>
   );
 }
