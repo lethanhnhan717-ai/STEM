@@ -394,6 +394,60 @@ import L from 'leaflet';
         return { ...lm, gx: g.fx, gy: g.fy };
     });
 
+    // "Nhãn nổi" base map: one tinted area per district, as the Voronoi cell of its label point.
+    // These are approximations for reading the map, not administrative boundaries.
+    const DISTRICT_COLORS = {
+        "Quận 1": '#e9b5bb', "Quận 3": '#e8c4cf', "Quận 4": '#c8dfbf', "Quận 5": '#f0cba1', "Quận 6": '#d5bfcd',
+        "Quận 7": '#c7ddbd', "Quận 8": '#f2dba0', "Quận 10": '#c8dfbf', "Quận 11": '#f5e1aa', "Quận 12": '#f1b6ad',
+        "Q. Bình Thạnh": '#c9d8ea', "Q. Tân Bình": '#f3dc9d', "Q. Tân Phú": '#d8c6dc', "Q. Phú Nhuận": '#f2d9c4',
+        "Q. Gò Vấp": '#d9c5dd', "Q. Bình Tân": '#d6c3d8', "TP. Thủ Đức": '#f5d89c', "H. Nhà Bè": '#f0b8ac',
+        "H. Bình Chánh": '#f5dc9e'
+    };
+
+    // Keep the part of the polygon that is closer to seed a than to seed b.
+    function clipToNearer(polygon, a, b) {
+        const side = ([x, y]) => (x - a.gx) ** 2 + (y - a.gy) ** 2 - (x - b.gx) ** 2 - (y - b.gy) ** 2;
+        const out = [];
+        polygon.forEach((p, i) => {
+            const q = polygon[(i + 1) % polygon.length];
+            const sp = side(p), sq = side(q);
+            if (sp <= 0) out.push(p);
+            if (sp * sq < 0) {
+                const t = sp / (sp - sq);
+                out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+            }
+        });
+        return out;
+    }
+
+    const districtSeeds = HCM_LANDMARKS.filter(lm => DISTRICT_COLORS[lm.name]);
+    const DISTRICT_CELLS = districtSeeds.map(seed => ({
+        color: DISTRICT_COLORS[seed.name],
+        points: districtSeeds.reduce(
+            (polygon, other) => other === seed ? polygon : clipToNearer(polygon, seed, other),
+            [[0, 0], [NX - 1, 0], [NX - 1, NY - 1], [0, NY - 1]]
+        )
+    }));
+
+    function traceDistrict(cell, width, height) {
+        simCtx.beginPath();
+        cell.points.forEach(([gx, gy], i) => {
+            const px = (gx / (NX - 1)) * width;
+            const py = ((NY - 1 - gy) / (NY - 1)) * height;
+            if (i === 0) simCtx.moveTo(px, py);
+            else simCtx.lineTo(px, py);
+        });
+        simCtx.closePath();
+    }
+
+    function drawDistrictFills2D(width, height) {
+        DISTRICT_CELLS.forEach(cell => {
+            traceDistrict(cell, width, height);
+            simCtx.fillStyle = cell.color;
+            simCtx.fill();
+        });
+    }
+
     const SAIGON_RIVER_LATLON = [
         [10.880, 106.692], [10.860, 106.706], [10.842, 106.712],
         [10.828, 106.710], [10.818, 106.726], [10.824, 106.738],
@@ -461,13 +515,8 @@ import L from 'leaflet';
                 boxZoom: false,
                 keyboard: false,
                 touchZoom: false,
-                attributionControl: true
+                attributionControl: false
             });
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO • TP.HCM GIS',
-                subdomains: 'abcd',
-                maxZoom: 16
-            }).addTo(hcmMap);
             hcmMap.fitBounds(bounds, { animate: false, padding: [0, 0] });
         } catch (err) {
             console.warn("Leaflet offline fallback active:", err);
@@ -2002,8 +2051,17 @@ import L from 'leaflet';
     function drawHcmGisOverlay2D(width, height) {
         simCtx.save();
 
+        // 0. District borders
+        simCtx.strokeStyle = 'rgba(117, 111, 93, 0.75)';
+        simCtx.lineWidth = 1.4;
+        simCtx.lineJoin = 'round';
+        DISTRICT_CELLS.forEach(cell => {
+            traceDistrict(cell, width, height);
+            simCtx.stroke();
+        });
+
         // 1. Major Highways
-        simCtx.strokeStyle = 'rgba(183, 140, 71, 0.55)';
+        simCtx.strokeStyle = 'rgba(183, 140, 71, 0.4)';
         simCtx.lineWidth = 2.0;
         simCtx.setLineDash([7, 5]);
         for (let h = 0; h < HCM_HIGHWAYS.length; h++) {
@@ -2059,21 +2117,23 @@ import L from 'leaflet';
             for (let i = 0; i < HCM_LANDMARKS.length; i++) {
                 const lm = HCM_LANDMARKS[i];
                 const lx = (lm.gx / (NX - 1)) * width;
-                const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height;
+                // Lift the name clear of a fixed source marker sitting on the same spot.
+                const covered = sources.some(src => src.type === 'static' && Math.hypot(src.x - lm.gx, src.y - lm.gy) < 5);
+                const ly = ((NY - 1 - lm.gy) / (NY - 1)) * height - (covered ? 22 : 0);
 
-                simCtx.beginPath();
-                simCtx.arc(lx, ly, lm.major ? 2.8 : 2.0, 0, Math.PI * 2);
-                simCtx.fillStyle = '#527b78';
-                simCtx.fill();
-
-                simCtx.font = lm.major ? '800 11px Inter, sans-serif' : '700 10px Inter, sans-serif';
+                simCtx.font = lm.major ? '900 14px Inter, sans-serif' : '800 12px Inter, sans-serif';
                 simCtx.textAlign = 'center';
                 simCtx.lineJoin = 'round';
-                simCtx.strokeStyle = 'rgba(255, 251, 239, 0.96)';
-                simCtx.lineWidth = 5.5;
-                simCtx.strokeText(lm.name, lx, ly - 6);
+                simCtx.textBaseline = 'middle';
+                simCtx.strokeStyle = '#fffdf6';
+                simCtx.lineWidth = 6;
+                simCtx.shadowColor = 'rgba(33, 59, 59, 0.35)';
+                simCtx.shadowBlur = 3;
+                simCtx.shadowOffsetY = 1;
+                simCtx.strokeText(lm.name, lx, ly);
+                simCtx.shadowColor = 'transparent';
                 simCtx.fillStyle = lm.major ? '#183b3a' : '#385553';
-                simCtx.fillText(lm.name, lx, ly - 6);
+                simCtx.fillText(lm.name, lx, ly);
             }
             simCtx.restore();
         }
@@ -2430,6 +2490,7 @@ import L from 'leaflet';
         offCtx.putImageData(heatmapImgData, 0, 0);
 
         simCtx.save();
+        drawDistrictFills2D(width, height);
         simCtx.imageSmoothingEnabled = true;
         simCtx.imageSmoothingQuality = 'high';
         simCtx.drawImage(offscreenCanvas, 0, 0, width, height);
