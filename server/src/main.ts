@@ -2,11 +2,10 @@ import 'reflect-metadata';
 import { Module, Controller, Get, Req, Res } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { WsAdapter } from '@nestjs/platform-ws';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import express from 'express';
 import path from 'node:path';
 import os from 'node:os';
-import { existsSync } from 'node:fs';
 import { ClassroomGateway } from './gateway';
 import { lessons } from './classroom';
 
@@ -41,13 +40,6 @@ class InfoController {
     };
   }
 
-  @Get('/')
-  index(@Res() response: Response) {
-    const indexPath = path.resolve(process.cwd(), '../web/dist/index.html');
-    if (existsSync(indexPath)) return response.sendFile(indexPath);
-    return response.redirect('/index.html');
-  }
-
   @Get(Object.keys(legacyRedirects))
   legacy(@Req() request: Request, @Res() response: Response) {
     const target = legacyRedirects[request.path];
@@ -62,11 +54,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { cors: true });
   app.useWebSocketAdapter(new WsAdapter(app));
   const webDist = path.resolve(process.cwd(), '../web/dist');
-  const sourceRoot = path.resolve(process.cwd(), '..');
   app.use(express.static(webDist));
-  for (const directory of ['assets', 'simulations', 'classroom', 'mockups']) {
-    app.use(`/${directory}`, express.static(path.join(sourceRoot, directory)));
-  }
+  // React routes (and the old .html URLs they replace) all resolve to the SPA entry.
+  app.use((request: Request, response: Response, next: NextFunction) => {
+    if (request.method !== 'GET' || !/^\/(studio|classroom|simulations)\//.test(request.path)) return next();
+    response.sendFile(path.join(webDist, 'index.html'));
+  });
   await app.listen(Number(process.env.PORT ?? 8000), '0.0.0.0');
 }
 
