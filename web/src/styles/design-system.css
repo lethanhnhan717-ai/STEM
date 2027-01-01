@@ -705,26 +705,6 @@ body[data-accent="weather"] {
   --accent-border: rgba(125, 211, 252, 0.38);
 }
 
-body[data-accent="dust"] {
-  --accent: #166534;
-  --accent-hover: #14532d;
-  --accent-text: #166534;
-  --accent-fg: #ffffff;
-  --accent-soft: rgba(22, 101, 52, 0.10);
-  --accent-tint: rgba(22, 101, 52, 0.06);
-  --accent-border: rgba(22, 101, 52, 0.32);
-}
-
-[data-theme="dark"] body[data-accent="dust"] {
-  --accent: #16a34a;
-  --accent-hover: #22c55e;
-  --accent-text: #86efac;
-  --accent-fg: #ffffff;
-  --accent-soft: rgba(22, 163, 74, 0.18);
-  --accent-tint: rgba(22, 163, 74, 0.12);
-  --accent-border: rgba(134, 239, 172, 0.38);
-}
-
 body[data-accent="fire"] {
   --accent: #9a3412;
   --accent-hover: #7c2d12;
