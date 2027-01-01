@@ -3660,7 +3660,7 @@ import osmStreets from './hcm-streets.json';
             gx = Math.round((px / rect.width) * (NX - 1));
             gy = Math.round(((rect.height - py) / rect.height) * (NY - 1));
         } else {
-            const floorPt = unproject3DFloor(px, py, simCanvas.width, simCanvas.height);
+            const floorPt = unproject3DFloor(px, py, rect.width, rect.height);
             gx = floorPt.x;
             gy = floorPt.y;
         }
@@ -3969,8 +3969,12 @@ import osmStreets from './hcm-streets.json';
         }
         const rect = simCanvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-            const targetW = Math.floor(rect.width);
-            const targetH = Math.floor(rect.height);
+            // Layout size for drawing, device pixels for the bitmap, so the map stays sharp.
+            const cssWidth = Math.floor(rect.width);
+            const cssHeight = Math.floor(rect.height);
+            const ratio = Math.min(2, window.devicePixelRatio || 1);
+            const targetW = Math.round(cssWidth * ratio);
+            const targetH = Math.round(cssHeight * ratio);
             if (simCanvas.width !== targetW || simCanvas.height !== targetH) {
                 simCanvas.width = targetW;
                 simCanvas.height = targetH;
@@ -3988,10 +3992,11 @@ import osmStreets from './hcm-streets.json';
                 }
             }
 
+            simCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
             if (viewMode === '2D') {
-                render2D(simCanvas.width, simCanvas.height);
+                render2D(cssWidth, cssHeight);
             } else {
-                render3D(simCanvas.width, simCanvas.height);
+                render3D(cssWidth, cssHeight);
             }
         }
 

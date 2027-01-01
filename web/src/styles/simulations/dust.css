@@ -484,8 +484,10 @@
 
 .map-viewport {
   position: relative;
-  width: 100%;
-  height: 510px;
+  /* True shape of the simulated area (0.26° × 0.22° at 10.77°N), so nothing is stretched. */
+  aspect-ratio: 1.161;
+  width: min(100%, max(360px, calc((100vh - 150px) * 1.161)));
+  margin-inline: auto;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #f6f1e5;
